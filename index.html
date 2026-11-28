@@ -1814,6 +1814,71 @@
   .trend-sw button.on{ background:var(--card); color:var(--ink); }
   .sec-h{ font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-dim); margin:18px 4px 8px; }
 
+
+  /* ---------- v23.2: Mobility ---------- */
+  .mob-hero-top{ display:flex; justify-content:space-between; align-items:flex-end; gap:12px; }
+  .mob-big{ display:flex; align-items:baseline; gap:6px; } .mob-big b{ font-size:34px; font-family:var(--num-font); line-height:1; color:var(--ink); } .mob-big span{ font-size:13px; color:var(--ink-dim); }
+  .mob-streak{ text-align:right; display:flex; flex-direction:column; } .mob-streak b{ font-size:22px; font-family:var(--num-font); color:var(--lime); line-height:1; } .mob-streak span{ font-size:11.5px; color:var(--ink-dim); }
+  .mob-bar{ margin:12px 0 8px; } .mob-bar span{ background:var(--lime); }
+  .mob-hero-sub{ font-size:12.5px; color:var(--ink-dim); }
+  .mob-link{ border:none; background:none; color:var(--lime); font:inherit; font-weight:700; padding:0; }
+  .mob-rt{ display:flex; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--line); } .mob-rt:first-of-type{ border-top:none; }
+  .mob-rt-main{ flex:1; min-width:0; display:flex; align-items:center; gap:12px; border:none; background:none; color:var(--ink); text-align:left; padding:4px 0; font:inherit; }
+  .mob-play{ width:40px; height:40px; flex:0 0 auto; border-radius:50%; background:color-mix(in srgb, var(--lime) 16%, transparent); color:var(--lime); display:flex; align-items:center; justify-content:center; } .mob-play svg{ width:22px; height:22px; }
+  .mob-rt-t{ min-width:0; display:flex; flex-direction:column; } .mob-rt-t b{ font-size:14.5px; } .mob-rt-t small{ font-size:12px; color:var(--ink-dim); line-height:1.4; margin-top:2px; }
+  .mob-actions{ margin-top:12px; } .mob-libbtn{ width:100%; margin-top:8px; }
+  .mob-sub{ font-size:12px; font-weight:700; color:var(--ink-dim); margin-bottom:8px; }
+  .mob-wk{ display:flex; gap:6px; align-items:flex-end; height:120px; }
+  .mob-wk-c{ flex:1; display:flex; flex-direction:column; align-items:center; height:100%; min-width:0; }
+  .mob-wk-v{ font-size:10.5px; color:var(--ink-dim); height:14px; font-family:var(--num-font); }
+  .mob-wk-b{ flex:1; width:100%; max-width:30px; display:flex; align-items:flex-end; background:color-mix(in srgb, var(--ink) 5%, transparent); border-radius:6px; overflow:hidden; }
+  .mob-wk-b span{ width:100%; background:color-mix(in srgb, var(--lime) 55%, transparent); border-radius:6px 6px 0 0; min-height:0; } .mob-wk-b span.now{ background:var(--lime); }
+  .mob-wk-l{ font-size:10px; color:var(--ink-dim); margin-top:4px; white-space:nowrap; }
+  .mob-cal{ display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; }
+  .mob-cal-h{ font-size:10.5px; color:var(--ink-dim); text-align:center; }
+  .mob-cal-d{ aspect-ratio:1; border-radius:8px; background:color-mix(in srgb, var(--lime) calc(var(--a) * 100%), color-mix(in srgb, var(--ink) 6%, transparent)); display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:800; color:var(--bg); font-family:var(--num-font); }
+  .mob-cal-d.fut{ opacity:.35; } .mob-cal-d.today{ outline:2px solid var(--lime); outline-offset:1px; }
+  .mob-reg{ display:grid; grid-template-columns:132px 1fr 46px; align-items:center; gap:8px; padding:5px 0; font-size:12.5px; } .mob-reg span{ color:var(--ink); } .mob-reg b{ text-align:right; font-family:var(--num-font); font-size:12px; color:var(--ink-dim); }
+  .mob-reg-b{ height:8px; border-radius:99px; background:color-mix(in srgb, var(--ink) 7%, transparent); overflow:hidden; } .mob-reg-b i{ display:block; height:100%; background:var(--lime); border-radius:99px; }
+  .mob-test{ border-top:1px solid var(--line); } .mob-test:first-of-type{ border-top:none; }
+  .mob-test-h{ width:100%; display:flex; align-items:center; gap:10px; border:none; background:none; color:var(--ink); text-align:left; padding:11px 0; font:inherit; }
+  .mob-test-h > span:first-child{ flex:1; min-width:0; display:flex; flex-direction:column; } .mob-test-h b{ font-size:14px; } .mob-test-h small{ font-size:12px; color:var(--ink-dim); margin-top:2px; }
+  .mob-plus{ width:28px; height:28px; border-radius:8px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--lime); font-weight:800; flex:0 0 auto; }
+  .mob-test-f{ padding:0 0 12px; } .mob-test-in{ display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap; } .mob-test-in label{ display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--ink-dim); width:84px; } .mob-test-in .pb-in{ text-align:center; font-family:var(--num-font); font-weight:700; }
+  .mob-unit{ font-size:12px; color:var(--ink-dim); padding-bottom:11px; }
+  .mob-test-hist{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; } .mob-test-hist span{ font-size:11.5px; padding:4px 4px 4px 9px; border-radius:99px; background:var(--bg2); color:var(--ink-dim); display:inline-flex; align-items:center; gap:4px; }
+  .mob-test-hist button, .mob-x{ border:none; background:none; color:var(--ink-dim); font-size:16px; line-height:1; padding:2px 6px; }
+  .mob-log{ display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line); } .mob-log:first-of-type{ border-top:none; }
+  .mob-log-d{ width:48px; flex:0 0 auto; font-weight:800; font-size:13px; font-family:var(--num-font); } .mob-log-t{ flex:1; min-width:0; display:flex; flex-direction:column; } .mob-log-t b{ font-size:13.5px; } .mob-log-t small{ font-size:12px; color:var(--ink-dim); }
+  .mob-it{ padding:10px 12px; } .mob-it + .mob-it{ border-top:1px solid var(--line); }
+  .mob-it-top{ display:flex; align-items:center; gap:4px; } .mob-it-n{ flex:1; min-width:0; display:flex; flex-direction:column; } .mob-it-n b{ font-size:14px; } .mob-it-n small{ font-size:11.5px; color:var(--ink-dim); }
+  .mob-it-dose{ margin-top:6px; } .mob-it-dose .pb-sel{ width:auto; min-width:150px; }
+  .mob-chips{ flex-wrap:nowrap; overflow-x:auto; margin:10px -16px 0; padding:0 16px 2px; scrollbar-width:none; } .mob-chips::-webkit-scrollbar{ display:none; } .mob-chips .pb-chip{ flex:0 0 auto; white-space:nowrap; }
+  .mob-picklist{ margin-top:12px; }
+  .mob-in{ font-size:10.5px; font-weight:800; color:var(--lime); margin-left:4px; }
+  .mob-feel{ display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; }
+  .mob-feel button{ border:1px solid var(--line); background:var(--bg2); color:var(--ink); border-radius:12px; padding:9px 2px; display:flex; flex-direction:column; align-items:center; gap:2px; font:inherit; }
+  .mob-feel button b{ font-size:17px; font-family:var(--num-font); } .mob-feel button small{ font-size:10px; color:var(--ink-dim); line-height:1.2; text-align:center; }
+  .mob-feel button.on{ border-color:var(--lime); background:color-mix(in srgb, var(--lime) 14%, var(--card)); } .mob-feel button.on b{ color:var(--lime); }
+  /* Player */
+  .mob-run{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .mob-prog{ width:100%; height:5px; border-radius:99px; background:color-mix(in srgb, var(--ink) 8%, transparent); overflow:hidden; } .mob-prog span{ display:block; height:100%; background:var(--lime); transition:width .3s; }
+  .mob-prog-t{ margin-top:6px; font-size:12px; color:var(--ink-dim); font-weight:700; }
+  .mob-run-n{ margin:14px 0 2px; font-size:22px; line-height:1.25; } .mob-run-m{ font-size:12.5px; color:var(--ink-dim); }
+  .mob-clockwrap{ position:relative; width:200px; height:200px; margin:16px 0 8px; }
+  .mob-ringsvg{ width:100%; height:100%; transform:rotate(-90deg); } .mob-ring-bg{ fill:none; stroke:color-mix(in srgb, var(--ink) 9%, transparent); stroke-width:10; }
+  .mob-ring{ fill:none; stroke:var(--lime); stroke-width:10; stroke-linecap:round; transition:stroke-dashoffset .25s linear; }
+  .mob-clockwrap.prep .mob-ring{ stroke:var(--amber); } .mob-clockwrap.paused{ opacity:.6; }
+  .mob-clock-in{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; } .mob-clock-in b{ font-size:56px; font-family:var(--num-font); line-height:1.05; color:var(--ink); } .mob-clock-in small{ font-size:12px; color:var(--ink-dim); font-weight:700; }
+  .mob-run-img{ width:100%; max-width:360px; margin-top:6px; }
+  .mob-run-t{ margin:12px 0 4px; font-size:14px; line-height:1.55; color:var(--ink); max-width:420px; }
+  .mob-run-links a{ display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--lime); text-decoration:none; } .mob-run-links svg{ width:16px; height:16px; }
+  .mob-next{ margin-top:14px; font-size:12.5px; color:var(--ink-dim); } .mob-next b{ color:var(--ink); }
+  .mob-ctrl{ display:flex; align-items:center; gap:10px; } .mob-ctrl .pb-cta{ flex:1; } .mob-ctrl .pb-ib{ width:52px; height:52px; font-size:18px; font-weight:800; }
+  .mob-end{ display:block; margin:10px auto 0; border:none; background:none; color:var(--ink-dim); font:inherit; font-size:13px; font-weight:700; }
+  .mob-foot2{ display:flex; gap:10px; } .mob-foot2 .pb-btn2{ flex:0 0 auto; min-height:52px; padding:0 18px; } .mob-foot2 .pb-cta{ flex:1; }
+  .mob-done{ display:flex; flex-direction:column; align-items:stretch; text-align:center; } .mob-done .mob-feel{ text-align:left; }
+  .mob-done-ic{ width:64px; height:64px; margin:10px auto 6px; border-radius:50%; background:color-mix(in srgb, var(--lime) 18%, transparent); color:var(--lime); font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; }
   /* ---------- v23.1: Nährstoffe ---------- */
   .nx-p{ font-size:13px; line-height:1.55; color:var(--ink); margin:0 0 8px; } .nx-p.dim{ color:var(--ink-dim); font-size:12.5px; } .nx-p:last-child{ margin-bottom:0; }
   .nx-row{ border-top:1px solid var(--line); } .nx-row:first-of-type{ border-top:none; }
@@ -1882,7 +1947,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.1</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.2</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -2201,6 +2266,7 @@
   </section>
 
   <section class="view" id="view-tplan"><div id="tplanBox"></div></section>
+  <section class="view" id="view-mob"><div id="mobBox"></div></section>
   <section class="view" id="view-schlaf">
     <div class="insight"><b>Aus deinem Withings-Report:</b> Die letzten erfassten Nächte zeigten nur ca. 2h Schlaf — entweder ein Tracking-Fehler oder realer Schlafmangel. Falls Letzteres: das ist der stillste Muskel-Killer im Defizit, wichtiger als jede Makro-Feinjustierung.</div>
     <div class="card">
@@ -4158,6 +4224,435 @@ function renderDayMuscles(exList, today, store){
 
 function pbCloseImg(){ const ov = document.getElementById('pbImgOv'); if (ov) { ov.classList.remove('open'); ov.innerHTML = ''; } clearInterval(pbImgTimer); }
 
+// ================= v23.2: MOBILITY — Dehnen, Yoga, Schmerzfrei-Dehnungen, Calisthenics-Warm-up =================
+const MOB_CAT = { yoga: 'Yoga', lb: 'Schmerzfrei-Dehnung', dehn: 'Dehnen', cali: 'Calisthenics-Mobility', faszie: 'Faszienrolle' };
+const MOB_REG = { nacken: 'Nacken', schulter: 'Schultern', brust: 'Brust', bws: 'Oberer Rücken', lws: 'Unterer Rücken', huefte: 'Hüfte & Gesäß',
+  hbeuger: 'Hüftbeuger', leiste: 'Leiste & Innenschenkel', hamstr: 'Beinrückseite', quad: 'Oberschenkel vorn', wade: 'Waden & Sprunggelenk', hand: 'Handgelenke', ganz: 'Ganzkörper' };
+// [id, Name, Kategorie, Bereiche, Art h=halten s / r=Wdh. / f=Flow min, je Seite 0/1, Standard-Dosis, Bild-ID, Anleitung, Video-Suche]
+const MOBDB = [
+  // ---------- Yoga ----------
+  ['hund', 'Herabschauender Hund', 'yoga', 'hamstr wade schulter', 'h', 0, 45, '', 'Hände schulterbreit, Gesäß nach oben-hinten schieben. Rücken lang machen, Knie dürfen gebeugt sein. Fersen sinken Richtung Boden.', 'Herabschauender Hund Yoga richtig'],
+  ['kobra', 'Kobra', 'yoga', 'lws brust hbeuger', 'h', 0, 30, '', 'Bauchlage, Hände unter den Schultern. Brust mit wenig Armkraft heben, Schultern weg von den Ohren, Becken bleibt am Boden.', 'Kobra Yoga Anleitung'],
+  ['sphinx', 'Sphinx', 'yoga', 'lws brust', 'h', 0, 60, '', 'Bauchlage, Unterarme parallel, Ellenbogen unter den Schultern. Brust sanft nach vorn-oben, unterer Rücken entspannt.', 'Sphinx Yoga Anleitung'],
+  ['kind', 'Kindhaltung', 'yoga', 'lws huefte schulter', 'h', 0, 60, 'Childs_Pose', 'Knie auseinander, Gesäß zu den Fersen, Arme lang nach vorn. Tief in den unteren Rücken atmen.', 'Kindhaltung Yoga Anleitung'],
+  ['katze', 'Katze-Kuh', 'yoga', 'bws lws', 'r', 0, 10, 'Cat_Stretch', 'Vierfüßlerstand. Ausatmen: Rücken rund, Kinn zur Brust. Einatmen: Brust nach vorn, Blick leicht hoch. Langsam im Atemrhythmus.', 'Katze Kuh Yoga Anleitung'],
+  ['taube', 'Taube', 'yoga', 'huefte hbeuger', 'h', 1, 60, '', 'Vorderes Knie hinter dem Handgelenk ablegen, hinteres Bein lang nach hinten. Becken gerade, Oberkörper aufrecht oder abgelegt.', 'Taube Yoga Anleitung Hüfte'],
+  ['eidechse', 'Eidechse (Lizard)', 'yoga', 'hbeuger leiste huefte', 'h', 1, 45, '', 'Tiefer Ausfallschritt, beide Hände innen neben den vorderen Fuß. Hinteres Knie ablegen, Becken sinken lassen.', 'Eidechse Yoga Lizard Pose'],
+  ['krieger2', 'Krieger II', 'yoga', 'leiste quad schulter', 'h', 1, 30, '', 'Weiter Stand, vorderes Knie über dem Knöchel gebeugt. Arme auf Schulterhöhe, Blick über die vordere Hand.', 'Krieger 2 Yoga Anleitung'],
+  ['dreieck', 'Dreieck', 'yoga', 'hamstr leiste bws', 'h', 1, 30, '', 'Weiter Stand, beide Beine gestreckt. Oberkörper zur Seite über das vordere Bein kippen, oberer Arm zeigt zur Decke.', 'Dreieck Yoga Trikonasana Anleitung'],
+  ['malasana', 'Tiefe Hocke (Malasana)', 'yoga', 'huefte leiste wade', 'h', 0, 60, '', 'Füße etwas breiter als hüftbreit, tief in die Hocke, Fersen am Boden. Ellenbogen drücken die Knie sanft nach außen.', 'Malasana tiefe Hocke Anleitung'],
+  ['schmett', 'Schmetterling', 'yoga', 'leiste lws', 'h', 0, 60, 'Groin_and_Back_Stretch', 'Sitzen, Fußsohlen zusammen, Knie fallen nach außen. Rücken lang, dann mit geradem Rücken nach vorn neigen.', 'Schmetterling Dehnung Yoga'],
+  ['vorbeuge', 'Sitzende Vorbeuge', 'yoga', 'hamstr lws', 'h', 0, 60, '', 'Beine gestreckt, Rücken lang. Aus der Hüfte nach vorn kippen, nicht den Rücken rund ziehen. Knie dürfen leicht gebeugt sein.', 'sitzende Vorbeuge Yoga Paschimottanasana'],
+  ['drehsitz', 'Drehsitz', 'yoga', 'bws huefte', 'h', 1, 30, 'Dancers_Stretch', 'Ein Bein gestreckt, das andere darübergestellt. Mit langem Rücken zum aufgestellten Knie drehen, Ellenbogen hilft.', 'Drehsitz Yoga Anleitung'],
+  ['bruecke_y', 'Schulterbrücke', 'yoga', 'hbeuger brust', 'h', 0, 30, 'Pelvic_Tilt_Into_Bridge', 'Rückenlage, Füße unter den Knien. Becken Wirbel für Wirbel heben, Gesäß anspannen, Brust Richtung Kinn.', 'Schulterbrücke Yoga Anleitung'],
+  ['fadenoehr', 'Fadenöhr (Thread the Needle)', 'yoga', 'bws schulter', 'h', 1, 30, '', 'Vierfüßlerstand, einen Arm unter dem anderen hindurch schieben, Schulter und Schläfe ablegen.', 'Thread the Needle Yoga Anleitung'],
+  ['happyb', 'Happy Baby', 'yoga', 'huefte leiste lws', 'h', 0, 45, '', 'Rückenlage, Knie zu den Achseln, Fußsohlen zur Decke. Füße außen greifen, Kreuzbein bleibt am Boden.', 'Happy Baby Yoga Anleitung'],
+  ['kamel', 'Kamel', 'yoga', 'hbeuger brust quad', 'h', 0, 20, 'Looking_At_Ceiling', 'Kniestand, Hände an die Fersen oder den unteren Rücken. Hüfte nach vorn schieben, Brust öffnen. Langsam heraus.', 'Kamel Yoga Ustrasana Anleitung'],
+  ['halbspagat', 'Halber Spagat', 'yoga', 'hamstr', 'h', 1, 45, '', 'Aus dem Kniestand vorderes Bein strecken, Fußspitze hoch. Hüfte nach hinten schieben, mit geradem Rücken nach vorn.', 'halber Spagat Ardha Hanumanasana'],
+  ['sonnengruss', 'Sonnengruß', 'yoga', 'ganz hamstr schulter lws', 'r', 0, 5, '', 'Fließender Ablauf: Arme hoch, Vorbeuge, Brett, Kobra, herabschauender Hund, zurück in den Stand. Atem führt die Bewegung.', 'Sonnengruß Yoga Anfänger Anleitung'],
+  // ---------- Schmerzfrei-Dehnungen (Stil: Liebscher & Bracht) ----------
+  ['couch', 'Hüftbeuger-Dehnung an der Wand', 'lb', 'hbeuger quad', 'h', 1, 90, '', 'Ein Knie vor der Wand ablegen, Fußrücken an der Wand hoch. Anderes Bein vorn aufstellen, Oberkörper aufrichten, Gesäß anspannen.', 'Liebscher Bracht Hüftbeuger Dehnung'],
+  ['tuer', 'Brustdehnung im Türrahmen', 'lb', 'brust schulter', 'h', 1, 60, '', 'Unterarm in Schulterhöhe an den Türrahmen, Körper langsam nach vorn und vom Arm wegdrehen.', 'Liebscher Bracht Brust Dehnung Türrahmen'],
+  ['nacken', 'Nacken-Seitdehnung', 'lb', 'nacken', 'h', 1, 45, 'Side_Neck_Stretch', 'Aufrecht, Schulter aktiv nach unten. Ohr Richtung Schulter neigen, Hand zieht den Kopf sanft mit.', 'Liebscher Bracht Nacken Übung'],
+  ['gurt', 'Beinrückseite liegend mit Gurt', 'lb', 'hamstr wade', 'h', 1, 60, '', 'Rückenlage, Gurt oder Handtuch um den Fuß. Bein gestreckt nach oben ziehen, Fußspitze Richtung Gesicht.', 'Liebscher Bracht Beinrückseite Dehnung'],
+  ['figur4', 'Gesäß-Dehnung (Figur 4)', 'lb', 'huefte lws', 'h', 1, 60, 'Ankle_On_The_Knee', 'Rückenlage, Knöchel auf das andere Knie legen. Unteres Bein zur Brust ziehen, bis es tief im Gesäß zieht.', 'Liebscher Bracht Gesäß Piriformis Dehnung'],
+  ['paeckchen', 'Päckchen (Knie zur Brust)', 'lb', 'lws', 'h', 0, 60, 'Hug_Knees_To_Chest', 'Rückenlage, beide Knie zur Brust ziehen, Kreuzbein darf sich vom Boden lösen. Ruhig atmen.', 'Liebscher Bracht unterer Rücken Übung'],
+  ['lwsrot', 'Rotation in Rückenlage', 'lb', 'lws huefte brust', 'h', 1, 45, 'Knee_Across_The_Body', 'Rückenlage, ein Knie gebeugt über das gestreckte Bein zur Seite ablegen. Schulter der Gegenseite bleibt am Boden.', 'Liebscher Bracht Rücken Rotation'],
+  ['wadew', 'Wadendehnung an der Wand', 'lb', 'wade', 'h', 1, 60, 'Calf_Stretch_Hands_Against_Wall', 'Hände an der Wand, hinteres Bein gestreckt, Ferse am Boden. Hüfte nach vorn schieben.', 'Liebscher Bracht Wade Dehnung'],
+  ['quadlieg', 'Oberschenkel vorn in Seitlage', 'lb', 'quad hbeuger', 'h', 1, 60, 'On_Your_Side_Quad_Stretch', 'Seitlage, oberen Fuß greifen und Ferse zum Gesäß ziehen. Hüfte nach vorn schieben, Knie nach hinten.', 'Liebscher Bracht Oberschenkel Dehnung'],
+  ['unterarm', 'Unterarm-Dehnung (Beuger & Strecker)', 'lb', 'hand', 'h', 1, 30, 'Kneeling_Forearm_Stretch', 'Arm gestreckt, Hand nach hinten (Beuger) bzw. nach unten (Strecker) ziehen. Je 30 Sek.', 'Liebscher Bracht Unterarm Handgelenk Übung'],
+  ['latwand', 'Lat-Dehnung an der Wand', 'lb', 'schulter bws', 'h', 1, 45, 'One_Arm_Against_Wall', 'Gebeugten Arm an Wand oder Türrahmen, Körper nach vorn-unten sinken lassen, bis es seitlich am Rücken zieht.', 'Latissimus Dehnung Wand'],
+  ['frosch', 'Adduktoren-Dehnung (Frosch)', 'lb', 'leiste', 'h', 0, 60, '', 'Vierfüßler, Knie weit auseinander, Unterschenkel parallel. Becken langsam nach hinten schieben.', 'Frog Stretch Adduktoren Dehnung'],
+  // ---------- Dehnen ----------
+  ['hfkniend', 'Hüftbeuger kniend', 'dehn', 'hbeuger', 'h', 1, 45, 'Kneeling_Hip_Flexor', 'Halber Kniestand, Gesäß anspannen, Becken nach vorn schieben. Arm der Knieseite nach oben.', 'Hüftbeuger Dehnung kniend'],
+  ['hfsteh', 'Hüftbeuger stehend', 'dehn', 'hbeuger', 'h', 1, 30, 'Standing_Hip_Flexors', 'Schrittstellung, hintere Ferse hoch. Becken aufrichten und nach vorn schieben.', 'Hüftbeuger Dehnung stehend'],
+  ['quadsteh', 'Oberschenkel vorn stehend', 'dehn', 'quad', 'h', 1, 30, '', 'Fuß zum Gesäß ziehen, Knie zeigen nach unten und bleiben zusammen, Becken aufrichten.', 'Quadrizeps Dehnung stehend'],
+  ['trizeps', 'Trizeps-Dehnung über Kopf', 'dehn', 'schulter', 'h', 1, 30, 'Triceps_Stretch', 'Arm hinter den Kopf, andere Hand zieht den Ellenbogen sanft zur Mitte.', 'Trizeps Dehnung'],
+  ['seitlich', 'Seitliche Rumpfdehnung', 'dehn', 'bws lws', 'h', 1, 30, 'Standing_Lateral_Stretch', 'Stand, ein Arm über den Kopf, Oberkörper zur Gegenseite neigen, Becken bleibt stabil.', 'seitliche Rumpf Dehnung'],
+  ['pancake', 'Pancake (Grätsche + Vorbeuge)', 'dehn', 'leiste hamstr', 'h', 0, 60, 'The_Straddle', 'Sitz in weiter Grätsche, Knie zeigen nach oben. Becken kippen, mit langem Rücken nach vorn.', 'Pancake Stretch Anleitung'],
+  // ---------- Calisthenics-Warm-up & Mobility ----------
+  ['hgelenk', 'Handgelenk-Vorbereitung', 'cali', 'hand', 'r', 0, 10, '', 'Kreisen, dann im Vierfüßler Finger nach vorn, seitlich und nach hinten — Gewicht sanft vor und zurück.', 'wrist warm up calisthenics handstand'],
+  ['schulterk', 'Schulter- und Armkreisen', 'cali', 'schulter', 'r', 0, 10, 'Arm_Circles', 'Arme kleine und große Kreise vorwärts und rückwärts, Schultern locker.', 'shoulder warm up arm circles'],
+  ['dislocate', 'Schulter-Dislocates mit Band oder Stab', 'cali', 'schulter brust', 'r', 0, 10, '', 'Breiter Griff, gestreckte Arme über den Kopf nach hinten und zurück. Griff mit der Zeit enger.', 'shoulder dislocates band tutorial'],
+  ['skapls', 'Skapula-Liegestütz', 'cali', 'schulter', 'r', 0, 10, '', 'Im Liegestütz mit gestreckten Armen nur die Schulterblätter zusammen und auseinander schieben.', 'scapula push ups tutorial'],
+  ['ghang', 'German Hang', 'cali', 'schulter brust', 'h', 0, 20, '', 'An Ringen oder Stange: Beine durch die Arme rollen, bis die Schultern nach hinten gedehnt sind. Langsam steigern.', 'german hang tutorial'],
+  ['jcurl', 'Jefferson Curl (leicht)', 'cali', 'hamstr lws', 'r', 0, 8, '', 'Auf erhöhter Stufe, sehr leichtes Gewicht. Wirbel für Wirbel nach unten einrollen und langsam wieder aufrollen.', 'jefferson curl tutorial'],
+  ['pike', 'Pike-Kompression', 'cali', 'hamstr', 'r', 0, 10, '', 'Langsitz, Hände neben den Knien. Beine aktiv vom Boden heben, Oberkörper bleibt nah an den Beinen.', 'pike compression drill'],
+  ['bruecke', 'Brücke (Bridge)', 'cali', 'bws schulter hbeuger', 'h', 0, 20, '', 'Rückenlage, Hände neben den Ohren. Hüfte und Brust nach oben drücken, Arme strecken, Schultern über die Hände schieben.', 'bridge progression calisthenics'],
+  ['cossack', 'Cossack Squat (Mobility)', 'cali', 'leiste huefte', 'r', 1, 6, '', 'Breiter Stand, zur Seite tief sitzen, anderes Bein gestreckt, Zehen hoch. Langsam wechseln.', 'cossack squat mobility'],
+  ['m9090', '90/90-Hüftwechsel', 'cali', 'huefte', 'r', 0, 10, '', 'Beide Beine im 90°-Winkel am Boden, Knie langsam von einer Seite zur anderen drehen, Oberkörper aufrecht.', '90 90 hip switch'],
+  ['hcars', 'Hüftkreisen im Vierfüßler', 'cali', 'huefte', 'r', 1, 5, 'Hip_Circles_prone', 'Vierfüßler, Knie anheben und in großen, langsamen Kreisen führen, Rumpf bleibt ruhig.', 'hip cars tutorial'],
+  ['wgs', "World's Greatest Stretch", 'cali', 'hbeuger bws hamstr', 'r', 1, 5, 'Worlds_Greatest_Stretch', 'Ausfallschritt, Ellenbogen zum Fuß, dann Arm aufdrehen zur Decke. Zum Schluss Vorderbein strecken.', 'worlds greatest stretch tutorial'],
+  ['inchworm', 'Inchworm', 'cali', 'hamstr schulter', 'r', 0, 6, 'Inchworm', 'Aus dem Stand mit gestreckten Beinen die Hände zum Boden, nach vorn in den Stütz laufen, zurück.', 'inchworm exercise'],
+  ['legswing', 'Beinschwingen', 'cali', 'huefte hamstr', 'r', 1, 12, 'Front_Leg_Raises', 'An der Wand festhalten, Bein locker vor und zurück, dann seitlich schwingen. Höhe langsam steigern.', 'leg swings warm up'],
+  ['wallslide', 'Wall Slides', 'cali', 'schulter bws', 'r', 0, 10, '', 'Rücken und Arme an der Wand (U-Form), Arme langsam nach oben schieben ohne den Kontakt zu verlieren.', 'wall slides shoulder mobility'],
+  ['tbridge', 'Thoracic Bridge', 'cali', 'bws schulter hbeuger', 'r', 1, 5, '', 'Aus dem Bärenstand ein Bein unter dem Körper durch, Hüfte hoch drücken, Arm über den Kopf.', 'thoracic bridge tutorial'],
+  ['kneewall', 'Knie-zur-Wand (Sprunggelenk)', 'cali', 'wade', 'r', 1, 10, '', 'Fuß vor der Wand, Knie über die Zehen zur Wand schieben, Ferse bleibt am Boden. Abstand langsam vergrößern.', 'knee to wall ankle mobility'],
+  // ---------- Faszienrolle ----------
+  ['rolle_quad', 'Faszienrolle Oberschenkel vorn', 'faszie', 'quad', 'h', 0, 60, 'Quadriceps-SMR', 'Bauchlage auf der Rolle, langsam vom Knie bis zur Hüfte rollen, an festen Stellen 20 Sek. bleiben.', 'Faszienrolle Oberschenkel Anleitung'],
+  ['rolle_bws', 'Faszienrolle oberer Rücken', 'faszie', 'bws', 'h', 0, 60, 'Rhomboids-SMR', 'Rolle unter dem oberen Rücken, Arme verschränkt, Gesäß leicht angehoben. Langsam bis Höhe Schulterblatt-Unterkante.', 'Faszienrolle oberer Rücken Anleitung'],
+  ['rolle_seite', 'Faszienrolle Außenseite & Gesäß', 'faszie', 'huefte quad', 'h', 1, 60, 'Iliotibial_Tract-SMR', 'Seitlich auf der Rolle, oberes Bein davor abstellen und Druck dosieren. Dann aufs Gesäß setzen.', 'Faszienrolle Oberschenkel außen Gesäß'],
+  ['rolle_wade', 'Faszienrolle Waden', 'faszie', 'wade', 'h', 1, 45, 'Calves-SMR', 'Wade auf der Rolle, anderes Bein drüberlegen für mehr Druck. Fuß dabei leicht drehen.', 'Faszienrolle Wade Anleitung'],
+].map(a => ({ id: a[0], n: a[1], c: a[2], r: a[3].split(' '), k: a[4], side: !!a[5], dose: a[6], img: a[7], t: a[8], q: a[9] }));
+// Messbare Beweglichkeits-Tests
+const MOB_TESTS = [
+  { id: 'fba', n: 'Vorbeuge stehend', unit: 'cm', better: 'lo', hint: 'Finger-Boden-Abstand mit gestreckten Beinen. Fingerspitzen unter Bodenniveau (z. B. auf einer Stufe) = Minus.' },
+  { id: 'hocke', n: 'Tiefe Hocke, Fersen am Boden', unit: 's', better: 'hi', hint: 'Wie lange du die Hocke entspannt halten kannst.' },
+  { id: 'kwt', n: 'Knie-zur-Wand (Sprunggelenk)', unit: 'cm', better: 'hi', sides: true, hint: 'Größter Abstand Zehen–Wand, bei dem das Knie die Wand noch berührt und die Ferse unten bleibt.' },
+  { id: 'rgriff', n: 'Schulter-Rückengriff', unit: 'cm', better: 'lo', sides: true, hint: 'Eine Hand über die Schulter, die andere von unten. Abstand der Finger; Überlappung = Minus. Seite = oberer Arm.' },
+  { id: 'frontsp', n: 'Frontspagat', unit: 'cm', better: 'lo', sides: true, hint: 'Abstand Schritt–Boden. Seite = vorderes Bein.' },
+  { id: 'seitsp', n: 'Seitspagat', unit: 'cm', better: 'lo', hint: 'Abstand Schritt–Boden.' },
+  { id: 'bruecke', n: 'Brücke', unit: 'cm', better: 'lo', hint: 'Abstand Hände–Füße in der vollen Brücke.' },
+];
+// Vorlagen (werden beim ersten Öffnen als eigene, änderbare Routinen angelegt)
+const MOB_TEMPLATES = [
+  { name: 'Morgen-Mobility', items: [['katze', 10], ['wgs', 5], ['hcars', 5], ['hund', 45], ['malasana', 60], ['schulterk', 10], ['fadenoehr', 30]] },
+  { name: 'Abend-Dehnen', items: [['kind', 60], ['taube', 60], ['figur4', 60], ['gurt', 60], ['lwsrot', 45], ['happyb', 45], ['paeckchen', 60]] },
+  { name: 'Calisthenics-Warm-up', items: [['hgelenk', 10], ['schulterk', 10], ['dislocate', 10], ['skapls', 10], ['inchworm', 6], ['legswing', 12], ['ghang', 20]] },
+  { name: 'Rücken & Hüfte (schmerzfrei)', items: [['couch', 90], ['tuer', 60], ['nacken', 45], ['latwand', 45], ['paeckchen', 60], ['lwsrot', 45], ['wadew', 60]] },
+  { name: 'Spagat & Pancake', items: [['legswing', 12], ['eidechse', 45], ['halbspagat', 45], ['frosch', 60], ['cossack', 6], ['pancake', 60], ['schmett', 60]] },
+  { name: 'Yoga-Flow', items: [['sonnengruss', 5], ['krieger2', 30], ['dreieck', 30], ['eidechse', 45], ['taube', 60], ['vorbeuge', 60], ['drehsitz', 30], ['bruecke_y', 30], ['kind', 60]] },
+];
+
+// ---------- Speicher ----------
+const MOB_KEY = 'cutplan_mob_v1';
+function mobLoad(){
+  let s = null; try { s = JSON.parse(localStorage.getItem(MOB_KEY) || 'null'); } catch(e) {}
+  if (!s || typeof s !== 'object') s = {};
+  s.routines = Array.isArray(s.routines) ? s.routines : []; s.logs = Array.isArray(s.logs) ? s.logs : []; s.tests = s.tests && typeof s.tests === 'object' ? s.tests : {};
+  s.goal = s.goal || 4;
+  if (!s.seeded) { s.seeded = true; MOB_TEMPLATES.forEach((t, i) => s.routines.push({ id: 'r' + Date.now().toString(36) + i, name: t.name, items: t.items.map(([id, dose]) => ({ id, dose })) })); try { localStorage.setItem(MOB_KEY, JSON.stringify(s)); } catch(e) {} }
+  return s;
+}
+function mobSave(s){ try { localStorage.setItem(MOB_KEY, JSON.stringify(s)); return true; } catch(e) { pbToast('Speichern fehlgeschlagen — Speicher voll?'); return false; } }
+const mobEx = id => MOBDB.find(e => e.id === id);
+// geschätzte Dauer eines Eintrags in Sekunden (inkl. Wechsel)
+function mobItemSec(it){ const e = mobEx(it.id); if (!e) return 0; const sides = e.side ? 2 : 1, d = +it.dose || e.dose;
+  return e.k === 'h' ? d * sides + 10 * sides : e.k === 'f' ? d * 60 : d * 4 * sides + 10; }
+const mobRoutineMin = r => Math.max(1, Math.round(r.items.reduce((a, it) => a + mobItemSec(it), 0) / 60));
+function mobDoseTxt(e, d){ d = +d || e.dose; return e.k === 'h' ? d + ' s' + (e.side ? ' je Seite' : '') : e.k === 'f' ? d + ' min' : d + ' Wdh.' + (e.side ? ' je Seite' : ''); }
+function mobRegionsOf(items){ const c = {}; items.forEach(it => { const e = mobEx(it.id); if (e) e.r.forEach(r => { if (r !== 'ganz') c[r] = (c[r] || 0) + mobItemSec(it); }); });
+  return Object.keys(c).sort((a, b) => c[b] - c[a]); }
+function mobVideoUrl(e){ return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(e.q || e.n); }
+const mobWeekStart = d => { const dt = new Date(d + 'T12:00:00'); const wd = (dt.getDay() + 6) % 7; return addDays(d, -wd); };
+
+// ---------- Statistik ----------
+function mobStats(s){
+  const today = localDateStr(Date.now()), ws = mobWeekStart(today);
+  const byDay = {}; s.logs.forEach(l => { byDay[l.date] = (byDay[l.date] || 0) + (+l.min || 0); });
+  const week = s.logs.filter(l => l.date >= ws && l.date <= today);
+  let streak = 0; for (let d = byDay[today] ? today : addDays(today, -1); byDay[d]; d = addDays(d, -1)) streak++;
+  const weeks = []; for (let i = 7; i >= 0; i--) { const a = addDays(ws, -7 * i), b = addDays(a, 6); const L = s.logs.filter(l => l.date >= a && l.date <= b); weeks.push({ a, n: L.length, min: L.reduce((x, l) => x + (+l.min || 0), 0) }); }
+  // Bereiche der letzten 30 Tage (Sekunden)
+  const reg = {}; Object.keys(MOB_REG).forEach(r => { if (r !== 'ganz') reg[r] = 0; });
+  s.logs.filter(l => l.date > addDays(today, -30)).forEach(l => (l.items || []).forEach(it => { const e = mobEx(it.id); if (!e) return;
+    const sec = it.sec != null ? it.sec : mobItemSec(it); const rr = e.r.filter(r => r !== 'ganz'); rr.forEach(r => { reg[r] += sec / rr.length; }); }));
+  return { today, ws, byDay, week, weekN: week.length, weekMin: week.reduce((a, l) => a + (+l.min || 0), 0), streak, weeks, reg };
+}
+
+// ---------- Ansicht: Training → Mobility ----------
+let mobTestOpen = null;
+function renderMobView(){
+  const box = document.getElementById('mobBox'); if (!box) return;
+  const s = mobLoad(), st = mobStats(s), goal = s.goal, f0 = v => Math.round(v).toLocaleString('de-DE');
+  const pct = Math.min(100, Math.round(st.weekN / goal * 100));
+  const hero = `<div class="card mob-hero"><div class="mob-hero-top"><div><div class="card-title" style="margin-bottom:4px">Mobility & Dehnen</div>
+      <div class="mob-big"><b>${st.weekN}</b><span>/ ${goal} Einheiten diese Woche</span></div></div>
+      <div class="mob-streak"><b>${st.streak}</b><span>${st.streak === 1 ? 'Tag' : 'Tage'} in Folge</span></div></div>
+    <div class="bar mob-bar"><span style="width:${pct}%"></span></div>
+    <div class="mob-hero-sub">${f0(st.weekMin)} Min diese Woche · Wochenziel <button class="mob-link" data-mob="goal">${goal}× ändern</button></div></div>`;
+  const routines = `<div class="card"><div class="card-title">Routinen</div>
+    ${s.routines.map(r => { const regs = mobRegionsOf(r.items).slice(0, 3).map(x => MOB_REG[x]).join(', ');
+      const last = s.logs.filter(l => l.rid === r.id).map(l => l.date).sort().pop();
+      return `<div class="mob-rt"><button class="mob-rt-main" data-mob="start" data-rid="${r.id}"><span class="mob-play">${PB_ICO.play}</span>
+        <span class="mob-rt-t"><b>${pbEsc(r.name)}</b><small>≈ ${mobRoutineMin(r)} Min · ${r.items.length} Übungen${regs ? ' · ' + regs : ''}${last ? ' · zuletzt ' + fmtDate(last) : ''}</small></span></button>
+        <button class="pb-ib" data-mob="edit" data-rid="${r.id}" aria-label="${pbEsc(r.name)} bearbeiten">${PB_ICO.edit}</button></div>`; }).join('') || '<p class="nx-p dim">Noch keine Routine.</p>'}
+    <div class="pb-cxrow mob-actions"><button class="pb-btn2 acc" data-mob="new">+ Neue Routine</button><button class="pb-btn2" data-mob="quick">Einheit nachtragen</button></div>
+    <button class="pb-btn2 mob-libbtn" data-mob="lib">Alle ${MOBDB.length} Übungen ansehen</button></div>`;
+  // Wochen-Balken
+  const mx = Math.max(10, ...st.weeks.map(w => w.min));
+  const bars = `<div class="mob-wk">${st.weeks.map((w, i) => `<div class="mob-wk-c"><div class="mob-wk-v">${w.min ? f0(w.min) : ''}</div><div class="mob-wk-b"><span style="height:${Math.round(w.min / mx * 100)}%" class="${i === st.weeks.length - 1 ? 'now' : ''}"></span></div><div class="mob-wk-l">${i === st.weeks.length - 1 ? 'jetzt' : fmtDate(w.a).replace(/\.$/, '')}</div></div>`).join('')}</div>`;
+  // Kalender 5 Wochen
+  const cal0 = addDays(st.ws, -28); let cal = '<div class="mob-cal">' + ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<span class="mob-cal-h">${d}</span>`).join('');
+  for (let i = 0; i < 35; i++) { const d = addDays(cal0, i), m = st.byDay[d] || 0, fut = d > st.today;
+    cal += `<span class="mob-cal-d${fut ? ' fut' : ''}${d === st.today ? ' today' : ''}" style="--a:${m ? Math.min(1, 0.35 + m / 30) : 0}" title="${fmtDate(d)} ${m ? Math.round(m) + ' Min' : ''}">${m ? Math.round(m) : ''}</span>`; }
+  cal += '</div>';
+  const prog = `<div class="card"><div class="card-title">Fortschritt</div><div class="mob-sub">Minuten pro Woche</div>${bars}<div class="mob-sub" style="margin-top:14px">Letzte 5 Wochen</div>${cal}</div>`;
+  // Körperbereiche
+  const regs = Object.entries(st.reg).sort((a, b) => b[1] - a[1]), rmax = Math.max(60, ...regs.map(r => r[1]));
+  const low = regs.filter(r => r[1] < 120).map(r => MOB_REG[r[0]]);
+  const regCard = `<div class="card"><div class="card-title">Körperbereiche · 30 Tage</div>
+    ${regs.map(([r, sec]) => `<div class="mob-reg"><span>${MOB_REG[r]}</span><div class="mob-reg-b"><i style="width:${Math.round(sec / rmax * 100)}%"></i></div><b>${sec >= 60 ? Math.round(sec / 60) + ' min' : sec ? '<1 min' : '–'}</b></div>`).join('')}
+    ${s.logs.length && low.length ? `<p class="nx-p dim" style="margin-top:10px">Kaum gedehnt: ${low.slice(0, 4).join(', ')}${low.length > 4 ? ' …' : ''}.</p>` : ''}</div>`;
+  // Tests
+  const tests = `<div class="card"><div class="card-title">Beweglichkeits-Tests</div><p class="nx-p dim">Alle 2–4 Wochen messen — so siehst du schwarz auf weiß, ob du beweglicher wirst.</p>
+    ${MOB_TESTS.map(t => { const arr = (s.tests[t.id] || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+      const val = x => t.sides ? [x.l, x.r].filter(v => v !== null && v !== undefined && v !== '') : [x.v];
+      const fmt = x => t.sides ? `L ${x.l ?? '–'} · R ${x.r ?? '–'}` : `${x.v}`;
+      const last = arr[arr.length - 1], first = arr[0];
+      let delta = '';
+      if (last && first && last !== first) { const a = val(first), b = val(last); if (a.length && b.length) { const avg = v => v.reduce((x, y) => x + +y, 0) / v.length;
+        const d = avg(b) - avg(a), good = t.better === 'lo' ? d < 0 : d > 0; delta = `<span class="vol-delta ${Math.abs(d) < 0.01 ? 'same' : good ? 'up' : 'down'}">${d > 0 ? '+' : ''}${fmtNum(Math.round(d * 10) / 10)} ${t.unit}</span>`; } }
+      const open = mobTestOpen === t.id;
+      return `<div class="mob-test"><button class="mob-test-h" data-mob="test" data-tid="${t.id}"><span><b>${t.n}</b><small>${last ? fmt(last) + ' ' + t.unit + ' · ' + fmtDate(last.date) : 'noch nicht gemessen'}</small></span>${delta}<span class="mob-plus">${open ? '–' : '+'}</span></button>
+        ${open ? `<div class="mob-test-f"><p class="nx-p dim">${t.hint}</p><div class="mob-test-in">${t.sides ? `<label>Links<input class="pb-in" inputmode="decimal" id="mobTL"></label><label>Rechts<input class="pb-in" inputmode="decimal" id="mobTR"></label>` : `<label>Wert<input class="pb-in" inputmode="decimal" id="mobTV"></label>`}<span class="mob-unit">${t.unit}</span><button class="pb-btn2 acc" data-mob="testsave" data-tid="${t.id}">Speichern</button></div>
+          ${arr.length ? `<div class="mob-test-hist">${arr.slice().reverse().map((x, i) => `<span>${fmtDate(x.date)}: ${fmt(x)} ${t.unit}<button data-mob="testdel" data-tid="${t.id}" data-d="${x.date}" aria-label="Messung löschen">×</button></span>`).join('')}</div>` : ''}</div>` : ''}</div>`; }).join('')}</div>`;
+  // Verlauf
+  const logs = s.logs.slice().sort((a, b) => (b.date + (b.ts || '')).localeCompare(a.date + (a.ts || ''))).slice(0, 12);
+  const hist = `<div class="card"><div class="card-title">Verlauf</div>${logs.map(l => `<div class="mob-log"><span class="mob-log-d">${fmtDate(l.date)}</span><span class="mob-log-t"><b>${pbEsc(l.name || 'Freie Einheit')}</b><small>${Math.round(l.min)} Min${l.items && l.items.length ? ' · ' + l.items.length + ' Übungen' : ''}${l.feel ? ' · Gefühl ' + '●'.repeat(l.feel) + '○'.repeat(5 - l.feel) : ''}</small></span><button class="mob-x" data-mob="logdel" data-lid="${l.id}" aria-label="Einheit löschen">×</button></div>`).join('') || '<p class="nx-p dim">Noch keine Einheit. Starte eine Routine — die App zählt die Zeit und führt dich durch jede Übung.</p>'}</div>`;
+  box.innerHTML = hero + routines + prog + regCard + tests + hist;
+  if (!box._bound) { box._bound = true; box.addEventListener('click', mobOnClick); }
+}
+function mobOnClick(e){
+  const el = e.target.closest('[data-mob]'); if (!el) return;
+  const a = el.dataset.mob, s = mobLoad();
+  if (a === 'start') return mobRunStart(el.dataset.rid);
+  if (a === 'edit') return mobEdit(el.dataset.rid);
+  if (a === 'new') return mobEdit(null);
+  if (a === 'lib') return mobOpenPicker('lib');
+  if (a === 'quick') return mobQuick();
+  if (a === 'goal') { s.goal = s.goal >= 7 ? 2 : s.goal + 1; mobSave(s); return renderMobView(); }
+  if (a === 'test') { mobTestOpen = mobTestOpen === el.dataset.tid ? null : el.dataset.tid; renderMobView(); const i = document.getElementById('mobTV') || document.getElementById('mobTL'); if (i) i.focus(); return; }
+  if (a === 'testsave') { const t = MOB_TESTS.find(x => x.id === el.dataset.tid), num = id => { const v = (document.getElementById(id) || {}).value; const n = parseFloat(String(v || '').replace(',', '.')); return isNaN(n) ? null : n; };
+    const rec = t.sides ? { l: num('mobTL'), r: num('mobTR') } : { v: num('mobTV') };
+    if (t.sides ? rec.l === null && rec.r === null : rec.v === null) return pbToast('Bitte einen Wert eintragen');
+    rec.date = localDateStr(Date.now()); const arr = (s.tests[t.id] || []).filter(x => x.date !== rec.date); arr.push(rec); s.tests[t.id] = arr; mobSave(s); pbToast('Messung gespeichert'); return renderMobView(); }
+  if (a === 'testdel') { if (!confirm('Messung vom ' + fmtDate(el.dataset.d) + ' löschen?')) return; s.tests[el.dataset.tid] = (s.tests[el.dataset.tid] || []).filter(x => x.date !== el.dataset.d); mobSave(s); return renderMobView(); }
+  if (a === 'logdel') { const l = s.logs.find(x => x.id === el.dataset.lid); if (!l || !confirm('Einheit „' + (l.name || 'Freie Einheit') + '“ vom ' + fmtDate(l.date) + ' löschen?')) return; s.logs = s.logs.filter(x => x.id !== l.id); mobSave(s); pbToast('Einheit gelöscht'); return renderMobView(); }
+}
+
+// ---------- Overlay (Routine bauen, Übungen wählen, Player) ----------
+let mobUI = null;
+function mobEnsure(){
+  if (document.getElementById('mobSheet')) return;
+  const el = document.createElement('div'); el.id = 'mobSheet'; el.className = 'pb-ov mob-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `<div class="pb-top"><button class="pb-back" data-mo="back">‹ Zurück</button><span class="pb-steplbl" id="mobLbl"></span><button class="pb-close" data-mo="close" aria-label="Schließen">${PB_ICO.x}</button></div>
+    <div class="pb-body" id="mobBody"></div><div class="pb-foot" id="mobFoot"></div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', mobSheetClick); el.addEventListener('input', mobSheetInput); el.addEventListener('change', mobSheetInput);
+}
+function mobOpen(ui){ mobEnsure(); mobUI = ui; document.getElementById('mobSheet').classList.add('open'); document.body.classList.add('as-lock'); mobRender(); }
+function mobClose(force){
+  if (mobUI && mobUI.view === 'run' && mobUI.run && mobUI.run.activeSec > 20 && !mobUI.run.finished && !force) { if (!confirm('Einheit abbrechen? Die bisherige Zeit wird nicht gespeichert — tippe auf „Beenden“, um sie zu speichern.')) return; }
+  if (mobUI && mobUI.view === 'edit' && mobUI.dirty && !force && !confirm('Änderungen verwerfen?')) return;
+  mobStopTimer(); mobReleaseWake();
+  const s = document.getElementById('mobSheet'); if (s) s.classList.remove('open'); document.body.classList.remove('as-lock'); mobUI = null;
+  try { if (currentViewId === 'mob') renderMobView(); } catch(e) {}
+}
+function mobEdit(rid){
+  const s = mobLoad(), r = rid ? s.routines.find(x => x.id === rid) : null;
+  mobOpen({ view: 'edit', r: r ? JSON.parse(JSON.stringify(r)) : { id: 'r' + Date.now().toString(36), name: '', items: [] }, isNew: !r, dirty: false });
+}
+function mobOpenPicker(mode){ // mode: 'lib' | 'add'
+  const base = mode === 'lib' ? { view: 'pick', mode: 'lib' } : Object.assign(mobUI, { view: 'pick', mode: 'add' });
+  base.sel = []; base.cat = base.cat || 'alle'; base.reg = base.reg || 'alle'; base.q = '';
+  if (mode === 'lib') mobOpen(base); else mobRender();
+}
+function mobInfo(id){
+  const e = mobEx(id); if (!e) return;
+  const ov = document.getElementById('pbImgOv') || (pbEnsureSheet(), document.getElementById('pbImgOv'));
+  const src = i => PB_IMG_BASE + e.img + '/' + i + '.jpg';
+  ov.innerHTML = `<div class="pb-img-card" role="dialog" aria-label="${pbEsc(e.n)}"><div class="pb-img-h"><b>${pbEsc(e.n)}</b><button class="pb-close" data-act="imgclose" aria-label="Schließen">${PB_ICO.x}</button></div>
+    ${e.img ? `<div class="pb-img-box"><img id="pbImgA" crossorigin="anonymous" alt="${pbEsc(e.n)} — Start" src="${src(0)}"><img id="pbImgB" crossorigin="anonymous" alt="${pbEsc(e.n)} — Ende" src="${src(1)}" class="hide"><span class="pb-img-load">Bild wird geladen …</span><span class="pb-img-step" id="pbImgStep">Start</span></div>` : ''}
+    <div class="pb-img-t">${pbEsc(e.t)}</div>
+    <div class="pb-img-m"><b>${MOB_CAT[e.c]}</b> · ${e.r.map(r => MOB_REG[r]).join(', ')} · ${mobDoseTxt(e)}</div>
+    <a class="pb-vid" href="${mobVideoUrl(e)}" target="_blank" rel="noopener">${PB_ICO.play}<span><b>Video-Anleitung ansehen</b><small>YouTube-Suche: „${pbEsc(e.q || e.n)}“</small></span></a>
+    <div class="pb-img-src">${e.img ? 'Bild: free-exercise-db (gemeinfrei) · ' : 'Kein passendes Foto vorhanden — lieber keins als ein falsches. '}Video öffnet YouTube.</div></div>`;
+  ov.classList.add('open'); ov.style.zIndex = 400;
+  clearInterval(pbImgTimer); if (!e.img) return;
+  const a = document.getElementById('pbImgA'), b = document.getElementById('pbImgB'), ld = ov.querySelector('.pb-img-load');
+  a.onload = () => { ld.style.display = 'none'; }; a.onerror = () => { ld.textContent = 'Bild nicht erreichbar — offline?'; };
+  let k = 0; pbImgTimer = setInterval(() => { if (!document.getElementById('pbImgA')) return clearInterval(pbImgTimer); k = 1 - k; a.classList.toggle('hide', k === 1); b.classList.toggle('hide', k === 0); const st = document.getElementById('pbImgStep'); if (st) st.textContent = k ? 'Ende' : 'Start'; }, 1300);
+}
+const MOB_DOSES = { h: [15, 20, 30, 45, 60, 75, 90, 120, 180], r: [3, 5, 6, 8, 10, 12, 15, 20], f: [3, 5, 10, 15, 20, 30] };
+function mobRender(){
+  const u = mobUI; if (!u) return;
+  const body = document.getElementById('mobBody'), foot = document.getElementById('mobFoot'), lbl = document.getElementById('mobLbl');
+  const back = document.querySelector('#mobSheet [data-mo="back"]'); back.style.visibility = (u.view === 'pick' && u.mode === 'add') ? 'visible' : 'hidden';
+  document.getElementById('mobSheet').classList.toggle('mob-running', u.view === 'run');
+  let h = '', f = '';
+  if (u.view === 'edit') {
+    lbl.textContent = u.isNew ? 'NEUE ROUTINE' : 'ROUTINE BEARBEITEN';
+    const r = u.r, min = mobRoutineMin(r);
+    h = `<label class="hx-lbl">Name<input class="pb-in" data-mi="name" value="${pbEsc(r.name)}" placeholder="z. B. Hüfte am Abend"></label>
+      <div class="pb-sec">Übungen<span>${r.items.length} · ≈ ${min} Min</span></div>
+      <div class="pb-card list">${r.items.map((it, i) => { const e = mobEx(it.id); if (!e) return '';
+        return `<div class="mob-it"><div class="mob-it-top"><span class="mob-it-n"><b>${pbEsc(e.n)}</b><small>${MOB_CAT[e.c]} · ${e.r.filter(x => x !== 'ganz').slice(0, 2).map(x => MOB_REG[x]).join(', ')}</small></span>
+          <button class="pb-imgbtn" data-mo="info" data-id="${e.id}" aria-label="Anleitung">${e.img ? PB_ICO.img : PB_ICO.play}</button>
+          <button class="pb-ib" data-mo="up" data-i="${i}" ${i ? '' : 'disabled'} aria-label="nach oben">↑</button><button class="pb-ib" data-mo="down" data-i="${i}" ${i < r.items.length - 1 ? '' : 'disabled'} aria-label="nach unten">↓</button><button class="pb-ib del" data-mo="rm" data-i="${i}" aria-label="entfernen">${PB_ICO.x}</button></div>
+          <div class="mob-it-dose"><select class="pb-sel sm" data-mi="dose" data-i="${i}">${MOB_DOSES[e.k].concat(MOB_DOSES[e.k].includes(+it.dose) ? [] : [+it.dose]).sort((a, b) => a - b).map(d => `<option value="${d}" ${+it.dose === d ? 'selected' : ''}>${mobDoseTxt(e, d)}</option>`).join('')}</select></div></div>`; }).join('') || '<div class="hx-empty">Noch leer — füge Übungen hinzu.</div>'}</div>
+      <div class="pb-cxrow"><button class="pb-btn2 acc" data-mo="add">+ Übungen hinzufügen</button></div>
+      ${u.isNew ? '' : `<div class="pb-cxrow" style="margin-top:22px"><button class="pb-btn2 hx-del" data-mo="delr">Routine löschen</button></div>`}`;
+    f = `<button class="pb-cta" data-mo="saver" ${r.items.length && r.name.trim() ? '' : 'disabled'}>Speichern</button>`;
+  } else if (u.view === 'pick') {
+    lbl.textContent = u.mode === 'lib' ? 'ÜBUNGEN' : 'ÜBUNGEN HINZUFÜGEN';
+    const q = pbKey(u.q || '');
+    const list = MOBDB.filter(e => (u.cat === 'alle' || e.c === u.cat) && (u.reg === 'alle' || e.r.includes(u.reg)) && (!q || pbKey([e.n, e.q, MOB_CAT[e.c], ...e.r.map(r => MOB_REG[r])].join(' ')).includes(q)));
+    h = `<input class="pb-search" type="search" placeholder="Suchen, z. B. Taube oder Hüfte" data-mi="q" value="${pbEsc(u.q || '')}">
+      <div class="pb-chips mob-chips">${[['alle', 'Alle Arten']].concat(Object.entries(MOB_CAT)).map(([k, l]) => `<button class="pb-chip sm ${u.cat === k ? 'on' : ''}" data-mo="cat" data-v="${k}">${l}</button>`).join('')}</div>
+      <div class="pb-chips mob-chips">${[['alle', 'Alle Bereiche']].concat(Object.entries(MOB_REG).filter(([k]) => k !== 'ganz')).map(([k, l]) => `<button class="pb-chip sm ${u.reg === k ? 'on' : ''}" data-mo="reg" data-v="${k}">${l}</button>`).join('')}</div>
+      <div class="pb-card list mob-picklist">${list.map(e => { const on = (u.sel || []).includes(e.id), inR = u.mode === 'add' && u.r.items.some(x => x.id === e.id);
+        return `<div class="pb-ex">${u.mode === 'add' ? `<button class="pb-chk ${on ? 'on' : ''}" data-mo="tog" data-id="${e.id}" aria-pressed="${on}">${on ? PB_ICO.check : ''}</button>` : ''}
+          <div class="pb-ex-b" data-mo="${u.mode === 'add' ? 'tog' : 'info'}" data-id="${e.id}"><b>${pbEsc(e.n)}${inR ? ' <small class="mob-in">in Routine</small>' : ''}</b><span>${MOB_CAT[e.c]} · ${e.r.filter(x => x !== 'ganz').map(x => MOB_REG[x]).join(', ')} · ${mobDoseTxt(e)}</span></div>
+          <button class="pb-imgbtn" data-mo="info" data-id="${e.id}" aria-label="Anleitung zu ${pbEsc(e.n)}">${e.img ? PB_ICO.img : PB_ICO.play}</button></div>`; }).join('') || '<div class="hx-empty">Nichts gefunden.</div>'}</div>`;
+    f = u.mode === 'add' ? `<button class="pb-cta" data-mo="addsel" ${(u.sel || []).length ? '' : 'disabled'}>${(u.sel || []).length ? (u.sel.length + ' hinzufügen') : 'Übungen antippen'}</button>` : `<button class="pb-cta ghost" data-mo="close">Fertig</button>`;
+  } else if (u.view === 'quick') {
+    lbl.textContent = 'EINHEIT NACHTRAGEN';
+    const s = mobLoad();
+    h = `<p class="pb-p">Für Einheiten ohne Player — z. B. ein Yoga-Kurs oder Dehnen nach Gefühl.</p>
+      <div class="pb-card"><label class="hx-lbl">Datum<input type="date" class="pb-in" data-mi="qdate" value="${u.date}" max="${localDateStr(Date.now())}"></label>
+      <label class="hx-lbl" style="margin-top:10px">Was hast du gemacht?<select class="pb-sel" data-mi="qrid"><option value="">Freie Einheit</option>${s.routines.map(r => `<option value="${r.id}" ${u.rid === r.id ? 'selected' : ''}>${pbEsc(r.name)}</option>`).join('')}</select></label>
+      ${u.rid ? '' : `<label class="hx-lbl" style="margin-top:10px">Bezeichnung<input class="pb-in" data-mi="qname" value="${pbEsc(u.name || '')}" placeholder="z. B. Yoga-Kurs, Dehnen nach Gefühl"></label>`}
+      <label class="hx-lbl" style="margin-top:10px">Dauer (Minuten)<input class="pb-in" inputmode="numeric" data-mi="qmin" value="${u.min}"></label></div>
+      <div class="pb-sec">Wie beweglich fühlst du dich danach?</div>${mobFeelHTML(u.feel)}`;
+    f = `<button class="pb-cta" data-mo="qsave">Speichern</button>`;
+  } else if (u.view === 'run') { lbl.textContent = (u.run.name || '').toUpperCase(); mobRenderRun(body, foot); return; }
+  body.innerHTML = h; foot.innerHTML = f;
+}
+function mobFeelHTML(v){ return `<div class="mob-feel">${[1, 2, 3, 4, 5].map(n => `<button class="${v === n ? 'on' : ''}" data-mo="feel" data-v="${n}"><b>${n}</b><small>${['steif', 'eher steif', 'okay', 'locker', 'sehr locker'][n - 1]}</small></button>`).join('')}</div>`; }
+function mobQuick(){ mobOpen({ view: 'quick', date: localDateStr(Date.now()), rid: '', name: '', min: 15, feel: null }); }
+function mobSheetInput(e){
+  const el = e.target, u = mobUI; if (!u || !el.dataset || !el.dataset.mi) return; const k = el.dataset.mi;
+  if (k === 'name') { u.r.name = el.value; u.dirty = true; const b = document.querySelector('#mobFoot .pb-cta'); if (b) b.disabled = !(u.r.items.length && u.r.name.trim()); return; }
+  if (k === 'dose' && e.type === 'change') { u.r.items[+el.dataset.i].dose = +el.value; u.dirty = true; return mobRender(); }
+  if (k === 'q') { u.q = el.value; clearTimeout(u._qt); u._qt = setTimeout(() => { const pos = el.selectionStart; mobRender(); const i = document.querySelector('#mobBody .pb-search'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch(x) {} } }, 180); return; }
+  if (k === 'qdate') { u.date = el.value || localDateStr(Date.now()); return; }
+  if (k === 'qrid' && e.type === 'change') { u.rid = el.value; const r = mobLoad().routines.find(x => x.id === u.rid); if (r) u.min = mobRoutineMin(r); return mobRender(); }
+  if (k === 'qname') { u.name = el.value; return; }
+  if (k === 'qmin') { u.min = el.value; return; }
+}
+function mobSheetClick(e){
+  const el = e.target.closest('[data-mo]'); if (!el || !mobUI) return; const u = mobUI, a = el.dataset.mo;
+  if (a === 'close') return mobClose();
+  if (a === 'back') { if (u.view === 'pick' && u.mode === 'add') { u.view = 'edit'; return mobRender(); } return; }
+  if (a === 'info') return mobInfo(el.dataset.id);
+  if (a === 'add') return mobOpenPicker('add');
+  if (a === 'cat') { u.cat = el.dataset.v; return mobRender(); }
+  if (a === 'reg') { u.reg = el.dataset.v; return mobRender(); }
+  if (a === 'tog') { const id = el.dataset.id, i = u.sel.indexOf(id); if (i >= 0) u.sel.splice(i, 1); else u.sel.push(id); const sc = document.getElementById('mobBody').scrollTop; mobRender(); document.getElementById('mobBody').scrollTop = sc; return; }
+  if (a === 'addsel') { u.sel.forEach(id => { const ex = mobEx(id); u.r.items.push({ id, dose: ex.dose }); }); u.sel = []; u.dirty = true; u.view = 'edit'; pbToast('Hinzugefügt'); mobRender(); const b = document.getElementById('mobBody'); b.scrollTop = b.scrollHeight; return; }
+  if (a === 'up' || a === 'down') { const i = +el.dataset.i, j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= u.r.items.length) return; const t = u.r.items[i]; u.r.items[i] = u.r.items[j]; u.r.items[j] = t; u.dirty = true; const sc = document.getElementById('mobBody').scrollTop; mobRender(); document.getElementById('mobBody').scrollTop = sc; return; }
+  if (a === 'rm') { u.r.items.splice(+el.dataset.i, 1); u.dirty = true; const sc = document.getElementById('mobBody').scrollTop; mobRender(); document.getElementById('mobBody').scrollTop = sc; return; }
+  if (a === 'saver') { const s = mobLoad(); u.r.name = u.r.name.trim(); const i = s.routines.findIndex(x => x.id === u.r.id); if (i >= 0) s.routines[i] = u.r; else s.routines.push(u.r); if (mobSave(s)) { pbToast('Routine gespeichert'); mobClose(true); } return; }
+  if (a === 'delr') { if (!confirm('Routine „' + u.r.name + '“ löschen? Dein Verlauf bleibt erhalten.')) return; const s = mobLoad(); s.routines = s.routines.filter(x => x.id !== u.r.id); mobSave(s); pbToast('Routine gelöscht'); return mobClose(true); }
+  if (a === 'feel') { const v = +el.dataset.v; if (u.view === 'run') u.run.feel = u.run.feel === v ? null : v; else u.feel = u.feel === v ? null : v; return mobRender(); }
+  if (a === 'qsave') { const s = mobLoad(), r = s.routines.find(x => x.id === u.rid), min = parseFloat(String(u.min).replace(',', '.'));
+    if (!(min > 0)) return pbToast('Bitte Dauer eintragen');
+    s.logs.push({ id: 'l' + Date.now().toString(36), date: u.date, ts: new Date().toISOString(), rid: r ? r.id : null, name: r ? r.name : (u.name || '').trim() || 'Freie Einheit', min, items: r ? r.items.map(it => ({ id: it.id, dose: it.dose })) : [], feel: u.feel || null, manual: true });
+    if (mobSave(s)) { pbToast('Einheit gespeichert'); mobClose(true); } return; }
+  if (a.startsWith('run')) return mobRunAction(a, el);
+}
+
+// ---------- Geführte Einheit (Player) ----------
+let mobTimer = null, mobWake = null, mobAudio = null;
+function mobStopTimer(){ clearInterval(mobTimer); mobTimer = null; }
+async function mobKeepAwake(){ try { if ('wakeLock' in navigator && !mobWake) { mobWake = await navigator.wakeLock.request('screen'); mobWake.addEventListener('release', () => { mobWake = null; }); } } catch(e) {} }
+function mobReleaseWake(){ try { if (mobWake) mobWake.release(); } catch(e) {} mobWake = null; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && mobUI && mobUI.view === 'run' && !mobUI.run.finished) mobKeepAwake(); });
+function mobBeep(n){
+  try { if (!mobAudio) mobAudio = new (window.AudioContext || window.webkitAudioContext)(); const ctx = mobAudio; if (ctx.state === 'suspended') ctx.resume();
+    for (let i = 0; i < (n || 1); i++) { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.22;
+      o.frequency.value = 880; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.start(t); o.stop(t + 0.2); } } catch(e) {}
+  try { if (navigator.vibrate) navigator.vibrate(n > 1 ? [120, 80, 120] : 150); } catch(e) {}
+}
+function mobRunStart(rid){
+  const s = mobLoad(), r = s.routines.find(x => x.id === rid); if (!r || !r.items.length) return pbToast('Routine ist leer');
+  const run = { rid: r.id, name: r.name, items: r.items.filter(it => mobEx(it.id)).map(it => ({ id: it.id, dose: +it.dose || mobEx(it.id).dose })), idx: 0, side: 0, phase: 'prep', endAt: Date.now() + 5000,
+    paused: false, left: 0, activeSec: 0, startTs: Date.now(), done: {}, feel: null, finished: false, lastTick: Date.now() };
+  mobBeep(0); // Audio per Nutzergeste freischalten
+  mobOpen({ view: 'run', run }); mobKeepAwake(); mobStopTimer(); mobTimer = setInterval(mobTick, 250);
+}
+const mobCur = run => mobEx(run.items[run.idx] && run.items[run.idx].id);
+function mobPhaseDur(run){ const e = mobCur(run), d = run.items[run.idx].dose; return e.k === 'f' ? d * 60 : d; }
+function mobBeginWork(run){ const e = mobCur(run); run.lastTick = Date.now();
+  if (e.k === 'r') { run.phase = 'reps'; run.repsStart = Date.now(); } else { run.phase = 'go'; run.endAt = Date.now() + mobPhaseDur(run) * 1000; }
+  mobBeep(1); }
+function mobCredit(run, sec){ run.done[run.idx] = (run.done[run.idx] || 0) + Math.max(0, Math.round(sec)); }
+function mobNext(run, credited){
+  const e = mobCur(run);
+  if (e && e.side && run.side === 0) { run.side = 1; run.phase = 'prep'; run.endAt = Date.now() + 5000; run.prepTxt = 'Seitenwechsel'; return; }
+  run.side = 0; run.idx++; run.prepTxt = null;
+  if (run.idx >= run.items.length) { mobFinish(run); return; }
+  run.phase = 'prep'; run.endAt = Date.now() + (credited === false ? 3000 : 6000);
+}
+function mobFinish(run){ run.finished = true; run.phase = 'done'; mobStopTimer(); mobReleaseWake(); mobBeep(2); }
+function mobTick(){
+  const u = mobUI; if (!u || u.view !== 'run') return mobStopTimer(); const run = u.run; if (run.finished) return;
+  const now = Date.now();
+  if (!run.paused && (run.phase === 'go' || run.phase === 'reps')) run.activeSec += (now - run.lastTick) / 1000;
+  run.lastTick = now;
+  if (!run.paused && (run.phase === 'prep' || run.phase === 'go') && now >= run.endAt) {
+    if (run.phase === 'prep') mobBeginWork(run);
+    else { mobCredit(run, mobPhaseDur(run)); mobBeep(1); mobNext(run); }
+    return mobRender();
+  }
+  mobUpdateClock();
+}
+function mobUpdateClock(){
+  const u = mobUI; if (!u || u.view !== 'run') return; const run = u.run, el = document.getElementById('mobClock'), ring = document.getElementById('mobRing'); if (!el) return;
+  let left, total;
+  if (run.phase === 'prep') { left = run.paused ? run.left : (run.endAt - Date.now()) / 1000; total = 5; }
+  else if (run.phase === 'go') { left = run.paused ? run.left : (run.endAt - Date.now()) / 1000; total = mobPhaseDur(run); }
+  else if (run.phase === 'reps') { el.textContent = mobFmtS((Date.now() - run.repsStart) / 1000); return; }
+  else return;
+  left = Math.max(0, left); el.textContent = mobFmtS(Math.ceil(left));
+  if (ring) { const c = 2 * Math.PI * 88; ring.style.strokeDashoffset = String(c * (1 - Math.min(1, left / total))); }
+}
+const mobFmtS = s => { s = Math.max(0, Math.round(s)); return s >= 60 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : String(s); };
+function mobRenderRun(body, foot){
+  const run = mobUI.run;
+  if (run.phase === 'done') {
+    const n = Object.keys(run.done).length, min = Math.max(1, Math.round(run.activeSec / 60)), tot = run.items.length;
+    body.innerHTML = `<div class="mob-done"><div class="mob-done-ic">✓</div><h2 class="pb-h">${n === tot ? 'Stark — Einheit geschafft!' : 'Einheit beendet'}</h2>
+      <p class="pb-p">${min} Min aktiv · ${n} von ${tot} Übungen</p>
+      <div class="pb-sec">Wie beweglich fühlst du dich jetzt?</div>${mobFeelHTML(run.feel)}
+      <p class="nx-p dim" style="margin-top:12px">Das Gefühl hilft später zu sehen, welche Routine dir am meisten bringt.</p></div>`;
+    foot.innerHTML = `<div class="mob-foot2"><button class="pb-btn2" data-mo="rundiscard">Verwerfen</button><button class="pb-cta" data-mo="runsave" ${n ? '' : 'disabled'}>Speichern</button></div>`;
+    return;
+  }
+  const e = mobCur(run), it = run.items[run.idx], nx = run.items[run.idx + 1] ? mobEx(run.items[run.idx + 1].id) : null;
+  const prep = run.phase === 'prep', reps = run.phase === 'reps', sideTxt = e.side ? (run.side === 0 ? 'Seite 1 von 2' : 'Seite 2 von 2') : '';
+  const top = prep ? (run.prepTxt || (run.idx === 0 ? 'Gleich geht’s los' : 'Nächste Übung')) : reps ? mobDoseTxt(e, it.dose).replace(' je Seite', '') : (e.k === 'f' ? 'Flow' : 'Halten');
+  const src = i => PB_IMG_BASE + e.img + '/' + i + '.jpg';
+  body.innerHTML = `<div class="mob-run">
+    <div class="mob-prog"><span style="width:${Math.round(run.idx / run.items.length * 100)}%"></span></div><div class="mob-prog-t">${run.idx + 1} / ${run.items.length}${sideTxt ? ' · ' + sideTxt : ''}</div>
+    <h2 class="mob-run-n">${pbEsc(e.n)}</h2><div class="mob-run-m">${MOB_CAT[e.c]} · ${e.r.filter(x => x !== 'ganz').slice(0, 3).map(x => MOB_REG[x]).join(', ')}</div>
+    <div class="mob-clockwrap ${prep ? 'prep' : ''} ${run.paused ? 'paused' : ''}"><svg viewBox="0 0 200 200" class="mob-ringsvg"><circle cx="100" cy="100" r="88" class="mob-ring-bg"></circle>${reps ? '' : `<circle cx="100" cy="100" r="88" id="mobRing" class="mob-ring" style="stroke-dasharray:${(2 * Math.PI * 88).toFixed(1)}"></circle>`}</svg>
+      <div class="mob-clock-in"><small>${top}</small><b id="mobClock">${reps ? '0' : ''}</b><small>${prep ? 'Sek.' : reps ? 'läuft' : run.paused ? 'Pause' : 'Sek.'}</small></div></div>
+    ${e.img ? `<div class="pb-img-box mob-run-img" id="mobImgBox"><img id="mobImgA" crossorigin="anonymous" alt="" src="${src(0)}" onerror="var b=document.getElementById('mobImgBox'); if(b) b.style.display='none'"><img id="mobImgB" crossorigin="anonymous" alt="" src="${src(1)}" class="hide"></div>` : ''}
+    <p class="mob-run-t">${pbEsc(e.t)}</p>
+    <div class="mob-run-links"><a href="${mobVideoUrl(e)}" target="_blank" rel="noopener">${PB_ICO.play} Video</a></div>
+    ${nx ? `<div class="mob-next">Danach: <b>${pbEsc(nx.n)}</b> · ${mobDoseTxt(nx, run.items[run.idx + 1].dose)}</div>` : '<div class="mob-next">Letzte Übung</div>'}</div>`;
+  foot.innerHTML = `<div class="mob-ctrl"><button class="pb-ib" data-mo="runprev" ${run.idx || run.side ? '' : 'disabled'} aria-label="Zurück">‹‹</button>
+    ${prep ? `<button class="pb-cta" data-mo="rungo">Los</button>` : reps ? `<button class="pb-cta" data-mo="runrepsdone">${e.side && run.side === 0 ? 'Fertig · Seite wechseln' : 'Fertig'}</button>` : `<button class="pb-cta" data-mo="runpause">${run.paused ? 'Weiter' : 'Pause'}</button>`}
+    <button class="pb-ib" data-mo="runskip" aria-label="Überspringen">››</button></div>
+    <button class="mob-end" data-mo="runend">Beenden</button>`;
+  if (e.img) { const a = document.getElementById('mobImgA'), b = document.getElementById('mobImgB'); clearInterval(mobUI._imgT); let k = 0;
+    mobUI._imgT = setInterval(() => { if (!document.getElementById('mobImgA')) return clearInterval(mobUI._imgT); k = 1 - k; a.classList.toggle('hide', k === 1); b.classList.toggle('hide', k === 0); }, 1500); }
+  mobUpdateClock();
+}
+function mobRunAction(a){
+  const u = mobUI, run = u.run;
+  if (a === 'rungo') { mobBeginWork(run); return mobRender(); }
+  if (a === 'runpause') { if (run.paused) { run.paused = false; run.endAt = Date.now() + run.left * 1000; run.lastTick = Date.now(); } else { run.paused = true; run.left = Math.max(0, (run.endAt - Date.now()) / 1000); } return mobRender(); }
+  if (a === 'runrepsdone') { mobCredit(run, (Date.now() - run.repsStart) / 1000); mobNext(run); return mobRender(); }
+  if (a === 'runskip') { if (run.phase === 'go') mobCredit(run, mobPhaseDur(run) - Math.max(0, (run.paused ? run.left : (run.endAt - Date.now()) / 1000))); else if (run.phase === 'reps') mobCredit(run, (Date.now() - run.repsStart) / 1000);
+    if (run.done[run.idx] !== undefined && run.done[run.idx] < 5) delete run.done[run.idx];
+    run.paused = false; run.side = 1; mobNext(run, false); return mobRender(); }
+  if (a === 'runprev') { run.paused = false; if (run.side === 1) run.side = 0; else if (run.idx > 0) { run.idx--; run.side = 0; } run.phase = 'prep'; run.prepTxt = null; run.endAt = Date.now() + 3000; return mobRender(); }
+  if (a === 'runend') { if (run.phase === 'go') mobCredit(run, mobPhaseDur(run) - Math.max(0, (run.paused ? run.left : (run.endAt - Date.now()) / 1000))); else if (run.phase === 'reps') mobCredit(run, (Date.now() - run.repsStart) / 1000);
+    Object.keys(run.done).forEach(k => { if (run.done[k] < 5) delete run.done[k]; });
+    if (!Object.keys(run.done).length) { if (confirm('Noch keine Übung gemacht — Einheit abbrechen?')) mobClose(true); return; }
+    mobFinish(run); return mobRender(); }
+  if (a === 'rundiscard') { if (!confirm('Einheit verwerfen?')) return; return mobClose(true); }
+  if (a === 'runsave') {
+    const s = mobLoad(), min = Math.max(1, Math.round(run.activeSec / 60 * 10) / 10);
+    s.logs.push({ id: 'l' + Date.now().toString(36), date: localDateStr(run.startTs), ts: new Date(run.startTs).toISOString(), rid: run.rid, name: run.name, min,
+      items: Object.keys(run.done).map(k => ({ id: run.items[k].id, dose: run.items[k].dose, sec: run.done[k] })), feel: run.feel || null });
+    if (mobSave(s)) { pbToast('Einheit gespeichert — ' + Math.round(min) + ' Min'); mobClose(true); } return;
+  }
+}
+
 // ---------- Training → Plan ----------
 function pbShort(name){ const w = String(name || '').split(/[ ·+/]/)[0]; return w.length > 6 ? w.slice(0, 5) + '.' : w; }
 function renderPlanView(){
@@ -4364,7 +4859,7 @@ const navGroups = [
   {id:'dashboard', title:'Cockpit', icon:'M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5',
    views:[{v:'dashboard', label:'Cockpit'}]},
   {id:'train', title:'Training', icon:'M6.5 6.5l11 11M4 20l4-1 1-4-1-3-3 1-1 4-4 1zM20 4l-4 1-1 4 1 3 3-1 1-4 4-1z',
-   views:[{v:'progress', label:'Training'},{v:'tplan', label:'Plan'}]},
+   views:[{v:'progress', label:'Training'},{v:'tplan', label:'Plan'},{v:'mob', label:'Mobility'}]},
   {id:'food', title:'Ernährung', icon:'M6 3v8a3 3 0 006 0V3M9 11v10M17 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6zM17 12v9',
    views:[{v:'ernaehrung', label:'Tagebuch'}]},
   {id:'analyse', title:'Analyse', icon:'M3 3v18h18M7 15l4-4 3 3 5-6',
@@ -4392,6 +4887,7 @@ const viewMeta = {
   training:{title:'Übungen', sub:'Sätze & Wiederholungen je Tag'},
   progress:{title:'Training', sub:'Dein gewähltes Training — Satz für Satz'},
   tplan:{title:'Trainingsplan', sub:'Plan wählen, bauen und anpassen'},
+  mob:{title:'Mobility', sub:'Dehnen, Yoga & Beweglichkeit — unabhängig vom Training'},
   roadmap:{title:'Roadmap', sub:'Monats- & Wochenziele'},
   ernaehrung:{title:'Ernährung', sub:'Tagebuch, Auswertung, Kraft-Bezug'},
   health:{title:'Schlaf & Schritte', sub:'Einträge, Apple-Health-Import und Backup'},
@@ -4419,6 +4915,7 @@ function showView(viewId){
   if (viewId==='analyse') { const ov = document.getElementById('progOverview'); if (ov) ov.style.display = 'block'; try { setupPerfSections(); showPerfSection(); } catch(e) {} try { renderOverview(); } catch(e) {} }
   if (viewId==='progress') { try { currentProgTab = 'today'; switchProgView(); } catch(e) {} }
   if (viewId==='tplan') { try { renderPlanView(); } catch(e) { console.error(e); } }
+  if (viewId==='mob') { try { renderMobView(); } catch(e) { console.error(e); } }
   if (viewId==='einstellungen') renderSettings();
   if (viewId==='ernaehrung') { try { renderNutToday(); } catch(e) {} }
   if (viewId==='motivation') { try { renderMotivation(); } catch(e) {} }
@@ -7238,7 +7735,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v23.1 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v23.2 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
