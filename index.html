@@ -1000,6 +1000,30 @@
   .la-st.ok{ background:color-mix(in srgb, var(--up, var(--lime)) 18%, transparent); color:var(--up, var(--lime)); }
   .la-st.bad{ background:color-mix(in srgb, var(--down, var(--amber)) 18%, transparent); color:var(--down, var(--amber)); }
   .la-st.na{ background:var(--line); color:var(--ink-dim); }
+  .qc-swtag.xt{ color:var(--amber); }
+  .qc-xtn{ color:var(--amber); font-weight:800; }
+  .qc-addrow{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 4px; }
+  .qc-addrow button{ border:1px dashed var(--line); background:transparent; color:var(--ink); border-radius:10px; padding:8px 12px; font-size:13px; font-weight:700; }
+  .qc-addrow .qc-addset{ border-color:color-mix(in srgb, var(--lime) 55%, var(--line)); color:var(--lime); }
+  .qc-addrow small{ font-weight:600; color:var(--ink-dim); margin-left:3px; }
+  .qc-addrow .qc-delex{ margin-left:auto; color:var(--ink-dim); }
+  .qc-addex{ display:block; width:100%; text-align:left; border:1.5px dashed color-mix(in srgb, var(--lime) 55%, var(--line)); background:transparent; border-radius:14px; padding:14px 16px; margin:4px 0 14px; color:var(--ink); }
+  .qc-addex b{ display:block; color:var(--lime); font-size:15px; } .qc-addex span{ display:block; font-size:12.5px; color:var(--ink-dim); margin-top:3px; line-height:1.45; }
+  .xt-hint{ background:color-mix(in srgb, var(--amber) 14%, transparent); border-radius:10px; padding:9px 11px; font-size:13px; margin:10px 0 2px; }
+  .xt-chips{ margin-bottom:10px; }
+  .mw-sum{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:8px; }
+  .mw-sum div{ background:var(--bg2); border-radius:10px; padding:8px 10px; } .mw-sum b{ display:block; font-size:18px; } .mw-sum span{ font-size:11px; color:var(--ink-dim); }
+  .mw-g{ border-top:1px solid var(--line); padding:8px 0; } .mw-g summary{ display:flex; justify-content:space-between; gap:8px; cursor:pointer; list-style:none; font-size:14px; }
+  .mw-g summary::before{ content:'▸'; color:var(--ink-dim); margin-right:6px; } .mw-g[open] summary::before{ content:'▾'; }
+  .mw-gl{ flex:1; font-weight:700; } .mw-gv{ color:var(--ink-dim); font-size:13px; } .mw-gv b{ color:var(--ink); font-size:14px; } .mw-gv em{ font-style:normal; color:var(--amber); font-weight:700; }
+  .mw-r{ display:grid; grid-template-columns:118px 1fr 34px; align-items:center; gap:4px 8px; padding:6px 0 2px; font-size:12.5px; }
+  .mw-r > span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .mw-r i{ position:relative; height:8px; background:var(--bg2); border-radius:6px; overflow:hidden; }
+  .mw-r u{ position:absolute; left:0; top:0; bottom:0; border-radius:6px; background:var(--ink-dim); }
+  .mw-r u.ok{ background:var(--up, var(--lime)); } .mw-r u.lo{ background:var(--down, var(--amber)); } .mw-r u.hi{ background:var(--sleep, #8E7CFF); } .mw-r u.run{ background:color-mix(in srgb, var(--lime) 55%, var(--bg2)); }
+  .mw-r u.xt{ background:var(--amber); border-radius:0 6px 6px 0; }
+  .mw-r s{ position:absolute; top:-1px; bottom:-1px; width:2px; background:var(--ink); opacity:.35; }
+  .mw-r > b{ text-align:right; } .mw-r > small{ grid-column:1 / -1; color:var(--ink-dim); font-size:11px; margin-top:-2px; }
   .ins-btn{ display:inline-block; margin-top:10px; border:none; background:var(--lime); color:var(--acc-ink); border-radius:10px; padding:9px 13px; font-weight:800; font-size:13px; }
   .card .ins-btn{ margin-right:8px; }
   .hk-btn{ display:block; width:100%; margin-top:12px; padding:12px; border-radius:12px; border:1.5px dashed var(--lime); background:transparent; color:var(--lime); font-weight:800; font-size:14px; }
@@ -1980,7 +2004,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.6</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.7</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -4233,7 +4257,7 @@ function renderDayMuscles(exList, today, store){
   const rows = Object.entries(src).map(([m, v]) => [m, v, v / tot * 100]).filter(r => r[2] >= 1).sort((a, b) => b[1] - a[1]);
   const max = rows[0][1], share = Object.fromEntries(rows.map(r => [r[0], r[2]]));
   // Woche laut Plan (alle Trainingstage) als Einordnung
-  const week = pbContrib(Object.values(data.trainingDays).flatMap(d => (d.exercises || []).map(ex => ({ name: ex.name, sets: pbPlannedSets(ex) }))));
+  const week = musclePlanWeek(); let wkDone = {}; try { wkDone = muscleSetsDone(mondayOf(today), today).all; } catch(e) {}
   const groups = PB_GROUPS.map(([g, l]) => [l, PB_MUSCLES.filter(m => m[2] === g).reduce((a, m) => a + (src[m[0]] || 0), 0) / tot * 100]).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]);
   const fill = m => { const v = src[m] || 0; return v ? `color-mix(in srgb, var(--lime) ${Math.round(28 + 72 * v / max)}%, var(--pb-off))` : 'var(--pb-off)'; };
   // Prozent-Etiketten auf dem Körper für die stärksten Muskeln, ohne Überlappung
@@ -4250,7 +4274,7 @@ function renderDayMuscles(exList, today, store){
     <div class="pb-dm-sum">${groups.slice(0, 4).map(([l, p]) => `<div><b>${Math.round(p)} %</b><span>${l}</span></div>`).join('')}</div>
     <div class="pb-dm-body">${svg}</div>
     <div class="pb-dm-rows">${rows.map(([m, v, pct]) => `<div class="pb-dm-r"><span class="n">${PB_MNAME[m]}</span><i><u style="width:${(v / max * 100).toFixed(0)}%"></u></i><b>${Math.round(pct)} %</b>
-      <small>${fmt(v)} ${v === 1 ? 'Satz' : 'Sätze'}${mode === 'done' ? ' heute' : ''}${week[m] ? ' · Woche ' + fmt(week[m]) : ''}</small></div>`).join('')}</div>
+      <small>${fmt(v)} ${v === 1 ? 'Satz' : 'Sätze'}${mode === 'done' ? ' heute' : ''}${(wkDone[m] || week[m]) ? ' · Woche ' + fmt(wkDone[m] || 0) + (week[m] ? ' von ' + fmt(week[m]) : '') : ''}</small></div>`).join('')}</div>
     <div class="vol-note">${mode === 'done' ? 'Aus den heute eingetragenen Sätzen.' : 'Aus den geplanten Sätzen dieses Trainings.'} Anteil an allen harten Sätzen der Einheit — Hauptmuskel zählt voll, mittrainierte Muskeln halb. „Woche“ = geplante Sätze im ganzen Plan; sinnvoll sind meist 6–20 pro Muskel.</div></div>`;
   box.querySelectorAll('[data-mm]').forEach(b => b.onclick = () => { pbMuscMode = b.dataset.mm; renderDayMuscles(exList, today, loadProgress()); });
 }
@@ -5259,7 +5283,7 @@ function unitLabel(kind){
 function parseSetCount(setsStr){
   if (!setsStr) return 2;
   const m = setsStr.match(/^\s*(\d+)\s*[×x]/);
-  if (m) return Math.min(parseInt(m[1], 10), 6);
+  if (m) return Math.min(parseInt(m[1], 10), 12);
   return 2;
 }
 
@@ -5409,8 +5433,11 @@ function swapSet(date, orig, alt){
 // Übungen eines Trainingstags an einem Datum — mit den Tausch-Einträgen dieses Tages
 function dayExercisesOn(dayKey, date){
   const d = data.trainingDays[dayKey]; if (!d) return [];
-  const sw = swapsOn(date);
-  return (d.exercises || []).map(ex => sw[ex.name] ? Object.assign({}, ex, { name: sw[ex.name], swappedFrom: ex.name, note: '' }) : ex);
+  const sw = swapsOn(date), xt = xtOn(date, dayKey);
+  const out = (d.exercises || []).map(ex => sw[ex.name] ? Object.assign({}, ex, { name: sw[ex.name], swappedFrom: ex.name, note: '' }) : ex)
+    .map(ex => { const n = xt.sets[ex.name] || 0; return n && exerciseKind(ex.sets) !== 'duration' ? Object.assign({}, ex, { sets: xtBump(ex.sets, n), planSets: ex.sets, extraSets: n }) : ex; });
+  xt.ex.forEach(x => { if (!out.some(e => e.name === x.name)) out.push({ name: x.name, sets: x.sets, note: '', extra: true }); });
+  return out;
 }
 // Wie oft wurde eine Übung schon wodurch ersetzt?
 function swapHistory(orig){
@@ -5529,6 +5556,174 @@ function swClick(e){
   if (a === 'reset') { const orig = swUI.orig; swClose(); return swApply(orig, orig); }
 }
 
+// ---------- v23.7: Zusatzsätze und Zusatzübungen — nur für heute, Plan bleibt unverändert ----------
+// Speicher: { 'YYYY-MM-DD': { dayKey: { sets: { Übungsname: +n }, ex: [ { name, sets } ] } } }
+const EXTRA_KEY = 'cutplan_extra_v1';
+function xtLoad(){ try { return JSON.parse(localStorage.getItem(EXTRA_KEY) || '{}') || {}; } catch(e) { return {}; } }
+function xtOn(date, dayKey){ const o = xtLoad(), e = (o[date] || {})[dayKey] || {}; return { sets: e.sets || {}, ex: e.ex || [] }; }
+function xtEdit(date, dayKey, fn){
+  const o = xtLoad(), d = o[date] = o[date] || {}, e = d[dayKey] = d[dayKey] || { sets: {}, ex: [] };
+  e.sets = e.sets || {}; e.ex = e.ex || []; fn(e);
+  Object.keys(e.sets).forEach(k => { if (!(e.sets[k] > 0)) delete e.sets[k]; });
+  if (!Object.keys(e.sets).length && !e.ex.length) delete d[dayKey];
+  if (!Object.keys(d).length) delete o[date];
+  try { localStorage.setItem(EXTRA_KEY, JSON.stringify(o)); } catch(err) {}
+}
+function xtBump(str, add){ const m = String(str || '').match(/^\s*(\d+)\s*[×x]\s*(.*)$/); return m ? (parseInt(m[1], 10) + add) + ' × ' + m[2] : str; }
+function xtDefaultSets(ex){ try { const p = pbActivePlan(); return pbSetStr(pbNewItem(ex, pbScheme(p && p.answers))); } catch(e) { return ex.k === 'h' ? '3 × 20–30 sek' : ex.k === 't' ? '10 min' : '3 × 10–15'; } }
+
+// Heute erledigte Sätze einer Übung (ohne nur übernommene Vorschläge)
+function xtLogged(name, date, idx){
+  return historyFor(name).filter(e => e.date === date && !e.prefill && (idx === undefined || e.setIdx === idx) &&
+    ((e.reps !== null && e.reps !== undefined && e.reps !== '' && !isNaN(e.reps)) || (e.weight !== null && e.weight !== undefined && e.weight !== ''))).length;
+}
+function xtDeleteToday(name, date, idx){
+  const st = loadProgress(); let n = 0;
+  hxKeys(name, st).forEach(k => { const before = st[k].length; st[k] = st[k].filter(e => !(e.date === date && (idx === undefined || e.setIdx === idx))); n += before - st[k].length; if (!st[k].length) delete st[k]; });
+  if (n) saveProgress(st);
+  return n;
+}
+function xtCtx(){ return { date: localDateStr(Date.now()), dk: currentProgDayKey }; }
+function xtAfter(name){ try { if (name) expandedEx.add(name); } catch(e) {} renderTodayEntry();
+  if (name) setTimeout(() => { const c = document.querySelector(`#progTodayList .qcard[data-exname="${CSS.escape(name)}"]`); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 80); }
+
+function xtAddSet(name){
+  const { date, dk } = xtCtx();
+  xtEdit(date, dk, e => { const x = e.ex.find(v => v.name === name); if (x) x.sets = xtBump(x.sets, 1); else e.sets[name] = (e.sets[name] || 0) + 1; });
+  pbToast('+1 Satz — nur heute'); xtAfter(name);
+}
+function xtRemoveSet(name){
+  const { date, dk } = xtCtx(), ex = dayExercisesOn(dk, date).find(v => v.name === name); if (!ex) return;
+  const idx = parseSetCount(ex.sets) - 1, has = xtLogged(name, date, idx);
+  if (has && !confirm(`Satz ${idx + 1} hat schon Werte. Satz samt Werten entfernen?`)) return;
+  if (has) xtDeleteToday(name, date, idx);
+  xtEdit(date, dk, e => { const x = e.ex.find(v => v.name === name); if (x) { if (parseSetCount(x.sets) > 1) x.sets = xtBump(x.sets, -1); } else e.sets[name] = (e.sets[name] || 0) - 1; });
+  xtAfter(name);
+}
+function xtAddEx(name, sets){
+  const { date, dk } = xtCtx();
+  if (dayExercisesOn(dk, date).some(v => v.name === name)) { pbToast('Steht heute schon im Training — dort mit „+ Satz“ erweitern'); return xtAfter(name); }
+  xtEdit(date, dk, e => e.ex.push({ name, sets }));
+  pbToast('„' + name + '“ heute hinzugefügt'); xtAfter(name);
+}
+function xtRemoveEx(name){
+  const { date, dk } = xtCtx(), n = xtLogged(name, date);
+  if (n && !confirm(`„${name}“ hat heute schon ${n} ${n === 1 ? 'Satz' : 'Sätze'}. Übung und diese Sätze entfernen?`)) return;
+  if (n) xtDeleteToday(name, date);
+  xtEdit(date, dk, e => { e.ex = e.ex.filter(v => v.name !== name); delete e.sets[name]; });
+  pbToast('Zusatzübung entfernt'); xtAfter(null);
+}
+
+// ---------- Muskeln: tatsächlich trainierte Sätze in einem Zeitraum ----------
+// Gezählt wie im Planer: Hauptmuskel voll, mittrainierte Muskeln halb, HIIT ¼, Zeit-Übungen ≈ 1 Satz je 2 min (max. 4)
+function muscleSetsDone(from, to){
+  const all = collectAllExercises(), list = [], extraList = [], xo = xtLoad();
+  // Welche Sätze waren Zusatz? je Datum: Zusatzübungen komplett, bei Zusatzsätzen alles ab Satz-Nr. des Plans
+  const extraOf = {};
+  Object.keys(xo).filter(d => d >= from && d <= to).forEach(d => Object.keys(xo[d]).forEach(dk => {
+    const x = xo[d][dk] || {}; (x.ex || []).forEach(v => { (extraOf[d] = extraOf[d] || {})[aliasKey(v.name)] = 0; });
+    let base = []; try { base = dayExercisesOn(dk, d); } catch(e) {}
+    Object.keys(x.sets || {}).forEach(n => { const b = base.find(v => v.name === n); if (b && !b.extra) (extraOf[d] = extraOf[d] || {})[aliasKey(n)] = parseSetCount(b.planSets || b.sets); });
+  }));
+  Object.keys(all).forEach(n => {
+    const x = pbExOf({ n }); if (!x || !x.m.length) return;
+    const byDate = {};
+    all[n].forEach(e => { if (e.date < from || e.date > to || e.prefill) return;
+      const ok = (e.reps !== null && e.reps !== undefined && e.reps !== '' && !isNaN(e.reps) && +e.reps > 0) || (e.weight !== null && e.weight !== undefined && e.weight !== '' && +e.weight > 0);
+      if (ok) (byDate[e.date] = byDate[e.date] || []).push(e); });
+    Object.keys(byDate).forEach(d => {
+      const es = byDate[d];
+      const sets = x.k === 't' ? Math.min(4, es.reduce((a, e) => a + (+e.reps || 0), 0) / 2) : es.length;
+      const thr = extraOf[d] ? extraOf[d][aliasKey(n)] : undefined;
+      const xs = thr === undefined ? 0 : x.k === 't' ? (thr === 0 ? sets : 0) : es.filter(e => (e.setIdx || 0) >= thr).length;
+      list.push({ name: n, sets }); if (xs) extraList.push({ name: n, sets: xs });
+    });
+  });
+  return { all: pbContrib(list), extra: pbContrib(extraList) };
+}
+function musclePlanWeek(){ return pbContrib(Object.values(data.trainingDays).flatMap(d => (d.exercises || []).map(ex => ({ name: ex.name, sets: pbPlannedSets(ex) })))); }
+function muscleTargetLo(m){ try { const p = pbActivePlan(); return pbLo(m, p && p.answers); } catch(e) { return m in PB_SMALL_LO ? PB_SMALL_LO[m] : 6; } }
+
+// Karte im Wochenbericht
+function muscleWeekHTML(mon, sun, real){
+  const to = sun < real ? sun : real, done = muscleSetsDone(mon, to), plan = musclePlanWeek();
+  const tot = Object.values(done.all).reduce((a, v) => a + v, 0), xtot = Object.values(done.extra).reduce((a, v) => a + v, 0);
+  if (!tot) return `<div class="card"><div class="card-title">Muskeln · Sätze diese Woche</div><div class="ana-note" style="margin:0">Noch keine Kraftsätze in dieser Woche.</div></div>`;
+  const r = v => Math.round(v * 2) / 2, f = v => fmtNum(r(v));
+  const running = sun > real;
+  const grp = PB_GROUPS.map(([g, l]) => {
+    const ms = PB_MUSCLES.filter(m => m[2] === g).map(m => m[0]);
+    const rows = ms.map(m => ({ m, v: done.all[m] || 0, x: done.extra[m] || 0, p: plan[m] || 0, lo: muscleTargetLo(m) })).filter(o => o.v || o.p);
+    return { g, l, rows, v: rows.reduce((a, o) => a + o.v, 0), x: rows.reduce((a, o) => a + o.x, 0), p: rows.reduce((a, o) => a + o.p, 0) };
+  }).filter(o => o.rows.length);
+  const max = Math.max(20, ...grp.flatMap(o => o.rows.map(x => Math.max(x.v, x.p))));
+  const st = o => o.v >= 20 ? ['hi', 'über 20'] : o.v >= o.lo ? ['ok', 'im Ziel'] : running ? ['run', 'offen'] : ['lo', 'zu wenig'];
+  const low = grp.flatMap(o => o.rows).filter(o => o.p >= o.lo && o.v < o.lo && !running);
+  return `<div class="card"><div class="card-title">Muskeln · Sätze diese Woche</div>
+    <div class="mw-sum"><div><b>${f(tot)}</b><span>harte Sätze${running ? ' bisher' : ''}</span></div><div><b>${f(Object.values(plan).reduce((a, v) => a + v, 0))}</b><span>laut Plan</span></div><div><b>${xtot ? '+' + f(xtot) : '0'}</b><span>Zusatz</span></div></div>
+    ${grp.map(o => `<details class="mw-g"><summary><span class="mw-gl">${o.l}</span><span class="mw-gv"><b>${f(o.v)}</b> / ${f(o.p)} Plan${o.x ? ` <em>+${f(o.x)} Zusatz</em>` : ''}</span></summary>
+      ${o.rows.map(x => { const [c, t] = st(x); return `<div class="mw-r"><span>${PB_MNAME[x.m]}</span>
+        <i><u class="${c}" style="width:${Math.min(100, x.v / max * 100).toFixed(0)}%"></u>${x.x ? `<u class="xt" style="left:${Math.min(100, (x.v - x.x) / max * 100).toFixed(0)}%;width:${Math.min(100, x.x / max * 100).toFixed(0)}%"></u>` : ''}<s style="left:${Math.min(100, x.lo / max * 100).toFixed(0)}%"></s><s style="left:${(20 / max * 100).toFixed(0)}%"></s></i>
+        <b class="${c}">${f(x.v)}</b><small>Plan ${f(x.p)} · Ziel ${x.lo}–20 · ${t}</small></div>`; }).join('')}</details>`).join('')}
+    <div class="ana-note">Alle eingetragenen Sätze zählen — auch Zusatzsätze und Zusatzübungen (gelb). Hauptmuskel voll, mittrainierte Muskeln halb. Striche = dein Minimum und 20 Sätze pro Muskel und Woche.${low.length ? ` <b>Unter Ziel:</b> ${low.slice(0, 4).map(o => PB_MNAME[o.m]).join(', ')}.` : ''}</div>
+  </div>`;
+}
+
+// ---------- Auswahl: Übung hinzufügen ----------
+let xtUI = null;
+const XT_GROUP_LBL = [['rumpf', 'Bauch & Rumpf'], ['brust', 'Brust'], ['schulter', 'Schultern'], ['ruecken', 'Rücken'], ['arme', 'Arme'], ['beine', 'Beine & Gesäß']];
+function xtOpen(){
+  xtEnsure();
+  const real = localDateStr(Date.now()), mon = mondayOf(real), done = muscleSetsDone(mon, real).all, plan = musclePlanWeek();
+  // Vorschlag: Muskeln, die selbst mit dem kompletten Wochenplan unter deinem Minimum bleiben (und diese Woche noch nicht nachgeholt wurden)
+  const gap = XT_GROUP_LBL.map(([g]) => [g, PB_MUSCLES.filter(m => m[2] === g && !['forearm', 'adductors', 'glute_med', 'tibialis'].includes(m[0]))
+    .reduce((a, m) => a + Math.max(0, muscleTargetLo(m[0]) - Math.max(plan[m[0]] || 0, done[m[0]] || 0)), 0)]).sort((a, b) => b[1] - a[1]);
+  xtUI = { grp: gap[0] && gap[0][1] >= 2 ? gap[0][0] : 'rumpf', q: '', gap, done };
+  document.getElementById('xtSheet').classList.add('open'); document.body.classList.add('as-lock'); xtRender();
+}
+function xtClose(){ const el = document.getElementById('xtSheet'); if (el) el.classList.remove('open'); document.body.classList.remove('as-lock'); xtUI = null; }
+function xtEnsure(){
+  if (document.getElementById('xtSheet')) return;
+  const el = document.createElement('div'); el.id = 'xtSheet'; el.className = 'pb-ov sw-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">ÜBUNG HINZUFÜGEN · NUR HEUTE</span><button class="pb-close" data-xt="close" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body" id="xtBody"></div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', ev => { const b = ev.target.closest('[data-xt]'); if (!b || !xtUI) return; const a = b.dataset.xt;
+    if (a === 'close') return xtClose();
+    if (a === 'grp') { xtUI.grp = b.dataset.g; xtUI.q = ''; return xtRender(); }
+    if (a === 'add') { const n = b.dataset.n, s = b.dataset.s; xtClose(); return xtAddEx(n, s); }
+    if (a === 'own') { const n = (xtUI.q || '').trim(); if (!n) return; const m = b.dataset.m;
+      const list = pbCustomEx(); let ex = list.find(v => pbNorm(v.n) === pbNorm(n));
+      if (!ex) { ex = { id: 'cx' + Date.now().toString(36), n, c: 'k', m: [m], s: [], eq: 'koerper', l: 1, x: 0, k: 'r', img: '', t: '' }; list.push(ex); try { localStorage.setItem(PB_CUSTOM_KEY, JSON.stringify(list)); } catch(e) {} }
+      xtClose(); return xtAddEx(ex.n, xtDefaultSets(ex)); } });
+  el.addEventListener('input', ev => { if (ev.target.id === 'xtQ' && xtUI) { xtUI.q = ev.target.value; xtList(); } });
+}
+function xtRender(){
+  const u = xtUI, body = document.getElementById('xtBody'); if (!u || !body) return;
+  const sug = u.gap[0] && u.gap[0][1] >= 2 ? XT_GROUP_LBL.find(x => x[0] === u.gap[0][0]) : null;
+  body.innerHTML = `<h2 class="pb-h">Noch Kraft übrig?</h2>
+    <p class="pb-p">Die Übung kommt <b>nur heute</b> ans Ende deines Trainings — dein Plan bleibt, wie er ist. Alle Sätze zählen in Verlauf, Statistik und Muskel-Wochenbilanz.</p>
+    ${sug ? `<div class="xt-hint">Tipp: <b>${sug[1]}</b> kommt in deinem Wochenplan zu kurz — ${fmtNum(Math.round(u.gap[0][1] * 2) / 2)} Sätze unter deinem Minimum.</div>` : ''}
+    <div class="pb-chips xt-chips">${XT_GROUP_LBL.map(([g, l]) => `<button class="pb-chip sm${u.grp === g ? ' on' : ''}" data-xt="grp" data-g="${g}">${l}</button>`).join('')}</div>
+    <input class="pb-search" id="xtQ" placeholder="Übung suchen …" value="${pbEsc(u.q)}" autocomplete="off">
+    <div id="xtList"></div>`;
+  xtList();
+}
+function xtList(){
+  const u = xtUI, box = document.getElementById('xtList'); if (!u || !box) return;
+  const real = localDateStr(Date.now()), today = dayExercisesOn(currentProgDayKey, real).map(e => pbKey(e.name)), hist = collectAllExercises();
+  const q = pbKey(u.q), gm = PB_MUSCLES.filter(m => m[2] === u.grp).map(m => m[0]);
+  let list = pbAllEx().filter(e => e.m.length && e.c !== 'a' && e.c !== 'm' && !today.includes(pbKey(e.n)));
+  list = q ? list.filter(e => pbMatch(e, u.q)) : list.filter(e => gm.includes(e.m[0]));
+  list = list.map(e => ({ e, sc: (hist[e.n] ? 10 + Math.min(10, new Set(hist[e.n].map(x => x.date)).size) : 0) + (e.eq === 'koerper' ? 1 : 0) - (e.l || 1) }))
+    .sort((a, b) => b.sc - a.sc || a.e.n.localeCompare(b.e.n)).slice(0, q ? 30 : 25);
+  const own = q && !list.some(o => pbKey(o.e.n) === q);
+  box.innerHTML = `<div class="pb-sec">${q ? 'Treffer' : XT_GROUP_LBL.find(x => x[0] === u.grp)[1]} <span class="pb-sec-r">${list.length}</span></div>
+    <div class="pb-card list">${list.map(({ e }) => { const s = xtDefaultSets(e);
+      return `<button class="sw-row" data-xt="add" data-n="${pbEsc(e.n)}" data-s="${pbEsc(s)}"><div class="sw-t"><b>${pbEsc(e.n)}</b>
+        <small>${[SW_EQ[e.eq] || '', PB_MNAME[e.m[0]] || ''].filter(Boolean).join(' · ')} · ${pbEsc(s)}</small><small class="sw-last">${swapLastTxt(e.n)}</small></div><span class="sw-go">＋</span></button>`; }).join('') || '<div class="pb-p" style="padding:12px">Nichts gefunden.</div>'}</div>
+    ${own ? `<div class="pb-sec">„${pbEsc(u.q.trim())}“ als eigene Übung — welcher Muskel?</div><div class="pb-chips">${PB_MUSCLES.filter(m => m[2] === u.grp).map(m => `<button class="pb-chip sm" data-xt="own" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>` : ''}`;
+}
+
 function renderTodayEntry(){
   if (!migrationDone) { migrateProgressNames(); migrationDone = true; }
   renderDataStatus();
@@ -5645,19 +5840,21 @@ function renderTodayEntry(){
       <div class="qcard-head" data-ex="${ex.name}">
         <div class="qcard-hl">
           <div class="qcard-name">${ex.name}</div>
-          <div class="qcard-target">Ziel: ${ex.sets}<span class="qc-sum" data-sumfor="${ex.name}"></span></div>
+          <div class="qcard-target">Ziel: ${ex.planSets || ex.sets}${ex.extraSets ? ` <span class="qc-xtn">+${ex.extraSets} heute</span>` : ''}<span class="qc-sum" data-sumfor="${ex.name}"></span></div>
           ${ex.swappedFrom ? `<div class="qc-swtag">⇄ heute statt ${ex.swappedFrom}</div>` : ''}
+          ${ex.extra ? `<div class="qc-swtag xt">＋ Zusatzübung · nur heute</div>` : ''}
 
         </div>
         <button class="qc-stats" data-ex="${ex.name}" aria-label="Statistik ${ex.name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</button>
         <span class="qc-chev">⌄</span>
       </div>
       <div class="qcard-body">
-        <div class="qc-swaprow">${ex.swappedFrom ? `<span>Plan: <b>${ex.swappedFrom}</b></span><button class="qc-swapbtn" data-orig="${ex.swappedFrom}">Ändern</button><button class="qc-swapbtn ghost" data-back="${ex.swappedFrom}">Original</button>` : `<button class="qc-swapbtn" data-orig="${ex.name}">⇄ Gerät besetzt? Heute tauschen</button>`}</div>
+        ${ex.extra ? '' : `<div class="qc-swaprow">${ex.swappedFrom ? `<span>Plan: <b>${ex.swappedFrom}</b></span><button class="qc-swapbtn" data-orig="${ex.swappedFrom}">Ändern</button><button class="qc-swapbtn ghost" data-back="${ex.swappedFrom}">Original</button>` : `<button class="qc-swapbtn" data-orig="${ex.name}">⇄ Gerät besetzt? Heute tauschen</button>`}</div>`}
         ${isBodyweightExercise(ex.name) && exerciseKind(ex.sets) === 'reps' ? bwBoxHTML(ex.name, today) : ''}
         <div class="qcard-last prev-line">${lastTxt}</div>
         ${(() => { try { return nextGoalLine(ex, hist, today); } catch(e) { return ''; } })()}
         <div class="set-lines">${rows.join('')}</div>
+        ${kind !== 'duration' || ex.extra ? `<div class="qc-addrow">${kind !== 'duration' ? `<button class="qc-addset" data-ex="${ex.name}">＋ Satz <small>nur heute</small></button>` : ''}${kind !== 'duration' && (ex.extraSets || (ex.extra && nSets > 1)) ? `<button class="qc-delset" data-ex="${ex.name}">− Satz</button>` : ''}${ex.extra ? `<button class="qc-delex" data-ex="${ex.name}">Entfernen</button>` : ''}</div>` : ''}
         <div class="vol-box" data-volfor="${ex.name}"></div>
         ${copyBtn}
         <div class="qc-extra">
@@ -5669,6 +5866,11 @@ function renderTodayEntry(){
   }).join('');
 
   try { if (deloadActive()) listEl.insertAdjacentHTML('afterbegin', `<div class="ins ins-info" style="margin-bottom:12px"><div class="ins-ic">🧘</div><div class="ins-b"><div class="ins-t">Deload-Woche</div><div class="ins-s">Etwa 60 % deiner üblichen Gewichte, je Übung ein Satz weniger. Saubere Technik statt Rekorde.</div></div></div>`); } catch(e) {}
+  listEl.insertAdjacentHTML('beforeend', `<button class="qc-addex" id="qcAddEx"><b>＋ Übung hinzufügen</b><span>Noch Kraft? Z. B. Bauch am Ende — nur heute, dein Plan bleibt unverändert.</span></button>`);
+  document.getElementById('qcAddEx').onclick = () => xtOpen();
+  listEl.querySelectorAll('.qc-addset').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); xtAddSet(b.dataset.ex); });
+  listEl.querySelectorAll('.qc-delset').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); xtRemoveSet(b.dataset.ex); });
+  listEl.querySelectorAll('.qc-delex').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); xtRemoveEx(b.dataset.ex); });
   listEl.querySelectorAll('.qc-how').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); pbShowImg(b.dataset.pbid); });
   listEl.querySelectorAll('.qc-swapbtn').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); if (b.dataset.back) swApply(b.dataset.back, b.dataset.back); else swOpen(b.dataset.orig); });
   listEl.querySelectorAll('.bw-opt').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); setBwVariant(b.dataset.ex, b.dataset.v); expandedEx.add(b.dataset.ex); renderTodayEntry(); });
@@ -7987,7 +8189,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v23.6 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v23.7 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -9522,6 +9724,7 @@ function renderWeekReport(){
       ${kpi('Neue Bestwerte', prs, prs ? 'Volumen-Rekorde je Übung' : 'diese Woche keine')}
       ${kpi('Ø Dauer', dur ? fmtMin(dur) : '–', ses.length + ' gemessene Trainings')}
     </div></div>
+    ${(() => { try { return muscleWeekHTML(mon, sun, real); } catch(e) { console.warn('Muskeln Woche', e); return ''; } })()}
     ${weekBalanceHTML(ref)}
     ${protocolsWeekHTML(ref)}
     <div class="card"><div class="card-title">Körper & Befinden</div><div class="ana-kpis">
