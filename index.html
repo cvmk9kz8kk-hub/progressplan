@@ -498,6 +498,10 @@
   .vol-hint{ font-size:13px; line-height:1.55; color:var(--ink); background:var(--bg2);
     border-radius:9px; padding:10px 12px; margin-top:8px; }
   .vol-note{ font-size:11.5px; color:var(--ink-dim); margin-top:8px; line-height:1.5; }
+  .vol-str{ display:flex; align-items:center; gap:8px; margin-top:6px; padding:7px 10px; border-radius:10px; background:var(--bg2); font-size:12.5px; }
+  .vol-str span:first-child{ color:var(--ink-dim); flex:1; } .vol-str b{ font-family:var(--num-font); font-size:13px; color:var(--ink); }
+  .vol-strnote{ margin-top:5px; font-size:12px; line-height:1.45; color:var(--up); }
+  .stat-mseg{ margin:0 0 12px; }
 
   .prev-copy{ width:100%; margin-top:8px; background:var(--bg2); border:1px solid var(--line);
     color:var(--ink-dim); border-radius:10px; padding:9px; font-size:13px; font-weight:600; }
@@ -742,6 +746,16 @@
   .qh-row svg{ flex:0 0 auto; }
   .qh-txt{ display:flex; flex-direction:column; font-size:12px; color:var(--ink-dim); line-height:1.45; min-width:0; }
   .qh-txt b{ color:var(--ink); font-size:12.5px; }
+  .qc-swtag{ margin-top:3px; font-size:11.5px; font-weight:700; color:var(--amber); }
+  .qc-swaprow{ display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:12.5px; color:var(--ink-dim); } .qc-swaprow span{ flex:1; min-width:0; } .qc-swaprow b{ color:var(--ink); }
+  .qc-swapbtn{ border:1px solid var(--line); background:var(--bg2); color:var(--ink); border-radius:99px; padding:6px 12px; font:inherit; font-size:12.5px; font-weight:700; white-space:nowrap; }
+  .qc-swapbtn.ghost{ color:var(--ink-dim); }
+  .sw-row{ width:100%; display:flex; align-items:center; gap:10px; border:none; background:none; color:var(--ink); text-align:left; padding:11px 12px; font:inherit; } .sw-row + .sw-row{ border-top:1px solid var(--line); }
+  .sw-row.on{ background:color-mix(in srgb, var(--lime) 10%, transparent); }
+  .sw-t{ flex:1; min-width:0; display:flex; flex-direction:column; } .sw-t b{ font-size:14px; } .sw-t small{ font-size:12px; color:var(--ink-dim); margin-top:2px; line-height:1.35; }
+  .sw-last{ color:var(--ink) !important; opacity:.75; } .sw-used{ color:var(--lime); font-weight:700; }
+  .sw-go{ color:var(--ink-dim); font-size:18px; font-weight:700; }
+  .sw-cur{ display:flex; align-items:center; gap:10px; } .sw-cur div{ flex:1; display:flex; flex-direction:column; } .sw-cur small{ font-size:11.5px; color:var(--ink-dim); } .sw-cur b{ font-size:14.5px; }
   .qc-how{ margin-top:8px; display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg2); color:var(--lime); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
   .qc-how svg{ width:16px; height:16px; }
   .qc-tech{ margin-top:8px; font-size:13px; color:var(--ink-dim); line-height:1.55; }
@@ -1916,6 +1930,7 @@
   .hx-n{ width:22px; font-weight:800; color:var(--ink-dim); font-family:var(--num-font); }
   .hx-f{ flex:1; display:flex; align-items:center; gap:6px; } .hx-f .pb-in{ padding:9px 10px; text-align:center; font-family:var(--num-font); font-weight:700; } .hx-f small{ font-size:11px; color:var(--ink-dim); min-width:26px; }
   .hx-x{ color:var(--ink-dim); }
+  .hx-vrow{ display:flex; align-items:center; gap:8px; padding:0 12px 10px 42px; font-size:12px; color:var(--ink-dim); } .hx-vrow .pb-sel{ flex:1; }
   .hx-danger{ margin-top:22px; } .hx-del{ color:var(--down); border-color:color-mix(in srgb, var(--down) 45%, var(--line)); }
   .hx-move-card b{ font-size:14px; } .hx-move-card .pb-btn2{ margin-top:10px; width:100%; }
   .hx-toast{ display:flex; align-items:center; gap:14px; pointer-events:auto; width:max-content; max-width:calc(100vw - 32px); box-sizing:border-box; } .hx-toast span{ flex:1 1 auto; min-width:0; } .hx-toast button{ border:none; background:transparent; color:var(--lime); font-weight:800; font-size:13px; padding:4px 0; white-space:nowrap; }
@@ -1947,7 +1962,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.2</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.5</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -2222,7 +2237,7 @@
 
       <div class="card">
         <div class="card-title">So wird gemessen</div>
-        <div class="ana-note" style="margin-top:0">Für jedes Training vergleicht die App das Volumen jeder Übung mit deinem Schnitt der letzten bis zu 3 Einheiten dieser Übung. Daraus entsteht ein <b>Leistungsindex</b>: +5 % heißt, du warst 5 % über deinem aktuellen Niveau. So werden unterschiedliche Übungen und dein laufender Fortschritt herausgerechnet. Grüne Balken: überdurchschnittlich, orange: unterdurchschnittlich, grau: weniger als 2 Trainings in der Gruppe.</div>
+        <div class="ana-note" style="margin-top:0">Für jedes Training vergleicht die App die Kraft jeder Übung (geschätztes Maximum des besten Satzes) mit deinem Schnitt der letzten bis zu 3 Einheiten dieser Übung — so zählt eine schwerere Variante mit weniger Wiederholungen nicht als Einbruch. Daraus entsteht ein <b>Leistungsindex</b>: +5 % heißt, du warst 5 % über deinem aktuellen Niveau. So werden unterschiedliche Übungen und dein laufender Fortschritt herausgerechnet. Grüne Balken: überdurchschnittlich, orange: unterdurchschnittlich, grau: weniger als 2 Trainings in der Gruppe.</div>
       </div>
 
       <div id="corrCards"></div>
@@ -5022,10 +5037,27 @@ const EX_ALIASES = {
 var _exSepC = null;
 function exSepList(){ if (_exSepC) return _exSepC; let v = []; try { v = JSON.parse(localStorage.getItem('cutplan_exsep_v1') || '[]') || []; } catch(e) {} _exSepC = new Set(v); return _exSepC; }
 function exSepAdd(name){ const st = new Set(exSepList()); st.add(name); try { localStorage.setItem('cutplan_exsep_v1', JSON.stringify([...st])); } catch(e) {} _exSepC = null; }
+// Verschiedene Übungen aus der Datenbank mit gleichem Namenskern (z. B. „Bankdrücken (Langhantel)“ vs.
+// „Kurzhantel-Bankdrücken“, „Wadenheben stehend“ vs. „sitzend“) dürfen nie zusammengeführt werden.
+var _exIdC = null;
+// Bewusst zusammengeführte Paare (echte Umbenennungen derselben Übung) bleiben verbunden
+// Klimmzüge/Liegestütz/Pike: gleiche Bewegung, Varianten rechnet das Lastmodell (Zusatzgewicht, Füße erhöht, Winkel)
+const EX_SAME = new Set(['beinbeuger', 'walk run', 'klimmzüge', 'liegestütz', 'pike push ups']);
+// Alte, umbenannte Namen gehören zur ursprünglichen Planübung, nicht zur ähnlich klingenden Variante
+const EX_LEGACY_OWNER = { 'bankdrücken': 'Bankdrücken (Langhantel)', 'schulterdrücken': 'Schulterdrücken (Langhantel, stehend)',
+  'shrugs': 'Shrugs (Langhantel)', 'ausfallschritte gehend': 'Ausfallschritte gehend (Langhantel)' };
+function exIdentSet(){
+  if (_exIdC) return _exIdC;
+  let names; try { names = (typeof pbAllEx === 'function' ? pbAllEx() : EXDB).map(e => e.n); } catch(e) { return new Set(); }
+  const by = {}; names.forEach(n => { const k0 = normalizeExName(n), k = EX_ALIASES[k0] || k0; (by[k] = by[k] || new Set()).add(n); });
+  const st = new Set(); Object.entries(by).forEach(([k, v]) => { if (v.size > 1 && !EX_SAME.has(k)) v.forEach(n => st.add(n)); });
+  return (_exIdC = st);
+}
 function aliasKey(name){
-  if (exSepList().has(name)) return '§' + name;
-  const n = normalizeExName(name);
-  return EX_ALIASES[n] || n;
+  if (exSepList().has(name) || exIdentSet().has(name)) return '§' + name;
+  const n = normalizeExName(name), k = EX_ALIASES[n] || n, own = EX_LEGACY_OWNER[k];
+  if (own && exIdentSet().has(own) && !exSepList().has(own)) return '§' + own;
+  return k;
 }
 
 // Verlauf einer Übung holen — führt IMMER exakte und umbenannte Treffer zusammen,
@@ -5343,6 +5375,142 @@ function bwBoxHTML(name, date){
 }
 
 let migrationDone = false;
+// ================= v23.5: ÜBUNG NUR FÜR HEUTE TAUSCHEN (Gerät besetzt) =================
+// Der Plan bleibt unverändert. Der Ersatz bekommt seinen EIGENEN Verlauf — so bleibt der Gewichtsfortschritt
+// beider Übungen sauber vergleichbar (Maschine ≠ Kurzhantel).
+const SWAP_KEY = 'cutplan_swap_v1';   // { 'YYYY-MM-DD': { 'Original': 'Ersatz' } }
+function swapLoad(){ try { const v = JSON.parse(localStorage.getItem(SWAP_KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch(e) { return {}; } }
+function swapsOn(date){ return swapLoad()[date] || {}; }
+function swapNameOn(date, name){ return swapsOn(date)[name] || name; }
+function swapSet(date, orig, alt){
+  const s = swapLoad(); s[date] = s[date] || {};
+  if (alt && alt !== orig) s[date][orig] = alt; else delete s[date][orig];
+  if (!Object.keys(s[date]).length) delete s[date];
+  try { localStorage.setItem(SWAP_KEY, JSON.stringify(s)); } catch(e) {}
+}
+// Übungen eines Trainingstags an einem Datum — mit den Tausch-Einträgen dieses Tages
+function dayExercisesOn(dayKey, date){
+  const d = data.trainingDays[dayKey]; if (!d) return [];
+  const sw = swapsOn(date);
+  return (d.exercises || []).map(ex => sw[ex.name] ? Object.assign({}, ex, { name: sw[ex.name], swappedFrom: ex.name, note: '' }) : ex);
+}
+// Wie oft wurde eine Übung schon wodurch ersetzt?
+function swapHistory(orig){
+  const c = {}; Object.entries(swapLoad()).forEach(([d, m]) => { if (m[orig]) { const a = m[orig]; c[a] = c[a] || { n: 0, last: '' }; c[a].n++; if (d > c[a].last) c[a].last = d; } });
+  return c;
+}
+const SW_EQ = { studio: 'Maschine/Kabel', kh: 'Kurzhantel', stange: 'Stange', ringe: 'Ringe/Barren', koerper: 'Körpergewicht', kb: 'Kettlebell', mb: 'Medizinball', band: 'Band' };
+// Passende Alternativen: gleicher Hauptmuskel, ähnliche Bewegung — bevorzugt andere Geräte und Übungen mit Verlauf
+// Bewegungsmuster — Fliegende ersetzt man durch Fliegende, nicht durch Bankdrücken
+const SW_FAM = [
+  ['legcurl', /beinbeuger|leg ?curl|nordic/i], ['legext', /beinstreck|leg ?ext/i],
+  ['raise', /seitheben|frontheben|lateral|front ?raise|reverse.?fly|reverse butterfly|rear ?delt|face ?pull/i],
+  ['fly', /flieg|fly|butterfly|crossover|pec ?deck/i], ['curl', /(?<!bein)curl/i], ['ext', /trizeps|strecken|extension|french|skull|pushdown|kickback/i], ['row', /rudern|row/i], ['vpull', /latzug|klimmz|pull.?up|chin|pulldown/i],
+  ['squat', /kniebeug|squat|beinpresse|leg ?press|hackenschmidt|hack/i], ['hinge', /kreuzheb|deadlift|rdl|hip ?thrust|glute ?bridge|good ?morning/i],
+  ['lunge', /ausfall|lunge|split|step.?up|bulgar/i],
+  ['calf', /wade|calf/i], ['vpress', /schulterdr|overhead|military|pike|handstand.?(push|liegest)|arnold|shoulder ?press/i],
+  ['hpress', /bankdr|brustpresse|bench|chest ?press|liegest|push.?up|dips|floor ?press/i], ['core', /crunch|plank|bauch|l-?sit|beinheben|leg ?raise|knee ?raise|rollout|pallof/i]
+];
+function swFam(n){ const f = SW_FAM.find(([, r]) => r.test(n)); return f ? f[0] : ''; }
+function swapAlternatives(name, today, exclude){
+  const ex = pbExOf({ n: name }), hist = collectAllExercises(), used = swapHistory(name);
+  const fam = swFam(name), skip = new Set((exclude || []).map(pbKey));
+  const kindOf = e => e.k === 'h' ? 'hold' : e.k === 't' ? 'duration' : 'reps';
+  const myKind = ex ? kindOf(ex) : 'reps';
+  const out = [];
+  pbAllEx().forEach(e => {
+    if (e.n === name || e.c === 'a' || e.c === 'm' || !e.m.length || skip.has(pbKey(e.n))) return;
+    let sc = 0;
+    if (ex && ex.m.length) {
+      const grp = m => String(m).split('_')[0];
+      if (e.m[0] === ex.m[0]) sc += 10; else if (grp(e.m[0]) === grp(ex.m[0])) sc += 7; else if (ex.m.includes(e.m[0]) || ex.s.includes(e.m[0])) sc += 3; else return;
+      sc += e.s.filter(x => ex.s.includes(x) || ex.m.includes(x)).length;
+      if (e.c === 'h' && ex.c !== 'h') return;            // HIIT ist kein Ersatz für Kraft
+      sc += e.x === ex.x ? 2 : -5;                         // Isolation ↔ Isolation, Grundübung ↔ Grundübung
+      if (fam) sc += swFam(e.n) === fam ? 6 : -2;           // gleiches Bewegungsmuster bevorzugen
+      if (kindOf(e) !== myKind) sc -= 6;
+      if (e.eq !== ex.eq) sc += 1;
+      if (e.c === ex.c) sc += 1;
+      if (ex.c === 'k' && e.c === 'c') sc -= 2;            // Gewicht lieber durch Gewicht ersetzen
+    }
+    if (hist[e.n]) sc += 2;
+    if (used[e.n]) sc += Math.min(10, 5 * used[e.n].n);
+    if (sc >= 10 || used[e.n]) out.push({ n: e.n, e, sc });
+  });
+  // Ersatz, der nicht (mehr) in der Datenbank steht, aber schon genutzt wurde
+  Object.keys(used).forEach(n => { if (!out.some(o => o.n === n)) out.push({ n, e: null, sc: 50 + used[n].n }); });
+  return out.sort((a, b) => b.sc - a.sc).slice(0, 8);
+}
+function swapLastTxt(name){
+  const h = historyFor(name); if (!h.length) return 'noch kein Verlauf — heute ist dein Startwert';
+  const d = h[h.length - 1].date, sets = h.filter(x => x.date === d && x.reps !== null && x.reps !== undefined);
+  if (!sets.length) return 'zuletzt ' + fmtDate(d);
+  const top = sets.slice().sort((a, b) => (+b.weight || 0) - (+a.weight || 0))[0];
+  return `zuletzt ${fmtDate(d)}: ${top.weight ? fmtNum(top.weight) + ' kg × ' : ''}${top.reps}${top.weight ? '' : ' Wdh.'}`;
+}
+
+// ---------- Oberfläche ----------
+let swUI = null;
+function swEnsure(){
+  if (document.getElementById('swSheet')) return;
+  const el = document.createElement('div'); el.id = 'swSheet'; el.className = 'pb-ov sw-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">ÜBUNG HEUTE TAUSCHEN</span><button class="pb-close" data-sw="close" aria-label="Schließen">${PB_ICO.x}</button></div>
+    <div class="pb-body" id="swBody"></div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', swClick);
+  el.addEventListener('input', e => { if (e.target.dataset.swq === undefined || !swUI) return; swUI.q = e.target.value; clearTimeout(swUI._t);
+    swUI._t = setTimeout(() => { const pos = e.target.selectionStart; swRender(); const i = document.querySelector('#swBody .pb-search'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch(x) {} } }, 160); });
+}
+function swOpen(orig){
+  swEnsure(); const today = localDateStr(Date.now());
+  swUI = { orig, today, q: '', cur: swapNameOn(today, orig) };
+  document.getElementById('swSheet').classList.add('open'); document.body.classList.add('as-lock'); swRender();
+}
+function swClose(){ const s = document.getElementById('swSheet'); if (s) s.classList.remove('open'); document.body.classList.remove('as-lock'); swUI = null; }
+function swRow(o, cur){
+  const e = o.e, used = swapHistory(swUI.orig)[o.n];
+  const meta = e ? [SW_EQ[e.eq] || '', PB_MNAME[e.m[0]] || ''].filter(Boolean).join(' · ') : 'eigene Übung';
+  return `<button class="sw-row${o.n === cur ? ' on' : ''}" data-sw="pick" data-n="${pbEsc(o.n)}"><span class="sw-t"><b>${pbEsc(o.n)}</b><small>${meta}${used ? ` · <span class="sw-used">schon ${used.n}× als Ersatz</span>` : ''}</small><small class="sw-last">${swapLastTxt(o.n)}</small></span><span class="sw-go">${o.n === cur ? '✓' : '›'}</span></button>`;
+}
+function swRender(){
+  const u = swUI; if (!u) return; const body = document.getElementById('swBody');
+  const swapped = u.cur !== u.orig, q = pbKey(u.q || '');
+  let list;
+  if (q) {
+    list = pbAllEx().filter(e => e.c !== 'a' && e.c !== 'm' && e.n !== u.orig && pbMatch(e, u.q)).slice(0, 25).map(e => ({ n: e.n, e }));
+    Object.keys(collectAllExercises()).filter(n => !list.some(o => o.n === n) && n !== u.orig && pbKey(n).includes(q)).forEach(n => list.push({ n, e: null }));
+  } else list = swapAlternatives(u.orig, u.today, (typeof currentProgDayKey !== 'undefined' ? dayExercisesOn(currentProgDayKey, u.today) : []).map(e => e.name).filter(n => n !== swapNameOn(u.today, u.orig)));
+  const exact = u.q.trim() && list.some(o => pbKey(o.n) === q);
+  body.innerHTML = `<h2 class="pb-h">${pbEsc(u.orig)}</h2>
+    <p class="pb-p">Gerät besetzt? Wähle einen Ersatz — <b>nur für heute</b>. Dein Plan bleibt, wie er ist. Der Ersatz bekommt seinen eigenen Verlauf, damit du bei beiden Übungen sauber siehst, ob die Gewichte steigen.</p>
+    ${swapped ? `<div class="pb-card sw-cur"><div><small>Heute im Training</small><b>${pbEsc(u.cur)}</b></div><button class="pb-btn2" data-sw="reset">Original zurück</button></div>` : ''}
+    <input class="pb-search" type="search" data-swq placeholder="Andere Übung suchen …" value="${pbEsc(u.q)}">
+    <div class="pb-sec">${q ? 'Suchergebnis' : 'Passende Alternativen'}<span>${list.length}</span></div>
+    <div class="pb-card list">${list.map(o => swRow(o, u.cur)).join('') || '<div class="hx-empty">Keine passende Übung gefunden.</div>'}
+      ${u.q.trim() && !exact ? `<button class="sw-row" data-sw="pick" data-n="${pbEsc(u.q.trim())}"><span class="sw-t"><b>„${pbEsc(u.q.trim())}“ als eigene Übung</b><small>neu, mit eigenem Verlauf</small></span><span class="sw-go">›</span></button>` : ''}</div>
+    <p class="pb-p sm">Tipp: Das Gewicht an einer Maschine ist nicht mit Kurzhanteln vergleichbar. Darum zählt die App beides getrennt — der Fortschritt bleibt je Übung ehrlich.</p>`;
+}
+function swTodaySets(name, today){ return historyFor(name).filter(e => e.date === today && ((e.reps !== null && e.reps !== undefined && !isNaN(e.reps)) || (e.weight !== null && e.weight !== undefined && e.weight !== ''))).length; }
+function swApply(orig, alt){
+  const today = localDateStr(Date.now()), prev = swapNameOn(today, orig);
+  alt = (alt || orig).trim(); if (alt === prev) return;
+  // gleicher Namenskern → bewusst getrennt halten, sonst würden die Verläufe verschmelzen
+  if (alt !== orig) { try { if (aliasKey(alt) === aliasKey(orig) || hxCollides(alt, orig)) exSepAdd(alt); } catch(e) {} }
+  const n = swTodaySets(prev, today);
+  if (n && confirm(`Bei „${prev}“ sind heute schon ${n} ${n === 1 ? 'Satz' : 'Sätze'} eingetragen. Zu „${alt}“ mitnehmen?\n\nOK = mitnehmen · Abbrechen = dort lassen`)) { try { hxMove(prev, alt, new Set([today])); } catch(e) {} }
+  swapSet(today, orig, alt === orig ? null : alt);
+  try { expandedEx.add(alt); } catch(e) {}
+  pbToast(alt === orig ? `Wieder „${orig}“` : `Heute: ${alt}`);
+  renderTodayEntry();
+  setTimeout(() => { const c = document.querySelector(`#progTodayList .qcard[data-exname="${CSS.escape(alt)}"]`); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 80);
+}
+function swClick(e){
+  const el = e.target.closest('[data-sw]'); if (!el || !swUI) return; const a = el.dataset.sw;
+  if (a === 'close') return swClose();
+  if (a === 'pick') { const orig = swUI.orig, alt = el.dataset.n; swClose(); return swApply(orig, alt); }
+  if (a === 'reset') { const orig = swUI.orig; swClose(); return swApply(orig, orig); }
+}
+
 function renderTodayEntry(){
   if (!migrationDone) { migrateProgressNames(); migrationDone = true; }
   renderDataStatus();
@@ -5361,7 +5529,7 @@ function renderTodayEntry(){
   const day = data.trainingDays[currentProgDayKey];
   renderWeekChecklist();
 
-  const relevantExercises = day.exercises.slice();  // alle Übungen sind eintragbar
+  const relevantExercises = dayExercisesOn(currentProgDayKey, localDateStr(Date.now()));  // alle Übungen sind eintragbar — inkl. „heute getauscht“
   const listEl = document.getElementById('progTodayList');
   const today = localDateStr(Date.now());   // Ortszeit — identisch mit dem Trainings-Timer
   const allData = loadProgress();
@@ -5394,7 +5562,7 @@ function renderTodayEntry(){
         const rTxt = (e.reps === null || e.reps === undefined || isNaN(e.reps)) ? '?' : e.reps;
         if (kind === 'duration') parts.push(`<b>${rTxt}</b>&thinsp;min`);
         else if (kind === 'hold') parts.push(`<b>${rTxt}</b>&thinsp;sek${e.weight ? ' @' + fmtNum(e.weight) + 'kg' : ''}`);
-        else parts.push(`<b>${e.weight ? fmtNum(e.weight) : '–'}</b>${e.weight ? '&thinsp;kg' : ''}&times;${rTxt}`);
+        else { const vs = bwShort(ex.name, e.v); parts.push(e.weight ? `${vs ? vs + ' ' : ''}<b>${fmtNum(e.weight)}</b>&thinsp;kg&times;${rTxt}` : vs ? `${vs}&thinsp;&times;<b>${rTxt}</b>` : `<b>–</b>&times;${rTxt}`); }
       }
       const d = lastDate.split('-');
       lastTxt = `Letztes Mal (${d[2]}.${d[1]}.): ${parts.join(' · ')}`;
@@ -5460,12 +5628,14 @@ function renderTodayEntry(){
         <div class="qcard-hl">
           <div class="qcard-name">${ex.name}</div>
           <div class="qcard-target">Ziel: ${ex.sets}<span class="qc-sum" data-sumfor="${ex.name}"></span></div>
+          ${ex.swappedFrom ? `<div class="qc-swtag">⇄ heute statt ${ex.swappedFrom}</div>` : ''}
 
         </div>
         <button class="qc-stats" data-ex="${ex.name}" aria-label="Statistik ${ex.name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</button>
         <span class="qc-chev">⌄</span>
       </div>
       <div class="qcard-body">
+        <div class="qc-swaprow">${ex.swappedFrom ? `<span>Plan: <b>${ex.swappedFrom}</b></span><button class="qc-swapbtn" data-orig="${ex.swappedFrom}">Ändern</button><button class="qc-swapbtn ghost" data-back="${ex.swappedFrom}">Original</button>` : `<button class="qc-swapbtn" data-orig="${ex.name}">⇄ Gerät besetzt? Heute tauschen</button>`}</div>
         ${isBodyweightExercise(ex.name) && exerciseKind(ex.sets) === 'reps' ? bwBoxHTML(ex.name, today) : ''}
         <div class="qcard-last prev-line">${lastTxt}</div>
         ${(() => { try { return nextGoalLine(ex, hist, today); } catch(e) { return ''; } })()}
@@ -5482,6 +5652,7 @@ function renderTodayEntry(){
 
   try { if (deloadActive()) listEl.insertAdjacentHTML('afterbegin', `<div class="ins ins-info" style="margin-bottom:12px"><div class="ins-ic">🧘</div><div class="ins-b"><div class="ins-t">Deload-Woche</div><div class="ins-s">Etwa 60 % deiner üblichen Gewichte, je Übung ein Satz weniger. Saubere Technik statt Rekorde.</div></div></div>`); } catch(e) {}
   listEl.querySelectorAll('.qc-how').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); pbShowImg(b.dataset.pbid); });
+  listEl.querySelectorAll('.qc-swapbtn').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); if (b.dataset.back) swApply(b.dataset.back, b.dataset.back); else swOpen(b.dataset.orig); });
   listEl.querySelectorAll('.bw-opt').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); setBwVariant(b.dataset.ex, b.dataset.v); expandedEx.add(b.dataset.ex); renderTodayEntry(); });
   // Kopf antippen = ein-/ausklappen
   listEl.querySelectorAll('.qcard-head').forEach(hd => hd.onclick = () => {
@@ -5528,7 +5699,7 @@ function renderTodayEntry(){
     const store = loadProgress();
     try { renderDayMuscles(relevantExercises, today, store); } catch(e) { console.warn('Muskelverteilung', e); }
     let dayNow = 0, dayPrev = 0, doneCount = 0, prevCount = 0;
-    let dayMinNow = 0, dayMinPrev = 0, daySecNow = 0, daySecPrev = 0;
+    let dayMinNow = 0, dayMinPrev = 0, daySecNow = 0, daySecPrev = 0, strSum = 0, strN = 0;
 
     relevantExercises.forEach(ex => {
       const hist = historyFor(ex.name, store);
@@ -5598,6 +5769,17 @@ function renderTodayEntry(){
         return;
       }
 
+      // Kraft-Vergleich (bester Satz) — fair bei schwererer Variante oder mehr Gewicht mit weniger Wdh.
+      const sNow = kindV === 'reps' ? strengthOfSets(todaySets, ex.name, today) : null, sPrev = kindV === 'reps' && prevDate ? strengthOfSets(prevSets, ex.name, prevDate) : null;
+      let strHTML = '';
+      if (sNow && sPrev) {
+        const vn = bwVariantsOf(todaySets, ex.name), vp = bwVariantsOf(prevSets, ex.name), changed = vn.length && vp.length && vn.join('/') !== vp.join('/');
+        const sUp = sNow.e1rm > sPrev.e1rm * 1.01, mainNow = bodyweightOnly ? repsNow : vNow, mainPrev = bodyweightOnly ? repsPrev : vPrev;
+        const note = sUp && mainPrev && mainNow < mainPrev * 0.97 && todaySets.length >= prevSets.length
+          ? `Weniger ${bodyweightOnly ? 'Wiederholungen' : 'Volumen'}, aber mehr Kraft${changed ? ` — schwerere Variante (${vp.join('/')} → ${vn.join('/')})` : ' — schwerer trainiert'}. Das ist Fortschritt.`
+          : changed ? `Variante: ${vp.join('/')} → ${vn.join('/')} — die Kraft-Zeile rechnet das fair um.` : '';
+        strHTML = `<div class="vol-str"><span>Kraft · bester Satz</span>${sNow.rel ? '' : `<b>${fmtNum(sPrev.e1rm)} → ${fmtNum(sNow.e1rm)} kg</b>`}${deltaTag(sNow.e1rm, sPrev.e1rm)}</div>${note ? `<div class="vol-strnote">${note}</div>` : ''}`;
+      }
       if (bodyweightOnly) {
         box.innerHTML = `
           <div class="vol-compare">
@@ -5612,10 +5794,10 @@ function renderTodayEntry(){
               <div class="vol-col-val now">${repsNow ? repsNow + ' Wdh.' : '–'}</div>
               <div class="vol-col-sub">${todaySets.length} ${todaySets.length === 1 ? 'Satz' : 'Sätze'} eingetragen</div>
             </div>
-          </div>`;
+          </div>${strHTML}`;
       } else {
         const prevDetail = prevSets.length
-          ? prevSets.map(e => `${e.weight ? fmtNum(e.weight) : '–'}×${(e.reps === null || isNaN(e.reps)) ? '?' : e.reps}`).join(' + ')
+          ? prevSets.map(e => `${e.weight ? fmtNum(e.weight) : (bwShort(ex.name, e.v) || '–')}×${(e.reps === null || isNaN(e.reps)) ? '?' : e.reps}`).join(' + ')
           : '';
         box.innerHTML = `
           <div class="vol-compare">
@@ -5630,8 +5812,9 @@ function renderTodayEntry(){
               <div class="vol-col-val now">${vNow ? fmtVolume(vNow) : '–'}</div>
               <div class="vol-col-sub">${todaySets.length ? todaySets.length + (todaySets.length === 1 ? ' Satz' : ' Sätze') + ' · ' + repsNow + ' Wdh.' : 'noch nichts eingetragen'}</div>
             </div>
-          </div>`;
+          </div>${strHTML}`;
       }
+      if (sNow && sPrev) { strSum += sNow.e1rm / sPrev.e1rm; strN++; }
     });
 
     // Tagesbilanz
@@ -5640,12 +5823,15 @@ function renderTodayEntry(){
     if (!dayNow && !dayPrev && !dayMinNow && !dayMinPrev && !daySecNow && !daySecPrev) { el.innerHTML = ''; return; }
 
     let hint = '';
+    const strPct = strN ? Math.round((strSum / strN - 1) * 1000) / 10 : null;
     if (dayNow && dayPrev) {
       const pct = Math.round(((dayNow - dayPrev) / dayPrev) * 100);
       if (doneCount < prevCount) {
         hint = `Noch nicht alle Übungen eingetragen (${doneCount} von ${prevCount} aus der letzten Einheit) — der Vergleich wird erst am Ende aussagekräftig.`;
       } else if (pct >= 3) {
         hint = 'Volumen gesteigert — genau das Signal, auf das es im Defizit ankommt.';
+      } else if (pct <= -5 && strPct !== null && strPct >= 1) {
+        hint = `Volumen gesunken, Kraft gestiegen (Ø ${strPct > 0 ? '+' : ''}${fmtNum(strPct)} % im besten Satz) — du hast schwerer trainiert (mehr Gewicht oder schwerere Variante) und dafür weniger Wiederholungen gemacht. Das ist Fortschritt, kein Rückschritt.`;
       } else if (pct <= -5) {
         hint = 'Volumen gesunken. Einmalig ist das normal (Schlaf, Stress, Tagesform). Zwei Wochen in Folge heißt: Defizit zu groß oder Erholung zu knapp.';
       } else {
@@ -5667,13 +5853,14 @@ function renderTodayEntry(){
           </div>
         </div>` : ''}
         ${dayNow && dayPrev ? `<div style="text-align:center; margin:10px 0 4px;">${deltaTag(dayNow, dayPrev)}</div>` : ''}
+        ${strPct !== null ? `<div class="vol-extra"><div class="vol-extra-row"><span>Kraft · bester Satz je Übung</span><b>${strPct > 0 ? '+' : ''}${fmtNum(strPct)} %</b><span class="vol-prev">Ø aus ${strN} ${strN === 1 ? 'Übung' : 'Übungen'}</span></div></div>` : ''}
         ${(dayMinNow || dayMinPrev || daySecNow || daySecPrev) ? `
           <div class="vol-extra">
             ${(dayMinNow || dayMinPrev) ? `<div class="vol-extra-row"><span>Dauer (Laufen, Mobility)</span><b>${dayMinNow || '–'} min</b><span class="vol-prev">letztes Mal ${dayMinPrev || '–'} min</span></div>` : ''}
             ${(daySecNow || daySecPrev) ? `<div class="vol-extra-row"><span>Haltezeit (Skills, Core)</span><b>${daySecNow || '–'} sek</b><span class="vol-prev">letztes Mal ${daySecPrev || '–'} sek</span></div>` : ''}
           </div>` : ''}
         ${hint ? `<div class="vol-hint">${hint}</div>` : ''}
-        <div class="vol-note">Volumen = Gewicht × Wiederholungen, über alle Sätze summiert. Übungen mit reinem Körpergewicht zählen über die Wiederholungen.</div>
+        <div class="vol-note">Volumen = Last × Wiederholungen über alle Sätze. Bei Körpergewichtsübungen zählt dein Körpergewicht je nach Variante anteilig (z. B. Pike 60° ≈ 68 %, 90° ≈ 95 %). Wer schwerer trainiert, schafft weniger Wiederholungen — darum zeigt „Kraft“ zusätzlich das geschätzte Maximum deines besten Satzes.</div>
       </div>`;
   }
 
@@ -6113,7 +6300,9 @@ function kindForExercise(exName, entries){
 const BW_VARIANTS = [
   { re: /pike/i, q: 'In welchem Winkel machst du sie?', ask: true, est: true,
     opts: [['p45', 'Boden · ~45°', 0.60], ['p60', 'Boden, steiler · ~60°', 0.68], ['p75', 'Füße erhöht · ~75°', 0.80], ['p90', 'Wand-Handstand · 90°', 0.95]] },
-  { re: /liegestütz|push-?up/i, not: /pike|renegade|pushdown/i, q: 'Welche Variante?', ask: true,
+  { re: /handstand/i, not: /halten|hold/i, q: 'Welche Variante?', ask: true,
+    opts: [['wall', 'An der Wand', 0.95], ['free', 'Freistehend', 1.0]] },
+  { re: /liegestütz|push-?up/i, not: /pike|renegade|pushdown|handstand/i, q: 'Welche Variante?', ask: true,
     opts: [['knee', 'Auf den Knien', 0.49], ['he', 'Hände erhöht', 0.55], ['std', 'Standard', 0.64], ['fe30', 'Füße 30 cm erhöht', 0.70], ['fe60', 'Füße 60 cm erhöht', 0.74]] },
   { re: /(klimmz|pull-?up|muscle).*mit band/i, q: 'Unterstützung?', opts: [['band', 'Mit Band', 0.75], ['full', 'Ohne Band', 1.0]] },
   { re: /dips/i, q: 'Unterstützung?', opts: [['full', 'Volles Körpergewicht', 1.0], ['band', 'Mit Band', 0.75], ['feet', 'Füße als Hilfe', 0.60]] },
@@ -6159,6 +6348,30 @@ function bodyweightOn(date){
   } catch(e) {}
   return null;
 }
+
+// Kurzbezeichnung der Variante für Satzlisten (z. B. „90°“, „Knie“)
+function bwShort(name, v){
+  const p = bwProfile(name); if (!p || !p.ask || !v) return '';
+  const o = p.opts.find(x => x[0] === v); if (!o) return '';
+  const m = o[1].match(/\d+°/); return m ? m[0] : o[1].split(' · ')[0].replace('Auf den ', '').replace('Füße ', 'Füße ');
+}
+// Kraft einer Einheit: bestes geschätztes 1RM (Epley) aus der bewegten Last.
+// Anders als Volumen bleibt es vergleichbar, wenn du schwerer trainierst und dafür weniger Wiederholungen schaffst
+// (mehr Gewicht oder schwerere Variante, z. B. Pike 90° statt 60°).
+function strengthOfSets(sets, exName, date){
+  const bwEx = isBodyweightExercise(exName); let bw = bwEx ? bodyweightOn(date) : null, rel = false;
+  if (bwEx && !bw) { bw = 80; rel = true; }   // ohne Gewichtsverlauf: nur relativer Vergleich in %
+  let best = null;
+  (sets || []).forEach(e => {
+    const r = parseFloat(e.reps); if (isNaN(r) || r <= 0) return;
+    let w = parseFloat(e.weight); if (isNaN(w)) w = 0;
+    if (bwEx) { const f = bwFactor(exName, e.v); if (f > 0) w = Math.round((w >= bw * 0.8 ? w * f : bw * f + w) * 10) / 10; }
+    if (w <= 0) return;
+    const est = w * (1 + Math.min(r, 30) / 30); if (best === null || est > best) best = est;
+  });
+  return best === null ? null : { e1rm: Math.round(best * 10) / 10, rel };
+}
+const bwVariantsOf = (sets, name) => [...new Set((sets || []).filter(e => +e.reps > 0).map(e => bwShort(name, e.v)).filter(Boolean))];
 
 // Einheiten (Sessions) einer Übung aggregieren
 function buildSessions(entries, kind, exName){
@@ -6279,6 +6492,7 @@ function hxSaveSession(name, oldDate, newDate, sets){
     if (isNaN(w) && isNaN(r)) return;
     const base = old[i] ? Object.assign({}, old[i]) : { unit: (old[0] && old[0].unit) || 'reps', ts: Date.now(), tsDone: Date.now() };
     base.date = newDate; base.setIdx = idx++; base.weight = isNaN(w) ? null : w; base.reps = isNaN(r) ? null : r; delete base.prefill;
+    if (s.v) base.v = s.v;
     tgt.push(base);
   });
   if (!tgt.length) delete store[name]; else hxSort(tgt);
@@ -6315,7 +6529,7 @@ function hxClose(){ const s = document.getElementById('hxSheet'); if (s) s.class
 function hxStartEdit(date){
   const ses = hxSessionsOf(hxUI.name).find(s => s.date === date);
   hxUI.view = 'edit'; hxUI.date = date; hxUI.newDate = date;
-  hxUI.sets = (ses ? ses.sets : []).map(e => ({ weight: e.weight === null || e.weight === undefined ? '' : String(e.weight).replace('.', ','), reps: e.reps === null || e.reps === undefined ? '' : String(e.reps), unit: e.unit }));
+  hxUI.sets = (ses ? ses.sets : []).map(e => ({ weight: e.weight === null || e.weight === undefined ? '' : String(e.weight).replace('.', ','), reps: e.reps === null || e.reps === undefined ? '' : String(e.reps), unit: e.unit, v: e.v || '' }));
   if (!hxUI.sets.length) hxUI.sets.push({ weight: '', reps: '' });
 }
 function hxAfterChange(msg){
@@ -6355,7 +6569,7 @@ function hxRender(){
         <label class="hx-f"><input class="pb-in" inputmode="decimal" data-hxin="w" data-i="${i}" value="${pbEsc(s.weight)}" placeholder="–"><small>kg</small></label>
         <span class="hx-x">×</span>
         <label class="hx-f"><input class="pb-in" inputmode="numeric" data-hxin="r" data-i="${i}" value="${pbEsc(s.reps)}" placeholder="–"><small>${s.unit === 'duration' ? 'min' : s.unit === 'hold' ? 'Sek.' : 'Wdh.'}</small></label>
-        <button class="pb-ib del" data-hx="rmset" data-i="${i}" aria-label="Satz ${i + 1} löschen">${PB_ICO.x}</button></div>`).join('')}</div>
+        <button class="pb-ib del" data-hx="rmset" data-i="${i}" aria-label="Satz ${i + 1} löschen">${PB_ICO.x}</button></div>${(() => { const bp = bwProfile(u.name); return bp && bp.ask ? `<div class="hx-vrow"><span>Variante</span><select class="pb-sel sm" data-hxin="v" data-i="${i}">${bp.opts.map(o => `<option value="${o[0]}" ${(s.v || bwVarChoice(u.name) || bp.opts[0][0]) === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></div>` : ''; })()}`).join('')}</div>
       <div class="pb-cxrow"><button class="pb-btn2" data-hx="addset">+ Satz</button></div>
       <div class="pb-card hx-danger"><div class="pb-cxrow" style="margin-top:0"><button class="pb-btn2" data-hx="tomove1">Andere Übung …</button><button class="pb-btn2 hx-del" data-hx="delses">Einheit löschen</button></div>
         <p class="pb-p sm">„Andere Übung“ verschiebt nur diese Einheit, z. B. wenn du an dem Tag ein anderes Gerät genutzt hast.</p></div>`;
@@ -6386,6 +6600,7 @@ function hxOnInput(e){
   const el = e.target, u = hxUI; if (!u || !el.dataset || !el.dataset.hxin) return;
   const k = el.dataset.hxin;
   if (k === 'w' || k === 'r') { u.sets[+el.dataset.i][k === 'w' ? 'weight' : 'reps'] = el.value; return; }
+  if (k === 'v') { u.sets[+el.dataset.i].v = el.value; return; }
   if (k === 'date') { u.newDate = el.value || u.date; return; }
   if (k === 'newname') { u.newName = el.value; if (e.type === 'change') hxRender(); else { const b = document.querySelector('#hxFoot .pb-cta'); if (b) b.disabled = !(u.newName.trim() && u.newName.trim() !== u.name && u.sel.size); } return; }
   if (k === 'target' && e.type === 'change') { u.target = el.value; hxRender(); }
@@ -6401,7 +6616,7 @@ function hxOnClick(e){
   if (a === 'tog') { const d = el.dataset.d; if (u.sel.has(d)) u.sel.delete(d); else u.sel.add(d); return hxRender(); }
   if (a === 'selall') { u.sel = new Set(hxSessionsOf(u.name).map(s => s.date)); return hxRender(); }
   if (a === 'selnone') { u.sel = new Set(); return hxRender(); }
-  if (a === 'addset') { const l = u.sets[u.sets.length - 1] || {}; u.sets.push({ weight: l.weight || '', reps: '', unit: l.unit }); return hxRender(); }
+  if (a === 'addset') { const l = u.sets[u.sets.length - 1] || {}; u.sets.push({ weight: l.weight || '', reps: '', unit: l.unit, v: l.v || '' }); return hxRender(); }
   if (a === 'rmset') { u.sets.splice(+el.dataset.i, 1); if (!u.sets.length) u.sets.push({ weight: '', reps: '' }); return hxRender(); }
   if (a === 'delses') {
     if (!confirm('Einheit vom ' + fmtDate(u.date) + u.date.slice(0, 4) + ' bei „' + u.name + '“ löschen?')) return;
@@ -6577,12 +6792,15 @@ function renderOverview(){
   const extra = Object.keys(all).filter(n => !planNames.includes(n));
   const ordered = [...planNames, ...extra].sort((a, b) => (counts[b] || 0) - (counts[a] || 0));
 
-  if (!currentProgExercise || !ordered.includes(currentProgExercise) || (!counts[currentProgExercise] && Object.keys(counts).length)) {
+  // Gezielt geöffnete Übung (Statistik-Knopf, Auswahl) bleibt stehen — auch ohne Daten. Früher sprang die Anzeige dann
+  // still auf die Übung mit den meisten Daten (z. B. L-Sit → Negatives Langhantel-Drücken).
+  if (currentProgExercise && (exPopHome || progExPicked) && !ordered.includes(currentProgExercise)) ordered.unshift(currentProgExercise);
+  if (!currentProgExercise || !ordered.includes(currentProgExercise) || (!exPopHome && !progExPicked && !counts[currentProgExercise] && Object.keys(counts).length)) {
     currentProgExercise = ordered.find(n => counts[n]) || ordered[0];
   }
   sel.innerHTML = ordered.map(n => `<option value="${n}">${n}${counts[n] ? ' · ' + counts[n] + '×' : ''}</option>`).join('');
   sel.value = currentProgExercise;
-  sel.onchange = () => { currentProgExercise = sel.value; renderOverview(); };
+  sel.onchange = () => { currentProgExercise = sel.value; progExPicked = true; renderOverview(); };
   { const hasD = !!(all[currentProgExercise] || []).length, b1 = document.getElementById('hxEditBtn'), b2 = document.getElementById('hxMoveBtn');
     if (b1) { b1.disabled = !hasD; b1.onclick = () => hxOpen(currentProgExercise, 'list'); }
     if (b2) { b2.disabled = !hasD; b2.onclick = () => hxOpen(currentProgExercise, 'move'); } }
@@ -6613,11 +6831,20 @@ function renderOverview(){
 
   // Hauptmetrik je Übungstyp
   let metric, unitFmt, metricLabel;
-  if (hasWeights) { metric = s => s.volume; unitFmt = v => fmtVolume(v); metricLabel = 'Volumen (kg)'; }
+  let mPref = {}; try { mPref = JSON.parse(localStorage.getItem('cutplan_statmetric_v1') || '{}') || {}; } catch(e) {}
+  const mSel = hasWeights ? (mPref[currentProgExercise] || (isBodyweightExercise(currentProgExercise) ? 'str' : 'vol')) : null;
+  { let seg = document.getElementById('progMetricSeg');
+    if (!seg) { seg = document.createElement('div'); seg.id = 'progMetricSeg'; seg.className = 'set-seg stat-mseg'; summaryEl.parentNode.insertBefore(seg, summaryEl);
+      seg.addEventListener('click', ev => { const b = ev.target.closest('[data-m]'); if (!b) return; let m = {}; try { m = JSON.parse(localStorage.getItem('cutplan_statmetric_v1') || '{}') || {}; } catch(e) {}
+        m[currentProgExercise] = b.dataset.m; try { localStorage.setItem('cutplan_statmetric_v1', JSON.stringify(m)); } catch(e) {} renderOverview(); }); }
+    seg.style.display = hasWeights ? '' : 'none';
+    seg.innerHTML = `<button data-m="str" class="${mSel === 'str' ? 'on' : ''}">Kraft (1RM)</button><button data-m="vol" class="${mSel === 'vol' ? 'on' : ''}">Volumen</button>`; }
+  if (hasWeights && mSel === 'str') { metric = s => s.e1rm || 0; unitFmt = v => v ? fmtNum(v) + ' kg' : '–'; metricLabel = 'Kraft (geschätztes 1RM, kg)'; }
+  else if (hasWeights) { metric = s => s.volume; unitFmt = v => fmtVolume(v); metricLabel = 'Volumen (kg)'; }
   else if (kind === 'hold') { metric = s => s.reps; unitFmt = v => v + ' sek'; metricLabel = 'Haltezeit gesamt (sek)'; }
   else if (kind === 'duration') { metric = s => s.reps; unitFmt = v => v + ' min'; metricLabel = 'Dauer (min)'; }
   else { metric = s => s.reps; unitFmt = v => v + ' Wdh.'; metricLabel = 'Wiederholungen gesamt'; }
-  mainTitle.textContent = (hasWeights ? 'Volumen' : metricLabel.split(' (')[0]) + ' pro Einheit & Veränderung';
+  mainTitle.textContent = (hasWeights ? (mSel === 'str' ? 'Kraft (geschätztes 1RM)' : 'Volumen') : metricLabel.split(' (')[0]) + ' pro Einheit & Veränderung';
 
   const vals = sessions.map(metric);
   const first = sessions[0], last = sessions[sessions.length - 1], prev = sessions[sessions.length - 2];
@@ -6652,7 +6879,7 @@ function renderOverview(){
   if (hasWeights && isBodyweightExercise(currentProgExercise)) {
     const bwLast = last.bw;
     html += kpi('Berechnung', bwLast ? 'inkl. ' + fmtNum(bwLast) + ' kg Körpergewicht' : 'ohne Körpergewicht',
-      bwLast ? 'Volumen = (Körpergewicht + Zusatzgewicht) × Wdh. Körpergewicht aus deinem Gewichtsverlauf zum jeweiligen Datum.'
+      bwLast ? 'Last = Körpergewicht × Anteil der Variante + Zusatzgewicht (Körpergewicht aus deinem Verlauf am jeweiligen Tag). „Kraft“ vergleicht fair über Varianten hinweg: schwerere Variante mit weniger Wdh. zählt als Fortschritt.'
              : 'Trag dein Gewicht im Ernährungs-Tagebuch oder im Profil ein, dann wird es eingerechnet.', '', true);
   }
   summaryEl.innerHTML = html;
@@ -6666,7 +6893,8 @@ function renderOverview(){
       const r = (x.reps === null || x.reps === undefined || isNaN(x.reps)) ? '?' : x.reps;
       if (kind === 'duration') return r + ' min';
       if (kind === 'hold') return r + 's' + (x.weight ? ' @' + fmtNum(x.weight) + 'kg' : '');
-      return (x.weight ? fmtNum(x.weight) + 'kg×' : '') + r;
+      const vs = bwShort(currentProgExercise, x.v);
+      return (vs ? vs + ' ' : '') + (x.weight ? fmtNum(x.weight) + 'kg×' : (vs ? '×' : '')) + r;
     }).join(' · ');
     return `<div class="hist-sess"><div class="hist-top"><span class="hist-d">${fmtDate(s.date)}${s.date.slice(0,4) !== new Date().toISOString().slice(0,4) ? s.date.slice(0,4) : ''}</span>
       ${p !== null ? `<span class="vol-delta ${p > 0.5 ? 'up' : p < -0.5 ? 'down' : 'same'}">${fmtPct(p)}</span>` : ''}
@@ -6686,10 +6914,11 @@ function renderOverview(){
       const r = (x.reps === null || x.reps === undefined || isNaN(x.reps)) ? '?' : x.reps;
       if (kind === 'duration') return `Satz ${k+1}: ${r} min`;
       if (kind === 'hold') return `Satz ${k+1}: ${r} sek${x.weight ? ' mit ' + fmtNum(x.weight) + ' kg' : ''}`;
-      return `Satz ${k+1}: ${x.weight ? fmtNum(x.weight) + ' kg' : 'Körpergewicht'} × ${r}`;
+      const vs = bwShort(currentProgExercise, x.v);
+      return `Satz ${k+1}: ${x.weight ? fmtNum(x.weight) + ' kg' : 'Körpergewicht'}${vs ? ' · ' + vs : ''} × ${r}`;
     }).join('<br>');
     return `<b>${fmtDate(s.date)}${s.date.slice(0,4)} · KW ${isoWeek(s.date)}</b><br>`
-      + `${hasWeights ? 'Volumen' : metricLabel.split(' (')[0]}: <b>${hasWeights ? fmtKg(vals[i]) : unitFmt(vals[i])}</b>`
+      + `${hasWeights ? (mSel === 'str' ? 'Kraft (1RM)' : 'Volumen') : metricLabel.split(' (')[0]}: <b>${hasWeights ? (mSel === 'str' ? unitFmt(vals[i]) : fmtKg(vals[i])) : unitFmt(vals[i])}</b>`
       + (pcts[i] !== null ? ` · <span class="${pctClass(pcts[i])}">${fmtPct(pcts[i])}</span> zur Einheit davor` : '')
       + (hasWeights && s.e1rm ? `<br>Topgewicht ${fmtNum(s.topWeight)} kg · geschätztes 1RM ${fmtNum(s.e1rm)} kg` : '')
       + (s.bw ? `<br>inkl. ${fmtNum(s.bw)} kg Körpergewicht` : '')
@@ -6700,8 +6929,8 @@ function renderOverview(){
   svgBarChart(canvas, {
     labels, sub, values: vals, pcts, details, colorByTrend: true, bestLine: true,
     axisFmt: hasWeights ? (v => v.toLocaleString('de-DE')) : (v => String(Math.round(v))),
-    valFmt: hasWeights ? (v => fmtKgShort(v)) : (v => String(v)),
-    yTitle: hasWeights ? 'Volumen (kg)' : metricLabel
+    valFmt: hasWeights ? (mSel === 'str' ? (v => fmtNum(Math.round(v))) : (v => fmtKgShort(v))) : (v => String(v)),
+    yTitle: hasWeights ? (mSel === 'str' ? 'Kraft (kg)' : 'Volumen (kg)') : metricLabel
   });
 
   if (!hasWeights) return;
@@ -6767,7 +6996,7 @@ function fmtMin(min){ if (min === null || min === undefined) return '–'; const
 function sessionStats(date, dayKey){
   const day = data.trainingDays[dayKey];
   const store = loadProgress();
-  const planned = day ? day.exercises.map(e => e.name) : [];
+  const plannedEx = day ? dayExercisesOn(dayKey, date) : [], planned = plannedEx.map(e => e.name);
   const done = [], skipped = [];
   let volume = 0, sets = 0, lastTs = null, firstTs = null;
   planned.forEach(name => {
@@ -6776,7 +7005,7 @@ function sessionStats(date, dayKey){
     const hasAny = todays.some(e => (e.reps !== null && e.reps !== undefined && !isNaN(e.reps)) || (e.weight !== null && e.weight !== undefined));
     if (hasAny) done.push(name); else skipped.push(name);
     todays.forEach(e => { const t = e.tsDone; if (t) { lastTs = Math.max(lastTs || 0, t); firstTs = Math.min(firstTs || Infinity, t); } });
-    const ex = day.exercises.find(x => x.name === name);
+    const ex = plannedEx.find(x => x.name === name) || { sets: '' };
     const kind = exerciseKind(ex.sets);
     if (kind === 'reps' && todays.length) {
       const s = buildSessions(todays, kind, name)[0];
@@ -6835,8 +7064,10 @@ function renderSessionTimer(justFinished){
       const prevSame = live.filter(s => s.dayKey === r.dayKey && s.start < r.start).pop();
       // Nur Übungen vergleichen, die heute UND beim letzten Mal gemacht wurden
       let cmpNow = 0, cmpPrev = 0, cmpN = 0;
-      if (prevSame) ((data.trainingDays[r.dayKey] || {}).exercises || []).forEach(ex => {
-        if (exerciseKind(ex.sets) !== 'reps') return;
+      if (prevSame) ((data.trainingDays[r.dayKey] || {}).exercises || []).forEach(ex0 => {
+        if (exerciseKind(ex0.sets) !== 'reps') return;
+        const nm = swapNameOn(r.date, ex0.name); if (nm !== swapNameOn(prevSame.date, ex0.name)) return;   // getauscht → nicht vergleichbar
+        const ex = Object.assign({}, ex0, { name: nm });
         const ss = buildSessions(historyFor(ex.name), 'reps', ex.name);
         const a1 = ss.find(s => s.date === r.date), a0 = ss.find(s => s.date === prevSame.date);
         if (a1 && a0 && a1.volume > 0 && a0.volume > 0) { cmpNow += a1.volume; cmpPrev += a0.volume; cmpN++; }
@@ -6999,7 +7230,7 @@ function svgScatter(el, o){
   el.innerHTML = `<div class="svgc-scroll"><svg ${chSize(W, H, avail)} viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" class="chx">${s}</svg></div>`;
 }
 
-// Leistungsindex je Trainingstag: Volumen jeder Übung im Vergleich zum Schnitt
+// Leistungsindex je Trainingstag: Kraft (e1RM) jeder Übung im Vergleich zum Schnitt
 // ihrer letzten bis zu 3 Einheiten → bereinigt um unterschiedliche Übungen und den Trainingsfortschritt.
 function performanceByDate(){
   const all = collectAllExercises();
@@ -7007,13 +7238,15 @@ function performanceByDate(){
   Object.keys(all).forEach(name => {
     const kind = kindForExercise(name, all[name]);
     if (kind !== 'reps') return;
-    const ss = buildSessions(all[name], kind, name).filter(s => s.volume > 0);
+    // Kraft (bestes geschätztes 1RM) statt Volumen: schwerer trainieren mit weniger Wdh. zählt nicht als Leistungseinbruch
+    const ss = buildSessions(all[name], kind, name).filter(s => s.e1rm || s.volume > 0);
+    const useE = ss.some(s => s.e1rm), M = s => useE ? s.e1rm : s.volume;
     ss.forEach((s, i) => {
-      if (i === 0) return;
-      const prev = ss.slice(Math.max(0, i-3), i);
-      const base = prev.reduce((a, p) => a + p.volume, 0) / prev.length;
-      if (!base) return;
-      (perDate[s.date] = perDate[s.date] || []).push(s.volume / base);
+      if (i === 0 || !M(s)) return;
+      const prev = ss.slice(Math.max(0, i-3), i).map(M).filter(v => v > 0);
+      if (!prev.length) return;
+      const base = prev.reduce((a, v) => a + v, 0) / prev.length;
+      (perDate[s.date] = perDate[s.date] || []).push(M(s) / base);
     });
   });
   const out = {};
@@ -7464,6 +7697,7 @@ function workoutCandidates(date, store){
         ((e.reps !== null && e.reps !== undefined && !isNaN(e.reps)) || (e.weight !== null && e.weight !== undefined))))
       logged.add(aliasKey(n));
   });
+  Object.entries(swapsOn(date)).forEach(([orig, alt]) => { if (logged.has(aliasKey(alt))) logged.add(aliasKey(orig)); });
   if (!logged.size) return [];
   return WORKOUT_ORDER.map(k => {
     const ex = [...new Set(((data.trainingDays[k] || {}).exercises || []).map(e => aliasKey(e.name)))];
@@ -7735,7 +7969,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v23.2 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v23.5 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -9583,6 +9817,15 @@ function strengthNext(name, ss, planned){
   const weighted = ws.filter(x => +x.weight > 0);
   if (deloadActive()) return { t: 'Deload-Woche: ~60 % Gewicht, ein Satz weniger', k: 'deload' };
   if (!weighted.length) {   // reines Körpergewicht
+    const p = bwProfile(name);
+    if (p && p.ask) {         // Stufen (Winkel/Variante): innerhalb derselben Stufe steigern, oben angekommen → nächste Stufe
+      const cur = bwVarChoice(name) || (ws[0] && ws[0].v) || p.opts[0][0], ci = p.opts.findIndex(o => o[0] === cur), co = p.opts[ci] || p.opts[0], nx = p.opts[ci + 1];
+      const same = ss.slice().reverse().find(x => x.sets.some(y => y.v === cur && +y.reps > 0));
+      if (!same) return { t: `<b>Neue Stufe: ${co[1]}</b> — so viele saubere Wdh. wie möglich (${lo}–${hi}). Weniger als vorher ist hier normal.`, k: 'reps' };
+      const sw = same.sets.filter(y => y.v === cur && +y.reps > 0), minS = Math.min(...sw.map(y => +y.reps));
+      if (sw.length >= n && sw.every(y => +y.reps >= hi)) return { t: nx ? `<b>Nächste Stufe: ${nx[1]}</b> × ${lo} — alle Sätze oben angekommen` : `<b>+2,5 kg Zusatzgewicht</b> × ${lo}`, k: 'up' };
+      return { t: `<b>${Math.min(hi, minS + 1)} Wdh.</b> in jedem Satz (${bwShort(name, cur) || co[1]}) — zuletzt ${sw.map(y => y.reps).join('/')}`, k: 'reps' };
+    }
     const minR = ws.length ? Math.min(...ws.map(x => +x.reps)) : 0;
     if (ws.length >= n && ws.every(x => +x.reps >= hi)) return { t: `<b>+2,5 kg Zusatzgewicht</b> × ${lo} — oder eine schwerere Variante`, k: 'up' };
     return { t: `<b>${Math.min(hi, minR + 1)} Wdh.</b> in jedem Satz — zuletzt ${ws.map(x => x.reps).join('/') || '–'}`, k: 'reps' };
@@ -9623,7 +9866,7 @@ function strengthData(){
     const planned = planEx.find(e => aliasKey(e.name) === aliasKey(n));
     const last = ss[ss.length - 1], lw = last.sets.filter(x => +x.reps > 0), lTop = lw.filter(x => +x.weight > 0).sort((a, b) => b.weight - a.weight || b.reps - a.reps)[0];
     const best = Math.max(...ss.map(M).filter(Boolean));
-    rows.push({ n, pct, status, useE, inPlan: !!planned, last, lastTxt: lTop ? `${fmtNum(lTop.weight)} kg × ${lTop.reps}` : lw.length ? Math.max(...lw.map(x => +x.reps)) + ' Wdh.' : '–',
+    rows.push({ n, pct, status, useE, inPlan: !!planned, last, lastTxt: lTop ? `${fmtNum(lTop.weight)} kg × ${lTop.reps}` : lw.length ? Math.max(...lw.map(x => +x.reps)) + ' Wdh.' + (bwVariantsOf(lw, n).length ? ' · ' + bwVariantsOf(lw, n).join('/') : '') : '–',
       spark: pts.slice(-8).map(M), best, next: strengthNext(n, ss, planned), sessions: pts.length });
   });
   return rows;
@@ -11012,6 +11255,7 @@ function ensureMehrBack(viewId){
 
 // ================= Auswertung einer Übung als Fenster über dem Training =================
 let exPopHome = null;
+var progExPicked = false;
 function openExerciseStats(name){
   try { setupPerfSections(); } catch(e) {}
   const sec = document.querySelector('#progOverview .perf-sec[data-s="uebung"]');
@@ -11032,6 +11276,7 @@ function closeExerciseStats(){
     sec.style.display = exPopHome.disp;
     const pick = sec.querySelector('#progExercise'); if (pick) pick.closest('.card').style.display = '';
   }
+  if (exPopHome && exPopHome.prev) currentProgExercise = exPopHome.prev;
   exPopHome = null;
   document.getElementById('exPop').classList.remove('open'); document.body.classList.remove('as-lock');
 }
