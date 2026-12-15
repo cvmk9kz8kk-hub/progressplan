@@ -982,6 +982,24 @@
   .nut-daynav > div{ display:flex; align-items:center; gap:10px; font-size:16px; }
 
   /* ---------- v13 ---------- */
+  .la-det{ margin-top:10px; } .la-det summary{ cursor:pointer; font-size:12.5px; font-weight:700; color:var(--ink-dim); list-style:none; }
+  .la-det summary::before{ content:'▸ '; } .la-det[open] summary::before{ content:'▾ '; }
+  .la-bars{ position:relative; display:flex; align-items:flex-end; gap:5px; height:104px; margin-top:12px; padding-bottom:16px; }
+  .la-col{ flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; position:relative; }
+  .la-bar{ width:100%; border-radius:4px 4px 2px 2px; min-height:2px; }
+  .la-wk{ position:absolute; bottom:-16px; font-size:10px; color:var(--ink-dim); }
+  .la-ref{ position:absolute; left:0; right:0; border-top:1px dashed var(--ink-dim); opacity:.7; z-index:1; pointer-events:none; }
+  .la-ref span{ position:absolute; right:0; top:-15px; font-size:10px; color:var(--ink-dim); }
+  .la-leg{ display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:20px; font-size:11px; color:var(--ink-dim); }
+  .la-leg i{ display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+  .la-sig{ display:grid; gap:8px; margin-top:12px; }
+  .la-sig > div{ background:var(--bg2); border-radius:10px; padding:9px 10px; }
+  .la-sig small{ display:block; font-size:12px; color:var(--ink-dim); line-height:1.45; margin-top:3px; }
+  .la-sig-h{ display:flex; justify-content:space-between; gap:8px; font-weight:800; font-size:13.5px; color:var(--ink); }
+  .la-st{ font-size:11px; padding:2px 7px; border-radius:999px; white-space:nowrap; }
+  .la-st.ok{ background:color-mix(in srgb, var(--up, var(--lime)) 18%, transparent); color:var(--up, var(--lime)); }
+  .la-st.bad{ background:color-mix(in srgb, var(--down, var(--amber)) 18%, transparent); color:var(--down, var(--amber)); }
+  .la-st.na{ background:var(--line); color:var(--ink-dim); }
   .ins-btn{ display:inline-block; margin-top:10px; border:none; background:var(--lime); color:var(--acc-ink); border-radius:10px; padding:9px 13px; font-weight:800; font-size:13px; }
   .card .ins-btn{ margin-right:8px; }
   .hk-btn{ display:block; width:100%; margin-top:12px; padding:12px; border-radius:12px; border:1.5px dashed var(--lime); background:transparent; color:var(--lime); font-weight:800; font-size:14px; }
@@ -1962,7 +1980,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.5</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.6</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -2090,11 +2108,11 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Deload — alle 5–6 Wochen</div>
+      <div class="card-title">Deload — nach Signalen, nicht nach Kalender</div>
       <div style="font-size:13px; line-height:1.65;">
         Eine Woche mit <b>gleichen Übungen, gleichen Wiederholungen, aber ca. 60% des Gewichts</b> und einem Satz weniger pro Übung. Skill-Training (Handstand, Muscle-Up) und Laufen laufen normal weiter.<br><br>
         Das ist kein verlorenes Training: Sehnen und Nervensystem erholen sich langsamer als Muskeln, und im Kaloriendefizit dauert das noch länger. Nach dem Deload steigen die Gewichte in der Regel schneller als vorher.<br><br>
-        <b style="color:var(--amber)">Vorzeitig deloaden, wenn:</b> Kraft zwei Wochen in Folge sinkt, Gelenke bei Aufwärmsätzen ziehen, oder Schlaf und Motivation deutlich abfallen.
+        <b style="color:var(--amber)">Wann?</b> Nicht stur alle paar Wochen, sondern wenn Ermüdung sichtbar wird: Kraft sinkt über mehrere Übungen, HRV/Ruhepuls weichen ab, Lust und Energie fallen, Gelenke ziehen. Eine Woche Pause, Krankheit oder deutlich weniger Training zählt bereits als Entlastung — die Belastungsanalyse unter <b>Analyse → Leistung</b> berücksichtigt das automatisch.
       </div>
     </div>
 
@@ -7969,7 +7987,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v23.5 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v23.6 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -9210,42 +9228,233 @@ function weeklyVolumes(){
   return wv;
 }
 function deloadActive(){ const c = deloadCfg(); const mon = mondayOf(localDateStr(Date.now())); return !!(c.start && c.start === mon); }
-function deloadCheck(){
-  const today = localDateStr(Date.now()), mon = mondayOf(today), c = deloadCfg();
-  if (deloadActive()) return { active: true };
-  const reasons = [];
-  const pd = Object.keys(performanceByDate()).sort();
-  const firstTrain = (() => { const d = Object.keys(weeklyVolumes()).sort(); return d[0]; })();
-  const since = c.start || firstTrain;
-  const weeks = since ? Math.floor((new Date(mon) - new Date(since)) / (7 * 864e5)) : 0;
-  const wv = weeklyVolumes(), full = Object.keys(wv).sort().filter(w => w < mon).slice(-3);
-  if (full.length === 3) { const [a, b, x] = full.map(w => wv[w]); if (b < a * 0.97 && x < b * 0.97) reasons.push(`Wochenvolumen zwei Wochen in Folge gesunken (${fmtVolume(a)} → ${fmtVolume(b)} → ${fmtVolume(x)})`); }
-  const perf = performanceByDate(), last4 = pd.slice(-4).map(d => perf[d].pi);
-  if (last4.length >= 3) { const m = last4.reduce((a, b) => a + b, 0) / last4.length; if (m < -4) reasons.push(`Leistung der letzten ${last4.length} Trainings im Schnitt ${fmtPct(m)} unter deinem Niveau`); }
-  const ci = loadCheckins(), last7 = Object.keys(ci).filter(d => d > addDays(today, -7)).map(d => ci[d]);
-  const avg = k => { const v = last7.filter(x => x[k]).map(x => x[k]); return v.length >= 3 ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-  const lu = avg('lust'), so = avg('sore'), en = avg('energy');
-  if (lu !== null && lu <= 2.5) reasons.push(`Lust auf Training im Schnitt nur ${fmtNum(Math.round(lu * 10) / 10)} von 5`);
-  if (so !== null && so >= 3.5) reasons.push(`anhaltender Muskelkater (Ø ${fmtNum(Math.round(so * 10) / 10)} von 5)`);
-  if (en !== null && en <= 2.5) reasons.push(`wenig Energie (Ø ${fmtNum(Math.round(en * 10) / 10)} von 5)`);
-  const due = weeks >= 5;
-  const recommend = reasons.length >= 2 || (due && reasons.length >= 1) || weeks >= 8;
-  return { active: false, recommend, reasons, weeks, due };
+// ---------- v23.6: Belastungs- & Erholungsanalyse ----------
+// Nicht mehr „x Wochen seit Start = Deload fällig“, sondern:
+//  1) Wochenbelastung (harte Sätze + bewegte Last) gegen DEINE Normalwoche → Pausen, Krankheit, lockere Wochen zählen als Entlastung
+//  2) akute vs. chronische Belastung (7 Tage gegen die 4 Wochen davor)
+//  3) Leistungstrend je Übung (geschätztes 1RM, robuste Theil-Sen-Steigung)
+//  4) Körper: HRV (ln, 7-Tage-Schnitt vs. persönlicher Bereich, Plews et al.) und Ruhepuls
+//  5) Befinden aus den Check-ins gegen deinen eigenen Normalwert (Saw et al. 2016)
+// Deload nur, wenn mehrere unabhängige Signale zusammenkommen — ein Kalender allein reicht nicht (Coleman et al. 2024).
+const LOAD_UNLOAD_SETS = 0.6, LOAD_UNLOAD_VOL = 0.55, LOAD_REDUCED = 0.8;
+let _laCache = null;
+function loadDaily(){
+  const store = loadProgress(), key = localDateStr(Date.now()) + '|' + JSON.stringify(store).length;
+  if (loadDaily._c && loadDaily._c.key === key) return loadDaily._c.v;
+  const all = collectAllExercises(), day = {};
+  Object.keys(all).forEach(n => {
+    const kind = kindForExercise(n, all[n]); if (kind === 'duration') return;   // Cardio zählt hier nicht
+    all[n].forEach(e => {
+      const r = parseFloat(e.reps); if (isNaN(r) || r <= 0) return;
+      const d = day[e.date] = day[e.date] || { sets: 0, vol: 0 }; d.sets++;
+    });
+    if (kind === 'reps') buildSessions(all[n], 'reps', n).forEach(s => { if (s.volume > 0) (day[s.date] = day[s.date] || { sets: 0, vol: 0 }).vol += s.volume; });
+  });
+  loadDaily._c = { key, v: day };
+  return day;
 }
+const _median = a => { const s = a.slice().sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+const _mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const _sd = a => { if (a.length < 2) return null; const m = _mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
+
+// Wochen der letzten 16 Wochen klassifizieren
+function loadWeeks(today){
+  const day = loadDaily(), ci = loadCheckins(), cfg = deloadCfg(), hist = new Set(cfg.history || []);
+  const mon = mondayOf(today), first = Object.keys(day).sort()[0];
+  const weeks = [];
+  for (let i = 15; i >= 0; i--) {
+    const w = addDays(mon, -7 * i); if (first && addDays(w, 6) < first) continue;
+    let sets = 0, vol = 0, days = 0, sick = 0;
+    for (let k = 0; k < 7; k++) { const d = addDays(w, k); if (d > today) break;
+      const x = day[d]; if (x && x.sets) { sets += x.sets; vol += x.vol; days++; }
+      if ((ci[d] || {}).sick) sick++; }
+    weeks.push({ w, sets, vol, days, sick, deload: hist.has(w), current: w === mon });
+  }
+  // Normalwoche = Median der Trainingswochen der letzten 12 Wochen (Pausen, Krank- und Deload-Wochen ausgenommen)
+  const base = weeks.filter(x => !x.current && x.sets > 0 && !x.deload && x.sick < 3).slice(-12);
+  const refSets = base.length >= 3 ? _median(base.map(x => x.sets)) : null;
+  const refVol = base.length >= 3 ? _median(base.map(x => x.vol).filter(v => v > 0)) : null;
+  weeks.forEach(x => {
+    x.rs = refSets ? x.sets / refSets : null; x.rv = refVol && x.vol ? x.vol / refVol : (refVol ? 0 : null);
+    if (x.current) { x.cls = 'run'; return; }
+    if (x.deload) x.cls = 'deload';
+    else if (!x.sets) x.cls = x.sick ? 'sick' : 'pause';
+    else if (x.rs === null) x.cls = 'normal';
+    else if (x.rs < LOAD_UNLOAD_SETS || (x.rv !== null && x.rv < LOAD_UNLOAD_VOL)) x.cls = x.sick >= 2 ? 'sick' : 'light';
+    else if (x.rs < LOAD_REDUCED) x.cls = 'reduced';
+    else x.cls = x.rs > 1.2 ? 'high' : 'normal';
+  });
+  // Belastungswochen in Folge seit der letzten Entlastung (reduzierte Woche zählt halb)
+  let acc = 0, lastUnload = null;
+  for (let i = weeks.length - 1; i >= 0; i--) { const x = weeks[i]; if (x.current) continue;
+    if (['pause', 'sick', 'light', 'deload'].includes(x.cls)) { lastUnload = x; break; }
+    acc += x.cls === 'reduced' ? 0.5 : 1; }
+  // laufende Woche: zählt mit, sobald sie schon nach normaler Belastung aussieht
+  const cur = weeks[weeks.length - 1];
+  if (cur && cur.current && refSets) { const dayN = Math.min(7, (new Date(today) - new Date(mon)) / 864e5 + 1); if (cur.sets >= refSets * 0.8 * dayN / 7 && dayN >= 3) acc += 0.5; }
+  return { weeks, refSets, refVol, acc, lastUnload, nBase: base.length };
+}
+
+// akute (7 T) vs. chronische (28 T) Belastung, exponentiell gewichtet
+function loadACWR(today){
+  // akut = Sätze der letzten 7 Tage, chronisch = Ø-Woche der 4 Wochen davor (entkoppelt, Windt & Gabbett 2019)
+  const day = loadDaily(), first = Object.keys(day).sort()[0]; if (!first || first > addDays(today, -21)) return null;
+  let a = 0, c = 0; for (let i = 0; i < 35; i++) { const v = (day[addDays(today, -i)] || {}).sets || 0; if (i < 7) a += v; else c += v; }
+  const cw = c / 4; return cw > 2 ? { acwr: a / cw, atl: a, ctl: cw } : null;
+}
+// Leistungstrend: robuste Steigung des geschätzten 1RM je Übung (% pro Woche)
+function loadPerfTrend(today){
+  const all = collectAllExercises(), from = addDays(today, -35), per = [];
+  Object.keys(all).forEach(n => {
+    if (kindForExercise(n, all[n]) !== 'reps') return;
+    const ss = buildSessions(all[n].filter(e => e.date >= from && e.date <= today), 'reps', n).filter(s => s.e1rm > 0);
+    if (ss.length < 3) return;
+    const t = ss.map(s => (new Date(s.date) - new Date(from)) / 864e5), y = ss.map(s => s.e1rm);
+    if (t[t.length - 1] - t[0] < 10) return;
+    const sl = []; for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) if (t[j] > t[i]) sl.push((y[j] - y[i]) / (t[j] - t[i]));
+    const m = _median(y); if (!sl.length || !m) return;
+    per.push({ n, pct: _median(sl) * 7 / m * 100, k: ss.length });
+  });
+  if (per.length < 3) return { n: per.length, per };
+  const med = _median(per.map(p => p.pct)), down = per.filter(p => p.pct < -0.5).length / per.length, up = per.filter(p => p.pct > 0.5).length / per.length;
+  return { n: per.length, per, med, down, up };
+}
+
+// persönlicher Normalbereich: letzte 7 Tage gegen Tag 8–60
+function loadVital(today, key, log){
+  const V = _js('cutplan_vitals_v1'), rec = [], base = [];
+  for (let i = 0; i < 60; i++) { const d = addDays(today, -i), x = V[d] && +V[d][key]; if (!x) continue; const v = log ? Math.log(x) : x; (i < 7 ? rec : base).push(v); }
+  if (rec.length < 3 || base.length < 14) return null;
+  const m = _mean(base), sd = _sd(base) || 0, r = _mean(rec);
+  return { r, m, sd, z: sd ? (r - m) / sd : 0, nR: rec.length, nB: base.length, rawR: log ? Math.exp(r) : r, rawM: log ? Math.exp(m) : m };
+}
+function loadWellness(today){
+  const ci = loadCheckins(), keys = [['lust', 1], ['energy', 1], ['mood', 1], ['sleepQ', 1], ['sore', -1], ['stress', -1]], zs = [], abs = [];
+  keys.forEach(([k, sign]) => {
+    const rec = [], base = [];
+    for (let i = 0; i < 56; i++) { const d = addDays(today, -i), v = (ci[d] || {})[k]; if (!v) continue; (i < 7 ? rec : base).push(+v); }
+    if (rec.length < 3) return;
+    const r = _mean(rec); abs.push([k, r]);
+    if (base.length >= 8) { const sd = Math.max(0.5, _sd(base) || 0.5); zs.push([k, sign * (r - _mean(base)) / sd]); }
+  });
+  if (!abs.length) return null;
+  const z = zs.length >= 2 ? _mean(zs.map(x => x[1])) : null, A = Object.fromEntries(abs);
+  const absBad = (A.lust !== undefined && A.lust <= 2.5) || (A.energy !== undefined && A.energy <= 2.5) || (A.sore !== undefined && A.sore >= 3.5);
+  return { z, zs, A, absBad, personal: z !== null };
+}
+
+function loadAnalysis(){
+  const today = localDateStr(Date.now());
+  if (_laCache && _laCache.key === today + '|' + JSON.stringify(loadDaily()).length + '|' + Object.keys(loadCheckins()).length + '|' + Object.keys(_js('cutplan_vitals_v1')).length + '|' + JSON.stringify(deloadCfg()).length) return _laCache.v;
+  const LW = loadWeeks(today), ac = loadACWR(today), pf = loadPerfTrend(today);
+  const hrv = loadVital(today, 'hrv', true), rhr = loadVital(today, 'rhr', false), wl = loadWellness(today);
+  const ci = loadCheckins(); let sick14 = 0; for (let i = 0; i < 14; i++) if ((ci[addDays(today, -i)] || {}).sick) sick14++;
+  const cut = ((loadGoalCfg() || (typeof GOAL_DEFAULTS !== 'undefined' ? GOAL_DEFAULTS : {})).goal || 'cut') === 'cut';
+  const perfThr = cut ? -1.5 : -1.0;
+  const sig = [];   // [Bereich, Status 'bad'|'ok'|'na', Titel, Detail]
+  // Leistung
+  if (pf.n >= 3) {
+    const bad = pf.med <= perfThr && pf.down >= 0.6;
+    sig.push(['perf', bad ? 'bad' : 'ok', 'Leistung', `${pf.n} Übungen, Kraft (geschätztes 1RM) im Median ${fmtPct(pf.med)} pro Woche · ${Math.round(pf.down * 100)} % sinken, ${Math.round(pf.up * 100)} % steigen${cut ? ' — im Defizit gilt bis ' + fmtNum(perfThr) + ' % als normal' : ''}`]);
+  } else sig.push(['perf', 'na', 'Leistung', 'Zu wenig Daten: mindestens 3 Übungen mit je 3 Einheiten in 5 Wochen']);
+  // Körper
+  const hBad = hrv && hrv.z <= -1, rBad = rhr && rhr.z >= 1 && rhr.r - rhr.m >= 2;
+  if (hrv || rhr) {
+    const parts = []; if (hrv) parts.push(`HRV 7-Tage-Ø ${Math.round(hrv.rawR)} ms (dein Bereich ${Math.round(Math.exp(hrv.m - hrv.sd))}–${Math.round(Math.exp(hrv.m + hrv.sd))})`);
+    if (rhr) parts.push(`Ruhepuls ${fmtNum(Math.round(rhr.r * 10) / 10)} (normal ${Math.round(rhr.m - rhr.sd)}–${Math.round(rhr.m + rhr.sd)})`);
+    sig.push(['body', (hBad || rBad) ? 'bad' : 'ok', 'Körper', parts.join(' · ')]);
+  } else sig.push(['body', 'na', 'Körper', 'Keine HRV/Ruhepuls-Daten — per Kurzbefehl aus Apple Health übertragbar']);
+  // Befinden
+  if (wl) {
+    const bad = wl.personal ? wl.z <= -0.75 : wl.absBad;
+    const L = { lust: 'Lust', energy: 'Energie', mood: 'Stimmung', sleepQ: 'Schlafqualität', sore: 'Muskelkater', stress: 'Stress' };
+    const worst = wl.zs.slice().sort((a, b) => a[1] - b[1]).filter(x => x[1] < -0.5).slice(0, 2).map(x => L[x[0]]);
+    sig.push(['well', bad ? 'bad' : 'ok', 'Befinden', wl.personal ? `Check-ins der letzten 7 Tage ${wl.z >= 0 ? 'auf/über' : fmtNum(Math.round(-wl.z * 10) / 10) + ' Standardabw. unter'} deinem Normalwert${worst.length ? ' — v. a. ' + worst.join(', ') : ''}` : 'Vergleich mit festen Grenzwerten (für deinen Normalwert fehlen noch Check-ins)']);
+  } else sig.push(['well', 'na', 'Befinden', 'Keine Check-ins in den letzten 7 Tagen']);
+
+  const bad = sig.filter(s => s[1] === 'bad'), badK = bad.map(s => s[0]);
+  const acc = LW.acc, lu = LW.lastUnload;
+  const unloadTxt = lu ? ({ pause: 'Trainingspause', sick: 'krank', light: 'deutlich weniger trainiert', deload: 'Deload-Woche' }[lu.cls]) : null;
+  const luAgo = lu ? Math.round((new Date(mondayOf(today)) - new Date(lu.w)) / (7 * 864e5)) : null;
+  let status, title, text;
+  if (sick14 >= 2) {
+    status = 'sick'; title = 'Erst gesund werden';
+    text = `Du warst in den letzten 14 Tagen an ${sick14} Tagen angeschlagen. Sinkende Werte sind dann Krankheit, kein Übertraining — ein Deload ist nicht nötig. Steig mit etwa 70–80 % ein und steigere über 1–2 Wochen.`;
+  } else if (badK.length >= 2 || (badK.includes('perf') && acc >= 4)) {
+    status = 'deload'; title = 'Deload-Woche empfohlen';
+    const nm = bad.map(s => s[2]); text = `${nm.length > 1 ? nm.slice(0, -1).join(', ') + ' und ' + nm[nm.length - 1] : nm[0]} ${bad.length > 1 ? 'zeigen' : 'zeigt'} Ermüdung${acc >= 1 ? `, seit ${fmtNum(acc)} ${acc === 1 ? 'Woche' : 'Wochen'} ohne Entlastung` : ''}. Das passt zu funktionellem Overreaching — eine Woche mit weniger Sätzen und Gewicht reicht meist.`;
+  } else if (badK.length === 1) {
+    status = 'watch'; title = 'Beobachten — noch kein Deload';
+    text = `Nur ein Bereich (${bad[0][2]}) ist auffällig. Ein Signal allein ist meist Alltag (Schlaf, Stress, Defizit), kein Übertraining. Kommt ein zweites dazu oder hält es über 1–2 Wochen an, empfiehlt die App eine Entlastung.`;
+  } else if (LW.refSets === null) {
+    status = 'nodata'; title = 'Belastungsanalyse lernt noch';
+    text = 'Für deine Normalwoche braucht die App mindestens 3 Trainingswochen. Bis dahin gibt es keine Deload-Empfehlung.';
+  } else if (acc >= 8) {
+    status = 'optional'; title = 'Lange ohne Pause — aber keine Ermüdung';
+    text = `${fmtNum(acc)} Belastungswochen in Folge, doch Leistung, Körper und Befinden sind unauffällig. Ein Deload ist optional: Ohne Ermüdung bringt er laut Studienlage keinen Vorteil.`;
+  } else {
+    status = 'ok'; title = 'Kein Deload nötig';
+    text = lu && luAgo <= 6 ? `Deine letzte Entlastung war KW ${isoWeek(lu.w)} (${unloadTxt}) — das zählt wie ein Deload. Seitdem ${fmtNum(acc)} ${acc === 1 ? 'Belastungswoche' : 'Belastungswochen'}, keine Ermüdungszeichen.`
+      : `${fmtNum(acc)} ${acc === 1 ? 'Belastungswoche' : 'Belastungswochen'} in Folge, keine Ermüdungszeichen.`;
+  }
+  const v = { status, title, text, sig, LW, ac, pf, hrv, rhr, wl, acc, lastUnload: lu, unloadTxt, luAgo, sick14, recommend: status === 'deload' };
+  _laCache = { key: today + '|' + JSON.stringify(loadDaily()).length + '|' + Object.keys(loadCheckins()).length + '|' + Object.keys(_js('cutplan_vitals_v1')).length + '|' + JSON.stringify(deloadCfg()).length, v };
+  return v;
+}
+
+function deloadCheck(){
+  if (deloadActive()) return { active: true };
+  const a = loadAnalysis();
+  const reasons = a.sig.filter(s => s[1] === 'bad').map(s => s[2] + ': ' + s[3]);
+  return { active: false, recommend: a.recommend, reasons, weeks: a.acc, due: a.acc >= 6, status: a.status };
+}
+
+const LOAD_CLS = { normal: ['Normal', 'var(--lime)'], high: ['Hoch', 'var(--amber)'], reduced: ['Reduziert', 'color-mix(in srgb, var(--lime) 50%, var(--bg2))'],
+  light: ['Entlastung', '#5CC8FF'], pause: ['Pause', 'var(--line)'], sick: ['Krank', '#B98CFF'], deload: ['Deload', '#5CC8FF'], run: ['läuft', 'color-mix(in srgb, var(--ink-dim) 45%, transparent)'] };
+function loadBarsHTML(LW){
+  const ws = LW.weeks.slice(-10); if (!ws.length) return '';
+  const ref = LW.refSets || Math.max(1, ...ws.map(w => w.sets)), max = Math.max(ref * 1.35, ...ws.map(w => w.sets));
+  const refY = 100 - ref / max * 100;
+  return `<div class="la-bars">${LW.refSets ? `<div class="la-ref" style="top:${refY}%"><span>Normalwoche ${Math.round(LW.refSets)} Sätze</span></div>` : ''}
+    ${ws.map(w => { const [lbl, col] = LOAD_CLS[w.cls] || LOAD_CLS.normal, h = Math.max(w.sets ? 4 : 2, w.sets / max * 100);
+      return `<div class="la-col" title="KW ${isoWeek(w.w)}: ${w.sets} Sätze, ${w.days} Trainingstage${w.sick ? ', ' + w.sick + ' Tage krank' : ''} · ${lbl}">
+        <div class="la-bar" style="height:${h}%;background:${col}"></div><div class="la-wk">${isoWeek(w.w)}</div></div>`; }).join('')}</div>
+    <div class="la-leg">${[...new Set(ws.map(w => w.cls))].map(c => `<span><i style="background:${LOAD_CLS[c][1]}"></i>${LOAD_CLS[c][0]}</span>`).join('')}</div>`;
+}
+function deloadCardHTML(){
+  if (deloadActive()) return `<div class="ins ins-info"><div class="ins-ic">🧘</div><div class="ins-b"><div class="ins-t">Deload-Woche läuft</div>
+    <div class="ins-s">Gleiche Übungen, etwa 60 % deiner üblichen Gewichte, je Übung ein Satz weniger, Fokus auf saubere Technik. Ab Montag geht es normal weiter.</div></div></div>`;
+  const a = loadAnalysis(); if (!a.LW.weeks.length) return '';
+  const tone = { deload: 'down', watch: 'down', sick: 'info', optional: 'info', nodata: 'info', ok: 'up' }[a.status];
+  const ic = { deload: '🧘', watch: '👀', sick: '🤒', optional: '🔋', nodata: '📈', ok: '🔋' }[a.status];
+  const st = s => s === 'bad' ? '<b class="la-st bad">auffällig</b>' : s === 'ok' ? '<b class="la-st ok">unauffällig</b>' : '<b class="la-st na">keine Daten</b>';
+  const acwr = a.ac ? Math.round(a.ac.acwr * 100) / 100 : null;
+  const acTxt = acwr === null ? '–' : acwr < 0.8 ? 'gerade Entlastung' : acwr > 1.5 ? 'Belastungsspitze' : acwr > 1.3 ? 'steigt schnell' : 'im Gleichgewicht';
+  const unl = a.LW.weeks.filter(w => ['pause', 'sick', 'light', 'deload'].includes(w.cls)).slice(-3).reverse();
+  return `<div class="ins ins-${tone}"><div class="ins-ic">${ic}</div><div class="ins-b" style="flex:1">
+    <div class="ins-t">${a.title}</div><div class="ins-s">${a.text}</div>
+    ${a.status === 'deload' ? `<button class="ins-btn" onclick="startDeload()">Deload-Woche jetzt starten</button>` : ''}
+    <details class="la-det"><summary>Belastung & Erholung im Detail</summary>
+      ${loadBarsHTML(a.LW)}
+      <div class="ana-kpis" style="margin-top:10px">
+        ${kpi('Belastungswochen', fmtNum(a.acc), a.lastUnload ? 'seit KW ' + isoWeek(a.lastUnload.w) + ' · ' + a.unloadTxt : 'seit Beginn')}
+        ${kpi('Akut : chronisch', acwr === null ? '–' : fmtNum(acwr), acTxt, acwr !== null && (acwr > 1.3) ? 'c-down' : '')}
+      </div>
+      ${unl.length ? `<div class="ana-note">Als Entlastung gezählt: ${unl.map(w => `KW ${isoWeek(w.w)} (${LOAD_CLS[w.cls][0]}${w.rs !== null && w.sets ? ', ' + Math.round(w.rs * 100) + ' % der Sätze' : ''})`).join(' · ')}</div>` : ''}
+      <div class="la-sig">${a.sig.map(s => `<div><div class="la-sig-h"><span>${s[2]}</span>${st(s[1])}</div><small>${s[3]}</small></div>`).join('')}</div>
+      <div class="ana-note" style="-webkit-line-clamp:unset;display:block">
+        <b>So entscheidet die App:</b> Eine Woche mit weniger als 60 % deiner üblichen Sätze (oder 55 % der bewegten Last), eine Pause oder eine Krankheitswoche zählt als Entlastung und setzt den Zähler zurück; eine Woche mit 60–80 % zählt halb.
+        Ein Deload wird erst empfohlen, wenn mindestens <b>zwei unabhängige Bereiche</b> Ermüdung zeigen — oder die Kraft über mehrere Übungen sinkt, nachdem du 4+ Wochen voll trainiert hast.
+        Grundlagen: robuste Trendschätzung des 1RM je Übung, HRV-Trend als 7-Tage-Schnitt gegen deinen Normalbereich (Plews et al.), Befindens-Fragebögen gegen deinen Normalwert (Saw et al. 2016), Verhältnis akute : chronische Belastung (7 Tage gegen die 4 Wochen davor).
+        Echtes Übertrainingssyndrom entwickelt sich über Monate und ist selten — die App erkennt Overreaching, also kurzfristige Ermüdung. Ein Deload nach Kalender ohne Ermüdung brachte in einer Studie keinen Vorteil (Coleman et al. 2024).
+      </div>
+    </details></div></div>`;
+}
+
 function startDeload(){
   const c = deloadCfg(); c.start = mondayOf(localDateStr(Date.now())); c.history = (c.history || []).concat([c.start]);
   localStorage.setItem(DELOAD_KEY, JSON.stringify(c));
   try { renderInsights(); } catch(e) {} try { renderWeekReport(); } catch(e) {}
-}
-function deloadCardHTML(){
-  const dc = deloadCheck();
-  if (dc.active) return `<div class="ins ins-info"><div class="ins-ic">🧘</div><div class="ins-b"><div class="ins-t">Deload-Woche läuft</div>
-    <div class="ins-s">Gleiche Übungen, etwa 60 % deiner üblichen Gewichte, je Übung ein Satz weniger, Fokus auf saubere Technik. Ab Montag geht es normal weiter — meist mit spürbar mehr Kraft.</div></div></div>`;
-  if (!dc.recommend) return dc.weeks ? `<div class="ins ins-up"><div class="ins-ic">🔋</div><div class="ins-b"><div class="ins-t">Erholung im grünen Bereich</div>
-    <div class="ins-s">${dc.weeks} ${dc.weeks === 1 ? 'Woche' : 'Wochen'} seit ${deloadCfg().start ? 'der letzten Deload-Woche' : 'Trainingsbeginn'}. Kein Signal für Überlastung. Planmäßig ist eine Deload-Woche alle 5–6 Wochen sinnvoll.</div></div></div>` : '';
-  return `<div class="ins ins-down"><div class="ins-ic">🧘</div><div class="ins-b"><div class="ins-t">Deload-Woche empfohlen</div>
-    <div class="ins-s">${dc.reasons.length ? dc.reasons.join(' · ') + '. ' : ''}${dc.weeks} Wochen ohne Entlastung. Eine Woche mit ~60 % Gewicht und einem Satz weniger lässt Sehnen und Nervensystem nachziehen — danach steigen die Werte meist schneller.</div>
-    <button class="ins-btn" onclick="startDeload()">Deload-Woche jetzt starten</button></div></div>`;
 }
 function kcalAdviceHTML(){
   const a = kcalAdvice(); if (!a) return '';
