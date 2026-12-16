@@ -2004,7 +2004,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.7</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.8</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -3112,7 +3112,7 @@ const PB_MUSCLES = [
 ];
 const PB_MNAME = Object.fromEntries(PB_MUSCLES.map(m => [m[0], m[1]]));
 const PB_GROUPS = [['brust', 'Brust'], ['schulter', 'Schultern'], ['ruecken', 'Rücken'], ['arme', 'Arme'], ['rumpf', 'Rumpf'], ['beine', 'Beine & Gesäß']];
-const PB_CAT = { k: 'Kraft', c: 'Calisthenics', h: 'HIIT', a: 'Ausdauer', m: 'Mobility' };
+const PB_CAT = { k: 'Kraft', c: 'Calisthenics', h: 'HIIT', a: 'Ausdauer', m: 'Dehnen & Mobility' };
 const PB_EQ = { studio: 'Studio', kh: 'Kurzhanteln', stange: 'Klimmzugstange', ringe: 'Ringe / Barren', koerper: 'ohne Geräte', kb: 'Kettlebell', mb: 'Medizinball', band: 'Band' };
 // Englische Namen: für die Video-Suche (YouTube) und als zusätzliche Suchbegriffe
 const PB_EN = {
@@ -3165,6 +3165,8 @@ const PB_EN = {
   ell: 'elliptical trainer', stair: 'stairmaster', lband: 'treadmill running', incw: 'incline treadmill walk', radl: 'cycling', wander: 'hiking',
   wgs: 'worlds greatest stretch', catcow: 'cat cow stretch', child: 'childs pose', hfd: 'kneeling hip flexor stretch', inch: 'inchworm', wade: 'wall calf stretch',
   foam: 'foam rolling', m9090: '90 90 hip mobility', tsr: 'thoracic rotation mobility', deepsq: 'deep squat hold',
+  // v23.8
+  lstyp: 'typewriter push up', lsspid: 'spiderman push up', lspause: 'pause push up', lspar: 'deficit parallette push up', lsrto: 'ring push up turn out', tigerb: 'tiger bend push up', ringfly: 'ring chest fly', kordip: 'korean dips', dipneg: 'negative dips', dipband: 'band assisted dips', rto: 'ring support hold turn out', frog: 'frog stand calisthenics', krahe: 'crow pose tutorial', atplan: 'advanced tuck planche', stplan: 'straddle planche tutorial', fplan: 'full planche', plpu: 'tuck planche push up', elbowl: 'elbow lever tutorial', hschest: 'chest to wall handstand', hsfree: 'freestanding handstand tutorial', hskick: 'handstand kick up', hspuneg: 'handstand push up negative', hspufree: 'freestanding handstand push up', kopfst: 'tripod headstand', kzcom: 'commando pull up', kztuch: 'towel pull ups', kzhalt: 'flexed arm hang', kzring: 'ring pull ups', seilkl: 'rope climb technique', archrow: 'archer ring row', row1: 'one arm ring row', ringfp: 'ring face pull', activeh: 'active hang', tflh: 'tuck front lever hold', atfl: 'advanced tuck front lever', olfl: 'one leg front lever', sfl: 'straddle front lever', ffl: 'full front lever', flraise: 'front lever raises', icecream: 'ice cream makers calisthenics', tbl: 'tuck back lever', fbl: 'full back lever', tucklsit: 'tuck l sit', vsit: 'v sit progression', manna: 'manna calisthenics progression', complift: 'seated pike compression leg lifts', hangob: 'hanging oblique knee raise', captain: 'captains chair leg raise', plankud: 'plank up downs', ringroll: 'ring rollout', pistolbox: 'box pistol squat', pistolneg: 'assisted pistol squat', dragpis: 'dragon pistol squat', bssbw: 'bodyweight bulgarian split squat', skatsq: 'skater squat', stepbw: 'bodyweight step up', latlunge: 'lateral lunge', curtsy: 'curtsy lunge', slcurl: 'slider hamstring curl', nordband: 'band assisted nordic curl', slrdlbw: 'bodyweight single leg romanian deadlift', hipthbw: 'bodyweight hip thrust', wadebw: 'calf raise on step', crabw: 'crab walk exercise', bridgepu: 'bridge push up wheel pose',
 };
 // Zusätzliche Suchwörter (Umgangssprache, Abkürzungen)
 const PB_ALIAS = { sh: 'kurzhantel seitheben dumbbell', shm: 'seitheben maschine', super: 'arch hold', fly: 'butterfly', rfly: 'reverse fly', kz: 'pullups', kzn: 'pullups', chin: 'klimmzug untergriff', lpd: 'latzug', lpde: 'latzug',
@@ -3445,6 +3447,72 @@ const EXDB = [
   ['m9090', '90/90-Hüftmobility', 'm', '', '', 'koerper', 1, 0, 't', '', 'Beide Beine im 90°-Winkel, Knie von Seite zu Seite drehen.'],
   ['tsr', 'Brustwirbelsäulen-Rotation', 'm', '', '', 'koerper', 1, 0, 't', '', 'Seitlage oder Vierfüßler, oberen Arm weit aufdrehen.'],
   ['deepsq', 'Tiefe Hocke halten', 'm', '', '', 'koerper', 1, 0, 't', '', 'Fersen am Boden, Ellenbogen drücken die Knie nach außen.'],
+  // ---------- v23.8: Calisthenics komplett — Skills, Progressionen, Varianten ----------
+  ['lstyp', 'Typewriter-Liegestütz', 'c', 'chest_lower', 'triceps delt_front', 'koerper', 3, 1, 'r', '', 'Breit stützen, unten den Körper von Hand zu Hand schieben; der andere Arm bleibt gestreckt.'],
+  ['lsspid', 'Spiderman-Liegestütz', 'c', 'chest_lower', 'obliques delt_front triceps', 'koerper', 2, 1, 'r', '', 'Beim Absenken ein Knie seitlich Richtung Ellenbogen ziehen, Hüfte bleibt tief.'],
+  ['lspause', 'Liegestütz mit Pause unten', 'c', 'chest_lower', 'triceps delt_front', 'koerper', 2, 1, 'r', '', 'Unten 2 Sekunden halten, Brust knapp über dem Boden, Körper fest.'],
+  ['lspar', 'Liegestütz an Parallettes (tief)', 'c', 'chest_lower', 'triceps delt_front', 'ringe', 2, 1, 'r', '', 'Griffe erlauben tieferes Absenken — mehr Dehnung der Brust, Ellenbogen ca. 45°.'],
+  ['lsrto', 'Ring-Liegestütz mit Turnout', 'c', 'chest_lower', 'triceps delt_front', 'ringe', 3, 1, 'r', '', 'Oben die Ringe nach außen drehen (Daumen nach außen), Arme komplett gestreckt.'],
+  ['tigerb', 'Tiger-Bend-Liegestütz', 'c', 'triceps', 'delt_front chest_lower', 'koerper', 3, 0, 'r', '', 'Aus dem Unterarmstütz in den Handstütz drücken — extrem trizepslastig, langsam steigern.'],
+  ['ringfly', 'Ring-Fliegende', 'c', 'chest_lower', 'delt_front', 'ringe', 3, 0, 'r', '', 'Arme leicht gebeugt, Ringe kontrolliert auseinander gleiten lassen; Neigung bestimmt die Last.'],
+  ['kordip', 'Korean Dips', 'c', 'delt_front', 'chest_lower triceps', 'stange', 3, 1, 'r', '', 'Stange hinter dem Körper, langsam tief absinken — fordert die Schulterbeweglichkeit.'],
+  ['dipneg', 'Dips-Negative', 'c', 'chest_lower', 'triceps delt_front', 'ringe', 1, 1, 'r', '', 'Oben in den Stütz springen, dann 3–5 Sekunden absenken. Einstieg in echte Dips.'],
+  ['dipband', 'Dips mit Band', 'c', 'chest_lower', 'triceps delt_front', 'ringe', 1, 1, 'r', '', 'Band über die Holme, Knie ins Band — entlastet unten, wo es am schwersten ist.'],
+  ['rto', 'Ring-Stütz mit Turnout (RTO)', 'c', 'triceps', 'chest_lower delt_front', 'ringe', 3, 0, 'h', '', 'Arme gestreckt, Ringe nach außen gedreht, Schultern tief. Basis für Ring-Skills.'],
+  ['frog', 'Froschstand', 'c', 'delt_front', 'triceps abs', 'koerper', 1, 0, 'h', '', 'Knie auf die Oberarme, Gewicht langsam nach vorn verlagern, bis die Füße abheben.'],
+  ['krahe', 'Krähe (Crow Pose)', 'c', 'delt_front', 'triceps abs', 'koerper', 1, 0, 'h', '', 'Wie der Froschstand, aber Knie höher an den Achseln, Blick nach vorn.'],
+  ['atplan', 'Advanced Tuck Planche', 'c', 'delt_front', 'chest_lower triceps abs', 'koerper', 3, 0, 'h', '', 'Rücken flach statt rund, Knie weiter vom Körper — deutlich schwerer als Tuck.'],
+  ['stplan', 'Straddle Planche', 'c', 'delt_front', 'chest_lower triceps abs glutes', 'koerper', 3, 0, 'h', '', 'Beine gegrätscht und gestreckt, Körper waagerecht. Jahre an Vorarbeit — Leans und Tuck zuerst.'],
+  ['fplan', 'Planche (voll)', 'c', 'delt_front', 'chest_lower triceps abs glutes', 'koerper', 3, 0, 'h', '', 'Beine geschlossen, Körper waagerecht auf gestreckten Armen. Elite-Skill.'],
+  ['plpu', 'Tuck-Planche-Liegestütz', 'c', 'delt_front', 'chest_lower triceps', 'koerper', 3, 1, 'r', '', 'In der Tuck Planche Arme beugen und strecken, Füße bleiben in der Luft.'],
+  ['elbowl', 'Ellenbogenhebel (Elbow Lever)', 'c', 'abs', 'delt_front triceps forearm', 'koerper', 2, 0, 'h', '', 'Ellenbogen in die Hüfte, Körper waagerecht auf den Händen balancieren.'],
+  ['hschest', 'Handstand mit Bauch zur Wand', 'c', 'delt_front', 'triceps traps abs', 'koerper', 2, 0, 'h', '', 'Bauch zur Wand, Hände nah an der Wand, Körper eine gerade Linie — trainiert die richtige Linie.'],
+  ['hsfree', 'Freier Handstand (halten)', 'c', 'delt_front', 'triceps traps abs forearm', 'koerper', 3, 0, 'h', '', 'Balance über die Finger steuern, Körperspannung, Blick zwischen die Hände.'],
+  ['hskick', 'Handstand-Kick-ups', 'c', 'delt_front', 'triceps abs', 'koerper', 2, 0, 'r', '', 'Aus dem Ausfallschritt kontrolliert hochschwingen, kurz halten, sicher abrollen oder ausdrehen.'],
+  ['hspuneg', 'Handstand-Liegestütz Negative', 'c', 'delt_front', 'triceps traps', 'koerper', 3, 1, 'r', '', 'An der Wand 3–5 Sekunden bis zum Kopf absenken, dann ablegen. Vorstufe zum HSPU.'],
+  ['hspufree', 'Freier Handstand-Liegestütz', 'c', 'delt_front', 'triceps traps abs', 'koerper', 3, 1, 'r', '', 'Ohne Wand — braucht sicheren freien Handstand und starke Wand-HSPUs.'],
+  ['kopfst', 'Kopfstand', 'c', 'delt_front', 'traps abs', 'koerper', 2, 0, 'h', '', 'Dreieck aus Händen und Kopf, Gewicht vor allem auf die Hände, Nacken lang.'],
+  ['kzcom', 'Commando-Klimmzüge', 'c', 'lats', 'biceps obliques', 'stange', 3, 1, 'r', '', 'Seitlich zur Stange, Hände hintereinander, Kopf abwechselnd links und rechts vorbei.'],
+  ['kztuch', 'Handtuch-Klimmzüge', 'c', 'lats', 'forearm biceps', 'stange', 3, 1, 'r', '', 'Handtücher über die Stange — trainiert die Griffkraft enorm.'],
+  ['kzhalt', 'Klimmzug oben halten', 'c', 'lats', 'biceps forearm', 'stange', 1, 0, 'h', '', 'Kinn über der Stange halten, Schultern unten. Einstieg vor den ersten Klimmzügen.'],
+  ['kzring', 'Klimmzüge an Ringen', 'c', 'lats', 'biceps upper_back', 'ringe', 2, 1, 'r', '', 'Ringe drehen frei mit — schonender für Ellenbogen und Schultern.'],
+  ['seilkl', 'Seilklettern', 'c', 'lats', 'biceps forearm abs', 'stange', 3, 1, 'r', '', 'Mit Beintechnik (Fußklemme) beginnen, später nur mit den Armen.'],
+  ['archrow', 'Archer-Rows (Ringe)', 'c', 'upper_back', 'lats biceps', 'ringe', 3, 1, 'r', '', 'Zu einem Ring ziehen, der andere Arm bleibt gestreckt — Vorstufe einarmiger Rows.'],
+  ['row1', 'Einarmige Ring-Rows', 'c', 'upper_back', 'lats biceps obliques', 'ringe', 3, 1, 'r', '', 'Körper nicht verdrehen lassen, Schulterblatt aktiv zurückziehen.'],
+  ['ringfp', 'Ring-Face-Pulls', 'c', 'delt_rear', 'upper_back traps', 'ringe', 2, 0, 'r', '', 'Ringe zur Stirn ziehen, Ellenbogen hoch und weit — gut für gesunde Schultern.'],
+  ['activeh', 'Aktives Hängen', 'c', 'upper_back', 'lats forearm', 'stange', 1, 0, 'h', '', 'Schulterblätter nach unten ziehen, Arme gestreckt — Basis aller Zugübungen.'],
+  ['tflh', 'Tuck Front Lever (halten)', 'c', 'lats', 'abs upper_back delt_rear', 'stange', 2, 0, 'h', '', 'Knie an die Brust, Rücken waagerecht, Arme gestreckt, Schultern nach unten drücken.'],
+  ['atfl', 'Advanced Tuck Front Lever', 'c', 'lats', 'abs upper_back delt_rear', 'stange', 3, 0, 'h', '', 'Rücken flach, Hüfte gestreckter als im Tuck.'],
+  ['olfl', 'Front Lever einbeinig', 'c', 'lats', 'abs upper_back delt_rear', 'stange', 3, 0, 'h', '', 'Ein Bein gestreckt, eins angezogen — Seiten abwechseln.'],
+  ['sfl', 'Straddle Front Lever', 'c', 'lats', 'abs upper_back delt_rear glutes', 'stange', 3, 0, 'h', '', 'Beine gegrätscht und gestreckt, Körper waagerecht.'],
+  ['ffl', 'Front Lever (voll)', 'c', 'lats', 'abs upper_back delt_rear glutes', 'stange', 3, 0, 'h', '', 'Beine geschlossen, Körper waagerecht unter der Stange.'],
+  ['flraise', 'Front-Lever-Raises', 'c', 'lats', 'abs', 'stange', 3, 0, 'r', '', 'Aus dem Hang gestreckt (oder tuck) bis in die Waagerechte heben, langsam zurück.'],
+  ['icecream', 'Ice Cream Makers', 'c', 'lats', 'abs upper_back', 'stange', 3, 1, 'r', '', 'Klimmzug nach oben, dann in den Front Lever kippen und zurück.'],
+  ['tbl', 'Tuck Back Lever', 'c', 'lats', 'chest_lower biceps delt_front', 'ringe', 2, 0, 'h', '', 'Mit dem Rücken nach unten, Knie angezogen, Körper waagerecht.'],
+  ['fbl', 'Back Lever (voll)', 'c', 'lats', 'chest_lower biceps delt_front abs', 'ringe', 3, 0, 'h', '', 'Gestreckter Körper waagerecht, Bauch zum Boden. Bizepssehne langsam gewöhnen.'],
+  ['tucklsit', 'Tuck L-Sit', 'c', 'abs', 'triceps quads', 'koerper', 1, 0, 'h', '', 'Im Stütz die Knie zur Brust ziehen, Schultern tief. Vorstufe zum L-Sit.'],
+  ['vsit', 'V-Sit', 'c', 'abs', 'triceps delt_front quads', 'koerper', 3, 0, 'h', '', 'Beine über die Waagerechte heben, Hüfte nach vorn schieben — braucht viel Kompressionskraft.'],
+  ['manna', 'Manna (Progression)', 'c', 'abs', 'triceps delt_front delt_rear', 'koerper', 3, 0, 'h', '', 'Hände hinter der Hüfte, Beine nach oben-hinten. Extrem — Schulterstreckung vorbereiten.'],
+  ['complift', 'Kompressions-Beinheben im Sitzen', 'c', 'abs', 'quads', 'koerper', 2, 0, 'r', '', 'Gestreckte Beine im Sitz vom Boden heben, Hände neben den Knien. Basis für L- und V-Sit.'],
+  ['hangob', 'Hängendes Knieheben seitlich', 'c', 'obliques', 'abs forearm', 'stange', 2, 0, 'r', '', 'Knie abwechselnd zu den Seiten heben, ohne Schwung.'],
+  ['captain', 'Beinheben am Barren (Stütz)', 'c', 'abs', 'triceps', 'ringe', 1, 0, 'r', '', 'Im Stütz am Barren Knie oder gestreckte Beine heben, Rücken an der Lehne oder frei.'],
+  ['plankud', 'Plank Up-Downs', 'c', 'abs', 'triceps delt_front', 'koerper', 1, 0, 'r', '', 'Vom Unterarmstütz in den Handstütz und zurück, Hüfte ruhig halten.'],
+  ['ringroll', 'Ab-Rollout an Ringen', 'c', 'abs', 'lats', 'ringe', 3, 0, 'r', '', 'Ringe nach vorn schieben, Hohlkreuz vermeiden — deutlich schwerer als am Boden.'],
+  ['pistolbox', 'Pistol Squat auf Box', 'c', 'quads', 'glutes', 'koerper', 2, 1, 'r', '', 'Auf eine Kiste/Bank setzen und einbeinig aufstehen — Box mit der Zeit tiefer.'],
+  ['pistolneg', 'Pistol Squat assistiert (Band/Stange)', 'c', 'quads', 'glutes', 'koerper', 1, 1, 'r', '', 'An einer Stange oder einem Band festhalten, so viel Hilfe wie nötig.'],
+  ['dragpis', 'Dragon Pistol Squat', 'c', 'quads', 'glutes adductors', 'koerper', 3, 1, 'r', '', 'Freies Bein hinter dem Standbein durchführen — Balance und Beweglichkeit.'],
+  ['bssbw', 'Bulgarian Split Squats (Körpergewicht)', 'c', 'quads', 'glutes adductors', 'koerper', 1, 1, 'r', '', 'Hinterer Fuß auf der Bank, Oberkörper leicht vor, tief absenken.'],
+  ['skatsq', 'Skater Squats', 'c', 'quads', 'glutes', 'koerper', 2, 1, 'r', '', 'Einbeinig, hinteres Knie sinkt Richtung Boden, Arme nach vorn als Gegengewicht.'],
+  ['stepbw', 'Step-ups (Körpergewicht)', 'c', 'quads', 'glutes', 'koerper', 1, 1, 'r', '', 'Ganzen Fuß auf die Erhöhung, nur mit dem vorderen Bein hochdrücken.'],
+  ['latlunge', 'Seitliche Ausfallschritte', 'c', 'quads', 'adductors glutes', 'koerper', 1, 1, 'r', '', 'Weit zur Seite, Hüfte nach hinten, anderes Bein gestreckt.'],
+  ['curtsy', 'Curtsy Lunges (Knicks-Ausfallschritt)', 'c', 'glute_med', 'glutes quads', 'koerper', 1, 1, 'r', '', 'Bein diagonal hinter das Standbein, Hüfte bleibt nach vorn ausgerichtet.'],
+  ['slcurl', 'Beinbeuger-Curls mit Handtuch/Slider', 'c', 'hamstrings', 'glutes', 'koerper', 2, 0, 'r', '', 'Hüfte oben halten, Fersen auf dem Handtuch zum Gesäß ziehen und langsam strecken.'],
+  ['nordband', 'Nordic Curls mit Band (assistiert)', 'c', 'hamstrings', 'glutes', 'band', 2, 0, 'r', '', 'Band hilft vorn — so viel Unterstützung, dass 3–5 Sekunden kontrolliertes Absenken klappen.'],
+  ['slrdlbw', 'Einbeiniges Kreuzheben (Körpergewicht)', 'c', 'hamstrings', 'glutes glute_med lower_back', 'koerper', 1, 0, 'r', '', 'Hüfte bleibt gerade, Rücken lang, hinteres Bein als Verlängerung des Oberkörpers.'],
+  ['hipthbw', 'Hip Thrust an der Bank (Körpergewicht)', 'c', 'glutes', 'hamstrings', 'koerper', 1, 0, 'r', '', 'Schulterblätter auf der Bank, oben Gesäß fest anspannen, Rippen unten lassen.'],
+  ['wadebw', 'Wadenheben beidbeinig (Stufe)', 'c', 'calves', '', 'koerper', 1, 0, 'r', '', 'Ganz runter in die Dehnung, oben kurz halten.'],
+  ['crabw', 'Krebsgang (Crab Walk)', 'c', 'triceps', 'glutes delt_front abs', 'koerper', 1, 0, 'r', '', 'Hüfte oben halten, Hände und Füße gegengleich bewegen.'],
+  ['bridgepu', 'Brücke hochdrücken (Wheel)', 'c', 'delt_front', 'triceps lower_back glutes', 'koerper', 2, 0, 'r', '', 'Aus der Rückenlage in die Brücke drücken, Arme strecken, Hüfte hoch.'],
 ].map(a => ({ id: a[0], n: a[1], c: a[2], m: a[3] ? a[3].split(' ') : [], s: a[4] ? a[4].split(' ') : [], eq: a[5], l: a[6], x: a[7], k: a[8], img: a[9], t: a[10], en: PB_EN[a[0]] || '', al: PB_ALIAS[a[0]] || '' }));
 
 // ================= TRAININGSPLAN-BAUER: Speicher, Logik, Verdrahtung =================
@@ -3462,7 +3530,17 @@ function pbLoad(){
 }
 function pbSave(st){ try { localStorage.setItem(PB_KEY, JSON.stringify(st)); return true; } catch(e) { return false; } }
 function pbCustomEx(){ try { const a = JSON.parse(localStorage.getItem(PB_CUSTOM_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e) { return []; } }
-function pbAllEx(){ return EXDB.concat(pbCustomEx()); }
+// v23.8: Jede Dehn- und Mobility-Übung aus dem Mobility-Bereich steht auch im Trainingsplan zur Wahl
+let _pbMob = null;
+function pbMobEx(){
+  if (_pbMob) return _pbMob;
+  if (typeof MOBDB === 'undefined') return [];
+  const have = new Set(EXDB.map(e => pbKey(e.n)));
+  _pbMob = MOBDB.filter(m => !have.has(pbKey(m.n))).map(m => ({ id: 'mb_' + m.id, n: m.n, c: 'm', m: [], s: [], eq: 'koerper', l: 1, x: 0, k: m.k === 'f' ? 't' : m.k,
+    img: m.img || '', t: m.t, en: '', al: [MOB_CAT[m.c], ...m.r.map(r => MOB_REG[r])].join(' '), mob: m.c, side: m.side, dose: m.dose, q: m.q, reg: m.r }));
+  return _pbMob;
+}
+function pbAllEx(){ return EXDB.concat(pbMobEx(), pbCustomEx()); }
 function pbById(id){ return pbAllEx().find(e => e.id === id) || null; }
 const pbNorm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 // Suche: ignoriert Groß/klein, Umlaute, Bindestriche, Leerzeichen, Plural-Endungen; kennt englische Namen
@@ -3473,7 +3551,7 @@ function pbHay(ex){ return [ex.n, ex.en, ex.al, PB_MNAME[ex.m[0]], PB_CAT[ex.c],
 function pbHit(h, t){ if (!t) return true; const v = [t]; if (t.length >= 3) v.push(t.replace(/s$/, '')); if (t.length > 3) v.push(t.replace(/en$/, ''), t.replace(/e$/, ''), t.replace(/n$/, ''));
   return v.some(x => x.length >= 2 && h.includes(x)); }
 function pbMatch(ex, q){ const h = pbHay(ex), k = pbKey(q); if (pbHit(h, k.replace(/ /g, ''))) return true; const toks = pbKey(String(q).replace(/-/g, ' ')).split(' ').filter(Boolean); return toks.length > 1 && toks.every(t => pbHit(h, t)); }
-function pbVideoUrl(ex){ return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.en ? ex.en + ' exercise proper form' : ex.n + ' Übung richtige Ausführung'); }
+function pbVideoUrl(ex){ return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.q ? ex.q : ex.en ? ex.en + ' exercise proper form' : ex.n + ' Übung richtige Ausführung'); }
 function pbExOf(item){
   if (!item) return null;
   if (item.id) { const e = pbById(item.id); if (e) return e; }
@@ -3502,6 +3580,12 @@ function pbScheme(ans){
 }
 function pbNewItem(ex, sch){
   const it = { id: ex.id, n: ex.n, sets: null, reps: '', rest: null, note: ex.t || '' };
+  if (ex.mob) {   // Dehnen: 2 Durchgänge mit der Standard-Dosis aus der Mobility-Datenbank
+    const js = ex.side ? ' je Seite' : '';
+    if (ex.k === 't') it.reps = (ex.dose || 5) + ' min';
+    else { it.sets = ex.k === 'h' && (ex.dose || 30) >= 60 ? 1 : 2; it.reps = ex.k === 'h' ? (ex.dose || 30) + ' sek' + js : (ex.dose || 8) + js; it.rest = 15; }   // ≈ 60 s Gesamtzeit je Dehnung
+    return it;
+  }
   if (ex.k === 't') it.reps = PB_TDEF[ex.id] || (ex.c === 'a' ? '30 min' : '10 min');
   else if (ex.k === 'h') { it.sets = 3; it.reps = '20–30 sek'; it.rest = 60; }
   else if (ex.k === 'i') { it.sets = 8; it.reps = '40 sek'; it.rest = 20; }
@@ -3514,13 +3598,15 @@ function pbAvg(str){ const m = String(str || '').match(/(\d+(?:[.,]\d+)?)(?:\s*[
 function pbFmtRest(sec){ if (!sec) return ''; const m = Math.floor(sec / 60), s = sec % 60; return m + ':' + String(s).padStart(2, '0'); }
 function pbItemMin(it){
   const k = pbKind(it), ex = pbExOf(it), sets = it.sets || 0;
+  if (ex && ex.mob && sets) { const v = pbAvg(it.reps) || (k === 'h' ? 30 : 8), f = /je seite/i.test(it.reps || '') ? 2 : 1;
+    return (sets * ((k === 'h' ? v : v * 4) * f + (it.rest || 15)) + 30) / 60; }
   if (k === 't' || !sets) { const v = pbAvg(it.reps); return v ? (/sek/.test(it.reps) ? v / 60 : v) : 5; }
   if (k === 'h') return (sets * ((pbAvg(it.reps) || 30) + (it.rest || 60)) + 60) / 60;
   if (k === 'i') return (sets * ((pbAvg(it.reps) || 40) + (it.rest || 20)) + 60) / 60;
   return (sets * ((ex && ex.x ? 50 : 40) + (it.rest || 90)) + 60) / 60;
 }
 function pbSessionMin(s){ if (!s || !s.ex.length) return 0; return Math.round(s.ex.reduce((a, it) => a + pbItemMin(it), 0) + (s.kind === 'kraft' ? 6 : 0)); }
-function pbWorkSets(s){ return (s.ex || []).reduce((a, it) => a + (['r', 'h'].includes(pbKind(it)) ? (it.sets || 0) : 0), 0); }
+function pbWorkSets(s){ return (s.ex || []).reduce((a, it) => a + (['r', 'h'].includes(pbKind(it)) && (pbExOf(it) || {}).c !== 'm' ? (it.sets || 0) : 0), 0); }
 function pbNote(it){ return (it.note || '') + (it.rest && pbKind(it) !== 't' ? (it.note ? ' ' : '') + 'Pause ' + pbFmtRest(it.rest) + '.' : ''); }
 // Sätze pro Muskel und Woche: primär voll, sekundär halb, HIIT-Runden zu einem Viertel
 function pbWeekSets(plan){
@@ -3694,6 +3780,9 @@ const PB_EXTRAS = [
   { key: 'x3', name: 'HIIT-Zirkel', ex: ['burp', 'mc', 'jsq', 'jj'] },
   { key: 'x4', name: 'Calisthenics-Skills', ex: ['hsp', 'lsit', 'hollow', 'fl'] },
   { key: 'x5', name: 'Zone-2-Ausdauer', ex: ['zone2', 'mobs'] },
+  { key: 'x6', name: 'Dehnen & Beweglichkeit', ex: ['mb_couch', 'mb_taube', 'mb_gurt', 'mb_tuer', 'mb_fadenoehr', 'mb_lwsrot'] },
+  { key: 'x7', name: 'Spagat & Hüfte', ex: ['mb_tiefausf', 'mb_halbspagat', 'mb_frontspagat', 'mb_frosch', 'mb_seitspagat', 'mb_pancake'] },
+  { key: 'x8', name: 'Handstand & Schultern', ex: ['mb_hgelenk', 'mb_wallflex', 'mb_ghang', 'hschest', 'hskick', 'bpa'] },
 ];
 function pbExtraSession(key, ans){
   const x = PB_EXTRAS.find(e => e.key === key); if (!x) return null; const sch = pbScheme(ans);
@@ -3890,29 +3979,33 @@ function pbStep2(){
 function pbPickerHTML(sel, wiz){
   const u = pbUI, ans = wiz ? u.d.ans : (u.plan.answers || PB_DEF_ANS()), avail = pbAvail(ans.geraete), hist = pbHistInfo();
   const selMus = wiz ? new Set(u.d.muscles) : null;
-  const groups = [['alle', 'Alle']].concat(PB_GROUPS.filter(([g]) => !selMus || PB_MUSCLES.some(m => m[2] === g && selMus.has(m[0]))), wiz ? [] : [['extra', 'Ausdauer & Mobility']]);
+  const groups = [['alle', 'Alle']].concat(PB_GROUPS.filter(([g]) => !selMus || PB_MUSCLES.some(m => m[2] === g && selMus.has(m[0]))), [['dehn', 'Dehnen & Mobility'], ['ausd', 'Ausdauer']]);
+  const xg = g => g === 'dehn' || g === 'ausd', xc = { dehn: 'm', ausd: 'a' };
   if (!u.grp || !groups.some(g => g[0] === u.grp)) u.grp = groups[1] ? groups[1][0] : 'alle';
   const all = pbAllEx(), q = pbNorm(u.q);
   const grpMus = PB_MUSCLES.filter(m => m[2] === u.grp && (!selMus || selMus.has(m[0]))).map(m => m[0]);
   let list = all.filter(ex => {
     if (q) return pbMatch(ex, u.q);
-    if (u.grp === 'extra') return ex.c === 'a' || ex.c === 'm';
+    if (xg(u.grp)) return ex.c === xc[u.grp] && (u.grp !== 'dehn' || u.mf === 'all' || (u.mf === 'rout' ? !ex.mob : ex.mob === u.mf));
     if (ex.c === 'a' || ex.c === 'm') return false;
     if (u.grp === 'alle') return !selMus || selMus.has(ex.m[0]);
     const pm = ex.m[0]; if (u.mf !== 'all') return pm === u.mf;
     return grpMus.includes(pm);
   });
-  if (u.cat !== 'alle' && u.grp !== 'extra' && !q) list = list.filter(ex => ex.c === u.cat);
+  if (u.cat !== 'alle' && !xg(u.grp) && !q) list = list.filter(ex => ex.c === u.cat);
   const sc = ex => (avail(ex.eq) ? 100 : 0) + (hist[aliasKey(ex.n)] ? 20 : 0) + (ex.x ? 8 : 0) - ex.l;
   const gOf = ex => { const m = PB_MUSCLES.find(x => x[0] === ex.m[0]); return m ? m[2] : 'extra'; }, gIdx = ex => { const i = PB_GROUPS.findIndex(g => g[0] === gOf(ex)); return i < 0 ? 99 : i; };
   const secs = u.grp === 'alle' && !q;
-  list.sort((a, b) => (secs ? gIdx(a) - gIdx(b) : 0) || sc(b) - sc(a));
-  const cnt = g => sel.filter(id => { const ex = pbById(id); return ex && (g === 'extra' ? (ex.c === 'a' || ex.c === 'm') : g === 'alle' ? !(ex.c === 'a' || ex.c === 'm') : PB_MUSCLES.some(m => m[0] === ex.m[0] && m[2] === g)); }).length;
+  const mobOrd = Object.keys(MOB_CAT), mo = ex => ex.mob ? mobOrd.indexOf(ex.mob) : 9;
+  if (u.grp === 'dehn' && !q) list.sort((a, b) => mo(a) - mo(b) || (hist[aliasKey(b.n)] ? 1 : 0) - (hist[aliasKey(a.n)] ? 1 : 0) || a.n.localeCompare(b.n, 'de'));
+  else list.sort((a, b) => (secs ? gIdx(a) - gIdx(b) : 0) || sc(b) - sc(a));
+  const cnt = g => sel.filter(id => { const ex = pbById(id); return ex && (xg(g) ? ex.c === xc[g] : g === 'alle' ? !(ex.c === 'a' || ex.c === 'm') : PB_MUSCLES.some(m => m[0] === ex.m[0] && m[2] === g)); }).length;
   let lastG = null;
   const rows = list.map(ex => {
     const g = gOf(ex), head = secs && g !== lastG ? `<div class="pb-sec pb-lsec">${(PB_GROUPS.find(x => x[0] === g) || [0, 'Sonstige'])[1]}<span>${list.filter(x => gOf(x) === g).length}</span></div>` : ''; lastG = g;
     const on = sel.includes(ex.id), ok = avail(ex.eq), h = hist[aliasKey(ex.n)];
-    const meta = PB_CAT[ex.c] + ' · ' + (ok ? '' : 'Gerät fehlt: ') + PB_EQ[ex.eq] + (ex.s.length ? ' · auch ' + ex.s.slice(0, 2).map(m => PB_MNAME[m]).join(', ') : '');
+    const meta = ex.mob ? MOB_CAT[ex.mob] + ' · ' + ex.reg.map(r => MOB_REG[r]).slice(0, 3).join(', ') + (ex.side ? ' · je Seite' : '')
+      : PB_CAT[ex.c] + ' · ' + (ok ? '' : 'Gerät fehlt: ') + PB_EQ[ex.eq] + (ex.s.length ? ' · auch ' + ex.s.slice(0, 2).map(m => PB_MNAME[m]).join(', ') : '');
     return head + `<div class="pb-ex${ok ? '' : ' dim'}"><button class="pb-chk${on ? ' on' : ''}" data-act="tog" data-id="${ex.id}" aria-pressed="${on}" aria-label="${pbEsc(ex.n)} ${on ? 'abwählen' : 'wählen'}">${on ? PB_ICO.check : ''}</button>
       <div class="pb-ex-b" data-act="tog" data-id="${ex.id}"><b>${pbEsc(ex.n)}</b><span>${pbEsc(meta)}</span>${h ? `<em>Zuletzt ${pbEsc(h)}</em>` : ''}</div>
       <span class="pb-lvl" aria-label="Schwierigkeit ${ex.l} von 3">${[1, 2, 3].map(k => `<i class="${k <= ex.l ? 'on' : ''}"></i>`).join('')}</span>
@@ -3920,8 +4013,9 @@ function pbPickerHTML(sel, wiz){
   return `${wiz ? `<h2 class="pb-h">Übungen wählen</h2><div class="pb-note">Vorschlag aus deinen Antworten${Object.keys(hist).length ? ' — bevorzugt Übungen aus deinem Verlauf' : ''}. Anpassen nach Belieben. <span class="pb-links"><button data-act="repick">Neu vorschlagen</button> · <button data-act="clearpick">Alle abwählen</button></span></div>` : ''}
     <input class="pb-search" type="search" placeholder="Suchen, z. B. Muscle-Up oder Klimmzug" value="${pbEsc(u.q)}" data-input="q" aria-label="Übung suchen">
     ${q ? '' : `<div class="pb-tabs">${groups.map(([g, l]) => { const n = cnt(g); return `<button class="pb-tab${g === u.grp ? ' on' : ''}" data-act="grp" data-v="${g}">${l}${n ? ' · ' + n : ''}</button>`; }).join('')}</div>
-    ${u.grp === 'extra' ? '' : `<div class="pb-seg">${[['alle', 'Alle'], ['k', 'Kraft'], ['c', 'Calisthenics'], ['h', 'HIIT']].map(([v, l]) => `<button class="${u.cat === v ? 'on' : ''}" data-act="cat" data-v="${v}">${l}</button>`).join('')}</div>
-    ${u.grp === 'alle' ? '' : `<div class="pb-chips">${[['all', 'Alle']].concat(grpMus.map(m => [m, PB_MNAME[m]])).map(([v, l]) => `<button class="pb-chip sm${u.mf === v ? ' on' : ''}" data-act="mf" data-v="${v}">${l}</button>`).join('')}</div>`}`}`}
+    ${u.grp === 'dehn' ? `<div class="pb-chips">${[['all', 'Alle']].concat(Object.entries(MOB_CAT), [['rout', 'Routinen']]).map(([v, l]) => `<button class="pb-chip sm${u.mf === v ? ' on' : ''}" data-act="mf" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
+    ${xg(u.grp) ? '' : `<div class="pb-seg">${[['alle', 'Alle'], ['k', 'Kraft'], ['c', 'Calisthenics'], ['h', 'HIIT']].map(([v, l]) => `<button class="${u.cat === v ? 'on' : ''}" data-act="cat" data-v="${v}">${l}</button>`).join('')}</div>
+    ${u.grp === 'alle' || xg(u.grp) ? '' : `<div class="pb-chips">${[['all', 'Alle']].concat(grpMus.map(m => [m, PB_MNAME[m]])).map(([v, l]) => `<button class="pb-chip sm${u.mf === v ? ' on' : ''}" data-act="mf" data-v="${v}">${l}</button>`).join('')}</div>`}`}`}
     <div class="pb-list">${rows || '<div class="pb-empty">Keine passende Übung. Andere Kategorie wählen oder eigene Übung anlegen.</div>'}</div>
     ${pbCustomFormHTML()}`;
 }
@@ -4350,6 +4444,59 @@ const MOBDB = [
   ['rolle_bws', 'Faszienrolle oberer Rücken', 'faszie', 'bws', 'h', 0, 60, 'Rhomboids-SMR', 'Rolle unter dem oberen Rücken, Arme verschränkt, Gesäß leicht angehoben. Langsam bis Höhe Schulterblatt-Unterkante.', 'Faszienrolle oberer Rücken Anleitung'],
   ['rolle_seite', 'Faszienrolle Außenseite & Gesäß', 'faszie', 'huefte quad', 'h', 1, 60, 'Iliotibial_Tract-SMR', 'Seitlich auf der Rolle, oberes Bein davor abstellen und Druck dosieren. Dann aufs Gesäß setzen.', 'Faszienrolle Oberschenkel außen Gesäß'],
   ['rolle_wade', 'Faszienrolle Waden', 'faszie', 'wade', 'h', 1, 45, 'Calves-SMR', 'Wade auf der Rolle, anderes Bein drüberlegen für mehr Druck. Fuß dabei leicht drehen.', 'Faszienrolle Wade Anleitung'],
+  // ---------- v23.8: weitere Dehnübungen ----------
+  ['krieger1', 'Krieger I', 'yoga', 'hbeuger quad schulter', 'h', 1, 30, '', 'Hinterer Fuß 45° ausgedreht, vorderes Knie über dem Knöchel, Becken nach vorn, Arme nach oben.', 'Krieger 1 Yoga Anleitung'],
+  ['tiefausf', 'Tiefer Ausfallschritt (Low Lunge)', 'yoga', 'hbeuger quad', 'h', 1, 45, '', 'Hinteres Knie ablegen, Becken nach vorn-unten schieben, Oberkörper aufrecht, Arme hoch.', 'Low Lunge Yoga Anleitung'],
+  ['pyramide', 'Pyramide', 'yoga', 'hamstr wade', 'h', 1, 30, '', 'Kurzer Schritt, beide Beine gestreckt, mit langem Rücken über das vordere Bein beugen.', 'Pyramide Yoga Parsvottanasana'],
+  ['uttanasana', 'Stehende Vorbeuge', 'yoga', 'hamstr lws wade', 'h', 0, 45, '', 'Hüftbreit stehen, aus der Hüfte nach vorn hängen lassen, Knie dürfen weich sein.', 'Stehende Vorbeuge Yoga Uttanasana'],
+  ['weitbein', 'Weite Vorbeuge im Stand', 'yoga', 'leiste hamstr', 'h', 0, 45, '', 'Weiter Stand, Füße parallel, Hände zum Boden, Kopf hängt locker.', 'Weite Vorbeuge Yoga Prasarita'],
+  ['seitwinkel', 'Gestreckter Seitwinkel', 'yoga', 'leiste huefte bws', 'h', 1, 30, '', 'Aus Krieger II den Unterarm auf den Oberschenkel, oberen Arm lang über den Kopf ziehen.', 'Gestreckter Seitwinkel Yoga'],
+  ['kopfknie', 'Kopf-zum-Knie', 'yoga', 'hamstr lws', 'h', 1, 45, '', 'Ein Bein gestreckt, Fußsohle des anderen innen am Oberschenkel, über das gestreckte Bein beugen.', 'Janu Sirsasana Anleitung'],
+  ['graetsche', 'Grätschwinkel sitzend', 'yoga', 'leiste hamstr', 'h', 0, 60, '', 'Beine weit gegrätscht, Zehen nach oben, mit langem Rücken nach vorn kippen.', 'Grätsche sitzend Dehnung Upavistha'],
+  ['welpe', 'Welpe (Puppy Pose)', 'yoga', 'schulter bws brust', 'h', 0, 45, '', 'Aus dem Vierfüßler die Arme nach vorn laufen, Brust Richtung Boden, Hüfte über den Knien.', 'Puppy Pose Yoga Anleitung'],
+  ['fisch', 'Fisch', 'yoga', 'brust nacken bws', 'h', 0, 30, '', 'Rückenlage, Unterarme unter dem Körper, Brust heben, Kopf sanft ablegen.', 'Fisch Yoga Matsyasana'],
+  ['kuhgesicht', 'Kuhgesicht-Arme', 'yoga', 'schulter', 'h', 1, 30, '', 'Eine Hand von oben, eine von unten hinter den Rücken, Finger greifen oder Gurt nutzen.', 'Kuhgesicht Arme Dehnung'],
+  ['bogen', 'Bogen', 'yoga', 'brust quad hbeuger', 'h', 0, 20, '', 'Bauchlage, Fußgelenke greifen, Füße in die Hände drücken und Brust heben.', 'Bogen Yoga Dhanurasana'],
+  ['liegheld', 'Liegender Held', 'yoga', 'quad hbeuger', 'h', 0, 45, '', 'Zwischen den Fersen sitzen und langsam nach hinten ablegen — nur so weit, wie die Knie mitmachen.', 'Liegender Held Yoga Supta Virasana'],
+  ['liegschmett', 'Liegender Schmetterling', 'yoga', 'leiste huefte', 'h', 0, 60, '', 'Rückenlage, Fußsohlen zusammen, Knie fallen locker zur Seite.', 'Liegender Schmetterling Yoga'],
+  ['feuerholz', 'Doppelte Taube (Feuerholz)', 'yoga', 'huefte', 'h', 1, 60, '', 'Schienbeine übereinander gestapelt, Füße gebeugt, mit geradem Rücken leicht nach vorn.', 'Feuerholz Yoga Doppelte Taube'],
+  ['beinewand', 'Beine an der Wand', 'yoga', 'hamstr lws', 'h', 0, 120, '', 'Gesäß nah an die Wand, Beine hochlegen, Arme seitlich — wirkt beruhigend.', 'Beine an der Wand Yoga'],
+  ['hamsteh', 'Beinrückseite stehend (Fuß erhöht)', 'dehn', 'hamstr', 'h', 1, 30, '', 'Ferse auf eine Erhöhung, Bein gestreckt, Becken nach vorn kippen, Rücken gerade.', 'Beinrückseite dehnen stehend'],
+  ['adduktsteh', 'Adduktoren seitlich (Seitausfall)', 'dehn', 'leiste', 'h', 1, 30, '', 'Breit stehen, in ein Knie beugen, anderes Bein gestreckt, Fußsohle bleibt am Boden.', 'Adduktoren dehnen stehend'],
+  ['itband', 'Hüftaußenseite stehend (Beine gekreuzt)', 'dehn', 'huefte', 'h', 1, 30, '', 'Hinteres Bein vor dem anderen kreuzen, Hüfte zur Seite schieben, Arm über den Kopf.', 'Tractus iliotibialis dehnen stehend'],
+  ['piriform', 'Piriformis sitzend', 'dehn', 'huefte lws', 'h', 1, 30, '', 'Fuß über das andere Knie, aufrecht sitzen, Oberkörper mit geradem Rücken nach vorn.', 'Piriformis dehnen sitzend'],
+  ['soleus', 'Wade mit gebeugtem Knie (Soleus)', 'dehn', 'wade', 'h', 1, 30, '', 'Wie die Wadendehnung an der Wand, aber hinteres Knie beugen — die Ferse bleibt unten.', 'Soleus dehnen Wand'],
+  ['schienb', 'Schienbein-Dehnung kniend', 'dehn', 'wade', 'h', 0, 30, '', 'Auf den Fußrücken knien und das Gesäß langsam Richtung Fersen senken.', 'Schienbein dehnen kniend'],
+  ['zehen', 'Zehen- und Fußsohlen-Dehnung', 'dehn', 'wade', 'h', 0, 30, '', 'Im Fersensitz die Zehen aufstellen, Gewicht langsam nach hinten.', 'Fußsohle dehnen Zehen aufgestellt'],
+  ['schulterq', 'Schulter quer vor der Brust', 'dehn', 'schulter', 'h', 1, 30, '', 'Arm quer vor den Körper, mit der anderen Hand am Oberarm heranziehen, Schulter tief.', 'Schulter dehnen quer vor Brust'],
+  ['sleeper', 'Sleeper Stretch', 'dehn', 'schulter', 'h', 1, 30, '', 'Seitlage auf der Schulter, Ellenbogen 90°, Unterarm sanft Richtung Boden drücken.', 'Sleeper Stretch Schulter'],
+  ['bizepswand', 'Bizeps-Dehnung an der Wand', 'dehn', 'brust schulter', 'h', 1, 30, '', 'Hand mit Daumen nach unten an die Wand, Arm gestreckt, Körper wegdrehen.', 'Bizeps dehnen Wand'],
+  ['brustboden', 'Brust-Dehnung einarmig am Boden', 'dehn', 'brust schulter', 'h', 1, 30, '', 'Bauchlage, Arm seitlich ausgestreckt, auf die Seite rollen, bis die Brust zieht.', 'Brust dehnen Boden einarmig'],
+  ['schulterstreck', 'Schulterstreckung (Hände hinter dem Rücken)', 'dehn', 'schulter brust', 'h', 0, 30, '', 'Hände hinter dem Rücken verschränken, Arme strecken und vom Rücken weg heben.', 'Schulter Extension Dehnung'],
+  ['levator', 'Nacken schräg (Levator)', 'dehn', 'nacken', 'h', 1, 30, '', 'Kopf schräg Richtung Achsel neigen, mit der Hand sanft verstärken, andere Schulter tief.', 'Levator scapulae dehnen'],
+  ['nackenvor', 'Nacken vorbeugen', 'dehn', 'nacken bws', 'h', 0, 30, '', 'Kinn zur Brust, Hände locker auf den Hinterkopf, nur das Gewicht der Arme wirken lassen.', 'Nacken dehnen nach vorne'],
+  ['skorpion', 'Skorpion (Bauchlage-Rotation)', 'dehn', 'lws brust hbeuger', 'h', 1, 30, '', 'Bauchlage, Arme seitlich, ein Bein über den Körper zur anderen Seite führen.', 'Skorpion Dehnung Bauchlage'],
+  ['frontspagat', 'Frontspagat (Progression)', 'dehn', 'hamstr hbeuger', 'h', 1, 60, '', 'Mit Blöcken unter den Händen, Becken gerade, nur so tief, wie es kontrolliert geht.', 'Spagat lernen Anleitung'],
+  ['seitspagat', 'Seitspagat (Progression)', 'dehn', 'leiste', 'h', 0, 60, '', 'Beine seitlich auseinander, Hände abstützen, Becken leicht nach vorn kippen.', 'Seitspagat lernen Anleitung'],
+  ['openbook', 'Open Book (Brustwirbelsäule)', 'cali', 'bws brust', 'r', 1, 8, '', 'Seitlage, Knie angewinkelt, oberen Arm im Bogen nach hinten öffnen, Blick folgt der Hand.', 'Open Book Übung Brustwirbelsäule'],
+  ['shcars', 'Schulter-CARs (kontrolliertes Kreisen)', 'cali', 'schulter', 'r', 1, 5, '', 'Gestreckten Arm in maximal großem Kreis langsam führen, Rumpf bleibt ruhig.', 'Shoulder CARs'],
+  ['ytw', 'Y-T-W-Heben in Bauchlage', 'cali', 'schulter bws', 'r', 0, 8, '', 'Bauchlage, Arme nacheinander in Y-, T- und W-Form vom Boden heben, Daumen nach oben.', 'YTW Übung Bauchlage'],
+  ['bandpa', 'Band Pull-Aparts', 'cali', 'schulter bws', 'r', 0, 15, '', 'Band schulterbreit greifen, mit gestreckten Armen bis zur Brust auseinanderziehen.', 'Band Pull Aparts richtig'],
+  ['wallflex', 'Schulter-Flexion an der Wand', 'cali', 'schulter bws', 'h', 0, 45, '', 'Unterarme an der Wand, Brust Richtung Wand senken — öffnet die Schulter für den Handstand.', 'Schulter Flexion Dehnung Handstand'],
+  ['sqstand', 'Squat to Stand', 'cali', 'hamstr huefte', 'r', 0, 8, '', 'Zehen greifen, in die tiefe Hocke sinken, Brust hoch, dann Beine strecken.', 'Squat to Stand Mobility'],
+  ['hipair', 'Hip Airplane', 'cali', 'huefte', 'r', 1, 5, '', 'Einbeinig vorgebeugt, Becken langsam auf- und zudrehen, festhalten erlaubt.', 'Hip Airplane Übung'],
+  ['wallbridge', 'Brücke an der Wand herunterlaufen', 'cali', 'bws schulter hbeuger', 'r', 0, 5, '', 'Rücken zur Wand, Hände über Kopf an der Wand nach unten laufen, wieder hoch.', 'Wall Walk Bridge Anleitung'],
+  ['fusskreis', 'Fußkreisen', 'cali', 'wade', 'r', 1, 10, '', 'Fuß in großen Kreisen langsam in beide Richtungen bewegen.', 'Fußgelenk kreisen Mobility'],
+  ['hgpush', 'Handgelenk-Stütz (Gewicht verlagern)', 'cali', 'hand', 'r', 0, 10, '', 'Im Vierfüßler Finger zu den Knien, Gewicht sanft vor und zurück verlagern.', 'Handgelenk Vorbereitung Calisthenics'],
+  ['rolle_ham', 'Faszienrolle Beinrückseite', 'faszie', 'hamstr', 'h', 1, 60, '', 'Rolle unter den Oberschenkel, Bein gestreckt, langsam von Knie bis Gesäß.', 'Faszienrolle Beinrückseite'],
+  ['rolle_add', 'Faszienrolle Adduktoren', 'faszie', 'leiste', 'h', 1, 60, '', 'Bauchlage, Bein seitlich angewinkelt auf der Rolle, Innenseite des Oberschenkels.', 'Faszienrolle Adduktoren'],
+  ['rolle_lat', 'Faszienrolle Latissimus', 'faszie', 'schulter', 'h', 1, 60, '', 'Seitlage, Arm nach oben gestreckt, Rolle unter der Achsel bis zur unteren Rippe.', 'Faszienrolle Latissimus'],
+  ['rolle_bwsx', 'BWS-Streckung über der Rolle', 'faszie', 'bws', 'h', 0, 60, '', 'Rolle quer unter der oberen Wirbelsäule, Hände am Kopf, sanft nach hinten strecken.', 'Brustwirbelsäule Extension Faszienrolle'],
+  ['ball_fuss', 'Fußsohle mit Ball', 'faszie', 'wade', 'h', 1, 60, '', 'Im Stehen langsam über einen kleinen Ball rollen, an Druckpunkten verweilen.', 'Fußsohle Ball ausrollen'],
+  ['ball_glute', 'Gesäß mit Ball', 'faszie', 'huefte', 'h', 1, 60, '', 'Auf einem Ball sitzen, Bein über das Knie legen, langsam kreisen.', 'Gesäß Faszienball'],
+  ['ball_brust', 'Brustmuskel mit Ball an der Wand', 'faszie', 'brust', 'h', 1, 60, '', 'Ball zwischen Brust und Wand, unter dem Schlüsselbein langsam ausrollen.', 'Brustmuskel Faszienball Wand'],
+  ['bettkante', 'Hüftbeuger an der Bettkante', 'lb', 'hbeuger quad', 'h', 1, 60, '', 'Rückenlage an der Bettkante, ein Bein heranziehen, das andere über die Kante hängen lassen.', 'Hüftbeuger dehnen Bettkante'],
+  ['bwsrund', 'Brustwirbelsäule öffnen im Sitzen', 'lb', 'bws schulter', 'h', 0, 60, '', 'Hände hinter dem Kopf, auf einem Stuhl über die Lehne nach hinten strecken.', 'Brustwirbelsäule aufrichten Stuhl Dehnung'],
 ].map(a => ({ id: a[0], n: a[1], c: a[2], r: a[3].split(' '), k: a[4], side: !!a[5], dose: a[6], img: a[7], t: a[8], q: a[9] }));
 // Messbare Beweglichkeits-Tests
 const MOB_TESTS = [
@@ -5671,7 +5818,7 @@ function muscleWeekHTML(mon, sun, real){
 
 // ---------- Auswahl: Übung hinzufügen ----------
 let xtUI = null;
-const XT_GROUP_LBL = [['rumpf', 'Bauch & Rumpf'], ['brust', 'Brust'], ['schulter', 'Schultern'], ['ruecken', 'Rücken'], ['arme', 'Arme'], ['beine', 'Beine & Gesäß']];
+const XT_GROUP_LBL = [['rumpf', 'Bauch & Rumpf'], ['brust', 'Brust'], ['schulter', 'Schultern'], ['ruecken', 'Rücken'], ['arme', 'Arme'], ['beine', 'Beine & Gesäß'], ['dehn', 'Dehnen']];
 function xtOpen(){
   xtEnsure();
   const real = localDateStr(Date.now()), mon = mondayOf(real), done = muscleSetsDone(mon, real).all, plan = musclePlanWeek();
@@ -5712,16 +5859,16 @@ function xtList(){
   const u = xtUI, box = document.getElementById('xtList'); if (!u || !box) return;
   const real = localDateStr(Date.now()), today = dayExercisesOn(currentProgDayKey, real).map(e => pbKey(e.name)), hist = collectAllExercises();
   const q = pbKey(u.q), gm = PB_MUSCLES.filter(m => m[2] === u.grp).map(m => m[0]);
-  let list = pbAllEx().filter(e => e.m.length && e.c !== 'a' && e.c !== 'm' && !today.includes(pbKey(e.n)));
-  list = q ? list.filter(e => pbMatch(e, u.q)) : list.filter(e => gm.includes(e.m[0]));
+  let list = pbAllEx().filter(e => (u.grp === 'dehn' ? e.c === 'm' : (e.m.length && e.c !== 'a' && e.c !== 'm')) && !today.includes(pbKey(e.n)));
+  list = q ? pbAllEx().filter(e => e.c !== 'a' && (e.m.length || e.c === 'm') && !today.includes(pbKey(e.n)) && pbMatch(e, u.q)) : u.grp === 'dehn' ? list : list.filter(e => gm.includes(e.m[0]));
   list = list.map(e => ({ e, sc: (hist[e.n] ? 10 + Math.min(10, new Set(hist[e.n].map(x => x.date)).size) : 0) + (e.eq === 'koerper' ? 1 : 0) - (e.l || 1) }))
-    .sort((a, b) => b.sc - a.sc || a.e.n.localeCompare(b.e.n)).slice(0, q ? 30 : 25);
+    .sort((a, b) => b.sc - a.sc || a.e.n.localeCompare(b.e.n)).slice(0, q ? 30 : u.grp === 'dehn' ? 200 : 25);
   const own = q && !list.some(o => pbKey(o.e.n) === q);
   box.innerHTML = `<div class="pb-sec">${q ? 'Treffer' : XT_GROUP_LBL.find(x => x[0] === u.grp)[1]} <span class="pb-sec-r">${list.length}</span></div>
     <div class="pb-card list">${list.map(({ e }) => { const s = xtDefaultSets(e);
       return `<button class="sw-row" data-xt="add" data-n="${pbEsc(e.n)}" data-s="${pbEsc(s)}"><div class="sw-t"><b>${pbEsc(e.n)}</b>
-        <small>${[SW_EQ[e.eq] || '', PB_MNAME[e.m[0]] || ''].filter(Boolean).join(' · ')} · ${pbEsc(s)}</small><small class="sw-last">${swapLastTxt(e.n)}</small></div><span class="sw-go">＋</span></button>`; }).join('') || '<div class="pb-p" style="padding:12px">Nichts gefunden.</div>'}</div>
-    ${own ? `<div class="pb-sec">„${pbEsc(u.q.trim())}“ als eigene Übung — welcher Muskel?</div><div class="pb-chips">${PB_MUSCLES.filter(m => m[2] === u.grp).map(m => `<button class="pb-chip sm" data-xt="own" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>` : ''}`;
+        <small>${e.mob ? MOB_CAT[e.mob] + ' · ' + e.reg.map(r => MOB_REG[r]).slice(0, 2).join(', ') : [SW_EQ[e.eq] || '', PB_MNAME[e.m[0]] || ''].filter(Boolean).join(' · ')} · ${pbEsc(s)}</small><small class="sw-last">${swapLastTxt(e.n)}</small></div><span class="sw-go">＋</span></button>`; }).join('') || '<div class="pb-p" style="padding:12px">Nichts gefunden.</div>'}</div>
+    ${own && u.grp !== 'dehn' ? `<div class="pb-sec">„${pbEsc(u.q.trim())}“ als eigene Übung — welcher Muskel?</div><div class="pb-chips">${PB_MUSCLES.filter(m => m[2] === u.grp).map(m => `<button class="pb-chip sm" data-xt="own" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>` : ''}`;
 }
 
 function renderTodayEntry(){
@@ -5802,11 +5949,12 @@ function renderTodayEntry(){
           </div>`);
       } else if (kind === 'hold') {
         const wPh = (prev && prev.weight) ? fmtNum(prev.weight) : 'kg';
+        const stretch = (pbExOf({ n: ex.name }) || {}).c === 'm';
         rows.push(`
           <div class="set-line">
             <span class="set-idx">${s + 1}</span>
-            <input type="number" step="0.5" class="set-input sx-weight" data-ex="${ex.name}" data-set="${s}" data-kind="hold" placeholder="${wPh}" value="${wVal}" title="Zusatzgewicht, optional">
-            <span class="set-x">×</span>
+            ${stretch ? '<span class="set-x" style="min-width:0"></span>' : `<input type="number" step="0.5" class="set-input sx-weight" data-ex="${ex.name}" data-set="${s}" data-kind="hold" placeholder="${wPh}" value="${wVal}" title="Zusatzgewicht, optional">
+            <span class="set-x">×</span>`}
             <input type="number" class="set-input sx-reps" data-ex="${ex.name}" data-set="${s}" data-kind="hold" placeholder="${rPh}" value="${rVal}">
             <span class="set-unit">sek</span>
             ${prev ? `<span class="set-prev">${prev.reps}s</span>` : '<span class="set-prev empty">–</span>'}
@@ -8189,7 +8337,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v23.7 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v23.8 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
