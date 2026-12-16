@@ -2004,7 +2004,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.8</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v23.9</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -3534,9 +3534,11 @@ function pbCustomEx(){ try { const a = JSON.parse(localStorage.getItem(PB_CUSTOM
 let _pbMob = null;
 function pbMobEx(){
   if (_pbMob) return _pbMob;
-  if (typeof MOBDB === 'undefined') return [];
+  // Der aktive Plan wird beim Start übernommen, bevor die Mobility-Datenbank existiert — dann ohne sie weiter (nicht zwischenspeichern)
+  let src; try { src = MOBDB; } catch(e) { return []; }
+  if (!Array.isArray(src)) return [];
   const have = new Set(EXDB.map(e => pbKey(e.n)));
-  _pbMob = MOBDB.filter(m => !have.has(pbKey(m.n))).map(m => ({ id: 'mb_' + m.id, n: m.n, c: 'm', m: [], s: [], eq: 'koerper', l: 1, x: 0, k: m.k === 'f' ? 't' : m.k,
+  _pbMob = src.filter(m => !have.has(pbKey(m.n))).map(m => ({ id: 'mb_' + m.id, n: m.n, c: 'm', m: [], s: [], eq: 'koerper', l: 1, x: 0, k: m.k === 'f' ? 't' : m.k,
     img: m.img || '', t: m.t, en: '', al: [MOB_CAT[m.c], ...m.r.map(r => MOB_REG[r])].join(' '), mob: m.c, side: m.side, dose: m.dose, q: m.q, reg: m.r }));
   return _pbMob;
 }
@@ -4498,6 +4500,8 @@ const MOBDB = [
   ['bettkante', 'Hüftbeuger an der Bettkante', 'lb', 'hbeuger quad', 'h', 1, 60, '', 'Rückenlage an der Bettkante, ein Bein heranziehen, das andere über die Kante hängen lassen.', 'Hüftbeuger dehnen Bettkante'],
   ['bwsrund', 'Brustwirbelsäule öffnen im Sitzen', 'lb', 'bws schulter', 'h', 0, 60, '', 'Hände hinter dem Kopf, auf einem Stuhl über die Lehne nach hinten strecken.', 'Brustwirbelsäule aufrichten Stuhl Dehnung'],
 ].map(a => ({ id: a[0], n: a[1], c: a[2], r: a[3].split(' '), k: a[4], side: !!a[5], dose: a[6], img: a[7], t: a[8], q: a[9] }));
+// Pläne mit Dehnübungen: jetzt, wo die Mobility-Datenbank geladen ist, Dauer und Sätze noch einmal korrekt berechnen
+try { const _ap = pbActivePlan(); if (_ap && JSON.stringify(_ap.sessions || []).includes('"mb_')) pbApplyActive(); } catch(e) { console.warn('Plan-Nachberechnung', e); }
 // Messbare Beweglichkeits-Tests
 const MOB_TESTS = [
   { id: 'fba', n: 'Vorbeuge stehend', unit: 'cm', better: 'lo', hint: 'Finger-Boden-Abstand mit gestreckten Beinen. Fingerspitzen unter Bodenniveau (z. B. auf einer Stufe) = Minus.' },
@@ -8337,7 +8341,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v23.8 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v23.9 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
