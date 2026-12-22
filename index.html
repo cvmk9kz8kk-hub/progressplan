@@ -1034,6 +1034,22 @@
   .rest-bar.ok .rb-time{ color:var(--up, var(--lime)); } .rest-bar.ok .rb-fill{ background:var(--up, var(--lime)); opacity:.8; }
   .rest-bar.over .rb-time{ color:var(--amber); } .rest-bar.over .rb-fill{ background:var(--amber); opacity:.7; }
   body.rest-on{ padding-bottom:124px; }
+  .qc-grip{ display:flex; align-items:center; justify-content:center; width:34px; height:34px; margin:-4px -2px 0 2px; border-radius:9px; color:var(--ink-dim); touch-action:none; cursor:grab; flex:0 0 auto; }
+  .qc-grip:active{ background:var(--bg2); color:var(--ink); }
+  #progTodayList.reorder .qcard-body, #progTodayList.reorder .ex-rest, #progTodayList.reorder .qc-chev, #progTodayList.reorder .qc-stats{ display:none !important; }
+  #progTodayList.reorder .qcard{ transition:transform .15s ease; }
+  #progTodayList.reorder .qcard.dragging{ transition:none; z-index:5; position:relative; outline:2px solid var(--lime); box-shadow:0 10px 28px rgba(0,0,0,.35); }
+  body.qd-dragging{ user-select:none; -webkit-user-select:none; }
+  .qc-ordreset{ display:block; margin:-4px auto 14px; border:none; background:transparent; color:var(--ink-dim); font-size:12.5px; font-weight:700; padding:6px 10px; }
+  .ex-rest{ display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px; margin:-6px 6px 12px; padding:6px 10px; border-left:2px solid var(--line); font-size:12px; color:var(--ink-dim); }
+  .ex-rest.empty{ opacity:.7; }
+  .ex-rest .er-l{ font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:10.5px; }
+  .ex-rest .er-g{ margin-left:auto; font-variant-numeric:tabular-nums; }
+  .ex-rest .er-c{ padding:2px 7px; border-radius:999px; background:var(--bg2); color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
+  .ex-rest .er-c.ok{ color:var(--up, var(--lime)); } .ex-rest .er-c.long{ color:var(--amber); } .ex-rest .er-c.short{ color:#5CC8FF; }
+  .ex-rest .er-c.sw{ font-weight:600; color:var(--ink-dim); }
+  .ex-rest .er-c.live{ outline:1px solid currentColor; color:var(--lime); }
+  .ex-rest .er-c.live.ok{ color:var(--up, var(--lime)); } .ex-rest .er-c.live.long{ color:var(--amber); }
   .ins-btn{ display:inline-block; margin-top:10px; border:none; background:var(--lime); color:var(--acc-ink); border-radius:10px; padding:9px 13px; font-weight:800; font-size:13px; }
   .card .ins-btn{ margin-right:8px; }
   .hk-btn{ display:block; width:100%; margin-top:12px; padding:12px; border-radius:12px; border:1.5px dashed var(--lime); background:transparent; color:var(--lime); font-weight:800; font-size:14px; }
@@ -2014,7 +2030,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.3</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.4</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -5598,7 +5614,7 @@ function dayExercisesOn(dayKey, date){
   const out = (d.exercises || []).map(ex => sw[ex.name] ? Object.assign({}, ex, { name: sw[ex.name], swappedFrom: ex.name, note: '' }) : ex)
     .map(ex => { const n = xt.sets[ex.name] || 0; return n && exerciseKind(ex.sets) !== 'duration' ? Object.assign({}, ex, { sets: xtBump(ex.sets, n), planSets: ex.sets, extraSets: n }) : ex; });
   xt.ex.forEach(x => { if (!out.some(e => e.name === x.name)) out.push({ name: x.name, sets: x.sets, note: '', extra: true }); });
-  return out;
+  return ordApply(out, date, dayKey);
 }
 // Wie oft wurde eine Übung schon wodurch ersetzt?
 function swapHistory(orig){
@@ -5928,6 +5944,7 @@ function restUpdate(){
   const date = localDateStr(Date.now()), list = restTodayList(date);
   const last = list[list.length - 1], live = last ? (Date.now() - last.tsDone) / 1000 : null;
   const running = !!(last && live <= REST_MAX_LIVE);
+  if (visible && !listEl.classList.contains('reorder')) restBlocks(listEl, list, live, running);
   const bar = restEnsureBar(), show = visible && running;
   bar.classList.toggle('on', show); document.body.classList.toggle('rest-on', show);
   if (show) {
@@ -5946,6 +5963,108 @@ function restUpdate(){
   if (!running && restTick) { clearInterval(restTick); restTick = null; }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) restUpdate(); });
+
+// ---------- v24.4: Reihenfolge im Training — nur für heute, Plan bleibt unverändert ----------
+var ORDER_KEY = 'cutplan_order_v1';   // { 'YYYY-MM-DD': { dayKey: [Übungsschlüssel in Reihenfolge] } }
+function ordLoad(){ try { return JSON.parse(localStorage.getItem(ORDER_KEY) || '{}') || {}; } catch(e) { return {}; } }
+function ordOn(date, dk){ return (ordLoad()[date] || {})[dk] || null; }
+function ordKey(ex){ return ex.swappedFrom || ex.name; }   // getauschte Übung behält den Platz ihres Originals
+function ordSet(date, dk, keys){
+  const o = ordLoad(); (o[date] = o[date] || {})[dk] = keys;
+  const lim = addDays(date, -21); Object.keys(o).forEach(d => { if (d < lim) delete o[d]; });   // alte Tage aufräumen
+  try { localStorage.setItem(ORDER_KEY, JSON.stringify(o)); } catch(e) {}
+}
+function ordApply(out, date, dk){
+  const ord = ordOn(date, dk); if (!ord || !ord.length) return out;
+  const pos = e => { const i = ord.indexOf(ordKey(e)); return i < 0 ? 1e4 : i; };
+  return out.map((e, i) => [e, i]).sort((a, b) => (pos(a[0]) - pos(b[0])) || (a[1] - b[1])).map(x => x[0]);
+}
+
+// Ziehen am Griff oben rechts: alle Karten klappen zu Kopfzeilen zusammen, dann frei nach oben/unten schieben
+let qdDrag = null;
+function qdStart(e){
+  const g = e.target.closest('.qc-grip'); if (!g) return;
+  e.preventDefault(); e.stopPropagation();
+  const listEl = document.getElementById('progTodayList'), card = g.closest('.qcard'), y = e.clientY;
+  const scBefore = window.scrollY;
+  listEl.classList.add('reorder'); document.body.classList.add('qd-dragging');
+  const r = card.getBoundingClientRect(); window.scrollBy(0, r.top + r.height / 2 - y);   // Karte bleibt unter dem Finger
+  const cards = [...listEl.querySelectorAll('.qcard')], from = cards.indexOf(card);
+  const rects = cards.map(c => c.getBoundingClientRect()), mids = rects.map(b => b.top + b.height / 2 + window.scrollY);
+  const gap = cards.length > 1 ? (from < cards.length - 1 ? rects[from + 1].top - rects[from].bottom : rects[from].top - rects[from - 1].bottom) : 12;
+  const off = y - (rects[from].top + rects[from].height / 2);   // Karte springt unter den Finger, auch wenn die Seite nicht weit genug scrollen kann
+  qdDrag = { card, cards, from, to: from, y0: y, sc0: window.scrollY, pid: e.pointerId, listEl, mids, off, h: rects[from].height + gap, lastY: y, scBefore };
+  card.classList.add('dragging');
+  try { g.setPointerCapture(e.pointerId); } catch(_) {}
+  if (!qdDrag.tick) qdDrag.tick = setInterval(qdAuto, 16);
+}
+function qdAuto(){   // am Bildschirmrand automatisch scrollen
+  const d = qdDrag; if (!d || !d.moved) return;   // erst scrollen, wenn wirklich gezogen wird
+  const vh = window.innerHeight;
+  if (d.lastY < 100) { window.scrollBy(0, -10); qdPos(); } else if (d.lastY > vh - 120) { window.scrollBy(0, 10); qdPos(); }
+}
+function qdMove(e){ const d = qdDrag; if (!d || e.pointerId !== d.pid) return; e.preventDefault(); d.lastY = e.clientY; if (Math.abs(d.lastY - d.y0) > 14) d.moved = true; qdPos(); }
+function qdPos(){
+  const d = qdDrag; if (!d) return;
+  const dy = d.lastY - d.y0 + (window.scrollY - d.sc0) + d.off;
+  d.card.style.transform = 'translateY(' + dy + 'px)';
+  const cy = d.mids[d.from] + dy; let to = d.from;
+  d.mids.forEach((m, i) => { if (i < d.from && cy < m) to = Math.min(to, i); if (i > d.from && cy > m) to = Math.max(to, i); });
+  d.to = to;
+  d.cards.forEach((x, i) => { if (x === d.card) return;
+    const sh = (d.from < to && i > d.from && i <= to) ? -d.h : (to < d.from && i >= to && i < d.from) ? d.h : 0;
+    x.style.transform = sh ? 'translateY(' + sh + 'px)' : ''; });
+}
+function qdEnd(e){
+  const d = qdDrag; if (!d || (e && e.pointerId !== undefined && e.pointerId !== d.pid)) return;
+  clearInterval(d.tick); qdDrag = null;
+  d.cards.forEach(x => { x.style.transform = ''; x.classList.remove('dragging'); });
+  d.listEl.classList.remove('reorder'); document.body.classList.remove('qd-dragging');
+  if (d.to !== d.from) {
+    const date = localDateStr(Date.now()), dk = currentProgDayKey;
+    const exs = dayExercisesOn(dk, date), keys = exs.map(ordKey);
+    const [k] = keys.splice(d.from, 1); keys.splice(d.to, 0, k);
+    ordSet(date, dk, keys);
+    pbToast('Reihenfolge nur für heute geändert');
+  }
+  renderTodayEntry();
+  if (!d.moved) { window.scrollTo(0, d.scBefore); return; }   // nur angetippt: nichts verändern
+  if (d.to !== d.from) setTimeout(() => { const c = document.querySelector(`#progTodayList .qcard[data-exname="${CSS.escape(d.card.dataset.exname)}"]`); if (c) c.scrollIntoView({ block: 'center' }); }, 60);
+}
+function qdReset(){
+  const date = localDateStr(Date.now()), dk = currentProgDayKey, o = ordLoad();
+  if (o[date]) { delete o[date][dk]; if (!Object.keys(o[date]).length) delete o[date]; try { localStorage.setItem(ORDER_KEY, JSON.stringify(o)); } catch(e) {} }
+  pbToast('Plan-Reihenfolge wiederhergestellt'); renderTodayEntry();
+}
+document.addEventListener('pointerdown', qdStart, { passive: false });
+document.addEventListener('pointermove', qdMove, { passive: false });
+document.addEventListener('pointerup', qdEnd); document.addEventListener('pointercancel', qdEnd);
+
+// Pausenblock unter jeder Übung: Pausen zwischen den Sätzen, laufende Pause, Wechsel zur nächsten Übung
+function restBlocks(listEl, list, live, running){
+  const per = {};
+  for (let i = 0; i < list.length; i++) {
+    const a = list[i], b = list[i + 1], k = aliasKey(a.name);
+    const P = per[k] = per[k] || [];
+    if (!b) { if (running) P.push({ live }); continue; }
+    const raw = (b.tsDone - a.tsDone) / 1000;
+    if (raw < 10 || raw > 20 * 60) continue;   // nachgetragen bzw. Unterbrechung
+    const sec = Math.max(0, raw - restSetDur(b));
+    if (aliasKey(b.name) === k) P.push({ sec }); else P.push({ sec, next: b.name });
+  }
+  listEl.querySelectorAll('.qcard').forEach(card => {
+    let el = card.nextElementSibling;
+    if (!el || !el.classList.contains('ex-rest')) { el = document.createElement('div'); el.className = 'ex-rest'; card.after(el); }
+    const name = card.dataset.exname, tgt = restTargetFor(name), P = per[aliasKey(name)] || [];
+    const cls = sec => { const d = sec - tgt; return Math.abs(d) <= Math.max(20, tgt * 0.25) ? 'ok' : d > 0 ? 'long' : 'short'; };
+    const chips = P.map(p => p.live !== undefined
+      ? `<span class="er-c live${p.live >= tgt * 2 ? ' long' : p.live >= tgt ? ' ok' : ''}">läuft ${restFmt(p.live)}</span>`
+      : p.next ? `<span class="er-c sw">→ ${pbEsc(p.next.replace(/\s*\(.*?\)\s*/g, ' ').trim().slice(0, 18))} ${restFmt(p.sec)}</span>`
+      : `<span class="er-c ${cls(p.sec)}">${restFmt(p.sec)}</span>`).join('');
+    el.classList.toggle('empty', !P.length);
+    el.innerHTML = `<span class="er-l">Pause</span>${chips}<span class="er-g">Ziel ${restFmt(tgt)}</span>`;
+  });
+}
 
 function renderTodayEntry(){
   if (!migrationDone) { migrateProgressNames(); migrationDone = true; }
@@ -6070,6 +6189,7 @@ function renderTodayEntry(){
 
         </div>
         <button class="qc-stats" data-ex="${ex.name}" aria-label="Statistik ${ex.name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</button>
+        <span class="qc-grip" role="button" aria-label="Übung verschieben (nur heute)" title="Ziehen zum Verschieben"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>
         <span class="qc-chev">⌄</span>
       </div>
       <div class="qcard-body">
@@ -6092,6 +6212,11 @@ function renderTodayEntry(){
   try { if (deloadActive()) listEl.insertAdjacentHTML('afterbegin', `<div class="ins ins-info" style="margin-bottom:12px"><div class="ins-ic">🧘</div><div class="ins-b"><div class="ins-t">Deload-Woche</div><div class="ins-s">Etwa 60 % deiner üblichen Gewichte, je Übung ein Satz weniger. Saubere Technik statt Rekorde.</div></div></div>`); } catch(e) {}
   listEl.insertAdjacentHTML('beforeend', `<button class="qc-addex" id="qcAddEx"><b>＋ Übung hinzufügen</b><span>Noch Kraft? Z. B. Bauch am Ende — nur heute, dein Plan bleibt unverändert.</span></button>`);
   document.getElementById('qcAddEx').onclick = () => xtOpen();
+  if (ordOn(localDateStr(Date.now()), currentProgDayKey)) {
+    listEl.insertAdjacentHTML('beforeend', `<button class="qc-ordreset" id="qcOrdReset">↺ Plan-Reihenfolge wiederherstellen</button>`);
+    document.getElementById('qcOrdReset').onclick = () => qdReset();
+  }
+  listEl.querySelectorAll('.qc-grip').forEach(g => g.onclick = ev => ev.stopPropagation());
   setTimeout(restUpdate, 0);
   listEl.querySelectorAll('.qc-addset').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); xtAddSet(b.dataset.ex); });
   listEl.querySelectorAll('.qc-delset').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); xtRemoveSet(b.dataset.ex); });
@@ -8415,7 +8540,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v24.3 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v24.4 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
