@@ -1024,22 +1024,16 @@
   .mw-r u.xt{ background:var(--amber); border-radius:0 6px 6px 0; }
   .mw-r s{ position:absolute; top:-1px; bottom:-1px; width:2px; background:var(--ink); opacity:.35; }
   .mw-r > b{ text-align:right; } .mw-r > small{ grid-column:1 / -1; color:var(--ink-dim); font-size:11px; margin-top:-2px; }
-  .set-rest{ font-size:11.5px; color:var(--ink-dim); margin:-3px 0 8px 30px; }
-  .set-rest b{ color:var(--ink); font-weight:800; } .set-rest span{ opacity:.8; }
-  .set-rest.ok b{ color:var(--up, var(--lime)); } .set-rest.long b{ color:var(--amber); } .set-rest.short b{ color:#5CC8FF; }
-  .set-line.resting{ position:relative; }
-  .set-timer{ position:absolute; inset:-2px 0; display:flex; align-items:center; gap:8px; padding:0 12px; border:none; border-radius:10px; overflow:hidden;
-    background:var(--bg2); outline:1.5px solid color-mix(in srgb, var(--lime) 60%, var(--line)); color:var(--ink); font:inherit; text-align:left; cursor:pointer; z-index:2; }
-  .set-timer .st-fill{ position:absolute; left:0; top:0; bottom:0; width:0; background:color-mix(in srgb, var(--lime) 18%, transparent); transition:width .9s linear; }
-  .set-timer > :not(.st-fill){ position:relative; }
-  .set-timer .st-idx{ font-weight:800; color:var(--ink-dim); min-width:14px; }
-  .set-timer .st-lbl{ font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--lime); }
-  .set-timer .st-time{ font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
-  .set-timer .st-goal{ font-size:12.5px; color:var(--ink-dim); font-variant-numeric:tabular-nums; }
-  .set-timer .st-go{ margin-left:auto; font-size:12px; font-weight:700; color:var(--ink-dim); }
-  .set-timer.ok{ outline-color:var(--up, var(--lime)); } .set-timer.ok .st-lbl, .set-timer.ok .st-time{ color:var(--up, var(--lime)); }
-  .set-timer.ok .st-fill{ background:color-mix(in srgb, var(--up, var(--lime)) 22%, transparent); }
-  .set-timer.over{ outline-color:var(--amber); } .set-timer.over .st-lbl, .set-timer.over .st-time{ color:var(--amber); } .set-timer.over .st-fill{ background:color-mix(in srgb, var(--amber) 16%, transparent); }
+  .rest-bar{ position:fixed; left:0; right:0; z-index:29; display:none; align-items:baseline; gap:6px; height:30px; padding:6px 16px 0;
+    background:var(--bg2); border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-dim); cursor:pointer; overflow:hidden; }
+  .rest-bar.on{ display:flex; }
+  .rest-bar .rb-fill{ position:absolute; left:0; top:0; height:2px; width:0; background:var(--ink-dim); opacity:.55; transition:width .9s linear; }
+  .rest-bar .rb-time{ font-size:14px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .rest-bar .rb-goal{ font-variant-numeric:tabular-nums; }
+  .rest-bar .rb-ex{ margin-left:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:52%; font-size:11.5px; }
+  .rest-bar.ok .rb-time{ color:var(--up, var(--lime)); } .rest-bar.ok .rb-fill{ background:var(--up, var(--lime)); opacity:.8; }
+  .rest-bar.over .rb-time{ color:var(--amber); } .rest-bar.over .rb-fill{ background:var(--amber); opacity:.7; }
+  body.rest-on{ padding-bottom:124px; }
   .ins-btn{ display:inline-block; margin-top:10px; border:none; background:var(--lime); color:var(--acc-ink); border-radius:10px; padding:9px 13px; font-weight:800; font-size:13px; }
   .card .ins-btn{ margin-right:8px; }
   .hk-btn{ display:block; width:100%; margin-top:12px; padding:12px; border-radius:12px; border:1.5px dashed var(--lime); background:transparent; color:var(--lime); font-weight:800; font-size:14px; }
@@ -2020,7 +2014,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.2</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.3</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -5919,61 +5913,33 @@ function restTargetFor(name){
   } catch(e) {}
   return 90;
 }
-// Ziel-Zeile für die laufende Pause: nächster offener Satz derselben Übung, sonst erster offener Satz der nächsten Übung
-function restTargetRow(listEl, last){
-  const open = card => [...card.querySelectorAll('.set-line')].find(l => { const c = l.querySelector('.set-check'); return c && !c.classList.contains('on') && !l.classList.contains('dur-line'); });
-  const cards = [...listEl.querySelectorAll('.qcard')];
-  const i = cards.findIndex(c => aliasKey(c.dataset.exname) === aliasKey(last.name));
-  if (i >= 0) { const r = open(cards[i]); if (r) return r; }
-  for (let k = (i >= 0 ? i + 1 : 0); k < cards.length; k++) { if (cards[k].classList.contains('collapsed')) continue; const r = open(cards[k]); if (r) return r; }
-  return null;
+// v24.3: eine dezente Leiste direkt über der Navigation — unabhängig davon, zwischen welchen Sätzen/Übungen du springst
+function restEnsureBar(){
+  let el = document.getElementById('restBar'); if (el) return el;
+  el = document.createElement('div'); el.id = 'restBar'; el.className = 'rest-bar'; el.setAttribute('role', 'timer');
+  el.innerHTML = `<i class="rb-fill"></i><span class="rb-lbl">Pause</span><b class="rb-time">0:00</b><span class="rb-goal"></span><span class="rb-ex"></span>`;
+  el.onclick = () => { const n = el.dataset.ex, c = n && document.querySelector(`#progTodayList .qcard[data-exname="${CSS.escape(n)}"]`); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  document.body.appendChild(el);
+  return el;
 }
 function restUpdate(){
   const listEl = document.getElementById('progTodayList');
-  const visible = listEl && listEl.offsetParent !== null;
+  const visible = !!(listEl && listEl.offsetParent !== null);
   const date = localDateStr(Date.now()), list = restTodayList(date);
   const last = list[list.length - 1], live = last ? (Date.now() - last.tsDone) / 1000 : null;
-  const running = last && live <= REST_MAX_LIVE;
-  if (visible) {
-    // 1) Pause nach jedem erledigten Satz (Rückblick)
-    const after = {};
-    for (let i = 0; i + 1 < list.length; i++) {
-      const a = list[i], b = list[i + 1], raw = (b.tsDone - a.tsDone) / 1000;
-      if (raw < 10 || raw > 20 * 60) continue;   // nachgetragen bzw. Unterbrechung
-      after[aliasKey(a.name) + '|' + a.setIdx] = { sec: Math.max(0, raw - restSetDur(b)), next: b, same: aliasKey(a.name) === aliasKey(b.name) };
-    }
-    listEl.querySelectorAll('.set-check').forEach(chk => {
-      const line = chk.closest('.set-line'); if (!line) return;
-      let r = line.nextElementSibling; if (r && !r.classList.contains('set-rest')) r = null;
-      const o = after[aliasKey(chk.dataset.ex) + '|' + chk.dataset.set];
-      if (!o) { if (r) r.remove(); return; }
-      if (!r) { r = document.createElement('div'); line.after(r); }
-      const tgt = restTargetFor(o.next.name), d = o.sec - tgt;
-      r.className = 'set-rest' + (!o.same ? '' : Math.abs(d) <= Math.max(20, tgt * 0.25) ? ' ok' : d > 0 ? ' long' : ' short');
-      r.innerHTML = o.same ? `Pause <b>≈ ${restFmt(o.sec)}</b> <span>· Ziel ${restFmt(tgt)}</span>`
-        : `Wechsel zu ${pbEsc(o.next.name.length > 28 ? o.next.name.slice(0, 26) + '…' : o.next.name)}: <b>≈ ${restFmt(o.sec)}</b>`;
-    });
-    // 2) laufende Pause im kommenden Satz
-    const row = running && last.tsDone > restHideTs ? restTargetRow(listEl, last) : null;
-    listEl.querySelectorAll('.set-line.resting').forEach(l => { if (l !== row) { l.classList.remove('resting'); const t = l.querySelector('.set-timer'); if (t) t.remove(); } });
-    if (row) {
-      const tgt = restTargetFor(row.querySelector('.set-check').dataset.ex), done = live >= tgt, over = live >= tgt * 2;
-      let t = row.querySelector('.set-timer');
-      if (!t) {
-        row.classList.add('resting');
-        t = document.createElement('button'); t.type = 'button'; t.className = 'set-timer';
-        t.innerHTML = `<i class="st-fill"></i><span class="st-idx"></span><span class="st-lbl"></span><b class="st-time"></b><span class="st-goal"></span><span class="st-go">Eintragen ›</span>`;
-        t.onclick = ev => { ev.stopPropagation(); restHideTs = last.tsDone; row.classList.remove('resting'); t.remove();
-          const inp = row.querySelector('.sx-weight') || row.querySelector('.sx-reps'); if (inp) inp.focus(); };
-        row.appendChild(t);
-      }
-      t.classList.toggle('ok', done && !over); t.classList.toggle('over', over);
-      t.querySelector('.st-fill').style.width = Math.min(100, live / tgt * 100).toFixed(1) + '%';
-      t.querySelector('.st-idx').textContent = row.querySelector('.set-idx') ? row.querySelector('.set-idx').textContent : '';
-      t.querySelector('.st-lbl').textContent = done ? (over ? 'Pause lang' : 'Bereit') : 'Pause';
-      t.querySelector('.st-time').textContent = restFmt(live);
-      t.querySelector('.st-goal').textContent = '/ ' + restFmt(tgt);
-    }
+  const running = !!(last && live <= REST_MAX_LIVE);
+  const bar = restEnsureBar(), show = visible && running;
+  bar.classList.toggle('on', show); document.body.classList.toggle('rest-on', show);
+  if (show) {
+    const nav = document.getElementById('bottomNav'); bar.style.bottom = (nav ? nav.offsetHeight : 0) + 'px';
+    const tgt = restTargetFor(last.name), done = live >= tgt, over = live >= tgt * 2;
+    bar.dataset.ex = last.name;
+    bar.classList.toggle('ok', done && !over); bar.classList.toggle('over', over);
+    bar.querySelector('.rb-fill').style.width = Math.min(100, live / tgt * 100).toFixed(1) + '%';
+    bar.querySelector('.rb-time').textContent = restFmt(live);
+    bar.querySelector('.rb-goal').textContent = '/ ' + restFmt(tgt);
+    const short = last.name.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    bar.querySelector('.rb-ex').textContent = (short.length > 22 ? short.slice(0, 21) + '…' : short) + ' · Satz ' + (last.setIdx + 1);
   }
   // Takt nur, solange eine Pause läuft
   if (running && !restTick) restTick = setInterval(restUpdate, 1000);
@@ -8449,7 +8415,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v24.2 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v24.3 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
