@@ -1048,6 +1048,12 @@
   .ex-rest .er-c{ padding:2px 7px; border-radius:999px; background:var(--bg2); color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
   .ex-rest .er-c.ok{ color:var(--up, var(--lime)); } .ex-rest .er-c.long{ color:var(--amber); } .ex-rest .er-c.short{ color:#5CC8FF; }
   .ex-rest .er-c.sw{ font-weight:600; color:var(--ink-dim); }
+  .ex-rest .er-c.avg{ font-size:13px; padding:2px 9px; } .ex-rest .er-c.sm{ font-weight:600; opacity:.85; }
+  .ex-rest .er-n{ font-size:11px; margin-left:-2px; }
+  .ex-rest .er-ch{ display:contents; }
+  .ex-rest .er-add{ width:26px; height:26px; border-radius:50%; border:1px dashed color-mix(in srgb, var(--lime) 60%, var(--line)); background:transparent; color:var(--lime); font-size:15px; font-weight:800; line-height:1; padding:0; display:flex; align-items:center; justify-content:center; margin:-3px -4px -3px 2px; }
+  .ex-rest .er-add:active{ background:color-mix(in srgb, var(--lime) 15%, transparent); }
+  .xt-pos{ background:color-mix(in srgb, var(--lime) 12%, transparent); border-radius:10px; padding:8px 11px; font-size:13px; margin:8px 0 4px; }
   .ex-rest .er-c.live{ outline:1px solid currentColor; color:var(--lime); }
   .ex-rest .er-c.live.ok{ color:var(--up, var(--lime)); } .ex-rest .er-c.live.long{ color:var(--amber); }
   .ins-btn{ display:inline-block; margin-top:10px; border:none; background:var(--lime); color:var(--acc-ink); border-radius:10px; padding:9px 13px; font-weight:800; font-size:13px; }
@@ -2030,7 +2036,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.4</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.6</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -5777,11 +5783,17 @@ function xtRemoveSet(name){
   xtEdit(date, dk, e => { const x = e.ex.find(v => v.name === name); if (x) { if (parseSetCount(x.sets) > 1) x.sets = xtBump(x.sets, -1); } else e.sets[name] = (e.sets[name] || 0) - 1; });
   xtAfter(name);
 }
-function xtAddEx(name, sets){
+function xtAddEx(name, sets, after){
   const { date, dk } = xtCtx();
   if (dayExercisesOn(dk, date).some(v => v.name === name)) { pbToast('Steht heute schon im Training — dort mit „+ Satz“ erweitern'); return xtAfter(name); }
   xtEdit(date, dk, e => e.ex.push({ name, sets }));
-  pbToast('„' + name + '“ heute hinzugefügt'); xtAfter(name);
+  // v24.6: an der gewählten Stelle einfügen (nur heute) — über die Tages-Reihenfolge
+  if (after) {
+    const keys = dayExercisesOn(dk, date).map(ordKey).filter(k => k !== name);
+    const i = keys.indexOf(after); keys.splice(i < 0 ? keys.length : i + 1, 0, name);
+    ordSet(date, dk, keys);
+  }
+  pbToast('„' + name + '“ heute ' + (after ? 'eingefügt' : 'hinzugefügt')); xtAfter(name);
 }
 function xtRemoveEx(name){
   const { date, dk } = xtCtx(), n = xtLogged(name, date);
@@ -5849,13 +5861,13 @@ function muscleWeekHTML(mon, sun, real){
 // ---------- Auswahl: Übung hinzufügen ----------
 let xtUI = null;
 const XT_GROUP_LBL = [['rumpf', 'Bauch & Rumpf'], ['brust', 'Brust'], ['schulter', 'Schultern'], ['ruecken', 'Rücken'], ['arme', 'Arme'], ['beine', 'Beine & Gesäß'], ['dehn', 'Dehnen']];
-function xtOpen(){
+function xtOpen(after){
   xtEnsure();
   const real = localDateStr(Date.now()), mon = mondayOf(real), done = muscleSetsDone(mon, real).all, plan = musclePlanWeek();
   // Vorschlag: Muskeln, die selbst mit dem kompletten Wochenplan unter deinem Minimum bleiben (und diese Woche noch nicht nachgeholt wurden)
   const gap = XT_GROUP_LBL.map(([g]) => [g, PB_MUSCLES.filter(m => m[2] === g && !['forearm', 'adductors', 'glute_med', 'tibialis'].includes(m[0]))
     .reduce((a, m) => a + Math.max(0, muscleTargetLo(m[0]) - Math.max(plan[m[0]] || 0, done[m[0]] || 0)), 0)]).sort((a, b) => b[1] - a[1]);
-  xtUI = { grp: gap[0] && gap[0][1] >= 2 ? gap[0][0] : 'rumpf', q: '', gap, done };
+  xtUI = { grp: gap[0] && gap[0][1] >= 2 ? gap[0][0] : 'rumpf', q: '', gap, done, after: after || null };
   document.getElementById('xtSheet').classList.add('open'); document.body.classList.add('as-lock'); xtRender();
 }
 function xtClose(){ const el = document.getElementById('xtSheet'); if (el) el.classList.remove('open'); document.body.classList.remove('as-lock'); xtUI = null; }
@@ -5867,18 +5879,20 @@ function xtEnsure(){
   el.addEventListener('click', ev => { const b = ev.target.closest('[data-xt]'); if (!b || !xtUI) return; const a = b.dataset.xt;
     if (a === 'close') return xtClose();
     if (a === 'grp') { xtUI.grp = b.dataset.g; xtUI.q = ''; return xtRender(); }
-    if (a === 'add') { const n = b.dataset.n, s = b.dataset.s; xtClose(); return xtAddEx(n, s); }
+    if (a === 'add') { const n = b.dataset.n, s = b.dataset.s, af = xtUI.after; xtClose(); return xtAddEx(n, s, af); }
     if (a === 'own') { const n = (xtUI.q || '').trim(); if (!n) return; const m = b.dataset.m;
       const list = pbCustomEx(); let ex = list.find(v => pbNorm(v.n) === pbNorm(n));
       if (!ex) { ex = { id: 'cx' + Date.now().toString(36), n, c: 'k', m: [m], s: [], eq: 'koerper', l: 1, x: 0, k: 'r', img: '', t: '' }; list.push(ex); try { localStorage.setItem(PB_CUSTOM_KEY, JSON.stringify(list)); } catch(e) {} }
-      xtClose(); return xtAddEx(ex.n, xtDefaultSets(ex)); } });
+      const af = xtUI.after; xtClose(); return xtAddEx(ex.n, xtDefaultSets(ex), af); } });
   el.addEventListener('input', ev => { if (ev.target.id === 'xtQ' && xtUI) { xtUI.q = ev.target.value; xtList(); } });
 }
 function xtRender(){
   const u = xtUI, body = document.getElementById('xtBody'); if (!u || !body) return;
   const sug = u.gap[0] && u.gap[0][1] >= 2 ? XT_GROUP_LBL.find(x => x[0] === u.gap[0][0]) : null;
+  const afEx = u.after ? dayExercisesOn(currentProgDayKey, localDateStr(Date.now())).find(e => ordKey(e) === u.after) : null;
   body.innerHTML = `<h2 class="pb-h">Noch Kraft übrig?</h2>
-    <p class="pb-p">Die Übung kommt <b>nur heute</b> ans Ende deines Trainings — dein Plan bleibt, wie er ist. Alle Sätze zählen in Verlauf, Statistik und Muskel-Wochenbilanz.</p>
+    ${afEx ? `<div class="xt-pos">Wird eingefügt nach <b>${pbEsc(afEx.name)}</b></div>` : ''}
+    <p class="pb-p">Die Übung kommt <b>nur heute</b> ${afEx ? 'an diese Stelle' : 'ans Ende deines Trainings'} — dein Plan bleibt, wie er ist. Alle Sätze zählen in Verlauf, Statistik und Muskel-Wochenbilanz.</p>
     ${sug ? `<div class="xt-hint">Tipp: <b>${sug[1]}</b> kommt in deinem Wochenplan zu kurz — ${fmtNum(Math.round(u.gap[0][1] * 2) / 2)} Sätze unter deinem Minimum.</div>` : ''}
     <div class="pb-chips xt-chips">${XT_GROUP_LBL.map(([g, l]) => `<button class="pb-chip sm${u.grp === g ? ' on' : ''}" data-xt="grp" data-g="${g}">${l}</button>`).join('')}</div>
     <input class="pb-search" id="xtQ" placeholder="Übung suchen …" value="${pbEsc(u.q)}" autocomplete="off">
@@ -6057,12 +6071,26 @@ function restBlocks(listEl, list, live, running){
     if (!el || !el.classList.contains('ex-rest')) { el = document.createElement('div'); el.className = 'ex-rest'; card.after(el); }
     const name = card.dataset.exname, tgt = restTargetFor(name), P = per[aliasKey(name)] || [];
     const cls = sec => { const d = sec - tgt; return Math.abs(d) <= Math.max(20, tgt * 0.25) ? 'ok' : d > 0 ? 'long' : 'short'; };
-    const chips = P.map(p => p.live !== undefined
+    // v24.5: Durchschnitt der Satzpausen dieser Übung (ohne Wechsel zur nächsten Übung) — vergleichbar mit dem Ziel
+    const within = P.filter(p => p.live === undefined && !p.next).map(p => p.sec);
+    const avg = within.length ? within.reduce((x, y) => x + y, 0) / within.length : null;
+    const done = card.classList.contains('done');
+    const short = n => pbEsc(n.replace(/\s*\(.*?\)\s*/g, ' ').trim().slice(0, 18));
+    const avgChip = avg === null ? '' : `<span class="er-c avg ${cls(avg)}">Ø ${restFmt(avg)}</span><span class="er-n">${within.length} ${within.length === 1 ? 'Pause' : 'Pausen'}</span>`;
+    const others = P.map(p => p.live !== undefined
       ? `<span class="er-c live${p.live >= tgt * 2 ? ' long' : p.live >= tgt ? ' ok' : ''}">läuft ${restFmt(p.live)}</span>`
-      : p.next ? `<span class="er-c sw">→ ${pbEsc(p.next.replace(/\s*\(.*?\)\s*/g, ' ').trim().slice(0, 18))} ${restFmt(p.sec)}</span>`
-      : `<span class="er-c ${cls(p.sec)}">${restFmt(p.sec)}</span>`).join('');
+      : p.next ? `<span class="er-c sw">→ ${short(p.next)} ${restFmt(p.sec)}</span>`
+      : done ? '' : `<span class="er-c sm ${cls(p.sec)}">${restFmt(p.sec)}</span>`).join('');
     el.classList.toggle('empty', !P.length);
-    el.innerHTML = `<span class="er-l">Pause</span>${chips}<span class="er-g">Ziel ${restFmt(tgt)}</span>`;
+    // Grundgerüst nur einmal bauen — der ＋-Knopf bleibt stehen, auch wenn die Zeiten jede Sekunde aktualisiert werden
+    if (!el.querySelector('.er-add')) {
+      el.innerHTML = `<span class="er-l">Pause</span><span class="er-ch"></span><span class="er-g"></span><button class="er-add" aria-label="Übung hier einfügen (nur heute)" title="Übung hier einfügen">＋</button>`;
+      el.querySelector('.er-add').onclick = ev => { ev.stopPropagation(); const nm = el.previousElementSibling && el.previousElementSibling.dataset.exname;
+        const ex = dayExercisesOn(currentProgDayKey, localDateStr(Date.now())).find(e => e.name === nm); xtOpen(ex ? ordKey(ex) : nm); };
+    }
+    const html = done ? avgChip + others : others + (within.length >= 2 ? avgChip : '');
+    const ch = el.querySelector('.er-ch'); if (ch.innerHTML !== html) ch.innerHTML = html;
+    el.querySelector('.er-g').textContent = 'Ziel ' + restFmt(tgt);
   });
 }
 
@@ -8540,7 +8568,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v24.4 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v24.6 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
