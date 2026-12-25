@@ -1041,21 +1041,25 @@
   #progTodayList.reorder .qcard.dragging{ transition:none; z-index:5; position:relative; outline:2px solid var(--lime); box-shadow:0 10px 28px rgba(0,0,0,.35); }
   body.qd-dragging{ user-select:none; -webkit-user-select:none; }
   .qc-ordreset{ display:block; margin:-4px auto 14px; border:none; background:transparent; color:var(--ink-dim); font-size:12.5px; font-weight:700; padding:6px 10px; }
-  .ex-rest{ display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px; margin:-6px 6px 12px; padding:6px 10px; border-left:2px solid var(--line); font-size:12px; color:var(--ink-dim); }
-  .ex-rest.empty{ opacity:.7; }
+  .ex-rest{ margin:-6px 6px 8px; font-size:12px; color:var(--ink-dim); }
+  .ex-rest .er-row{ display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px; padding:6px 10px; border-left:2px solid var(--line); }
+  .ex-rest.empty .er-row{ opacity:.7; }
   .ex-rest .er-l{ font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:10.5px; }
-  .ex-rest .er-g{ margin-left:auto; font-variant-numeric:tabular-nums; }
+  .ex-rest .er-ch{ display:contents; }
+  .ex-rest .er-goal{ font-variant-numeric:tabular-nums; }
   .ex-rest .er-c{ padding:2px 7px; border-radius:999px; background:var(--bg2); color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
   .ex-rest .er-c.ok{ color:var(--up, var(--lime)); } .ex-rest .er-c.long{ color:var(--amber); } .ex-rest .er-c.short{ color:#5CC8FF; }
   .ex-rest .er-c.sw{ font-weight:600; color:var(--ink-dim); }
-  .ex-rest .er-c.avg{ font-size:13px; padding:2px 9px; } .ex-rest .er-c.sm{ font-weight:600; opacity:.85; }
-  .ex-rest .er-n{ font-size:11px; margin-left:-2px; }
-  .ex-rest .er-ch{ display:contents; }
-  .ex-rest .er-add{ width:26px; height:26px; border-radius:50%; border:1px dashed color-mix(in srgb, var(--lime) 60%, var(--line)); background:transparent; color:var(--lime); font-size:15px; font-weight:800; line-height:1; padding:0; display:flex; align-items:center; justify-content:center; margin:-3px -4px -3px 2px; }
-  .ex-rest .er-add:active{ background:color-mix(in srgb, var(--lime) 15%, transparent); }
-  .xt-pos{ background:color-mix(in srgb, var(--lime) 12%, transparent); border-radius:10px; padding:8px 11px; font-size:13px; margin:8px 0 4px; }
   .ex-rest .er-c.live{ outline:1px solid currentColor; color:var(--lime); }
   .ex-rest .er-c.live.ok{ color:var(--up, var(--lime)); } .ex-rest .er-c.live.long{ color:var(--amber); }
+  .ex-rest .er-c.avg{ font-size:13px; padding:2px 9px; } .ex-rest .er-c.sm{ font-weight:600; opacity:.85; }
+  .ex-rest .er-n{ font-size:11px; margin-left:-3px; }
+  .ex-rest .er-ins{ display:flex; align-items:center; gap:8px; width:100%; margin:6px 0 0; padding:2px 0; border:none; background:transparent; color:var(--ink-dim); font-size:11.5px; font-weight:600; opacity:.75; }
+  .ex-rest .er-ins::before, .ex-rest .er-ins::after{ content:''; flex:1; border-top:1px dashed var(--line); }
+  .ex-rest .er-ins span{ padding:3px 10px; border:1px dashed var(--line); border-radius:999px; white-space:nowrap; }
+  .ex-rest .er-ins:active{ opacity:1; color:var(--lime); }
+  #progTodayList.reorder .ex-rest{ display:none !important; }
+  .xt-pos{ background:color-mix(in srgb, var(--lime) 12%, transparent); border-radius:10px; padding:8px 11px; font-size:13px; margin:8px 0 4px; }
   .ins-btn{ display:inline-block; margin-top:10px; border:none; background:var(--lime); color:var(--acc-ink); border-radius:10px; padding:9px 13px; font-weight:800; font-size:13px; }
   .card .ins-btn{ margin-right:8px; }
   .hk-btn{ display:block; width:100%; margin-top:12px; padding:12px; border-radius:12px; border:1.5px dashed var(--lime); background:transparent; color:var(--lime); font-weight:800; font-size:14px; }
@@ -2036,7 +2040,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.6</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.7</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -6076,21 +6080,23 @@ function restBlocks(listEl, list, live, running){
     const avg = within.length ? within.reduce((x, y) => x + y, 0) / within.length : null;
     const done = card.classList.contains('done');
     const short = n => pbEsc(n.replace(/\s*\(.*?\)\s*/g, ' ').trim().slice(0, 18));
-    const avgChip = avg === null ? '' : `<span class="er-c avg ${cls(avg)}">Ø ${restFmt(avg)}</span><span class="er-n">${within.length} ${within.length === 1 ? 'Pause' : 'Pausen'}</span>`;
+    const goal = `<span class="er-goal">Ziel ${restFmt(tgt)}</span>`;
+    const avgChip = avg === null ? '' : `<span class="er-c avg ${cls(avg)}">Ø ${restFmt(avg)}</span>${goal}<span class="er-n">· ${within.length} ${within.length === 1 ? 'Pause' : 'Pausen'}</span>`;
     const others = P.map(p => p.live !== undefined
       ? `<span class="er-c live${p.live >= tgt * 2 ? ' long' : p.live >= tgt ? ' ok' : ''}">läuft ${restFmt(p.live)}</span>`
       : p.next ? `<span class="er-c sw">→ ${short(p.next)} ${restFmt(p.sec)}</span>`
       : done ? '' : `<span class="er-c sm ${cls(p.sec)}">${restFmt(p.sec)}</span>`).join('');
     el.classList.toggle('empty', !P.length);
     // Grundgerüst nur einmal bauen — der ＋-Knopf bleibt stehen, auch wenn die Zeiten jede Sekunde aktualisiert werden
-    if (!el.querySelector('.er-add')) {
-      el.innerHTML = `<span class="er-l">Pause</span><span class="er-ch"></span><span class="er-g"></span><button class="er-add" aria-label="Übung hier einfügen (nur heute)" title="Übung hier einfügen">＋</button>`;
-      el.querySelector('.er-add').onclick = ev => { ev.stopPropagation(); const nm = el.previousElementSibling && el.previousElementSibling.dataset.exname;
+    if (!el.querySelector('.er-ins')) {
+      el.innerHTML = `<div class="er-row"><span class="er-l">Pause</span><span class="er-ch"></span></div><button class="er-ins" aria-label="Übung hier einfügen (nur heute)"><span>＋ Übung hier einfügen</span></button>`;
+      el.querySelector('.er-ins').onclick = ev => { ev.stopPropagation(); const nm = el.previousElementSibling && el.previousElementSibling.dataset.exname;
         const ex = dayExercisesOn(currentProgDayKey, localDateStr(Date.now())).find(e => e.name === nm); xtOpen(ex ? ordKey(ex) : nm); };
     }
-    const html = done ? avgChip + others : others + (within.length >= 2 ? avgChip : '');
+    // Ziel steht immer direkt beim Durchschnitt (bzw. allein, solange es noch keinen gibt)
+    const showAvg = done ? avg !== null : within.length >= 2;
+    const html = done ? (showAvg ? avgChip + others : others + goal) : others + (showAvg ? avgChip : goal);
     const ch = el.querySelector('.er-ch'); if (ch.innerHTML !== html) ch.innerHTML = html;
-    el.querySelector('.er-g').textContent = 'Ziel ' + restFmt(tgt);
   });
 }
 
@@ -8568,7 +8574,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v24.6 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v24.7 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
