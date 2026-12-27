@@ -1,6 +1,7 @@
 // Service Worker — Offline-Betrieb & Installation
-const CACHE = 'cutplan-v24-7';
+const CACHE = 'cutplan-v24-9';
 const IMG_CACHE = 'kaizen-uebungsbilder';   // bleibt über App-Versionen hinweg erhalten
+const D3_CACHE = 'kaizen-3d-uebungen';      // 3D-Daten: einmal angesehen, danach offline — auch über App-Versionen hinweg
 const ASSETS = [
   './manifest.json',
   './icon-180.png',
@@ -20,7 +21,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== IMG_CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== IMG_CACHE && k !== D3_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -37,6 +38,16 @@ self.addEventListener('fetch', e => {
   // Übungsbilder (nur auf Knopfdruck geladen): einmal geladen, danach auch offline verfügbar
   if (url.includes('free-exercise-db')) {
     e.respondWith(caches.open(IMG_CACHE).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+      if (res.ok) c.put(e.request, res.clone());
+      return res;
+    }))));
+    return;
+  }
+
+  // 3D-Übungen (fester Versionsstand): erst Cache, sonst laden und merken — die Erreichbarkeitsprüfung (.json mit no-store) läuft immer live
+  if (url.includes('talktofit-3d-exercises')) {
+    if (e.request.cache === 'no-store') return;
+    e.respondWith(caches.open(D3_CACHE).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       if (res.ok) c.put(e.request, res.clone());
       return res;
     }))));

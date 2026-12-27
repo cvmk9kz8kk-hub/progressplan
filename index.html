@@ -1060,6 +1060,20 @@
   .ex-rest .er-ins:active{ opacity:1; color:var(--lime); }
   #progTodayList.reorder .ex-rest{ display:none !important; }
   .xt-pos{ background:color-mix(in srgb, var(--lime) 12%, transparent); border-radius:10px; padding:8px 11px; font-size:13px; margin:8px 0 4px; }
+  .ttf-open{ display:flex; align-items:center; gap:12px; width:100%; margin:10px 0 4px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--lime); background:color-mix(in srgb, var(--lime) 12%, transparent); color:var(--ink); text-align:left; }
+  .ttf-open .ttf-3d{ width:38px; height:38px; border-radius:10px; background:var(--lime); color:var(--acc-ink, #fff); font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; flex:0 0 auto; }
+  .ttf-open b{ display:block; font-size:14.5px; } .ttf-open small{ display:block; font-size:12px; color:var(--ink-dim); margin-top:1px; }
+  .ttf-ov{ z-index:120; }
+  .ttf-stage{ position:relative; height:min(50vh, 420px); border-radius:16px; background:var(--bg2); overflow:hidden; margin:6px 0 10px; touch-action:none; }
+  .ttf-stage canvas{ position:absolute; inset:0; display:block; width:100% !important; height:100% !important; max-height:none !important; }
+  .ttf-msg[hidden], .ttf-seg[hidden]{ display:none !important; }
+  .ttf-msg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; font-size:13.5px; color:var(--ink-dim); }
+  .ttf-ctl{ display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-bottom:4px; }
+  .ttf-grp{ display:inline-flex; gap:4px; }
+  .ttf-seg{ display:flex; gap:6px; margin:8px 0 0; }
+  .ttf-hint{ font-size:12px; color:var(--ink-dim); margin:12px 0 6px; }
+  .ttf-lic{ font-size:11.5px; color:var(--ink-dim); margin:6px 0 24px; } .ttf-lic summary{ cursor:pointer; font-weight:700; }
+  .ttf-lic p{ line-height:1.5; margin:6px 0; } .ttf-mit{ font-size:10.5px; opacity:.85; }
   .ins-btn{ display:inline-block; margin-top:10px; border:none; background:var(--lime); color:var(--acc-ink); border-radius:10px; padding:9px 13px; font-weight:800; font-size:13px; }
   .card .ins-btn{ margin-right:8px; }
   .hk-btn{ display:block; width:100%; margin-top:12px; padding:12px; border-radius:12px; border:1.5px dashed var(--lime); background:transparent; color:var(--lime); font-weight:800; font-size:14px; }
@@ -2040,7 +2054,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.7</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.9</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -4339,12 +4353,131 @@ function pbSavePlan(activate){
 }
 // ---------- Bildbetrachter (nur auf Knopfdruck) ----------
 let pbImgTimer = null;
+// ---------- v24.9: 3D-Ansicht (Testversion) — TalktoFit 3D Exercises, MIT ----------
+// Daten werden direkt aus dem Projekt geladen (fester Stand v2.0.2) und nach dem ersten Ansehen offline gespeichert.
+var TTF_VER = 'v2.0.2';
+var TTF_BASES = [
+  'https://raw.githubusercontent.com/cihataykas/talktofit-3d-exercises/' + TTF_VER + '/data',
+  'https://cdn.jsdelivr.net/gh/cihataykas/talktofit-3d-exercises@' + TTF_VER + '/data',
+  'https://cihataykas.github.io/talktofit-3d-exercises/data'
+];
+// Testumfang: deine Übungen → 3D-Clip, Muskeln (Anteil) und häufige Fehler, auf Deutsch
+var TTF_MAP = {
+  kzn:   { id: 'pull-ups', m: [['Latissimus', 1], ['Oberer Rücken', .8], ['Bizeps', .7], ['Hintere Schulter', .4], ['Unterarme', .5], ['Trapez', .3]],
+           f: [['half', 'elbows', 'Kinn bleibt unter der Stange'], ['kick', 'hips', 'Beine schwingen mit'], ['neck', 'neck', 'Kinn reckt sich zur Stange']] },
+  pike:  { id: 'pike-push-up', m: [['Vordere Schulter', 1], ['Seitliche Schulter', .6], ['Trizeps', .8], ['Trapez', .3], ['Rumpf', .3]],
+           f: [['half', 'elbows', 'Nur halber Weg nach unten'], ['flare', 'elbows', 'Ellenbogen gehen zu weit raus']] },
+  nlh:   { id: 'decline-barbell-bench-press', m: [['Brust', 1], ['Trizeps', .6], ['Vordere Schulter', .4]],
+           f: [['flare', 'elbows', 'Ellenbogen gehen zu weit raus'], ['half', 'chest', 'Nur halber Weg nach unten']] },
+  kzf45: { id: 'cable-bench-chest-fly', m: [['Brust', 1], ['Vordere Schulter', .5], ['Bizeps', .25]],
+           f: [['bent', 'elbows', 'Arme beugen sich zum Drücken'], ['far', 'shoulders', 'Arme gehen zu tief'], ['hips', 'hips', 'Hüfte hebt von der Bank ab']] },
+  sh:    { id: 'dumbbell-lateral-raise', m: [['Seitliche Schulter', 1], ['Vordere Schulter', .4], ['Trapez', .4]],
+           f: [['swing', 'back', 'Körper schwingt mit'], ['high', 'shoulders', 'Arme gehen zu hoch'], ['bent', 'elbows', 'Ellenbogen zu stark gebeugt']] }
+};
+var ttf = null;   // { player, map, ex, sex, sel, mis, wrong, speed }
+function ttfFor(ex){ return ex && TTF_MAP[ex.id] ? TTF_MAP[ex.id] : null; }
+async function ttfBase(){
+  const forced = localStorage.getItem('cutplan_3dbase'); if (forced) return forced;
+  const known = localStorage.getItem('kz_3dbase'); if (known && TTF_BASES.includes(known)) return known;   // gemerkt → klappt auch offline
+  for (const b of TTF_BASES) {
+    try { const r = await fetch(b + '/rigs/body-grip-male.json', { cache: 'no-store' }); if (r.ok) { localStorage.setItem('kz_3dbase', b); return b; } } catch(e) {}
+  }
+  throw new Error('3D-Daten nicht erreichbar');
+}
+function ttfEnsure(){
+  if (document.getElementById('ttfSheet')) return;
+  const el = document.createElement('div'); el.id = 'ttfSheet'; el.className = 'pb-ov ttf-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">3D-ANSICHT</span><button class="pb-close" data-tt="close" aria-label="Schließen">${PB_ICO.x}</button></div>
+    <div class="pb-body ttf-body">
+      <h2 class="pb-h" id="ttfTitle"></h2>
+      <div class="ttf-stage"><canvas id="ttfCanvas"></canvas><div class="ttf-msg" id="ttfMsg">Lade 3D-Modell …</div></div>
+      <div class="ttf-ctl">
+        <button class="pb-chip sm" data-tt="play" id="ttfPlay">Pause</button>
+        <span class="ttf-grp"><button class="pb-chip sm" data-tt="speed" data-v="0.5">0,5×</button><button class="pb-chip sm on" data-tt="speed" data-v="1">1×</button></span>
+        <span class="ttf-grp"><button class="pb-chip sm on" data-tt="sex" data-v="male">Mann</button><button class="pb-chip sm" data-tt="sex" data-v="female">Frau</button></span>
+      </div>
+      <div class="pb-sec">Muskeln <span class="pb-sec-r">antippen zum Hervorheben</span></div>
+      <div class="pb-chips" id="ttfMus"></div>
+      <div class="pb-sec">Häufige Fehler</div>
+      <div class="pb-chips" id="ttfMis"></div>
+      <div class="ttf-seg" id="ttfSeg" hidden><button class="pb-chip sm on" data-tt="wrong" data-v="1">Falsch</button><button class="pb-chip sm" data-tt="wrong" data-v="0">Richtig</button></div>
+      <p class="ttf-hint">Ziehen zum Drehen · zwei Finger zum Zoomen · auf einen Muskel tippen</p>
+      <details class="ttf-lic"><summary>Quelle & Lizenzen</summary>
+        <p>3D-Übungen: <b>TalktoFit 3D Exercises</b> von Mustafa Cihat Aykaş — MIT-Lizenz, github.com/cihataykas/talktofit-3d-exercises. Gerätemodelle: <b>gym3d</b> von devteamdrew — MIT-Lizenz. Darstellung: three.js — MIT-Lizenz.
+        Die Bewegungen sind aus Schlüsselposen berechnet, nicht gefilmt; Muskelfarben zeigen grob, welche Muskeln arbeiten — keine Messwerte, keine medizinische Beratung.</p>
+        <p class="ttf-mit">MIT License — Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.<br>Copyright (c) 2026 Mustafa Cihat Aykaş · Copyright (c) 2026 devteamdrew · Copyright © 2010-2026 three.js authors</p>
+      </details>
+    </div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', ev => { const b = ev.target.closest('[data-tt]'); if (!b || !ttf) return; const a = b.dataset.tt;
+    if (a === 'close') return ttfClose();
+    const p = ttf.player; if (!p) return;
+    if (a === 'play') { if (p.playing) p.pause(); else p.play(); b.textContent = p.playing ? 'Pause' : 'Abspielen'; return; }
+    if (a === 'speed') { p.speed = +b.dataset.v; el.querySelectorAll('[data-tt=speed]').forEach(x => x.classList.toggle('on', x === b)); return; }
+    if (a === 'sex') { ttf.sex = b.dataset.v; el.querySelectorAll('[data-tt=sex]').forEach(x => x.classList.toggle('on', x === b)); return ttfLoad(); }
+    if (a === 'mus') { ttf.sel = +b.dataset.v; p.select(ttf.sel); ttfChips(); return; }
+    if (a === 'mis') { const i = +b.dataset.v; ttf.mis = ttf.mis === i ? null : i; ttf.wrong = true; ttfCompare(); ttfChips(); return; }
+    if (a === 'wrong') { ttf.wrong = b.dataset.v === '1'; ttfCompare(); ttfChips(); return; }
+  });
+}
+function ttfCompare(){ const f = ttf.mis === null ? null : ttf.map.f[ttf.mis]; ttf.player.compare(f ? { id: f[0], region: f[1] } : null, ttf.wrong); }
+function ttfChips(){
+  const m = ttf.map;
+  document.getElementById('ttfMus').innerHTML = [['Alle', 0]].concat(m.m.map((x, i) => [x[0], i + 1])).map(([l, i]) =>
+    `<button class="pb-chip sm${ttf.sel === i ? ' on' : ''}" data-tt="mus" data-v="${i}">${pbEsc(l)}</button>`).join('');
+  document.getElementById('ttfMis').innerHTML = m.f.map((x, i) => `<button class="pb-chip sm${ttf.mis === i ? ' on' : ''}" data-tt="mis" data-v="${i}">${pbEsc(x[2])}</button>`).join('');
+  const seg = document.getElementById('ttfSeg'); seg.hidden = ttf.mis === null;
+  seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', (x.dataset.v === '1') === ttf.wrong));
+}
+async function ttfLoad(){
+  const msg = document.getElementById('ttfMsg'); msg.textContent = 'Lade 3D-Modell …'; msg.hidden = false;
+  try {
+    if (!ttf.player) {
+      const base = await ttfBase();
+      const mod = await import('./exercise-player.js');
+      ttf.player = new mod.ExercisePlayer(document.getElementById('ttfCanvas'), { data: base, accent: 0xff5a4e, background: null,
+        onMuscle: i => { ttf.sel = i; ttf.player.select(i); ttfChips(); } });
+    }
+    const ok = await ttf.player.load(ttf.map.id, ttf.sex, ttf.map.m.map(x => x[1]));
+    if (ok === false || !ttf) return;
+    ttf.player.select(ttf.sel); if (ttf.mis !== null) ttfCompare();
+    ttf.player.speed = +(document.querySelector('#ttfSheet [data-tt=speed].on') || { dataset: { v: 1 } }).dataset.v;
+    ttf.player.play(); document.getElementById('ttfPlay').textContent = 'Pause';
+    msg.hidden = true;
+  } catch(e) {
+    console.warn('3D', e);
+    // gemerkte Quelle evtl. nicht mehr erreichbar → einmal neu suchen
+    if (navigator.onLine !== false && ttf && !ttf.retried && localStorage.getItem('kz_3dbase')) {
+      ttf.retried = true; localStorage.removeItem('kz_3dbase'); if (ttf.player) { ttf.player.dispose(); ttf.player = null; } return ttfLoad();
+    }
+    msg.textContent = navigator.onLine === false ? 'Offline — diese Übung wurde noch nicht geladen. Mit Internet einmal öffnen, danach geht es auch offline.' : '3D-Daten gerade nicht erreichbar. Bild & Video funktionieren weiterhin.';
+  }
+}
+function ttfOpen(id){
+  const ex = pbById(id), map = ttfFor(ex); if (!map) return;
+  ttfEnsure();
+  ttf = { player: null, map, ex, sex: localStorage.getItem('cutplan_3dsex') || 'male', sel: 0, mis: null, wrong: true };
+  document.querySelectorAll('#ttfSheet [data-tt=sex]').forEach(x => x.classList.toggle('on', x.dataset.v === ttf.sex));
+  document.getElementById('ttfTitle').textContent = ex.n;
+  ttfChips();
+  document.getElementById('ttfSheet').classList.add('open'); document.body.classList.add('as-lock');
+  ttfLoad();
+}
+function ttfClose(){
+  const el = document.getElementById('ttfSheet'); if (el) el.classList.remove('open'); document.body.classList.remove('as-lock');
+  if (ttf) { try { localStorage.setItem('cutplan_3dsex', ttf.sex); } catch(e) {} if (ttf.player) ttf.player.dispose(); }
+  ttf = null;
+  // frische Leinwand fürs nächste Mal (WebGL-Kontext freigeben)
+  const c = document.getElementById('ttfCanvas'); if (c) { const n = c.cloneNode(false); c.replaceWith(n); }
+}
+
 function pbShowImg(id){
   const ex = pbById(id); if (!ex) return;
   const ov = document.getElementById('pbImgOv') || (pbEnsureSheet(), document.getElementById('pbImgOv'));
   const src = i => PB_IMG_BASE + ex.img + '/' + i + '.jpg';
   ov.innerHTML = `<div class="pb-img-card" role="dialog" aria-label="${pbEsc(ex.n)}"><div class="pb-img-h"><b>${pbEsc(ex.n)}</b><button class="pb-close" data-act="imgclose" aria-label="Schließen">${PB_ICO.x}</button></div>
     ${ex.img ? `<div class="pb-img-box"><img id="pbImgA" crossorigin="anonymous" alt="${pbEsc(ex.n)} — Start" src="${src(0)}"><img id="pbImgB" crossorigin="anonymous" alt="${pbEsc(ex.n)} — Ende" src="${src(1)}" class="hide"><span class="pb-img-load">Bild wird geladen …</span><span class="pb-img-step" id="pbImgStep">Start</span></div>` : ''}
+    ${ttfFor(ex) ? `<button class="ttf-open" onclick="document.getElementById('pbImgOv').classList.remove('open'); ttfOpen('${ex.id}')"><span class="ttf-3d">3D</span><span><b>3D-Ansicht öffnen</b><small>drehbar · Muskeln · häufige Fehler</small></span></button>` : ''}
     <div class="pb-img-t">${pbEsc(ex.t || '')}</div>
     ${ex.m.length ? `<div class="pb-img-m"><b>Trainiert:</b> ${ex.m.map(m => PB_MNAME[m]).join(', ')}${ex.s.length ? ' · <span>mit: ' + ex.s.map(m => PB_MNAME[m]).join(', ') + '</span>' : ''}</div>` : ''}
     <a class="pb-vid" href="${pbVideoUrl(ex)}" target="_blank" rel="noopener">${PB_ICO.play}<span><b>Video-Anleitung ansehen</b><small>YouTube-Suche${ex.en ? ': „' + pbEsc(ex.en) + '“' : ''}</small></span></a>
@@ -6079,12 +6212,15 @@ function restBlocks(listEl, list, live, running){
     const within = P.filter(p => p.live === undefined && !p.next).map(p => p.sec);
     const avg = within.length ? within.reduce((x, y) => x + y, 0) / within.length : null;
     const done = card.classList.contains('done');
+    // v24.8: Name der nächsten Übung nur nennen, wenn du nicht einfach zur Karte darunter gewechselt bist
+    let nx = card.nextElementSibling; while (nx && !nx.classList.contains('qcard')) nx = nx.nextElementSibling;
+    const nextKey = nx ? aliasKey(nx.dataset.exname) : null;
     const short = n => pbEsc(n.replace(/\s*\(.*?\)\s*/g, ' ').trim().slice(0, 18));
     const goal = `<span class="er-goal">Ziel ${restFmt(tgt)}</span>`;
     const avgChip = avg === null ? '' : `<span class="er-c avg ${cls(avg)}">Ø ${restFmt(avg)}</span>${goal}<span class="er-n">· ${within.length} ${within.length === 1 ? 'Pause' : 'Pausen'}</span>`;
     const others = P.map(p => p.live !== undefined
       ? `<span class="er-c live${p.live >= tgt * 2 ? ' long' : p.live >= tgt ? ' ok' : ''}">läuft ${restFmt(p.live)}</span>`
-      : p.next ? `<span class="er-c sw">→ ${short(p.next)} ${restFmt(p.sec)}</span>`
+      : p.next ? `<span class="er-c sw">Wechsel ${nextKey === aliasKey(p.next) ? '' : '→ ' + short(p.next) + ' '}${restFmt(p.sec)}</span>`
       : done ? '' : `<span class="er-c sm ${cls(p.sec)}">${restFmt(p.sec)}</span>`).join('');
     el.classList.toggle('empty', !P.length);
     // Grundgerüst nur einmal bauen — der ＋-Knopf bleibt stehen, auch wenn die Zeiten jede Sekunde aktualisiert werden
@@ -8574,7 +8710,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v24.7 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v24.9 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
