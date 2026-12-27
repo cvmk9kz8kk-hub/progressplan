@@ -758,6 +758,10 @@
   .sw-cur{ display:flex; align-items:center; gap:10px; } .sw-cur div{ flex:1; display:flex; flex-direction:column; } .sw-cur small{ font-size:11.5px; color:var(--ink-dim); } .sw-cur b{ font-size:14.5px; }
   .qc-how{ margin-top:8px; display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg2); color:var(--lime); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
   .qc-how svg{ width:16px; height:16px; }
+  .pb-imgbtn.is3d b{ font-size:10.5px; font-weight:900; color:var(--lime); letter-spacing:.02em; }
+  .qc-how .qc-3d{ font-size:10px; font-weight:900; padding:2px 4px; border-radius:5px; background:var(--lime); color:var(--acc-ink, #fff); line-height:1.2; }
+  .ttf-tip{ font-size:13.5px; color:var(--ink-dim); margin:-4px 0 8px; line-height:1.5; }
+  #ttfMisH[hidden], .ttf-tip[hidden]{ display:none !important; }
   .qc-tech{ margin-top:8px; font-size:13px; color:var(--ink-dim); line-height:1.55; }
   .qc-tech summary{ cursor:pointer; color:var(--lime); font-weight:700; font-size:13px; padding:4px 0; }
   .qc-tech div{ padding:4px 2px 2px; }
@@ -2054,7 +2058,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v24.9</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v25.0</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -3564,6 +3568,495 @@ const EXDB = [
   ['crabw', 'Krebsgang (Crab Walk)', 'c', 'triceps', 'glutes delt_front abs', 'koerper', 1, 0, 'r', '', 'Hüfte oben halten, Hände und Füße gegengleich bewegen.'],
   ['bridgepu', 'Brücke hochdrücken (Wheel)', 'c', 'delt_front', 'triceps lower_back glutes', 'koerper', 2, 0, 'r', '', 'Aus der Rückenlage in die Brücke drücken, Arme strecken, Hüfte hoch.'],
 ].map(a => ({ id: a[0], n: a[1], c: a[2], m: a[3] ? a[3].split(' ') : [], s: a[4] ? a[4].split(' ') : [], eq: a[5], l: a[6], x: a[7], k: a[8], img: a[9], t: a[10], en: PB_EN[a[0]] || '', al: PB_ALIAS[a[0]] || '' }));
+// v25.0: alle weiteren Übungen aus TalktoFit 3D Exercises (MIT) — jede mit 3D-Ansicht
+const EXDB3D = [
+  ['tt_pause-squat', 'Kniebeuge mit Pause', 'k', 'quads', 'glutes adductors', 'studio', 2, 1, 'r', '', '', 'Pause Squat'],
+  ['tt_barbell-banded-back-squat', 'Kniebeuge (Langhantel) mit Band', 'k', 'quads', 'glutes adductors', 'band', 1, 1, 'r', '', '', 'Barbell Banded Back Squat'],
+  ['tt_barbell-box-squats', 'Box-Kniebeuge (Langhantel)', 'k', 'glutes', 'quads hamstrings adductors', 'studio', 2, 1, 'r', '', '', 'Barbell Box Squats'],
+  ['tt_bodyweight-box-squat', 'Box-Kniebeuge (Körpergewicht)', 'c', 'quads', 'glutes', 'koerper', 2, 1, 'r', '', '', 'Bodyweight Box Squat'],
+  ['tt_barbell-hack-squat', 'Hackenschmidt-Kniebeuge (Langhantel)', 'k', 'quads', 'glutes', 'studio', 2, 1, 'r', '', '', 'Barbell Hack Squat'],
+  ['tt_barbell-thruster', 'Thruster (Langhantel)', 'k', 'quads', 'glutes delt_front triceps', 'studio', 2, 1, 'r', '', '', 'Barbell Thruster'],
+  ['tt_belt-squat', 'Belt Squat', 'k', 'quads', 'glutes adductors', 'studio', 2, 1, 'r', '', '', 'Belt Squat'],
+  ['tt_bodyweight-squat-to-stand', 'Squat to Stand', 'c', 'hamstrings', 'glutes quads adductors', 'koerper', 2, 1, 'r', '', '', 'Bodyweight Squat to Stand'],
+  ['tt_dumbbell-squat', 'Kniebeuge (Kurzhanteln)', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Squat'],
+  ['tt_dumbbell-sumo-squat', 'Sumo-Kniebeuge (Kurzhantel)', 'k', 'adductors', 'glutes quads', 'kh', 2, 1, 'r', '', '', 'Dumbbell Sumo Squat'],
+  ['tt_dumbbell-front-squat', 'Frontkniebeuge (Kurzhanteln)', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Front Squat'],
+  ['tt_dumbbell-front-squat-tempo', 'Frontkniebeuge (Kurzhanteln, Tempo)', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Front Squat (Tempo)'],
+  ['tt_heel-elevated-dumbbell-front-squat', 'Frontkniebeuge (Kurzhanteln, Fersen erhöht)', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Heel Elevated Dumbbell Front Squat'],
+  ['tt_kettlebell-goblet-squat', 'Goblet Squat (Kettlebell)', 'k', 'quads', 'glutes adductors', 'kb', 2, 1, 'r', '', '', 'Kettlebell Goblet Squat'],
+  ['tt_goblet-squat-prying-hold', 'Goblet Squat halten (Hüftöffner)', 'k', 'adductors', 'glutes quads', 'kh', 2, 1, 'h', '', '', 'Goblet Squat Prying Hold'],
+  ['tt_prying-goblet-squat', 'Goblet Squat mit Hüftöffnen', 'k', 'adductors', 'glutes quads', 'kh', 2, 1, 'r', '', '', 'Prying Goblet Squat'],
+  ['tt_dumbbell-overhead-squat', 'Überkopf-Kniebeuge (Kurzhantel)', 'k', 'quads', 'glutes delt_side abs', 'kh', 2, 1, 'r', '', '', 'Dumbbell Overhead Squat'],
+  ['tt_dumbbell-thruster', 'Thruster (Kurzhanteln)', 'k', 'quads', 'glutes delt_front triceps', 'kh', 2, 1, 'r', '', '', 'Dumbbell Thruster'],
+  ['tt_band-squat', 'Kniebeuge mit Band', 'k', 'quads', 'glutes adductors', 'band', 1, 1, 'r', '', '', 'Band Squat'],
+  ['tt_zercher-squat', 'Zercher-Kniebeuge', 'k', 'quads', 'glutes abs upper_back', 'studio', 3, 1, 'r', '', '', 'Zercher Squat'],
+  ['tt_smith-machine-front-squat', 'Frontkniebeuge an der Multipresse', 'k', 'quads', 'glutes', 'studio', 1, 1, 'r', '', '', 'Smith Machine Front Squat'],
+  ['tt_squat-to-calf-raise', 'Kniebeuge mit Wadenheben', 'c', 'quads', 'calves glutes', 'koerper', 2, 0, 'r', '', '', 'Squat to Calf Raise'],
+  ['tt_alternating-barbell-forward-lunges', 'Ausfallschritte vorwärts (Langhantel, wechselnd)', 'k', 'quads', 'glutes', 'studio', 2, 1, 'r', '', '', 'Alternating Barbell Forward Lunges'],
+  ['tt_forward-lunge', 'Ausfallschritt vorwärts', 'c', 'quads', 'glutes', 'koerper', 2, 1, 'r', '', '', 'Forward Lunge'],
+  ['tt_dumbbell-goblet-forward-lunge', 'Goblet-Ausfallschritt vorwärts', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Goblet Forward Lunge'],
+  ['tt_plate-forward-lunge', 'Ausfallschritt vorwärts mit Hantelscheibe', 'k', 'quads', 'glutes', 'studio', 2, 1, 'r', '', '', 'Plate Forward Lunge'],
+  ['tt_barbell-reverse-lunge', 'Rückwärts-Ausfallschritte (Langhantel)', 'k', 'quads', 'glutes', 'studio', 2, 1, 'r', '', '', 'Barbell Reverse Lunge'],
+  ['tt_bodyweight-reverse-lunge', 'Rückwärts-Ausfallschritt (Körpergewicht)', 'c', 'quads', 'glutes', 'koerper', 2, 1, 'r', '', '', 'Bodyweight Reverse Lunge'],
+  ['tt_bodyweight-alternating-reverse-lunges', 'Rückwärts-Ausfallschritte wechselnd (Körpergewicht)', 'c', 'quads', 'glutes', 'koerper', 2, 1, 'r', '', '', 'Bodyweight Alternating Reverse Lunges'],
+  ['tt_dumbbell-goblet-reverse-lunge', 'Goblet-Rückwärts-Ausfallschritt', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Goblet Reverse Lunge'],
+  ['tt_bodyweight-deficit-reverse-lunge', 'Defizit-Rückwärts-Ausfallschritt (Körpergewicht)', 'c', 'quads', 'glutes', 'koerper', 3, 1, 'r', '', '', 'Bodyweight Deficit Reverse Lunge'],
+  ['tt_dumbbell-goblet-alternating-curtsy-lunge', 'Curtsy Lunges (Goblet, Kurzhantel)', 'k', 'glutes', 'quads glute_med adductors', 'kh', 2, 1, 'r', '', '', 'Dumbbell Goblet Alternating Curtsy Lunge'],
+  ['tt_kettlebell-alternating-curtsy-lunge', 'Curtsy Lunges (Kettlebell)', 'k', 'glutes', 'quads glute_med adductors', 'kb', 2, 1, 'r', '', '', 'Kettlebell Alternating Curtsy Lunge'],
+  ['tt_dumbbell-walking-lunges', 'Ausfallschritte gehend (Kurzhanteln)', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Walking Lunges'],
+  ['tt_kettlebell-walking-lunges', 'Ausfallschritte gehend (Kettlebell)', 'k', 'quads', 'glutes', 'kb', 2, 1, 'r', '', '', 'Kettlebell Walking Lunges'],
+  ['tt_walking-lunge-with-twist', 'Ausfallschritte gehend mit Rotation', 'c', 'quads', 'glutes obliques abs', 'koerper', 2, 1, 'r', '', '', 'Walking Lunge with Twist'],
+  ['tt_barbell-split-squat', 'Split Squat (Langhantel)', 'k', 'quads', 'glutes', 'studio', 2, 1, 'r', '', '', 'Barbell Split Squat'],
+  ['tt_dumbbell-goblet-split-squat', 'Split Squat (Goblet, Kurzhantel)', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Goblet Split Squat'],
+  ['tt_split-squat-isometric-hold', 'Split Squat halten (isometrisch)', 'c', 'quads', 'glutes', 'koerper', 2, 1, 'h', '', '', 'Split Squat Isometric Hold'],
+  ['tt_front-foot-elevated-split-squat', 'Split Squat, vorderer Fuß erhöht', 'c', 'quads', 'glutes', 'koerper', 2, 1, 'r', '', '', 'Front-Foot-Elevated Split Squat'],
+  ['tt_barbell-bulgarian-split-squat', 'Bulgarian Split Squats (Langhantel)', 'k', 'quads', 'glutes', 'studio', 2, 1, 'r', '', '', 'Barbell Bulgarian Split Squat'],
+  ['tt_dumbbell-bulgarian-split-squat', 'Bulgarian Split Squats (Kurzhanteln)', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Bulgarian Split Squat'],
+  ['tt_dumbbell-goblet-bulgarian-split-squat', 'Bulgarian Split Squats (Goblet)', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Goblet Bulgarian Split Squat'],
+  ['tt_kettlebell-assisted-bulgarian-split-squat', 'Bulgarian Split Squats (Kettlebell als Gegengewicht)', 'k', 'quads', 'glutes', 'kb', 1, 1, 'r', '', '', 'Kettlebell Assisted Bulgarian Split Squat'],
+  ['tt_smith-machine-bulgarian-split-squat', 'Bulgarian Split Squats an der Multipresse', 'k', 'quads', 'glutes', 'studio', 1, 1, 'r', '', '', 'Smith Machine Bulgarian Split Squat'],
+  ['tt_dumbbell-step-up-low', 'Step-ups niedrig (Kurzhanteln)', 'k', 'quads', 'glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Step-Up (Low)'],
+  ['tt_step-up-with-knee-drive', 'Step-ups mit Kniehub', 'c', 'quads', 'glutes', 'koerper', 1, 1, 'r', '', '', 'Step-Up with Knee Drive'],
+  ['tt_barbell-step-up-knee-drive', 'Step-ups mit Kniehub (Langhantel)', 'k', 'quads', 'glutes', 'studio', 1, 1, 'r', '', '', 'Barbell Step Up Knee Drive'],
+  ['tt_barbell-front-rack-step-up-knee-drive', 'Step-ups mit Kniehub (Langhantel vorne)', 'k', 'quads', 'glutes', 'studio', 1, 1, 'r', '', '', 'Barbell Front Rack Step Up Knee Drive'],
+  ['tt_single-leg-barbell-squat-low-box', 'Einbeinige Kniebeuge auf Box (Langhantel)', 'k', 'quads', 'glutes', 'studio', 3, 1, 'r', '', '', 'Single-Leg Barbell Squat (Low Box)'],
+  ['tt_single-leg-step-down', 'Einbeiniges Absteigen (Step-Down)', 'c', 'quads', 'glutes glute_med', 'koerper', 2, 1, 'r', '', '', 'Single-Leg Step-Down'],
+  ['tt_dumbbell-lateral-lunge', 'Seitliche Ausfallschritte (Kurzhantel)', 'k', 'adductors', 'glutes quads', 'kh', 2, 1, 'r', '', '', 'Dumbbell Lateral Lunge'],
+  ['tt_dumbbell-cossack-squat', 'Cossack Squats (Kurzhantel)', 'k', 'adductors', 'quads glutes', 'kh', 2, 1, 'r', '', '', 'Dumbbell Cossack Squat'],
+  ['tt_machine-45-degree-single-leg-press', 'Beinpresse 45° einbeinig', 'k', 'quads', 'glutes', 'studio', 1, 0, 'r', '', '', 'Machine 45 Degree Single Leg Press'],
+  ['tt_machine-horizontal-leg-press', 'Beinpresse horizontal', 'k', 'quads', 'glutes', 'studio', 1, 0, 'r', '', '', 'Machine Horizontal Leg Press'],
+  ['tt_single-leg-press', 'Beinpresse einbeinig', 'k', 'quads', 'glutes', 'studio', 2, 0, 'r', '', '', 'Single-Leg Press'],
+  ['tt_reverse-hack-squat', 'Reverse Hack Squat (Maschine)', 'k', 'glutes', 'quads hamstrings', 'studio', 2, 0, 'r', '', '', 'Reverse Hack Squat'],
+  ['tt_pendulum-squat-v-squat', 'Pendel-Kniebeuge / V-Squat (Maschine)', 'k', 'quads', 'glutes', 'studio', 2, 0, 'r', '', '', 'Pendulum Squat / V-Squat'],
+  ['tt_machine-goblet-sissy-squat', 'Sissy Squat an der Maschine', 'k', 'quads', 'glutes', 'kh', 2, 0, 'r', '', '', 'Machine Goblet Sissy Squat'],
+  ['tt_machine-plate-loaded-leg-extension', 'Beinstrecker (Scheiben-Maschine)', 'k', 'quads', '', 'studio', 1, 0, 'r', '', '', 'Machine Plate Loaded Leg Extension'],
+  ['tt_hamstring-curl', 'Beinbeuger-Curl', 'k', 'hamstrings', '', 'studio', 2, 0, 'r', '', '', 'Hamstring Curl'],
+  ['tt_dumbbell-leg-curl', 'Beinbeuger-Curl (Kurzhantel)', 'k', 'hamstrings', '', 'kh', 2, 0, 'r', '', '', 'Dumbbell Leg Curl'],
+  ['tt_band-leg-curl', 'Beinbeuger-Curl mit Band', 'k', 'hamstrings', '', 'band', 1, 0, 'r', '', '', 'Band Leg Curl'],
+  ['tt_cable-single-leg-laying-leg-curl', 'Beinbeuger liegend einbeinig (Kabel)', 'k', 'hamstrings', '', 'studio', 1, 0, 'r', '', '', 'Cable Single Leg Laying Leg Curl'],
+  ['tt_eccentric-nordic-assisted', 'Nordic Curls exzentrisch (assistiert)', 'c', 'hamstrings', '', 'koerper', 3, 0, 'r', '', '', 'Eccentric Nordic Assisted'],
+  ['tt_dumbbell-curl', 'Bizeps-Curls (Kurzhanteln)', 'k', 'biceps', 'forearm', 'kh', 2, 0, 'r', '', '', 'Dumbbell Curl'],
+  ['tt_snatch-grip-deadlift', 'Kreuzheben im Reißgriff', 'k', 'glutes', 'hamstrings upper_back lower_back', 'studio', 3, 1, 'r', '', '', 'Snatch-Grip Deadlift'],
+  ['tt_deficit-deadlift', 'Defizit-Kreuzheben', 'k', 'glutes', 'hamstrings lower_back quads', 'studio', 3, 1, 'r', '', '', 'Deficit Deadlift'],
+  ['tt_barbell-stiff-leg-deadlifts', 'Kreuzheben mit gestreckten Beinen (Langhantel)', 'k', 'hamstrings', 'glutes lower_back', 'studio', 2, 1, 'r', '', '', 'Barbell Stiff Leg Deadlifts'],
+  ['tt_hip-hinge-speed-romanian-deadlift', 'Rumänisches Kreuzheben (Tempo)', 'k', 'hamstrings', 'glutes lower_back', 'studio', 2, 1, 'r', '', '', 'Hip Hinge Speed Romanian Deadlift'],
+  ['tt_deficit-barbell-romanian-deadlift', 'Rumänisches Kreuzheben im Defizit (Langhantel)', 'k', 'hamstrings', 'glutes lower_back', 'studio', 3, 1, 'r', '', '', 'Deficit Barbell Romanian Deadlift'],
+  ['tt_smith-machine-sumo-romanian-deadlift', 'Sumo-Rumänisches Kreuzheben (Multipresse)', 'k', 'glutes', 'hamstrings adductors lower_back', 'studio', 1, 1, 'r', '', '', 'Smith Machine Sumo Romanian Deadlift'],
+  ['tt_dumbbell-stiff-leg-deadlift', 'Kreuzheben mit gestreckten Beinen (Kurzhanteln)', 'k', 'hamstrings', 'glutes lower_back', 'kh', 2, 1, 'r', '', '', 'Dumbbell Stiff Leg Deadlift'],
+  ['tt_deficit-dumbbell-romanian-deadlift', 'Rumänisches Kreuzheben im Defizit (Kurzhanteln)', 'k', 'hamstrings', 'glutes lower_back', 'kh', 3, 1, 'r', '', '', 'Deficit Dumbbell Romanian Deadlift'],
+  ['tt_kettlebell-romanian-deadlift', 'Rumänisches Kreuzheben (Kettlebell)', 'k', 'hamstrings', 'glutes lower_back', 'kb', 2, 1, 'r', '', '', 'Kettlebell Romanian Deadlift'],
+  ['tt_dumbbell-deadlift', 'Kreuzheben (Kurzhanteln)', 'k', 'glutes', 'hamstrings lower_back quads', 'kh', 2, 1, 'r', '', '', 'Dumbbell Deadlift'],
+  ['tt_bodyweight-deadlift', 'Kreuzheben-Bewegung (Körpergewicht)', 'c', 'hamstrings', 'glutes lower_back', 'koerper', 2, 1, 'r', '', '', 'Bodyweight Deadlift'],
+  ['tt_dumbbell-cross-body-romanian-deadlift', 'Rumänisches Kreuzheben diagonal (Kurzhantel)', 'k', 'hamstrings', 'glutes lower_back', 'kh', 2, 1, 'r', '', '', 'Dumbbell Cross Body Romanian Deadlift'],
+  ['tt_kickstand-dumbbell-romanian-deadlift', 'Kickstand-RDL (Kurzhantel)', 'k', 'hamstrings', 'glutes lower_back', 'kh', 2, 1, 'r', '', '', 'Kickstand Dumbbell Romanian Deadlift'],
+  ['tt_single-leg-dumbbell-romanian-deadlift-deficit', 'Einbeiniges Kreuzheben im Defizit (Kurzhantel)', 'k', 'hamstrings', 'glutes lower_back', 'kh', 3, 1, 'r', '', '', 'Single-Leg Dumbbell Romanian Deadlift (Deficit)'],
+  ['tt_barbell-spinal-jefferson-curl', 'Jefferson Curl (Langhantel)', 'k', 'lower_back', 'hamstrings', 'studio', 2, 0, 'r', '', '', 'Barbell Spinal Jefferson Curl'],
+  ['tt_bodyweight-spinal-jefferson-curl', 'Jefferson Curl (Körpergewicht)', 'c', 'lower_back', 'hamstrings', 'koerper', 2, 0, 'r', '', '', 'Bodyweight Spinal Jefferson Curl'],
+  ['tt_dumbbell-spinal-jefferson-curl', 'Jefferson Curl (Kurzhantel)', 'k', 'lower_back', 'hamstrings', 'kh', 2, 0, 'r', '', '', 'Dumbbell Spinal Jefferson Curl'],
+  ['tt_kettlebell-spinal-jefferson-curl', 'Jefferson Curl (Kettlebell)', 'k', 'lower_back', 'hamstrings', 'kb', 2, 0, 'r', '', '', 'Kettlebell Spinal Jefferson Curl'],
+  ['tt_dumbbell-good-morning', 'Good Mornings (Kurzhantel)', 'k', 'hamstrings', 'glutes lower_back', 'kh', 2, 1, 'r', '', '', 'Dumbbell Good Morning'],
+  ['tt_band-good-morning', 'Good Mornings mit Band', 'k', 'hamstrings', 'glutes lower_back', 'band', 1, 1, 'r', '', '', 'Band Good Morning'],
+  ['tt_band-romanian-deadlift', 'Rumänisches Kreuzheben mit Band', 'k', 'hamstrings', 'glutes lower_back', 'band', 1, 1, 'r', '', '', 'Band Romanian Deadlift'],
+  ['tt_hip-hinge-drill', 'Hüftbeuge-Übung (Hip Hinge)', 'c', 'glutes', 'hamstrings', 'koerper', 2, 1, 'r', '', '', 'Hip Hinge Drill'],
+  ['tt_romanian-deadlift-hamstring-sweeps', 'Rumänisches Kreuzheben mit Armschwung', 'c', 'hamstrings', 'glutes', 'koerper', 2, 1, 'r', '', '', 'Romanian Deadlift Hamstring Sweeps'],
+  ['tt_kettlebell-sumo-deadlift', 'Sumo-Kreuzheben (Kettlebell)', 'k', 'glutes', 'adductors quads hamstrings', 'kb', 2, 1, 'r', '', '', 'Kettlebell Sumo Deadlift'],
+  ['tt_kettlebell-farmers-carry', 'Farmer\'s Walk (Kettlebells)', 'k', 'forearm', 'traps abs', 'kb', 2, 1, 'h', '', '', 'Kettlebell Farmers Carry'],
+  ['tt_trap-bar-carry', 'Farmer\'s Walk mit Trap Bar', 'k', 'forearm', 'traps abs', 'studio', 2, 1, 'h', '', '', 'Trap Bar Carry'],
+  ['tt_kettlebell-suitcase-carry', 'Suitcase Carry (Kettlebell)', 'k', 'obliques', 'forearm abs traps', 'kb', 2, 1, 'h', '', '', 'Kettlebell Suitcase Carry'],
+  ['tt_band-pull-through', 'Pull-Through mit Band', 'k', 'glutes', 'hamstrings lower_back', 'band', 1, 1, 'r', '', '', 'Band Pull Through'],
+  ['tt_lever-romanian-deadlift-plate-loaded', 'Rumänisches Kreuzheben (Hebel-Maschine)', 'k', 'hamstrings', 'glutes lower_back', 'studio', 1, 1, 'r', '', '', 'Lever Romanian Deadlift Plate Loaded'],
+  ['tt_barbell-glute-bridge', 'Glute Bridge (Langhantel)', 'k', 'glutes', 'hamstrings', 'studio', 2, 1, 'r', '', '', 'Barbell Glute Bridge'],
+  ['tt_band-glute-bridge', 'Glute Bridge mit Band', 'k', 'glutes', 'hamstrings glute_med', 'band', 1, 1, 'r', '', '', 'Band Glute Bridge'],
+  ['tt_frog-pump', 'Frog Pumps', 'c', 'glutes', '', 'koerper', 2, 1, 'r', '', '', 'Frog Pump'],
+  ['tt_b-stance-hip-thrust', 'Hip Thrust in B-Stellung', 'k', 'glutes', 'hamstrings', 'studio', 2, 1, 'r', '', '', 'B-Stance Hip Thrust'],
+  ['tt_single-leg-hip-thrust', 'Hip Thrust einbeinig', 'c', 'glutes', 'hamstrings', 'koerper', 2, 1, 'r', '', '', 'Single-Leg Hip Thrust'],
+  ['tt_dumbbell-single-leg-hip-thrust', 'Hip Thrust einbeinig (Kurzhantel)', 'k', 'glutes', 'hamstrings', 'kh', 2, 1, 'r', '', '', 'Dumbbell Single Leg Hip Thrust'],
+  ['tt_kettlebell-hip-thrust', 'Hip Thrust (Kettlebell)', 'k', 'glutes', 'hamstrings', 'kb', 2, 1, 'r', '', '', 'Kettlebell Hip Thrust'],
+  ['tt_dumbbell-heels-elevated-hip-thrust', 'Hip Thrust, Fersen erhöht (Kurzhantel)', 'k', 'glutes', 'hamstrings', 'kh', 2, 1, 'r', '', '', 'Dumbbell Heels Elevated Hip Thrust'],
+  ['tt_dumbbell-figure-four-heels-elevated-hip-thrust', 'Hip Thrust in Figur-4, Fersen erhöht', 'k', 'glutes', 'hamstrings glute_med', 'kh', 2, 1, 'r', '', '', 'Dumbbell Figure Four Heels Elevated Hip Thrust'],
+  ['tt_dumbbell-feet-elevated-glute-bridge', 'Glute Bridge, Füße erhöht (Kurzhantel)', 'k', 'glutes', 'hamstrings', 'kh', 2, 1, 'r', '', '', 'Dumbbell Feet Elevated Glute Bridge'],
+  ['tt_machine-hip-thrust', 'Hip Thrust an der Maschine', 'k', 'glutes', 'hamstrings', 'studio', 1, 1, 'r', '', '', 'Machine Hip Thrust'],
+  ['tt_single-leg-slider-leg-curl', 'Beinbeuger-Curl einbeinig mit Slider', 'c', 'hamstrings', 'glutes', 'koerper', 2, 0, 'r', '', '', 'Single-Leg Slider Leg Curl'],
+  ['tt_stability-ball-leg-curl', 'Beinbeuger-Curl mit Gymnastikball', 'k', 'hamstrings', 'glutes', 'studio', 2, 0, 'r', '', '', 'Stability Ball Leg Curl'],
+  ['tt_machine-45-degree-back-extension', 'Rückenstrecker 45° (Gerät)', 'k', 'lower_back', 'glutes hamstrings', 'studio', 1, 0, 'r', '', '', 'Machine 45 Degree Back Extension'],
+  ['tt_b-stance-back-extension', 'Rückenstrecker in B-Stellung', 'c', 'glutes', 'hamstrings lower_back', 'koerper', 2, 0, 'r', '', '', 'B-stance Back Extension'],
+  ['tt_dumbbell-back-extension', 'Rückenstrecker mit Kurzhantel', 'k', 'lower_back', 'glutes hamstrings', 'kh', 2, 0, 'r', '', '', 'Dumbbell Back Extension'],
+  ['tt_machine-back-extension', 'Rückenstrecker-Maschine', 'k', 'lower_back', 'glutes', 'studio', 1, 0, 'r', '', '', 'Machine Back Extension'],
+  ['tt_roman-chair-45-degree-side-bend', 'Seitbeugen am 45°-Gerät', 'k', 'obliques', 'abs', 'studio', 2, 0, 'r', '', '', 'Roman Chair 45 Degree Side Bend'],
+  ['tt_dumbbell-superman', 'Superman mit Kurzhanteln', 'k', 'lower_back', 'glutes upper_back', 'kh', 2, 1, 'r', '', '', 'Dumbbell Superman'],
+  ['tt_bodyweight-hip-abduction', 'Beinabspreizen seitlich (Körpergewicht)', 'c', 'glute_med', 'glutes', 'koerper', 2, 0, 'r', '', '', 'Bodyweight Hip Abduction'],
+  ['tt_band-hip-abduction', 'Beinabspreizen mit Band', 'k', 'glute_med', 'glutes', 'band', 1, 0, 'r', '', '', 'Band Hip Abduction'],
+  ['tt_cable-hip-abduction', 'Beinabspreizen am Kabel', 'k', 'glute_med', 'glutes', 'studio', 1, 0, 'r', '', '', 'Cable Hip Abduction'],
+  ['tt_standing-cable-hip-abduction', 'Beinabspreizen stehend am Kabel', 'k', 'glute_med', 'glutes', 'studio', 1, 0, 'r', '', '', 'Standing Cable Hip Abduction'],
+  ['tt_cable-bench-straight-leg-kickback', 'Kickback mit gestrecktem Bein (Kabel, Bank)', 'k', 'glutes', 'hamstrings', 'studio', 1, 0, 'r', '', '', 'Cable Bench Straight Leg Kickback'],
+  ['tt_glute-kickback-machine', 'Gesäß-Kickback-Maschine', 'k', 'glutes', 'hamstrings', 'studio', 1, 0, 'r', '', '', 'Glute Kickback Machine'],
+  ['tt_fire-hydrants', 'Fire Hydrants (Hydranten)', 'c', 'glute_med', 'glutes', 'koerper', 2, 0, 'r', '', '', 'Fire Hydrants'],
+  ['tt_quadruped-bent-knee-hip-extension', 'Hüftstreckung im Vierfüßler (Knie gebeugt)', 'c', 'glutes', 'hamstrings', 'koerper', 1, 0, 'r', '', '', 'Quadruped Bent Knee Hip Extension'],
+  ['tt_hip-circles', 'Hüftkreisen', 'c', 'glute_med', 'glutes', 'koerper', 2, 0, 'r', '', '', 'Hip Circles'],
+  ['tt_slider-adductor-slide', 'Adduktoren-Gleiten mit Slider', 'c', 'adductors', 'quads glutes', 'koerper', 2, 0, 'r', '', '', 'Slider Adductor Slide'],
+  ['tt_banded-monster-walk', 'Monster Walk mit Band', 'k', 'glute_med', 'glutes quads', 'band', 1, 0, 'r', '', '', 'Banded Monster Walk'],
+  ['tt_kettlebell-calf-raise', 'Wadenheben (Kettlebell)', 'k', 'calves', '', 'kb', 2, 0, 'r', '', '', 'Kettlebell Calf Raise'],
+  ['tt_dumbbell-single-leg-calf-raise', 'Wadenheben einbeinig (Kurzhantel)', 'k', 'calves', '', 'kh', 2, 0, 'r', '', '', 'Dumbbell Single Leg Calf Raise'],
+  ['tt_eccentric-calf-lowers', 'Wadenheben exzentrisch (langsam ablassen)', 'c', 'calves', '', 'koerper', 2, 1, 'r', '', '', 'Eccentric Calf Lowers'],
+  ['tt_standing-calf-raise-machine-shrug', 'Shrugs an der Wadenmaschine', 'k', 'traps', '', 'studio', 1, 0, 'r', '', '', 'Standing Calf Raise Machine Shrug'],
+  ['tt_smith-machine-calf-raise', 'Wadenheben an der Multipresse', 'k', 'calves', '', 'studio', 1, 0, 'r', '', '', 'Smith Machine Calf Raise'],
+  ['tt_bent-knee-soleus-raise', 'Wadenheben mit gebeugten Knien (Soleus)', 'c', 'calves', '', 'koerper', 1, 0, 'r', '', '', 'Bent Knee Soleus Raise'],
+  ['tt_bodyweight-donkey-calf-raise', 'Donkey-Wadenheben', 'c', 'calves', '', 'koerper', 2, 0, 'r', '', '', 'Bodyweight Donkey Calf Raise'],
+  ['tt_machine-seated-calf-raise', 'Wadenheben sitzend (Maschine)', 'k', 'calves', '', 'studio', 1, 0, 'r', '', '', 'Machine Seated Calf Raise'],
+  ['tt_dumbbell-tibialis-raise', 'Tibialis Raises (Kurzhantel)', 'k', 'tibialis', '', 'kh', 2, 0, 'r', '', '', 'Dumbbell Tibialis Raise'],
+  ['tt_banded-eccentric-tibialis-raise', 'Tibialis Raises exzentrisch mit Band', 'k', 'tibialis', '', 'band', 1, 0, 'r', '', '', 'Banded Eccentric Tibialis Raise'],
+  ['tt_wide-grip-barbell-bench-press', 'Bankdrücken breit (Langhantel)', 'k', 'chest_lower', 'delt_front', 'studio', 2, 1, 'r', '', '', 'Wide-Grip Barbell Bench Press'],
+  ['tt_reverse-grip-barbell-bench-press', 'Bankdrücken im Untergriff', 'k', 'chest_lower', 'triceps delt_front', 'studio', 2, 1, 'r', '', '', 'Reverse-Grip Barbell Bench Press'],
+  ['tt_barbell-high-incline-bench-press', 'Steiles Schrägbankdrücken (Langhantel)', 'k', 'delt_front', 'chest_upper triceps', 'studio', 2, 1, 'r', '', '', 'Barbell High Incline Bench Press'],
+  ['tt_smith-machine-close-grip-bench-press', 'Enges Bankdrücken an der Multipresse', 'k', 'triceps', 'chest_lower delt_front', 'studio', 1, 1, 'r', '', '', 'Smith Machine Close Grip Bench Press'],
+  ['tt_smith-machine-decline-bench-press', 'Negativ-Bankdrücken an der Multipresse', 'k', 'chest_lower', 'triceps', 'studio', 1, 1, 'r', '', '', 'Smith Machine Decline Bench Press'],
+  ['tt_jm-press', 'JM Press', 'k', 'triceps', 'chest_lower', 'studio', 3, 1, 'r', '', '', 'JM Press'],
+  ['tt_barbell-floor-press', 'Bodendrücken (Langhantel)', 'k', 'triceps', 'chest_lower delt_front', 'studio', 2, 1, 'r', '', '', 'Barbell Floor Press'],
+  ['tt_dumbbell-decline-bench-press', 'Negativ-Bankdrücken (Kurzhanteln)', 'k', 'chest_lower', 'triceps', 'kh', 2, 1, 'r', '', '', 'Dumbbell Decline Bench Press'],
+  ['tt_neutral-grip-dumbbell-bench-press', 'Kurzhantel-Bankdrücken im Neutralgriff', 'k', 'chest_lower', 'triceps delt_front', 'kh', 2, 1, 'r', '', '', 'Neutral-Grip Dumbbell Bench Press'],
+  ['tt_dumbbell-neutral-high-incline-bench-press', 'Steiles Schrägbankdrücken (Kurzhanteln, Neutralgriff)', 'k', 'delt_front', 'chest_upper triceps', 'kh', 2, 1, 'r', '', '', 'Dumbbell Neutral High Incline Bench Press'],
+  ['tt_dumbbell-single-arm-chest-press', 'Einarmiges Kurzhantel-Bankdrücken', 'k', 'chest_lower', 'delt_front triceps', 'kh', 2, 1, 'r', '', '', 'Dumbbell Single Arm Chest Press'],
+  ['tt_kettlebell-bench-press', 'Bankdrücken (Kettlebells)', 'k', 'chest_lower', 'delt_front triceps', 'kb', 2, 1, 'r', '', '', 'Kettlebell Bench Press'],
+  ['tt_kettlebell-incline-bench-press', 'Schrägbankdrücken (Kettlebells)', 'k', 'chest_upper', 'delt_front triceps', 'kb', 2, 1, 'r', '', '', 'Kettlebell Incline Bench Press'],
+  ['tt_kettlebell-floor-press', 'Bodendrücken (Kettlebell)', 'k', 'triceps', 'chest_lower delt_front', 'kb', 2, 1, 'r', '', '', 'Kettlebell Floor Press'],
+  ['tt_dumbbell-decline-chest-fly', 'Negativ-Fliegende (Kurzhanteln)', 'k', 'chest_lower', 'delt_front', 'kh', 2, 0, 'r', '', '', 'Dumbbell Decline Chest Fly'],
+  ['tt_incline-dumbbell-fly-with-twist', 'Schrägbank-Fliegende mit Drehung', 'k', 'chest_upper', 'delt_front', 'kh', 2, 0, 'r', '', '', 'Incline Dumbbell Fly with Twist'],
+  ['tt_cable-bench-press', 'Bankdrücken am Kabel', 'k', 'chest_lower', 'delt_front triceps', 'studio', 1, 1, 'r', '', '', 'Cable Bench Press'],
+  ['tt_cable-incline-bench-press', 'Schrägbankdrücken am Kabel', 'k', 'chest_upper', 'delt_front triceps', 'studio', 1, 1, 'r', '', '', 'Cable Incline Bench Press'],
+  ['tt_cable-decline-bench-press', 'Negativ-Bankdrücken am Kabel', 'k', 'chest_lower', 'triceps', 'studio', 1, 1, 'r', '', '', 'Cable Decline Bench Press'],
+  ['tt_barbell-pullover', 'Pullover (Langhantel)', 'k', 'lats', 'chest_lower', 'studio', 2, 0, 'r', '', '', 'Barbell Pullover'],
+  ['tt_front-raise-and-pullover', 'Frontheben mit Pullover', 'k', 'lats', 'delt_front chest_lower', 'studio', 2, 0, 'r', '', '', 'Front Raise and Pullover'],
+  ['tt_band-pullover', 'Pullover mit Band', 'k', 'lats', '', 'band', 1, 0, 'r', '', '', 'Band Pullover'],
+  ['tt_barbell-skullcrusher', 'French Press (Langhantel)', 'k', 'triceps', '', 'studio', 2, 1, 'r', '', '', 'Barbell Skullcrusher'],
+  ['tt_dumbbell-skullcrusher', 'French Press (Kurzhanteln)', 'k', 'triceps', '', 'kh', 2, 1, 'r', '', '', 'Dumbbell Skullcrusher'],
+  ['tt_dumbbell-decline-skullcrusher', 'French Press auf der Negativbank', 'k', 'triceps', '', 'kh', 2, 1, 'r', '', '', 'Dumbbell Decline Skullcrusher'],
+  ['tt_tate-press', 'Tate Press', 'k', 'triceps', '', 'studio', 2, 1, 'r', '', '', 'Tate Press'],
+  ['tt_bodyweight-elevated-push-up', 'Liegestütz erhöht (Körpergewicht)', 'c', 'chest_lower', 'triceps delt_front', 'koerper', 2, 1, 'r', '', '', 'Bodyweight Elevated Push Up'],
+  ['tt_close-grip-incline-push-up', 'Enge Liegestütz, Hände erhöht', 'c', 'triceps', 'chest_upper delt_front', 'koerper', 2, 1, 'r', '', '', 'Close Grip Incline Push-Up'],
+  ['tt_wide-incline-push-up', 'Breite Liegestütz, Hände erhöht', 'c', 'chest_upper', 'delt_front triceps', 'koerper', 2, 1, 'r', '', '', 'Wide Incline Push-Up'],
+  ['tt_stability-ball-feet-elevated-push-up', 'Liegestütz, Füße auf dem Gymnastikball', 'k', 'chest_lower', 'delt_front abs triceps', 'studio', 2, 1, 'r', '', '', 'Stability Ball Feet Elevated Push-Up'],
+  ['tt_dumbbell-close-grip-push-up', 'Enge Liegestütz auf Kurzhanteln', 'k', 'triceps', 'chest_lower delt_front', 'kh', 2, 1, 'r', '', '', 'Dumbbell Close Grip Push-Up'],
+  ['tt_plyometric-kettlebell-push-up', 'Explosive Liegestütz über Kettlebell', 'k', 'chest_lower', 'triceps delt_front abs', 'kb', 2, 1, 'r', '', '', 'Plyometric Kettlebell Push-Up'],
+  ['tt_reverse-grip-incline-push-up', 'Liegestütz erhöht, Hände nach hinten gedreht', 'c', 'chest_upper', 'delt_front triceps biceps', 'koerper', 2, 1, 'r', '', '', 'Reverse Grip Incline Push-Up'],
+  ['tt_push-up-plus', 'Push-up Plus (Schulterblätter)', 'c', 'delt_front', 'chest_lower upper_back', 'koerper', 2, 1, 'r', '', '', 'Push-Up Plus'],
+  ['tt_plyometric-push-up-test', 'Explosive Liegestütz (Test)', 'c', 'chest_lower', 'triceps delt_front abs', 'koerper', 2, 1, 'r', '', '', 'Plyometric Push-Up Test'],
+  ['tt_incline-push-up-depth-jump', 'Explosive Liegestütz erhöht (Absprung)', 'h', 'chest_upper', 'triceps delt_front abs', 'koerper', 2, 1, 'r', '', '', 'Incline Push-Up Depth Jump'],
+  ['tt_parallel-bar-support-hold', 'Stütz am Barren halten', 'c', 'triceps', 'delt_front', 'ringe', 2, 1, 'h', '', '', 'Parallel Bar Support Hold'],
+  ['tt_decline-machine-chest-press', 'Brustpresse negativ (Maschine)', 'k', 'chest_lower', 'triceps', 'studio', 1, 1, 'r', '', '', 'Decline Machine Chest Press'],
+  ['tt_lever-incline-single-arm-chest-press', 'Schrägbankpresse einarmig (Hebel-Maschine)', 'k', 'chest_upper', 'delt_front triceps', 'studio', 1, 1, 'r', '', '', 'Lever Incline Single Arm Chest Press'],
+  ['tt_lever-lying-chest-press-plate-loaded', 'Brustpresse liegend (Scheiben-Maschine)', 'k', 'chest_lower', 'delt_front triceps', 'studio', 1, 1, 'r', '', '', 'Lever Lying Chest Press Plate Loaded'],
+  ['tt_cable-pec-fly', 'Kabel-Fliegende stehend', 'k', 'chest_lower', 'delt_front', 'studio', 1, 0, 'r', '', '', 'Cable Pec Fly'],
+  ['tt_single-arm-cable-fly', 'Einarmige Kabel-Fliegende', 'k', 'chest_lower', 'delt_front', 'studio', 1, 0, 'r', '', '', 'Single-Arm Cable Fly'],
+  ['tt_cable-chest-press', 'Brustdrücken am Kabel', 'k', 'chest_lower', 'delt_front triceps', 'studio', 1, 1, 'r', '', '', 'Cable Chest Press'],
+  ['tt_cable-standing-single-arm-chest-press', 'Einarmiges Brustdrücken am Kabel (stehend)', 'k', 'chest_lower', 'delt_front triceps', 'studio', 1, 1, 'r', '', '', 'Cable Standing Single Arm Chest Press'],
+  ['tt_seated-barbell-military-press', 'Schulterdrücken sitzend (Langhantel)', 'k', 'delt_front', 'delt_side triceps', 'studio', 2, 1, 'r', '', '', 'Seated Barbell Military Press'],
+  ['tt_z-press', 'Z-Press (am Boden sitzend)', 'k', 'delt_front', 'delt_side triceps abs', 'studio', 2, 1, 'r', '', '', 'Z Press'],
+  ['tt_behind-the-neck-press', 'Nackendrücken', 'k', 'delt_front', 'delt_side triceps', 'studio', 3, 1, 'r', '', '', 'Behind-the-Neck Press'],
+  ['tt_bradford-press', 'Bradford Press', 'k', 'delt_front', 'delt_side triceps', 'studio', 3, 1, 'r', '', '', 'Bradford Press'],
+  ['tt_standing-dumbbell-overhead-press', 'Schulterdrücken stehend (Kurzhanteln)', 'k', 'delt_front', 'delt_side triceps', 'kh', 2, 1, 'r', '', '', 'Standing Dumbbell Overhead Press'],
+  ['tt_standing-neutral-grip-dumbbell-overhead-press', 'Schulterdrücken stehend im Neutralgriff (Kurzhanteln)', 'k', 'delt_front', 'delt_side triceps', 'kh', 2, 1, 'r', '', '', 'Standing Neutral Grip Dumbbell Overhead Press'],
+  ['tt_single-arm-dumbbell-overhead-press', 'Einarmiges Schulterdrücken (Kurzhantel)', 'k', 'delt_front', 'delt_side triceps', 'kh', 2, 1, 'r', '', '', 'Single-Arm Dumbbell Overhead Press'],
+  ['tt_dumbbell-single-arm-neutral-overhead-press', 'Einarmiges Schulterdrücken im Neutralgriff', 'k', 'delt_front', 'delt_side triceps', 'kh', 2, 1, 'r', '', '', 'Dumbbell Single Arm Neutral Overhead Press'],
+  ['tt_standing-alternating-dumbbell-overhead-press', 'Schulterdrücken wechselnd (Kurzhanteln)', 'k', 'delt_front', 'delt_side triceps', 'kh', 2, 1, 'r', '', '', 'Standing Alternating Dumbbell Overhead Press'],
+  ['tt_two-arm-kettlebell-military-press', 'Schulterdrücken (2 Kettlebells)', 'k', 'delt_front', 'delt_side triceps', 'kb', 2, 1, 'r', '', '', 'Two Arm Kettlebell Military Press'],
+  ['tt_kettlebell-seated-overhead-press', 'Schulterdrücken sitzend (Kettlebell)', 'k', 'delt_front', 'delt_side triceps', 'kb', 2, 1, 'r', '', '', 'Kettlebell Seated Overhead Press'],
+  ['tt_single-arm-kettlebell-military-press-to-side', 'Einarmiges Kettlebell-Drücken zur Seite', 'k', 'delt_front', 'delt_side triceps', 'kb', 2, 1, 'r', '', '', 'Single Arm Kettlebell Military Press to Side'],
+  ['tt_dumbbell-push-press', 'Push Press (Kurzhanteln)', 'k', 'delt_front', 'delt_side triceps quads', 'kh', 2, 1, 'r', '', '', 'Dumbbell Push Press'],
+  ['tt_kettlebell-push-press', 'Push Press (Kettlebell)', 'k', 'delt_front', 'delt_side triceps quads', 'kb', 2, 1, 'r', '', '', 'Kettlebell Push Press'],
+  ['tt_machine-plate-loaded-front-military-press', 'Schulterpresse (Scheiben-Maschine)', 'k', 'delt_front', 'delt_side triceps', 'studio', 1, 1, 'r', '', '', 'Machine Plate Loaded Front Military Press'],
+  ['tt_cable-overhead-press', 'Schulterdrücken am Kabel', 'k', 'delt_front', 'delt_side triceps', 'studio', 1, 1, 'r', '', '', 'Cable Overhead Press'],
+  ['tt_band-overhead-press', 'Schulterdrücken mit Band', 'k', 'delt_front', 'delt_side triceps', 'band', 1, 1, 'r', '', '', 'Band Overhead Press'],
+  ['tt_dumbbell-seated-lateral-raises', 'Seitheben sitzend', 'k', 'delt_side', '', 'kh', 2, 0, 'r', '', '', 'Dumbbell Seated Lateral Raises'],
+  ['tt_dumbbell-seated-full-lateral-raise', 'Seitheben sitzend bis über Kopf', 'k', 'delt_side', 'traps delt_front', 'kh', 2, 0, 'r', '', '', 'Dumbbell Seated Full Lateral Raise'],
+  ['tt_band-lateral-raise', 'Seitheben mit Band', 'k', 'delt_side', '', 'band', 1, 0, 'r', '', '', 'Band Lateral Raise'],
+  ['tt_band-single-arm-lateral-raise', 'Einarmiges Seitheben mit Band', 'k', 'delt_side', '', 'band', 1, 0, 'r', '', '', 'Band Single Arm Lateral Raise'],
+  ['tt_cable-low-single-arm-lateral-raise', 'Einarmiges Seitheben am Kabel', 'k', 'delt_side', '', 'studio', 1, 0, 'r', '', '', 'Cable Low Single Arm Lateral Raise'],
+  ['tt_leaning-single-arm-dumbbell-lateral-raise', 'Einarmiges Seitheben angelehnt (Kurzhantel)', 'k', 'delt_side', '', 'kh', 2, 0, 'r', '', '', 'Leaning Single Arm Dumbbell Lateral Raise'],
+  ['tt_lying-single-arm-lateral-raise', 'Einarmiges Seitheben liegend', 'c', 'delt_side', '', 'koerper', 2, 0, 'r', '', '', 'Lying Single Arm Lateral Raise'],
+  ['tt_dumbbell-lying-single-arm-rear-lateral-raise', 'Einarmiges Seitheben hinten liegend', 'k', 'delt_rear', 'upper_back', 'kh', 2, 0, 'r', '', '', 'Dumbbell Lying Single Arm Rear Lateral Raise'],
+  ['tt_single-arm-incline-lateral-raise', 'Einarmiges Seitheben auf der Schrägbank', 'c', 'delt_side', '', 'koerper', 2, 0, 'r', '', '', 'Single Arm Incline Lateral Raise'],
+  ['tt_barbell-front-raise', 'Frontheben (Langhantel)', 'k', 'delt_front', '', 'studio', 2, 0, 'r', '', '', 'Barbell Front Raise'],
+  ['tt_kettlebell-front-raise', 'Frontheben (Kettlebell)', 'k', 'delt_front', '', 'kb', 2, 0, 'r', '', '', 'Kettlebell Front Raise'],
+  ['tt_plate-front-raise', 'Frontheben mit Hantelscheibe', 'k', 'delt_front', '', 'studio', 2, 0, 'r', '', '', 'Plate Front Raise'],
+  ['tt_lateral-raise-to-front-raise', 'Seitheben in Frontheben', 'c', 'delt_side', 'delt_front', 'koerper', 2, 0, 'r', '', '', 'Lateral Raise to Front Raise'],
+  ['tt_cable-front-raise', 'Frontheben am Kabel', 'k', 'delt_front', '', 'studio', 1, 0, 'r', '', '', 'Cable Front Raise'],
+  ['tt_dumbbell-incline-front-raise', 'Frontheben auf der Schrägbank', 'k', 'delt_front', '', 'kh', 2, 0, 'r', '', '', 'Dumbbell Incline Front Raise'],
+  ['tt_dumbbell-laying-reverse-fly', 'Reverse Flys liegend (Kurzhanteln)', 'k', 'delt_rear', 'upper_back', 'kh', 2, 0, 'r', '', '', 'Dumbbell Laying Reverse Fly'],
+  ['tt_dumbbell-seated-rear-delt-fly', 'Reverse Flys sitzend (Kurzhanteln)', 'k', 'delt_rear', 'upper_back', 'kh', 2, 0, 'r', '', '', 'Dumbbell Seated Rear Delt Fly'],
+  ['tt_prone-y-t-raises', 'Y-T-Heben in Bauchlage', 'c', 'traps', 'delt_rear upper_back', 'koerper', 2, 0, 'r', '', '', 'Prone Y T Raises'],
+  ['tt_anti-gravity-press', 'Anti-Gravity Press (Bauchlage, Schrägbank)', 'k', 'delt_front', 'delt_rear traps upper_back', 'studio', 2, 0, 'r', '', '', 'Anti Gravity Press'],
+  ['tt_ez-bar-upright-row', 'Aufrechtes Rudern (SZ-Stange)', 'k', 'delt_side', 'traps delt_front', 'studio', 2, 0, 'r', '', '', 'EZ Bar Upright Row'],
+  ['tt_dumbbell-upright-row', 'Aufrechtes Rudern (Kurzhanteln)', 'k', 'delt_side', 'traps delt_front', 'kh', 2, 0, 'r', '', '', 'Dumbbell Upright Row'],
+  ['tt_dumbbell-single-arm-upright-row', 'Einarmiges aufrechtes Rudern (Kurzhantel)', 'k', 'delt_side', 'traps delt_front', 'kh', 2, 0, 'r', '', '', 'Dumbbell Single Arm Upright Row'],
+  ['tt_cable-upright-row', 'Aufrechtes Rudern am Kabel', 'k', 'delt_side', 'traps delt_front', 'studio', 1, 0, 'r', '', '', 'Cable Upright Row'],
+  ['tt_cable-rope-upright-row', 'Aufrechtes Rudern am Kabel (Seil)', 'k', 'delt_side', 'traps delt_front', 'studio', 1, 0, 'r', '', '', 'Cable Rope Upright Row'],
+  ['tt_cuban-press', 'Cuban Press', 'k', 'delt_front', 'delt_side delt_rear triceps', 'studio', 2, 0, 'r', '', '', 'Cuban Press'],
+  ['tt_kettlebell-shrug', 'Shrugs (Kettlebell)', 'k', 'traps', '', 'kb', 2, 0, 'r', '', '', 'Kettlebell Shrug'],
+  ['tt_trap-bar-shrug', 'Shrugs mit Trap Bar', 'k', 'traps', '', 'studio', 2, 0, 'r', '', '', 'Trap Bar Shrug'],
+  ['tt_smith-machine-standing-shrugs', 'Shrugs an der Multipresse', 'k', 'traps', '', 'studio', 1, 0, 'r', '', '', 'Smith Machine Standing Shrugs'],
+  ['tt_dumbbell-seated-shrug', 'Shrugs sitzend (Kurzhanteln)', 'k', 'traps', '', 'kh', 2, 0, 'r', '', '', 'Dumbbell Seated Shrug'],
+  ['tt_band-shrug', 'Shrugs mit Band', 'k', 'traps', '', 'band', 1, 0, 'r', '', '', 'Band Shrug'],
+  ['tt_barbell-behind-the-back-30-degree-shrug', 'Shrugs hinter dem Rücken (Langhantel)', 'k', 'traps', 'upper_back', 'studio', 2, 0, 'r', '', '', 'Barbell Behind The Back 30 Degree Shrug'],
+  ['tt_cable-30-degree-shrug', 'Shrugs am Kabel (30°)', 'k', 'traps', 'upper_back', 'studio', 1, 0, 'r', '', '', 'Cable 30 Degree Shrug'],
+  ['tt_band-external-rotation', 'Außenrotation mit Band', 'k', 'delt_rear', 'upper_back', 'band', 1, 0, 'r', '', '', 'Band External Rotation'],
+  ['tt_cable-external-rotation', 'Außenrotation am Kabel', 'k', 'delt_rear', 'upper_back', 'studio', 1, 0, 'r', '', '', 'Cable External Rotation'],
+  ['tt_band-internal-rotation-endurance-test', 'Innenrotation mit Band (Ausdauertest)', 'k', 'delt_front', 'chest_lower', 'band', 1, 0, 'r', '', '', 'Band Internal Rotation Endurance Test'],
+  ['tt_dumbbell-halo', 'Halo (Kurzhantel)', 'k', 'delt_front', 'delt_side abs', 'kh', 2, 0, 'r', '', '', 'Dumbbell Halo'],
+  ['tt_kettlebell-halo', 'Halo (Kettlebell)', 'k', 'delt_front', 'delt_side abs', 'kb', 2, 0, 'r', '', '', 'Kettlebell Halo'],
+  ['tt_landmine-press', 'Landmine Press', 'k', 'delt_front', 'triceps chest_lower', 'studio', 2, 0, 'r', '', '', 'Landmine Press'],
+  ['tt_overhead-hold-with-load', 'Gewicht über Kopf halten', 'k', 'delt_front', 'delt_side traps abs', 'studio', 2, 0, 'h', '', '', 'Overhead Hold with Load'],
+  ['tt_smith-machine-single-arm-shoulder-press-seated-side-on', 'Einarmiges Schulterdrücken an der Multipresse', 'k', 'delt_front', 'delt_side triceps', 'studio', 1, 0, 'r', '', '', 'Smith Machine Single Arm Shoulder Press Seated Side On'],
+  ['tt_broomstick-pass-throughs', 'Schulterkreisen mit Stab (Pass Throughs)', 'c', 'delt_front', 'delt_rear', 'koerper', 2, 0, 'r', '', '', 'Broomstick Pass Throughs'],
+  ['tt_band-shoulder-dislocates', 'Schulter-Dislocates mit Band', 'k', 'delt_front', 'delt_rear', 'band', 1, 0, 'r', '', '', 'Band Shoulder Dislocates'],
+  ['tt_arm-circles-front-back', 'Armkreisen vor & zurück', 'c', 'delt_side', 'delt_front delt_rear', 'koerper', 2, 0, 'r', '', '', 'Arm Circles Front / Back'],
+  ['tt_plate-pinch', 'Hantelscheiben-Kneifgriff', 'k', 'forearm', '', 'studio', 2, 0, 'r', '', '', 'Plate Pinch'],
+  ['tt_close-grip-barbell-curl', 'Bizeps-Curls eng (Langhantel)', 'k', 'biceps', 'forearm', 'studio', 2, 0, 'r', '', '', 'Close-Grip Barbell Curl'],
+  ['tt_wide-grip-barbell-curl', 'Bizeps-Curls breit (Langhantel)', 'k', 'biceps', 'forearm', 'studio', 2, 0, 'r', '', '', 'Wide-Grip Barbell Curl'],
+  ['tt_barbell-drag-curl', 'Drag Curls (Langhantel)', 'k', 'biceps', 'forearm', 'studio', 2, 0, 'r', '', '', 'Barbell Drag Curl'],
+  ['tt_seated-dumbbell-curl', 'Bizeps-Curls sitzend (Kurzhanteln)', 'k', 'biceps', 'forearm', 'kh', 2, 0, 'r', '', '', 'Seated Dumbbell Curl'],
+  ['tt_alternating-hammer-curl', 'Hammer Curls wechselnd', 'c', 'biceps', 'forearm', 'koerper', 2, 0, 'r', '', '', 'Alternating Hammer Curl'],
+  ['tt_cross-body-hammer-curl', 'Hammer Curls über den Körper', 'c', 'biceps', 'forearm', 'koerper', 2, 0, 'r', '', '', 'Cross-Body Hammer Curl'],
+  ['tt_dumbbell-standing-single-arm-curl', 'Einarmige Bizeps-Curls stehend', 'k', 'biceps', 'forearm', 'kh', 2, 0, 'r', '', '', 'Dumbbell Standing Single Arm Curl'],
+  ['tt_dumbbell-standing-single-arm-hammer-curl', 'Einarmige Hammer Curls stehend', 'k', 'biceps', 'forearm', 'kh', 2, 0, 'r', '', '', 'Dumbbell Standing Single Arm Hammer Curl'],
+  ['tt_kettlebell-curl', 'Bizeps-Curls (Kettlebell)', 'k', 'biceps', 'forearm', 'kb', 2, 0, 'r', '', '', 'Kettlebell Curl'],
+  ['tt_kettlebell-goblet-curl', 'Goblet Curls (Kettlebell)', 'k', 'biceps', 'forearm', 'kb', 2, 0, 'r', '', '', 'Kettlebell Goblet Curl'],
+  ['tt_backpack-curls', 'Bizeps-Curls mit Rucksack', 'c', 'biceps', 'forearm', 'koerper', 2, 0, 'r', '', '', 'Backpack Curls'],
+  ['tt_band-curl', 'Bizeps-Curls mit Band', 'k', 'biceps', 'forearm', 'band', 1, 0, 'r', '', '', 'Band Curl'],
+  ['tt_cable-bar-reverse-grip-curl', 'Reverse Curls am Kabel', 'k', 'forearm', 'biceps', 'studio', 1, 0, 'r', '', '', 'Cable Bar Reverse Grip Curl'],
+  ['tt_cable-rope-hammer-curl', 'Hammer Curls am Kabel (Seil)', 'k', 'biceps', 'forearm', 'studio', 1, 0, 'r', '', '', 'Cable Rope Hammer Curl'],
+  ['tt_bayesian-curl', 'Bayesian Curls (Kabel)', 'k', 'biceps', 'forearm', 'studio', 2, 0, 'r', '', '', 'Bayesian Curl'],
+  ['tt_dumbbell-incline-hammer-curl', 'Hammer Curls auf der Schrägbank', 'k', 'biceps', 'forearm', 'kh', 2, 0, 'r', '', '', 'Dumbbell Incline Hammer Curl'],
+  ['tt_ez-bar-reverse-preacher-curl', 'Reverse Scott-Curls (SZ-Stange)', 'k', 'forearm', 'biceps', 'studio', 2, 0, 'r', '', '', 'EZ Bar Reverse Preacher Curl'],
+  ['tt_dumbbell-preacher-curl', 'Scott-Curls (Kurzhantel)', 'k', 'biceps', 'forearm', 'kh', 2, 0, 'r', '', '', 'Dumbbell Preacher Curl'],
+  ['tt_dumbbell-hammer-preacher-curl', 'Hammer-Scott-Curls (Kurzhantel)', 'k', 'biceps', 'forearm', 'kh', 2, 0, 'r', '', '', 'Dumbbell Hammer Preacher Curl'],
+  ['tt_dumbbell-single-arm-incline-bench-preacher-curl', 'Einarmige Scott-Curls an der Schrägbank', 'k', 'biceps', 'forearm', 'kh', 2, 0, 'r', '', '', 'Dumbbell Single Arm Incline Bench Preacher Curl'],
+  ['tt_towel-isometric-curls', 'Isometrische Curls mit Handtuch', 'c', 'biceps', 'forearm', 'koerper', 2, 0, 'h', '', '', 'Towel Isometric Curls'],
+  ['tt_reverse-grip-tricep-pushdown', 'Trizeps-Pushdown im Untergriff', 'k', 'triceps', '', 'studio', 2, 0, 'r', '', '', 'Reverse-Grip Tricep Pushdown'],
+  ['tt_cable-rope-pushdown', 'Trizeps-Pushdown (Seil)', 'k', 'triceps', '', 'studio', 1, 0, 'r', '', '', 'Cable Rope Pushdown'],
+  ['tt_machine-cable-v-bar-push-downs', 'Trizeps-Pushdown (V-Griff)', 'k', 'triceps', '', 'studio', 1, 0, 'r', '', '', 'Machine Cable V Bar Push Downs'],
+  ['tt_cable-single-arm-rope-pushdown', 'Einarmiger Trizeps-Pushdown (Seil)', 'k', 'triceps', '', 'studio', 1, 0, 'r', '', '', 'Cable Single Arm Rope Pushdown'],
+  ['tt_cross-body-cable-tricep-extension', 'Trizepsstrecken über den Körper (Kabel)', 'k', 'triceps', '', 'studio', 1, 0, 'r', '', '', 'Cross Body Cable Tricep Extension'],
+  ['tt_cable-overhead-straight-bar-extensions', 'Trizeps über Kopf am Kabel (Stange)', 'k', 'triceps', '', 'studio', 1, 0, 'r', '', '', 'Cable Overhead Straight Bar Extensions'],
+  ['tt_cable-overhead-tricep-press', 'Trizepsdrücken über Kopf am Kabel', 'k', 'triceps', '', 'studio', 1, 0, 'r', '', '', 'Cable Overhead Tricep Press'],
+  ['tt_single-arm-overhead-cable-extension', 'Einarmiges Trizepsstrecken über Kopf (Kabel)', 'k', 'triceps', '', 'studio', 1, 0, 'r', '', '', 'Single-Arm Overhead Cable Extension'],
+  ['tt_single-arm-tricep-extension', 'Einarmiges Trizepsstrecken (Kurzhantel)', 'c', 'triceps', '', 'koerper', 2, 0, 'r', '', '', 'Single-Arm Tricep Extension'],
+  ['tt_band-tricep-kickbacks', 'Trizeps-Kickbacks mit Band', 'k', 'triceps', '', 'band', 1, 0, 'r', '', '', 'Band Tricep Kickbacks'],
+  ['tt_cable-tricep-kickback', 'Trizeps-Kickbacks am Kabel', 'k', 'triceps', '', 'studio', 1, 0, 'r', '', '', 'Cable Tricep Kickback'],
+  ['tt_barbell-wrist-curl', 'Handgelenk-Curls (Langhantel)', 'k', 'forearm', '', 'studio', 2, 0, 'r', '', '', 'Barbell Wrist Curl'],
+  ['tt_dumbbell-wrist-extension', 'Handgelenk-Strecken (Kurzhantel)', 'k', 'forearm', '', 'kh', 2, 0, 'r', '', '', 'Dumbbell Wrist Extension'],
+  ['tt_loaded-wrist-flexor-eccentric', 'Handgelenk-Beuger exzentrisch', 'k', 'forearm', '', 'studio', 2, 0, 'r', '', '', 'Loaded Wrist Flexor Eccentric'],
+  ['tt_loaded-wrist-extensor-eccentric', 'Handgelenk-Strecker exzentrisch', 'k', 'forearm', '', 'studio', 2, 0, 'r', '', '', 'Loaded Wrist Extensor Eccentric'],
+  ['tt_cable-wrist-curl', 'Handgelenk-Curls am Kabel', 'k', 'forearm', '', 'studio', 1, 0, 'r', '', '', 'Cable Wrist Curl'],
+  ['tt_controlled-forearm-pronation-supination', 'Unterarm drehen (Pronation/Supination)', 'k', 'forearm', '', 'studio', 2, 0, 'r', '', '', 'Controlled Forearm Pronation Supination'],
+  ['tt_barbell-bent-over-row-overhand', 'Langhantelrudern vorgebeugt (Obergriff)', 'k', 'upper_back', 'delt_rear lats traps', 'studio', 2, 1, 'r', '', '', 'Barbell Bent Over Row - Overhand'],
+  ['tt_underhand-barbell-row', 'Langhantelrudern im Untergriff', 'k', 'lats', 'upper_back biceps delt_rear', 'studio', 2, 1, 'r', '', '', 'Underhand Barbell Row'],
+  ['tt_yates-row', 'Yates-Rudern', 'k', 'lats', 'upper_back biceps traps', 'studio', 2, 1, 'r', '', '', 'Yates Row'],
+  ['tt_barbell-rear-delt-row', 'Rudern für die hintere Schulter (Langhantel)', 'k', 'delt_rear', 'upper_back traps', 'studio', 2, 1, 'r', '', '', 'Barbell Rear Delt Row'],
+  ['tt_smith-machine-bent-over-row', 'Vorgebeugtes Rudern an der Multipresse', 'k', 'upper_back', 'lats delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Smith Machine Bent-Over Row'],
+  ['tt_dumbbell-row-bilateral', 'Kurzhantelrudern beidarmig', 'k', 'upper_back', 'lats delt_rear biceps', 'kh', 2, 1, 'r', '', '', 'Dumbbell Row Bilateral'],
+  ['tt_kettlebell-row', 'Rudern (Kettlebell)', 'k', 'upper_back', 'lats delt_rear biceps', 'kb', 2, 1, 'r', '', '', 'Kettlebell Row'],
+  ['tt_backpack-row', 'Rudern mit Rucksack', 'c', 'upper_back', 'lats delt_rear biceps', 'koerper', 2, 1, 'r', '', '', 'Backpack Row'],
+  ['tt_band-row', 'Rudern mit Band', 'k', 'upper_back', 'lats delt_rear biceps', 'band', 1, 1, 'r', '', '', 'Band Row'],
+  ['tt_kettlebell-gorilla-row', 'Gorilla-Rudern (Kettlebells)', 'k', 'upper_back', 'lats delt_rear biceps', 'kb', 2, 1, 'r', '', '', 'Kettlebell Gorilla Row'],
+  ['tt_kettlebell-single-arm-row', 'Einarmiges Rudern (Kettlebell)', 'k', 'upper_back', 'lats delt_rear biceps', 'kb', 2, 1, 'r', '', '', 'Kettlebell Single Arm Row'],
+  ['tt_dumbbell-row-unilateral', 'Kurzhantelrudern einarmig (frei stehend)', 'k', 'upper_back', 'lats delt_rear biceps', 'kh', 2, 1, 'r', '', '', 'Dumbbell Row Unilateral'],
+  ['tt_kettlebell-row-single', 'Einarmiges Rudern (Kettlebell, vorgebeugt)', 'k', 'upper_back', 'lats delt_rear biceps', 'kb', 2, 1, 'r', '', '', 'Kettlebell Row (Single)'],
+  ['tt_single-arm-landmine-row', 'Einarmiges Landmine-Rudern', 'k', 'upper_back', 'lats delt_rear biceps', 'studio', 2, 1, 'r', '', '', 'Single-Arm Landmine Row'],
+  ['tt_meadows-row', 'Meadows-Rudern', 'k', 'upper_back', 'delt_rear lats traps', 'studio', 2, 1, 'r', '', '', 'Meadows Row'],
+  ['tt_dumbbell-incline-row-elbows-in', 'Rudern auf der Schrägbank (Ellenbogen eng)', 'k', 'lats', 'upper_back biceps delt_rear', 'kh', 2, 1, 'r', '', '', 'Dumbbell Incline Row (Elbows In)'],
+  ['tt_chest-supported-t-bar-row', 'T-Bar-Rudern brustgestützt', 'c', 'upper_back', 'lats delt_rear biceps', 'koerper', 2, 1, 'r', '', '', 'Chest-Supported T-Bar Row'],
+  ['tt_machine-plate-loaded-t-bar-row', 'T-Bar-Rudern (Scheiben-Maschine)', 'k', 'upper_back', 'lats delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Machine Plate Loaded T Bar Row'],
+  ['tt_seal-row', 'Seal Row (liegend auf der Bank)', 'k', 'upper_back', 'lats delt_rear traps', 'studio', 2, 1, 'r', '', '', 'Seal Row'],
+  ['tt_lying-cambered-barbell-row', 'Rudern liegend mit gebogener Stange', 'k', 'upper_back', 'lats delt_rear traps', 'studio', 2, 1, 'r', '', '', 'Lying Cambered Barbell Row'],
+  ['tt_towel-doorframe-row', 'Rudern am Türrahmen mit Handtuch', 'c', 'upper_back', 'lats biceps delt_rear', 'koerper', 2, 1, 'r', '', '', 'Towel Doorframe Row'],
+  ['tt_wide-grip-seated-cable-row', 'Rudern am Kabel sitzend (breit)', 'k', 'upper_back', 'delt_rear lats biceps', 'studio', 1, 1, 'r', '', '', 'Wide-Grip Seated Cable Row'],
+  ['tt_straight-bar-bench-mid-row', 'Rudern am Kabel auf der Bank (gerade Stange)', 'k', 'upper_back', 'lats delt_rear biceps', 'studio', 2, 1, 'r', '', '', 'Straight Bar Bench Mid Row'],
+  ['tt_cable-supinating-row', 'Rudern am Kabel mit Eindrehen', 'k', 'upper_back', 'lats biceps delt_rear', 'studio', 1, 1, 'r', '', '', 'Cable Supinating Row'],
+  ['tt_cable-single-arm-underhand-grip-row', 'Einarmiges Kabelrudern im Untergriff', 'k', 'lats', 'upper_back biceps delt_rear', 'studio', 1, 1, 'r', '', '', 'Cable Single Arm Underhand Grip Row'],
+  ['tt_cable-row-bar-standing-row', 'Rudern am Kabel stehend', 'k', 'upper_back', 'lats delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Cable Row Bar Standing Row'],
+  ['tt_cable-single-arm-neutral-grip-row', 'Einarmiges Kabelrudern im Neutralgriff', 'k', 'upper_back', 'lats delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Cable Single Arm Neutral Grip Row'],
+  ['tt_cable-single-arm-rear-delt-row', 'Einarmiges Rudern für die hintere Schulter (Kabel)', 'k', 'delt_rear', 'upper_back traps', 'studio', 1, 1, 'r', '', '', 'Cable Single Arm Rear Delt Row'],
+  ['tt_cable-single-arm-high-row-bench-supported', 'Einarmiges High Row am Kabel (Bank)', 'k', 'lats', 'upper_back delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Cable Single Arm High Row Bench Supported'],
+  ['tt_hammer-strength-high-row', 'High Row (Hammer-Strength-Maschine)', 'k', 'lats', 'upper_back delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Hammer Strength High Row'],
+  ['tt_hammer-strength-single-arm-high-row', 'Einarmiges High Row (Hammer-Strength-Maschine)', 'k', 'lats', 'upper_back delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Hammer Strength Single Arm High Row'],
+  ['tt_hammer-strength-single-arm-iso-lateral-row', 'Einarmiges Iso-Rudern (Hammer-Strength-Maschine)', 'k', 'upper_back', 'lats delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Hammer Strength Single Arm Iso Lateral Row'],
+  ['tt_machine-neutral-row', 'Rudermaschine Neutralgriff', 'k', 'upper_back', 'lats delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Machine Neutral Row'],
+  ['tt_machine-underhand-row', 'Rudermaschine Untergriff', 'k', 'lats', 'upper_back biceps delt_rear', 'studio', 1, 1, 'r', '', '', 'Machine Underhand Row'],
+  ['tt_cable-bar-face-pull', 'Face Pulls am Kabel (Stange)', 'k', 'delt_rear', 'upper_back traps', 'studio', 1, 1, 'r', '', '', 'Cable Bar Face Pull'],
+  ['tt_cable-rope-kneeling-face-pull', 'Face Pulls kniend (Seil)', 'k', 'delt_rear', 'upper_back traps', 'studio', 1, 1, 'r', '', '', 'Cable Rope Kneeling Face Pull'],
+  ['tt_cable-seated-rope-face-pull', 'Face Pulls sitzend (Seil)', 'k', 'delt_rear', 'upper_back traps', 'studio', 1, 1, 'r', '', '', 'Cable Seated Rope Face Pull'],
+  ['tt_band-high-face-pull', 'Face Pulls mit Band', 'k', 'delt_rear', 'upper_back traps', 'band', 1, 1, 'r', '', '', 'Band High Face Pull'],
+  ['tt_foot-assisted-pull-up', 'Klimmzüge mit Fußunterstützung', 'c', 'lats', 'upper_back biceps forearm', 'stange', 1, 1, 'r', '', '', 'Foot Assisted Pull-Up'],
+  ['tt_machine-assisted-pull-up', 'Klimmzüge an der Unterstützungsmaschine', 'k', 'lats', 'upper_back biceps forearm', 'studio', 1, 1, 'r', '', '', 'Machine Assisted Pull Up'],
+  ['tt_towel-hang', 'Hängen am Handtuch', 'c', 'forearm', 'lats', 'stange', 2, 1, 'h', '', '', 'Towel Hang'],
+  ['tt_wide-grip-lat-pulldown', 'Latziehen breit', 'k', 'lats', 'upper_back delt_rear biceps', 'studio', 2, 1, 'r', '', '', 'Wide-Grip Lat Pulldown'],
+  ['tt_narrow-pulldown', 'Latziehen eng', 'k', 'lats', 'biceps upper_back', 'studio', 2, 1, 'r', '', '', 'Narrow Pulldown'],
+  ['tt_single-arm-lat-pulldown', 'Einarmiges Latziehen', 'k', 'lats', 'upper_back biceps', 'studio', 2, 1, 'r', '', '', 'Single-Arm Lat Pulldown'],
+  ['tt_band-seated-pulldown', 'Latziehen sitzend mit Band', 'k', 'lats', 'upper_back biceps', 'band', 1, 1, 'r', '', '', 'Band Seated Pulldown'],
+  ['tt_band-kneeling-pulldown', 'Latziehen kniend mit Band', 'k', 'lats', 'upper_back biceps', 'band', 1, 1, 'r', '', '', 'Band Kneeling Pulldown'],
+  ['tt_machine-pulldown', 'Latzug-Maschine', 'k', 'lats', 'upper_back biceps', 'studio', 1, 1, 'r', '', '', 'Machine Pulldown'],
+  ['tt_lever-lateral-wide-pulldown', 'Latziehen breit (Hebel-Maschine)', 'k', 'lats', 'upper_back delt_rear biceps', 'studio', 1, 1, 'r', '', '', 'Lever Lateral Wide Pulldown'],
+  ['tt_machine-lat-pullover', 'Pullover-Maschine', 'k', 'lats', '', 'studio', 1, 0, 'r', '', '', 'Machine Lat Pullover'],
+  ['tt_cable-rope-pullover', 'Pullover am Kabel (Seil)', 'k', 'lats', '', 'studio', 1, 0, 'r', '', '', 'Cable Rope Pullover'],
+  ['tt_dumbbell-situp', 'Sit-ups mit Kurzhantel', 'k', 'abs', '', 'kh', 2, 0, 'r', '', '', 'Dumbbell Situp'],
+  ['tt_press-sit-up', 'Sit-ups mit Überkopfdrücken', 'k', 'abs', 'triceps delt_front chest_lower', 'studio', 2, 0, 'r', '', '', 'Press Sit-Up'],
+  ['tt_dead-bug-weighted', 'Dead Bug mit Gewicht', 'c', 'abs', '', 'koerper', 2, 0, 'r', '', '', 'Dead Bug Weighted'],
+  ['tt_dumbbell-russian-twist', 'Russian Twists (Kurzhantel)', 'k', 'obliques', 'abs', 'kh', 2, 0, 'r', '', '', 'Dumbbell Russian Twist'],
+  ['tt_decline-crunch', 'Crunches auf der Negativbank', 'k', 'abs', '', 'studio', 2, 0, 't', '', '', 'Decline Crunch'],
+  ['tt_decline-sit-up', 'Sit-ups auf der Negativbank', 'k', 'abs', '', 'studio', 2, 0, 'r', '', '', 'Decline Sit-Up'],
+  ['tt_dumbbell-decline-crunch-behind-head', 'Negativ-Crunches mit Kurzhantel', 'k', 'abs', '', 'kh', 2, 0, 't', '', '', 'Dumbbell Decline Crunch Behind Head'],
+  ['tt_selectorized-torso-rotation-machine', 'Rumpfrotations-Maschine', 'k', 'obliques', 'abs', 'studio', 1, 0, 'r', '', '', 'Selectorized Torso Rotation Machine'],
+  ['tt_rkc-plank', 'RKC-Plank (maximale Spannung)', 'c', 'abs', 'glutes quads', 'koerper', 2, 0, 'h', '', '', 'RKC Plank'],
+  ['tt_body-saw', 'Body Saw (Unterarmstütz vor & zurück)', 'c', 'abs', 'delt_front', 'koerper', 2, 0, 'r', '', '', 'Body Saw'],
+  ['tt_hand-plank', 'Liegestützposition halten (High Plank)', 'c', 'abs', 'delt_front', 'koerper', 2, 0, 'h', '', '', 'Hand Plank'],
+  ['tt_dumbbell-side-plank', 'Seitstütz mit Kurzhantel', 'k', 'obliques', 'abs glute_med', 'kh', 2, 0, 'h', '', '', 'Dumbbell Side Plank'],
+  ['tt_side-plank-lateral-raise', 'Seitstütz mit Seitheben', 'c', 'obliques', 'abs delt_side glute_med', 'koerper', 2, 0, 'h', '', '', 'Side Plank Lateral Raise'],
+  ['tt_dip-bar-knee-raise', 'Knieheben am Barren', 'c', 'abs', '', 'ringe', 1, 0, 'r', '', '', 'Dip Bar Knee Raise'],
+  ['tt_weighted-parallel-bar-straight-leg-raise', 'Beinheben gestreckt am Barren (mit Gewicht)', 'c', 'abs', '', 'ringe', 2, 0, 'r', '', '', 'Weighted Parallel Bar Straight Leg Raise'],
+  ['tt_standing-high-to-low-cable-chop', 'Holzhacker von oben nach unten (Kabel)', 'k', 'obliques', 'abs', 'studio', 1, 0, 'r', '', '', 'Standing High-to-Low Cable Chop'],
+  ['tt_cable-standing-low-to-high-wood-chopper', 'Holzhacker von unten nach oben (Kabel)', 'k', 'obliques', 'abs', 'studio', 1, 0, 'r', '', '', 'Cable Standing Low To High Wood Chopper'],
+  ['tt_band-wood-chopper', 'Holzhacker mit Band', 'k', 'obliques', 'abs', 'band', 1, 0, 'r', '', '', 'Band Wood Chopper'],
+  ['tt_pallof-press', 'Pallof Press mit Band', 'k', 'obliques', 'abs', 'studio', 2, 0, 'r', '', '', 'Pallof Press'],
+  ['tt_cable-side-bend', 'Seitbeugen am Kabel', 'k', 'obliques', 'abs', 'studio', 1, 0, 'r', '', '', 'Cable Side Bend'],
+  ['tt_power-clean-no-overhead-press', 'Power Clean (Umsetzen)', 'k', 'glutes', 'quads traps hamstrings', 'studio', 3, 1, 'r', '', '', 'Power Clean - no overhead press'],
+  ['tt_hang-power-clean', 'Hang Power Clean', 'k', 'glutes', 'quads traps hamstrings', 'studio', 3, 1, 'r', '', '', 'Hang Power Clean'],
+  ['tt_hang-clean', 'Hang Clean', 'k', 'glutes', 'quads traps hamstrings', 'studio', 3, 1, 'r', '', '', 'Hang Clean'],
+  ['tt_barbell-clean-and-press', 'Umsetzen und Drücken (Langhantel)', 'k', 'glutes', 'quads traps hamstrings', 'studio', 3, 1, 'r', '', '', 'Barbell Clean And Press'],
+  ['tt_barbell-clean-and-jerk', 'Stoßen (Clean & Jerk)', 'k', 'glutes', 'quads traps hamstrings', 'studio', 3, 1, 'r', '', '', 'Barbell Clean and Jerk'],
+  ['tt_push-jerk', 'Push Jerk', 'k', 'delt_front', 'triceps delt_side quads', 'studio', 3, 1, 'r', '', '', 'Push Jerk'],
+  ['tt_split-jerk', 'Split Jerk', 'k', 'delt_front', 'triceps delt_side quads', 'studio', 3, 1, 'r', '', '', 'Split Jerk'],
+  ['tt_barbell-snatch', 'Reißen (Snatch)', 'k', 'glutes', 'traps quads hamstrings', 'studio', 3, 1, 'r', '', '', 'Barbell Snatch'],
+  ['tt_barbell-power-snatch', 'Power Snatch', 'k', 'glutes', 'traps quads hamstrings', 'studio', 3, 1, 'r', '', '', 'Barbell Power Snatch'],
+  ['tt_hang-snatch', 'Hang Snatch', 'k', 'glutes', 'traps quads hamstrings', 'studio', 3, 1, 'r', '', '', 'Hang Snatch'],
+  ['tt_barbell-muscle-snatch', 'Muscle Snatch', 'k', 'glutes', 'traps quads hamstrings', 'studio', 3, 1, 'r', '', '', 'Barbell Muscle Snatch'],
+  ['tt_snatch-pull', 'Snatch Pull', 'k', 'glutes', 'traps hamstrings quads', 'studio', 3, 1, 'r', '', '', 'Snatch Pull'],
+  ['tt_snatch-grip-high-pull', 'High Pull im Reißgriff', 'k', 'traps', 'glutes delt_side upper_back', 'studio', 3, 1, 'r', '', '', 'Snatch-Grip High Pull'],
+  ['tt_single-arm-dumbbell-snatch', 'Einarmiges Reißen (Kurzhantel)', 'k', 'glutes', 'delt_side traps hamstrings', 'kh', 3, 1, 'r', '', '', 'Single Arm Dumbbell Snatch'],
+  ['tt_dumbbell-single-arm-clean-and-press', 'Einarmiges Umsetzen und Drücken (Kurzhantel)', 'k', 'delt_front', 'glutes delt_side quads', 'kh', 3, 1, 'r', '', '', 'Dumbbell Single Arm Clean And Press'],
+  ['tt_double-kettlebell-clean-and-press', 'Umsetzen und Drücken (2 Kettlebells)', 'k', 'delt_front', 'glutes delt_side triceps', 'kb', 3, 1, 'r', '', '', 'Double Kettlebell Clean and Press'],
+  ['tt_squat-thrusts', 'Squat Thrusts', 'h', 'quads', 'abs delt_front glutes', 'koerper', 2, 1, 'r', '', '', 'Squat Thrusts'],
+  ['tt_devil-press', 'Devil Press', 'h', 'delt_front', 'glutes hamstrings chest_lower', 'koerper', 3, 1, 'r', '', '', 'Devil Press'],
+  ['tt_man-maker', 'Man Maker', 'h', 'delt_front', 'upper_back quads chest_lower', 'koerper', 2, 1, 'r', '', '', 'Man Maker'],
+  ['tt_dumbbell-turkish-get-up', 'Turkish Get-up (Kurzhantel)', 'k', 'delt_side', 'abs glutes quads', 'kh', 2, 1, 'r', '', '', 'Dumbbell Turkish Get-Up'],
+  ['tt_dumbbell-windmill', 'Windmill (Kurzhantel)', 'k', 'obliques', 'glutes hamstrings abs', 'kh', 2, 1, 'r', '', '', 'Dumbbell Windmill'],
+  ['tt_medicine-ball-throw', 'Medizinball-Wurf', 'k', 'chest_lower', 'triceps delt_front abs', 'mb', 2, 1, 'r', '', '', 'Medicine Ball Throw'],
+  ['tt_vertical-jump', 'Strecksprung', 'h', 'quads', 'glutes calves hamstrings', 'koerper', 2, 1, 'r', '', '', 'Vertical Jump'],
+  ['tt_pogo-hops', 'Pogo-Sprünge', 'h', 'calves', '', 'koerper', 2, 1, 'r', '', '', 'Pogo Hops'],
+  ['tt_snap-down-landing', 'Snap Down (Landung üben)', 'h', 'quads', 'glutes calves hamstrings', 'koerper', 2, 1, 'r', '', '', 'Snap Down Landing'],
+  ['tt_single-leg-hop', 'Einbeinige Sprünge', 'h', 'calves', 'quads glutes glute_med', 'koerper', 2, 1, 'r', '', '', 'Single Leg Hop'],
+  ['tt_timed-side-hop-test', 'Seitliche Sprünge (Zeittest)', 'h', 'calves', 'glute_med quads glutes', 'koerper', 2, 1, 'r', '', '', 'Timed Side Hop Test'],
+  ['tt_skater-bound', 'Skater-Sprünge', 'h', 'glutes', 'glute_med quads adductors', 'koerper', 2, 1, 'r', '', '', 'Skater Bound'],
+  ['tt_2-to-1-landing', 'Beidbeinig abspringen, einbeinig landen', 'h', 'quads', 'glutes calves hamstrings', 'koerper', 2, 1, 'r', '', '', '2-to-1 Landing'],
+  ['tt_suspension-row', 'Rudern am Schlingentrainer', 'c', 'upper_back', 'lats delt_rear biceps', 'ringe', 2, 1, 'r', '', '', 'Suspension Row'],
+  ['tt_suspension-reverse-biceps-curl', 'Reverse Curls am Schlingentrainer', 'c', 'forearm', 'biceps', 'ringe', 2, 0, 'r', '', '', 'Suspension Reverse Biceps Curl'],
+  ['tt_suspension-y-raise', 'Y-Heben am Schlingentrainer', 'c', 'delt_rear', 'upper_back traps abs', 'ringe', 2, 0, 'r', '', '', 'Suspension Y Raise'],
+  ['tt_suspension-t-fly', 'T-Fly am Schlingentrainer', 'c', 'delt_rear', 'upper_back traps abs', 'ringe', 2, 0, 'r', '', '', 'Suspension T Fly'],
+  ['tt_suspension-i-raise', 'I-Heben am Schlingentrainer', 'c', 'traps', 'upper_back delt_rear abs', 'ringe', 2, 0, 'r', '', '', 'Suspension I Raise'],
+  ['tt_suspension-w-fly', 'W-Fly am Schlingentrainer', 'c', 'delt_rear', 'upper_back traps abs', 'ringe', 2, 0, 'r', '', '', 'Suspension W Fly'],
+  ['tt_suspension-shoulder-scarecrow', 'Scarecrow (Schulterrotation) am Schlingentrainer', 'c', 'delt_rear', 'upper_back traps', 'ringe', 2, 1, 'r', '', '', 'Suspension Shoulder Scarecrow'],
+  ['tt_suspension-single-arm-row', 'Einarmiges Rudern am Schlingentrainer', 'c', 'upper_back', 'lats delt_rear biceps', 'ringe', 2, 1, 'r', '', '', 'Suspension Single Arm Row'],
+  ['tt_suspension-single-arm-biceps-curl', 'Einarmige Bizeps-Curls am Schlingentrainer', 'c', 'biceps', 'forearm', 'ringe', 2, 0, 'r', '', '', 'Suspension Single Arm Biceps Curl'],
+  ['tt_suspension-power-pull', 'Power Pull am Schlingentrainer', 'c', 'upper_back', 'obliques delt_front lats', 'ringe', 2, 1, 'r', '', '', 'Suspension Power Pull'],
+  ['tt_suspension-inverted-row', 'Australian Pull-ups am Schlingentrainer', 'c', 'upper_back', 'lats delt_rear biceps', 'ringe', 2, 1, 'r', '', '', 'Suspension Inverted Row'],
+  ['tt_suspension-inverted-biceps-curl', 'Bizeps-Curls rücklings am Schlingentrainer', 'c', 'biceps', 'forearm abs', 'ringe', 2, 0, 'r', '', '', 'Suspension Inverted Biceps Curl'],
+  ['tt_suspension-squat', 'Kniebeuge am Schlingentrainer', 'c', 'quads', 'glutes', 'ringe', 2, 1, 'r', '', '', 'Suspension Squat'],
+  ['tt_suspension-squat-row', 'Kniebeuge mit Rudern am Schlingentrainer', 'c', 'quads', 'glutes upper_back lats', 'ringe', 2, 1, 'r', '', '', 'Suspension Squat Row'],
+  ['tt_suspension-assisted-hip-hinge', 'Hüftbeugen am Schlingentrainer', 'c', 'hamstrings', 'glutes lower_back', 'ringe', 1, 1, 'r', '', '', 'Suspension Assisted Hip Hinge'],
+  ['tt_suspension-assisted-jump-squat', 'Sprungkniebeuge am Schlingentrainer', 'c', 'quads', 'glutes calves', 'ringe', 1, 1, 'r', '', '', 'Suspension Assisted Jump Squat'],
+  ['tt_suspension-assisted-lateral-lunge', 'Seitlicher Ausfallschritt am Schlingentrainer', 'c', 'adductors', 'quads glutes glute_med', 'ringe', 1, 1, 'r', '', '', 'Suspension Assisted Lateral Lunge'],
+  ['tt_suspension-assisted-reverse-lunge', 'Rückwärts-Ausfallschritt am Schlingentrainer', 'c', 'quads', 'glutes', 'ringe', 1, 1, 'r', '', '', 'Suspension Assisted Reverse Lunge'],
+  ['tt_suspension-assisted-single-leg-squat', 'Einbeinige Kniebeuge am Schlingentrainer', 'c', 'quads', 'glutes glute_med', 'ringe', 1, 1, 'r', '', '', 'Suspension Assisted Single Leg Squat'],
+  ['tt_suspension-assisted-single-leg-hinge', 'Einbeiniges Hüftbeugen am Schlingentrainer', 'c', 'hamstrings', 'glutes glute_med', 'ringe', 1, 1, 'r', '', '', 'Suspension Assisted Single Leg Hinge'],
+  ['tt_suspension-crossing-balance-lunge', 'Überkreuz-Ausfallschritt am Schlingentrainer', 'c', 'glutes', 'quads glute_med', 'ringe', 2, 1, 'h', '', '', 'Suspension Crossing Balance Lunge'],
+  ['tt_suspension-resisted-rotation', 'Rumpfrotation am Schlingentrainer', 'c', 'obliques', 'abs', 'ringe', 2, 0, 'r', '', '', 'Suspension Resisted Rotation'],
+  ['tt_suspension-chest-press', 'Brustdrücken am Schlingentrainer', 'c', 'chest_lower', 'triceps delt_front abs', 'ringe', 2, 1, 'r', '', '', 'Suspension Chest Press'],
+  ['tt_suspension-split-fly', 'Split-Fly am Schlingentrainer', 'c', 'chest_lower', 'abs delt_front', 'ringe', 2, 0, 'r', '', '', 'Suspension Split Fly'],
+  ['tt_suspension-single-leg-chest-press', 'Brustdrücken einbeinig am Schlingentrainer', 'c', 'chest_lower', 'triceps delt_front abs', 'ringe', 2, 1, 'r', '', '', 'Suspension Single Leg Chest Press'],
+  ['tt_suspension-clock-press', 'Clock Press am Schlingentrainer', 'c', 'chest_lower', 'triceps delt_front abs', 'ringe', 2, 1, 'r', '', '', 'Suspension Clock Press'],
+  ['tt_suspension-standing-triceps-extension', 'Trizepsstrecken stehend am Schlingentrainer', 'c', 'triceps', 'abs', 'ringe', 2, 0, 'r', '', '', 'Suspension Standing Triceps Extension'],
+  ['tt_suspension-kneeling-triceps-extension', 'Trizepsstrecken kniend am Schlingentrainer', 'c', 'triceps', 'abs', 'ringe', 1, 0, 'r', '', '', 'Suspension Kneeling Triceps Extension'],
+  ['tt_suspension-kneeling-rollout', 'Rollout kniend am Schlingentrainer', 'c', 'abs', 'lats', 'ringe', 1, 1, 'r', '', '', 'Suspension Kneeling Rollout'],
+  ['tt_suspension-single-arm-chest-press', 'Einarmiges Brustdrücken am Schlingentrainer', 'c', 'chest_lower', 'triceps delt_front abs', 'ringe', 2, 1, 'r', '', '', 'Suspension Single Arm Chest Press'],
+  ['tt_suspension-chest-stretch', 'Brustdehnung am Schlingentrainer', 'c', 'chest_lower', 'delt_front', 'ringe', 2, 1, 'h', '', '', 'Suspension Chest Stretch'],
+  ['tt_suspension-high-plank', 'High Plank im Schlingentrainer', 'c', 'abs', 'delt_front', 'ringe', 2, 1, 'h', '', '', 'Suspension High Plank'],
+  ['tt_suspension-feet-elevated-push-up', 'Liegestütz, Füße im Schlingentrainer', 'c', 'chest_lower', 'delt_front triceps abs', 'ringe', 2, 1, 'r', '', '', 'Suspension Feet Elevated Push-Up'],
+  ['tt_suspension-knee-tuck', 'Knie anziehen im Schlingentrainer', 'c', 'abs', '', 'ringe', 1, 1, 'r', '', '', 'Suspension Knee Tuck'],
+  ['tt_suspension-pike', 'Pike im Schlingentrainer', 'c', 'abs', 'delt_front', 'ringe', 2, 1, 'r', '', '', 'Suspension Pike'],
+  ['tt_suspension-atomic-push-up', 'Atomic Push-up im Schlingentrainer', 'c', 'abs', 'chest_lower triceps delt_front', 'ringe', 3, 1, 'r', '', '', 'Suspension Atomic Push-Up'],
+  ['tt_suspension-mountain-climber', 'Mountain Climber im Schlingentrainer', 'c', 'abs', 'delt_front', 'ringe', 2, 1, 't', '', '', 'Suspension Mountain Climber'],
+  ['tt_suspension-body-saw', 'Body Saw im Schlingentrainer', 'c', 'abs', 'delt_front', 'ringe', 2, 1, 'r', '', '', 'Suspension Body Saw'],
+  ['tt_suspension-inverted-shoulder-press', 'Schulterdrücken kopfüber am Schlingentrainer', 'c', 'delt_front', 'triceps delt_side abs', 'ringe', 2, 1, 'r', '', '', 'Suspension Inverted Shoulder Press'],
+  ['tt_suspension-hamstring-curl', 'Beinbeuger-Curl im Schlingentrainer', 'c', 'hamstrings', 'glutes', 'ringe', 2, 0, 'r', '', '', 'Suspension Hamstring Curl'],
+  ['tt_suspension-hip-press', 'Hüftheben im Schlingentrainer', 'c', 'glutes', 'hamstrings', 'ringe', 2, 1, 'r', '', '', 'Suspension Hip Press'],
+  ['tt_suspension-hamstring-stretch', 'Beinrückseiten-Dehnung am Schlingentrainer', 'c', 'hamstrings', 'calves', 'ringe', 2, 1, 'h', '', '', 'Suspension Hamstring Stretch'],
+  ['tt_suspension-lunge', 'Ausfallschritt, hinterer Fuß im Schlingentrainer', 'c', 'quads', 'glutes', 'ringe', 2, 1, 'r', '', '', 'Suspension Lunge'],
+  ['tt_suspension-sprinter-start', 'Sprinterstart am Schlingentrainer', 'c', 'quads', 'glutes', 'ringe', 2, 1, 'r', '', '', 'Suspension Sprinter Start'],
+  ['tt_suspension-half-kneeling-hip-flexor-stretch', 'Hüftbeuger-Dehnung kniend am Schlingentrainer', 'c', 'quads', '', 'ringe', 1, 1, 'h', '', '', 'Suspension Half Kneeling Hip Flexor Stretch'],
+  ['tt_suspension-side-plank', 'Seitstütz im Schlingentrainer', 'c', 'obliques', 'abs glute_med', 'ringe', 2, 1, 'h', '', '', 'Suspension Side Plank'],
+  ['tt_suspension-burpee', 'Burpees im Schlingentrainer', 'c', 'quads', 'abs glutes chest_lower', 'ringe', 2, 1, 'r', '', '', 'Suspension Burpee'],
+  ['tt_pilates-mermaid', 'Meerjungfrau (Pilates-Seitdehnung)', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Pilates Mermaid'],
+  ['tt_knee-flexion-extension-range-of-motion', 'Knie beugen & strecken (Beweglichkeit)', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Knee Flexion Extension Range of Motion'],
+  ['tt_supine-overhead-shoulder-flexion-test', 'Arme über Kopf in Rückenlage (Schultertest)', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Supine Overhead Shoulder Flexion Test'],
+  ['tt_abdominals-stretch-variation-four', 'Bauchdehnung (Variante 4)', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Abdominals Stretch Variation Four'],
+  ['tt_thomas-test-hip-extension', 'Thomas-Test (Hüftbeuger-Dehnung)', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Thomas Test Hip Extension'],
+  ['tt_thoracic-extension-over-foam-roller', 'BWS-Streckung über der Faszienrolle', 'm', '', '', 'studio', 1, 0, 'r', '', '', 'Thoracic Extension over Foam Roller'],
+  ['tt_open-book-rotation', 'Open Book (Brustwirbelsäulen-Rotation)', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Open Book Rotation'],
+  ['tt_frog-rock-backs', 'Frosch-Schaukeln (Adduktoren)', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Frog Rock Backs'],
+  ['tt_prone-press-up-spinal-extension', 'Aufrichten in Bauchlage (Kobra-Stütz)', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Prone Press Up Spinal Extension'],
+  ['tt_abdominals-stretch-variation-one', 'Bauchdehnung (Variante 1)', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Abdominals Stretch Variation One'],
+  ['tt_abdominals-stretch-variation-three', 'Bauchdehnung (Variante 3)', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Abdominals Stretch Variation Three'],
+  ['tt_abdominals-stretch-variation-two', 'Bauchdehnung (Variante 2)', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Abdominals Stretch Variation Two'],
+  ['tt_half-kneeling-hip-flexor-rock', 'Hüftbeuger-Wippen im Halbknien', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Half Kneeling Hip Flexor Rock'],
+  ['tt_banded-ankle-dorsiflexion-mobilization', 'Sprunggelenk mobilisieren mit Band', 'm', '', '', 'band', 1, 0, 'r', '', '', 'Banded Ankle Dorsiflexion Mobilization'],
+  ['tt_knee-to-wall-ankle-dorsiflexion-test', 'Knie zur Wand (Sprunggelenk-Test)', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Knee to Wall Ankle Dorsiflexion Test'],
+  ['tt_adductor-groin-stretch', 'Adduktoren-Dehnung (Leiste)', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Adductor Groin Stretch'],
+  ['tt_leg-swings-front-to-back', 'Beinschwingen vor & zurück', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Leg Swings (Front to Back)'],
+  ['tt_single-leg-balance', 'Einbeinstand', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Single Leg Balance'],
+  ['tt_single-leg-balance-reach', 'Einbeinstand mit Greifen', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Single Leg Balance Reach'],
+  ['tt_walking-knee-hugs', 'Knie zur Brust im Gehen', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Walking Knee Hugs'],
+  ['tt_standing-wall-shoulder-opening-stretch', 'Schulteröffner an der Wand', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Standing Wall Shoulder Opening Stretch'],
+  ['tt_spiderman-stretch', 'Spiderman-Dehnung', 'm', '', '', 'koerper', 1, 0, 'h', '', '', 'Spiderman Stretch'],
+  ['tt_seated-ankle-circles', 'Fußkreisen im Sitzen', 'm', '', '', 'studio', 1, 0, 'r', '', '', 'Seated Ankle Circles'],
+  ['tt_seated-chin-tuck-neck-retraction', 'Doppelkinn machen (Nacken-Retraktion)', 'm', '', '', 'studio', 1, 0, 'h', '', '', 'Seated Chin Tuck Neck Retraction'],
+  ['tt_seated-lateral-neck-flexion-hold', 'Nacken seitlich neigen (halten)', 'm', '', '', 'studio', 1, 0, 'h', '', '', 'Seated Lateral Neck Flexion Hold'],
+  ['tt_seated-pelvic-tilt-anterior-posterior', 'Becken kippen im Sitzen', 'm', '', '', 'studio', 1, 0, 'r', '', '', 'Seated Pelvic Tilt Anterior Posterior'],
+  ['tt_seated-shoulder-rolls-scapular-retraction', 'Schulterrollen im Sitzen', 'm', '', '', 'studio', 1, 0, 'r', '', '', 'Seated Shoulder Rolls Scapular Retraction'],
+  ['tt_seated-thoracic-extension-chest-opener', 'Brustöffner im Sitzen', 'm', '', '', 'studio', 1, 0, 'h', '', '', 'Seated Thoracic Extension Chest Opener'],
+  ['tt_seated-wrist-extensor-stretch', 'Handgelenk-Strecker dehnen', 'm', '', '', 'studio', 1, 0, 'h', '', '', 'Seated Wrist Extensor Stretch'],
+  ['tt_seated-wrist-flexor-stretch', 'Handgelenk-Beuger dehnen', 'm', '', '', 'studio', 1, 0, 'h', '', '', 'Seated Wrist Flexor Stretch'],
+  ['tt_seated-hip-rotation-range-test', 'Hüftrotation im Sitzen (Test)', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Seated Hip Rotation Range Test'],
+  ['tt_neck-curl', 'Nacken beugen (Neck Curl)', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Neck Curl'],
+  ['tt_neck-extension', 'Nacken strecken', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Neck Extension'],
+  ['tt_heel-and-toe-walks', 'Fersen- und Zehengang', 'm', '', '', 'koerper', 1, 0, 'r', '', '', 'Heel and Toe Walks'],
+  ['tt_tempo-run', 'Tempolauf', 'a', 'quads', 'hamstrings calves glutes', 'koerper', 1, 0, 't', '', '', 'Tempo Run'],
+  ['tt_running-intervals', 'Laufintervalle', 'a', 'quads', 'hamstrings calves glutes', 'koerper', 1, 0, 't', '', '', 'Running Intervals'],
+  ['tt_running-cooldown', 'Auslaufen', 'a', 'quads', 'hamstrings calves glutes', 'koerper', 1, 0, 't', '', '', 'Running Cooldown'],
+  ['tt_hill-climb-repeats', 'Bergläufe (Wiederholungen)', 'a', 'quads', 'glutes calves hamstrings', 'koerper', 1, 0, 't', '', '', 'Hill Climb Repeats'],
+  ['tt_trail-run', 'Traillauf', 'a', 'quads', 'hamstrings calves glutes', 'koerper', 1, 0, 't', '', '', 'Trail Run'],
+  ['tt_bounds', 'Sprungläufe (Bounds)', 'a', 'glutes', 'calves hamstrings quads', 'koerper', 1, 0, 't', '', '', 'Bounds'],
+  ['tt_single-leg-bound', 'Einbeinige Sprungläufe', 'a', 'glutes', 'calves quads hamstrings', 'koerper', 1, 0, 't', '', '', 'Single Leg Bound'],
+  ['tt_lunge-sprint', 'Ausfallschritt-Sprint', 'a', 'quads', 'glutes calves hamstrings', 'koerper', 1, 0, 't', '', '', 'Lunge Sprint'],
+  ['tt_steady-state-ride', 'Radfahren gleichmäßig', 'a', 'quads', 'glutes hamstrings calves', 'studio', 1, 0, 't', '', '', 'Steady State Ride'],
+  ['tt_cycling-warmup', 'Radfahren: Aufwärmen', 'a', 'quads', 'glutes hamstrings calves', 'studio', 1, 0, 't', '', '', 'Cycling Warmup'],
+  ['tt_cycling-cooldown', 'Radfahren: Ausfahren', 'a', 'quads', 'glutes hamstrings calves', 'studio', 1, 0, 't', '', '', 'Cycling Cooldown'],
+  ['tt_cycling-intervals', 'Rad-Intervalle', 'a', 'quads', 'glutes hamstrings calves', 'studio', 1, 0, 't', '', '', 'Cycling Intervals'],
+  ['tt_cycling-sprint', 'Rad-Sprints', 'a', 'quads', 'glutes hamstrings calves', 'studio', 1, 0, 't', '', '', 'Cycling Sprint'],
+  ['tt_arc-trainer', 'Arc Trainer', 'a', 'glutes', 'quads hamstrings calves', 'studio', 1, 0, 't', '', '', 'Arc Trainer'],
+  ['tt_versaclimber', 'VersaClimber', 'a', 'quads', 'glutes lats delt_front', 'studio', 1, 0, 't', '', '', 'VersaClimber'],
+  ['tt_rowing-sprint', 'Ruder-Sprints', 'a', 'quads', 'upper_back lats hamstrings', 'studio', 1, 0, 't', '', '', 'Rowing Sprint'],
+  ['tt_ski-erg', 'SkiErg', 'a', 'lats', 'triceps abs', 'studio', 1, 0, 't', '', '', 'Ski Erg'],
+  ['tt_sled-pull', 'Schlitten ziehen', 'a', 'quads', 'glutes upper_back calves', 'studio', 1, 0, 't', '', '', 'Sled Pull'],
+  ['tt_shadow-boxing', 'Schattenboxen', 'a', 'delt_front', 'abs delt_side triceps', 'koerper', 1, 0, 't', '', '', 'Shadow Boxing'],
+  ['tt_swim-sprint-intervals', 'Schwimm-Sprints', 'a', 'lats', 'delt_front upper_back triceps', 'koerper', 1, 0, 't', '', '', 'Swim Sprint Intervals'],
+  ['tt_swim-pull-drill', 'Schwimmen: Armzug-Übung', 'a', 'lats', 'upper_back triceps delt_front', 'koerper', 1, 0, 't', '', '', 'Swim Pull Drill'],
+  ['tt_swim-kick-drill', 'Schwimmen: Beinschlag-Übung', 'a', 'quads', 'glutes hamstrings calves', 'koerper', 1, 0, 't', '', '', 'Swim Kick Drill'],
+  ['tt_backstroke-swim', 'Rückenschwimmen', 'a', 'lats', 'delt_rear upper_back delt_front', 'koerper', 1, 0, 't', '', '', 'Backstroke Swim'],
+  ['tt_breaststroke-swim', 'Brustschwimmen', 'a', 'chest_lower', 'lats adductors quads', 'koerper', 1, 0, 't', '', '', 'Breaststroke Swim'],
+  ['tt_butterfly-swim', 'Schmetterlingsschwimmen', 'a', 'lats', 'delt_front abs chest_lower', 'koerper', 1, 0, 't', '', '', 'Butterfly Swim']
+].map(a => ({ id: a[0], n: a[1], c: a[2], m: a[3] ? a[3].split(' ') : [], s: a[4] ? a[4].split(' ') : [], eq: a[5], l: a[6], x: a[7], k: a[8], img: a[9], t: a[10], en: a[11], al: a[11] }));
+var TTF_MAP = {"bp":"barbell-bench-press","sbkh":"dumbbell-incline-bench-press","sblh":"barbell-incline-bench-press","nlh":"decline-barbell-bench-press","khbd":"dumbbell-bench-press","bpm":"machine-chest-press","kzf45":"cable-bench-chest-fly","kzfu":"cable-low-to-high-fly","kzfo":"cable-high-to-low-fly","fly":"machine-pec-fly","khfly":"dumbbell-chest-fly","ls":"push-up","lsfe":"decline-push-up","lsarch":"archer-push-up","bdips":"parallel-bar-dips","burp":"burpee","smbp":"smith-machine-bench-press","smsb":"smith-machine-incline-bench-press","sbm":"incline-machine-chest-press","khsbfly":"dumbbell-incline-chest-fly","lsknie":"bodyweight-knee-push-ups","lshe":"incline-push-up","lsbr":"wide-push-up","ohp":"barbell-overhead-press","khsd":"dumbbell-seated-overhead-press","smm":"selectorized-overhead-press-machine","arn":"arnold-press","sh":"dumbbell-lateral-raise","shm":"machine-lateral-raise","ksh":"leaning-cable-lateral-raise","fh":"dumbbell-front-raise","fp":"cable-rope-face-pulls","rfly":"reverse-pec-deck","vbsh":"dumbbell-rear-delt-fly","pike":"pike-push-up","uprow":"barbell-upright-row","rdkab":"cable-crossover-rear-delt-fly","smsd":"smith-machine-seated-overhead-press","lmp":"single-arm-landmine-press","tgu":"kettlebell-turkish-get-up","shr":"barbell-shrug","khshr":"dumbbell-shrug","farm":"dumbbell-farmer-carry","kz":"weighted-pull-ups","kzn":"pull-ups","chin":"chin-ups","lpd":"lat-pulldown","lpde":"neutral-grip-lat-pulldown","sap":"straight-arm-lat-pulldown","lhr":"barbell-bent-over-row","khr":"dumbbell-single-arm-row","kr":"machine-seated-cable-row","tbar":"landmine-t-bar-rows","bgr":"chest-supported-dumbbell-row","irow":"inverted-row","ren":"kettlebell-renegade-rows","mu":"muscle-up","mub":"muscle-up","kh2":"barbell-deadlift","hyp":"back-extension","super":"supermans","kzbr":"wide-grip-pull-up","kzeng":"neutral-grip-pull-up","kzband":"band-assisted-pull-up","kzskap":"scapular-pull-up","kzl":"l-sit-pull-up","birddog":"bird-dog","rack":"barbell-rack-pull","isor":"hammer-strength-iso-lateral-row","kr1":"cable-seated-single-arm-row","pull":"dumbbell-pullover","pend":"pendlay-row","bc":"barbell-curl","hc":"dumbbell-hammer-curl","schr":"dumbbell-incline-curl","kcurl":"cable-bar-curl","prc":"ez-bar-preacher-curl","tpd":"cable-bar-pushdown","tue":"cable-rope-overhead-tricep-extension","skull":"ez-bar-skullcrusher","khte":"dumbbell-seated-overhead-tricep-extension","cgbp":"barbell-close-grip-bench-press","bnkd":"bench-dips","diam":"diamond-push-ups","wc":"dumbbell-wrist-curl","hang":"dead-hang","conc":"dumbbell-concentration-curl","spc":"spider-curl","zott":"zottman-curl","mbc":"machine-preacher-curl","bwcurl":"suspension-biceps-curl","revc":"reverse-grip-barbell-curl","wroll":"wrist-roller","kickb":"dumbbell-tricep-kickback","mtc":"machine-tricep-extension","dipm":"machine-dips","hlr":"hanging-leg-raise","khr2":"hanging-knee-raises","lsit":"l-sit-hold-parallel-bars","hollowh":"hollow-body-hold","plank":"front-plank-on-elbows","splank":"elbow-side-plank","crunch":"crunches","kcr":"kneeling-cable-crunch","pallof":"cable-pallof-press","rtw":"bodyweight-russian-twist","wood":"cable-wood-chopper","deadbug":"dead-bug","mc":"mountain-climber","ttb":"toes-to-bar","vup":"v-up","dflag":"bench-dragon-flag","situp":"sit-up","revcr":"reverse-crunch","bicy":"bicycle-crunches","llr":"lying-straight-leg-raise","abm":"machine-crunch","sbend":"dumbbell-side-bend","suitc":"dumbbell-suitcase-carry","kbwind":"kettlebell-windmill","hack":"machine-hack-squat","sq":"barbell-squat","fsq":"front-squat","gob":"dumbbell-goblet-squat","lp":"machine-leg-press","bss":"bulgarian-split-squat","lunge":"dumbbell-alternating-forward-lunge","stepup":"dumbbell-step-up-high","le":"machine-leg-extension","sissy":"sissy-squat","pistol":"pistol-squat","bwsq":"bodyweight-squat","jsq":"jump-squats","rdl":"barbell-romanian-deadlift","goodm":"good-mornings","lc":"lying-leg-curl","slc":"seated-leg-curl","nordic":"nordic-hamstring-curl","ht":"barbell-hip-thrust","gb":"glute-bridge","kick":"cable-kickback","abd":"machine-hip-abduction","add":"machine-hip-adduction","cop":"copenhagen-plank","crst":"standing-calf-raise-machine","crsi":"seated-calf-raise","crein":"single-leg-standing-calf-raise","tib":"tibialis-raise","smsq":"smith-machine-squat","tbdl":"trap-bar-deadlift","sumo":"sumo-deadlift","revl":"dumbbell-reverse-lunge","walkl":"barbell-walking-lunge","sldl":"single-leg-dumbbell-romanian-deadlift","pthr":"cable-pull-through","revhyp":"reverse-hyperextension","cplp":"calf-press","bwlunge":"walking-lunge","coss":"cossack-squat","wallsit":"wall-sit","sgb":"single-leg-glute-bridge","clam":"banded-clamshell","kbs":"kettlebell-swing","thr":"kettlebell-thruster","jj":"jumping-jack","boxj":"box-jump","rope":"jump-rope","rowi":"rowing-intervals","ropes":"battle-ropes","sledp":"sled-push-pull","tuckj":"tuck-jump","brjump":"broad-jump","wallb":"wall-ball","hknee":"high-knees-running","bear":"bear-crawl","airbk":"assault-bike","zone2":"indoor-cycling-spin-bike","rudl":"steady-state-rowing-machine","lauf":"long-run","schwimm":"freestyle-swim","ell":"elliptical","stair":"stair-climber","lband":"treadmill-run","incw":"incline-treadmill-walk","wander":"hiking","wgs":"worlds-greatest-stretch","m9090":"90-90-hip-switches","tsr":"quadruped-thoracic-rotation","catcow":"cat-camel","stepbw":"bodyweight-step-up","latlunge":"bodyweight-alternating-lateral-lunge","pistolneg":"assisted-pistol-squat","bssbw":"bulgarian-split-squat","slcurl":"towel-slide-leg-curl","slrdlbw":"single-legged-romanian-deadlifts","captain":"captains-chair-knee-raise","ringfp":"suspension-face-pull","ringfly":"suspension-chest-fly","khfloor":"floor-press"};
+var TTF_MIS = {"Arm does not straighten":"Arm wird nicht gestreckt","Arm stops short":"Arm stoppt zu früh","Arms do not lock out":"Arme werden oben nicht durchgestreckt","Arms do not straighten":"Arme werden nicht gestreckt","Arms go too far back":"Arme gehen zu weit nach hinten","Arms go too high":"Arme gehen zu hoch","Arms go too low":"Arme gehen zu tief","Arms stop short":"Arme stoppen zu früh","Arms stop too early":"Arme stoppen zu früh","Back knee stays too high":"Hinteres Knie bleibt zu hoch","Back leaves the pad":"Rücken löst sich vom Polster","Back leaves the wall":"Rücken löst sich von der Wand","Back moves only a little":"Rücken bewegt sich kaum","Back rounds":"Rücken wird rund","Back rounds in the pull":"Rücken wird beim Zug rund","Back stays flat":"Rücken bleibt flach","Back stays straight":"Rücken bleibt gerade","Bar stops too high":"Stange stoppt zu hoch","Bending forward as well":"Oberkörper beugt sich mit nach vorn","Body jerks up":"Körper reißt nach oben","Body leans away":"Körper lehnt sich weg","Body leans forward to help":"Körper lehnt sich zur Hilfe nach vorn","Body rocks forward":"Körper schaukelt nach vorn","Body swings":"Körper schwingt","Body swings to help":"Körper schwingt mit","Body tips forward to help":"Körper kippt zur Hilfe nach vorn","Body tips to one side":"Körper kippt zur Seite","Catching with stiff legs":"Fangen mit steifen Beinen","Chest caves in":"Brust fällt ein","Chest falls forward":"Brust fällt nach vorn","Chest rolls forward":"Brust rollt nach vorn","Chest stays far from the bar":"Brust bleibt weit von der Stange","Chest stays far from the door":"Brust bleibt weit von der Tür","Chest swings up":"Brust schwingt hoch","Chin is pulled to the chest":"Kinn wird zur Brust gezogen","Chin reaches for the bar":"Kinn reckt sich zur Stange","Chin stays below the bar":"Kinn bleibt unter der Stange","Elbow drops":"Ellenbogen sinkt ab","Elbow leaves the side":"Ellenbogen löst sich vom Körper","Elbows bend into a press":"Arme beugen sich zum Drücken","Elbows bend into a row":"Arme beugen sich zum Rudern","Elbows bend too much":"Ellenbogen zu stark gebeugt","Elbows bend, it becomes a pushdown":"Ellenbogen beugen sich – wird zum Pushdown","Elbows drift forward":"Ellenbogen wandern nach vorn","Elbows drop":"Ellenbogen sinken ab","Elbows flare out":"Ellenbogen gehen zu weit raus","Elbows go too high":"Ellenbogen gehen zu hoch","Elbows spread apart":"Ellenbogen gehen auseinander","Elbows stop too early":"Ellenbogen stoppen zu früh","Eyes leave the weight":"Blick verlässt das Gewicht","Feet move only half of the way":"Füße bewegen sich nur halb","Feet stay too far out":"Füße bleiben zu weit draußen","Foot lands too far in front":"Fuß landet zu weit vorn","Forearms lift off the legs":"Unterarme heben von den Beinen ab","Going up too far":"Geht zu weit nach oben","Handles stop too high":"Griffe stoppen zu hoch","Hands drop from the face":"Hände sinken vom Gesicht","Hands stop too high":"Hände stoppen zu hoch","Hanging on the handles":"Hängt sich an die Griffe","Hanging on the straps":"Hängt sich in die Schlingen","Head drops forward":"Kopf fällt nach vorn","Head hangs back":"Kopf hängt nach hinten","Head is thrown back":"Kopf wird nach hinten geworfen","Head lifts off the mat":"Kopf hebt von der Matte ab","Head lifts out of the water":"Kopf hebt sich aus dem Wasser","Head moves only a little":"Kopf bewegt sich kaum","Head pokes forward":"Kopf schiebt sich nach vorn","Head pushes forward":"Kopf drückt nach vorn","Heel comes off the floor":"Ferse hebt vom Boden ab","Heels come off the floor":"Fersen heben vom Boden ab","Heels rise only half of the way":"Fersen gehen nur halb hoch","Heels sink only half of the way":"Fersen sinken nur halb ab","Hip drops to the side":"Hüfte sackt zur Seite","Hips are too high":"Hüfte ist zu hoch","Hips bend":"Hüfte knickt ein","Hips come off the bench":"Hüfte hebt von der Bank ab","Hips drop":"Hüfte sackt ab","Hips lift to help":"Hüfte hebt zur Hilfe an","Hips roll back":"Hüfte rollt nach hinten","Hips roll back with the chest":"Hüfte rollt mit der Brust nach hinten","Hips roll open":"Hüfte dreht sich auf","Hips sag":"Hüfte hängt durch","Hips sit back to pull":"Hüfte setzt sich zum Ziehen nach hinten","Hips start too low":"Hüfte startet zu tief","Hips stop too low":"Hüfte stoppt zu tief","Hips turn with the row":"Hüfte dreht beim Rudern mit","Knee bends only a little":"Knie beugt sich kaum","Knee caves in":"Knie knickt nach innen","Knees bend":"Knie beugen sich","Knees bend too much":"Knie beugen sich zu stark","Knees cave in":"Knie knicken nach innen","Knees do not straighten":"Knie werden nicht gestreckt","Knees point outwards":"Knie zeigen nach außen","Knees pull up":"Knie werden hochgezogen","Knees stay too low":"Knie bleiben zu tief","Landing on stiff legs":"Landung mit steifen Beinen","Leaning back at the top":"Oben nach hinten lehnen","Leaning back to help":"Lehnt sich zur Hilfe zurück","Leaning back to pull":"Lehnt sich zum Ziehen zurück","Leaning far back":"Lehnt sich weit zurück","Leaning on the weight":"Stützt sich aufs Gewicht","Leaning over to push off":"Beugt sich zum Abdrücken vor","Leaning too far back":"Lehnt sich zu weit zurück","Leg does not reach down":"Bein kommt nicht ganz nach unten","Leg slides only halfway":"Bein gleitet nur halb","Leg stops halfway":"Bein stoppt auf halbem Weg","Legs close only halfway":"Beine schließen nur halb","Legs drop":"Beine sinken ab","Legs kick to help":"Beine schwingen mit","Legs lift only a little":"Beine heben sich kaum","Legs open only halfway":"Beine öffnen nur halb","Legs sink":"Beine sinken ab","Legs stay too straight":"Beine bleiben zu gestreckt","Lower back arches":"Hohlkreuz","Lower back arches too much":"Zu starkes Hohlkreuz","Lower back lifts off the floor":"Unterer Rücken hebt vom Boden ab","Movement is too small":"Bewegung ist zu klein","Not deep enough":"Nicht tief genug","Not far enough":"Nicht weit genug","Only half of the way":"Nur halber Weg","Only half of the way down":"Nur halber Weg nach unten","Only the arms move":"Nur die Arme bewegen sich","Pulling on the neck":"Zieht am Nacken","Ribs lift and the back arches":"Rippen heben sich, Hohlkreuz","Rushing the reps":"Wiederholungen zu schnell","Shoulders creep up to the ears":"Schultern wandern zu den Ohren","Shoulders lift":"Schultern ziehen hoch","Shoulders lift to help":"Schultern ziehen zur Hilfe hoch","Shoulders rise only a little":"Schultern heben sich kaum","Shoulders roll forward":"Schultern rollen nach vorn","Shoulders sink to the ears":"Schultern sinken zu den Ohren","Sitting too high":"Sitzt zu hoch","Squat is too shallow":"Kniebeuge zu flach","Squatting instead of hinging":"Kniebeuge statt Hüftbeuge","Stopping too early":"Stoppt zu früh","Toes lift only half of the way":"Zehen heben sich nur halb","Too much up and down":"Zu viel Auf und Ab","Torso tips over the front leg":"Oberkörper kippt übers vordere Bein","Trunk gives way to the pull":"Rumpf gibt dem Zug nach","Trunk twists":"Rumpf verdreht sich","Upper back slouches":"Oberer Rücken sackt ein","Weight drifts forward":"Gewicht wandert nach vorn","Wrists bend back":"Handgelenke knicken nach hinten"};
+var TTF_MUS = {"Quads":"Oberschenkel vorn","Glutes":"Gesäß","Adductors":"Adduktoren","Hamstrings":"Beinbeuger","Lower Back":"Unterer Rücken","Core":"Rumpf","Upper Back":"Oberer Rücken","Forearms":"Unterarme","Traps":"Trapez","Front Delts":"Vordere Schulter","Triceps":"Trizeps","Side Delts":"Seitliche Schulter","Hip Flexors":"Hüftbeuger","Biceps":"Bizeps","Calves":"Waden","Abductors":"Abduktoren","Obliques":"Seitliche Bauchmuskeln","Rear Delts":"Hintere Schulter","Tibialis":"Schienbeinmuskel","Chest":"Brust","Lats":"Latissimus","Neck":"Nacken"};
 
 // ================= TRAININGSPLAN-BAUER: Speicher, Logik, Verdrahtung =================
 const PB_KEY = 'cutplan_plans_v1', PB_CUSTOM_KEY = 'cutplan_customex_v1';
@@ -3592,7 +4085,7 @@ function pbMobEx(){
     img: m.img || '', t: m.t, en: '', al: [MOB_CAT[m.c], ...m.r.map(r => MOB_REG[r])].join(' '), mob: m.c, side: m.side, dose: m.dose, q: m.q, reg: m.r }));
   return _pbMob;
 }
-function pbAllEx(){ return EXDB.concat(pbMobEx(), pbCustomEx()); }
+function pbAllEx(){ return EXDB.concat(EXDB3D, pbMobEx(), pbCustomEx()); }
 function pbById(id){ return pbAllEx().find(e => e.id === id) || null; }
 const pbNorm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 // Suche: ignoriert Groß/klein, Umlaute, Bindestriche, Leerzeichen, Plural-Endungen; kennt englische Namen
@@ -3927,7 +4420,7 @@ const PB_ICO = {
   play: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.6v6.8l5.4-3.4z" fill="currentColor"></path></svg>',
 };
 // Bild-Knopf, wenn ein passendes Foto existiert; sonst Info/Video-Knopf
-function pbInfoBtn(ex){ return `<button class="pb-imgbtn" data-act="img" data-id="${ex.id}" aria-label="${ex.img ? 'Bild' : 'Anleitung und Video'} zu ${pbEsc(ex.n)}">${ex.img ? PB_ICO.img : PB_ICO.play}</button>`; }
+function pbInfoBtn(ex){ const d3 = ttfFor(ex); return `<button class="pb-imgbtn${d3 ? ' is3d' : ''}" data-act="img" data-id="${ex.id}" aria-label="${d3 ? '3D-Ansicht' : ex.img ? 'Bild' : 'Anleitung und Video'} zu ${pbEsc(ex.n)}">${d3 ? '<b>3D</b>' : ex.img ? PB_ICO.img : PB_ICO.play}</button>`; }
 let pbUI = null;
 function pbToast(msg){
   let t = document.getElementById('pbToast');
@@ -4038,7 +4531,7 @@ function pbPickerHTML(sel, wiz){
   const grpMus = PB_MUSCLES.filter(m => m[2] === u.grp && (!selMus || selMus.has(m[0]))).map(m => m[0]);
   let list = all.filter(ex => {
     if (q) return pbMatch(ex, u.q);
-    if (xg(u.grp)) return ex.c === xc[u.grp] && (u.grp !== 'dehn' || u.mf === 'all' || (u.mf === 'rout' ? !ex.mob : ex.mob === u.mf));
+    if (xg(u.grp)) return ex.c === xc[u.grp] && (u.grp !== 'dehn' || u.mf === 'all' || (u.mf === 'rout' ? !ex.mob && !ex.id.startsWith('tt_') : u.mf === '3d' ? ex.id.startsWith('tt_') : ex.mob === u.mf));
     if (ex.c === 'a' || ex.c === 'm') return false;
     if (u.grp === 'alle') return !selMus || selMus.has(ex.m[0]);
     const pm = ex.m[0]; if (u.mf !== 'all') return pm === u.mf;
@@ -4065,7 +4558,7 @@ function pbPickerHTML(sel, wiz){
   return `${wiz ? `<h2 class="pb-h">Übungen wählen</h2><div class="pb-note">Vorschlag aus deinen Antworten${Object.keys(hist).length ? ' — bevorzugt Übungen aus deinem Verlauf' : ''}. Anpassen nach Belieben. <span class="pb-links"><button data-act="repick">Neu vorschlagen</button> · <button data-act="clearpick">Alle abwählen</button></span></div>` : ''}
     <input class="pb-search" type="search" placeholder="Suchen, z. B. Muscle-Up oder Klimmzug" value="${pbEsc(u.q)}" data-input="q" aria-label="Übung suchen">
     ${q ? '' : `<div class="pb-tabs">${groups.map(([g, l]) => { const n = cnt(g); return `<button class="pb-tab${g === u.grp ? ' on' : ''}" data-act="grp" data-v="${g}">${l}${n ? ' · ' + n : ''}</button>`; }).join('')}</div>
-    ${u.grp === 'dehn' ? `<div class="pb-chips">${[['all', 'Alle']].concat(Object.entries(MOB_CAT), [['rout', 'Routinen']]).map(([v, l]) => `<button class="pb-chip sm${u.mf === v ? ' on' : ''}" data-act="mf" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
+    ${u.grp === 'dehn' ? `<div class="pb-chips">${[['all', 'Alle']].concat(Object.entries(MOB_CAT), [['3d', '3D-Übungen'], ['rout', 'Routinen']]).map(([v, l]) => `<button class="pb-chip sm${u.mf === v ? ' on' : ''}" data-act="mf" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
     ${xg(u.grp) ? '' : `<div class="pb-seg">${[['alle', 'Alle'], ['k', 'Kraft'], ['c', 'Calisthenics'], ['h', 'HIIT']].map(([v, l]) => `<button class="${u.cat === v ? 'on' : ''}" data-act="cat" data-v="${v}">${l}</button>`).join('')}</div>
     ${u.grp === 'alle' || xg(u.grp) ? '' : `<div class="pb-chips">${[['all', 'Alle']].concat(grpMus.map(m => [m, PB_MNAME[m]])).map(([v, l]) => `<button class="pb-chip sm${u.mf === v ? ' on' : ''}" data-act="mf" data-v="${v}">${l}</button>`).join('')}</div>`}`}`}
     <div class="pb-list">${rows || '<div class="pb-empty">Keine passende Übung. Andere Kategorie wählen oder eigene Übung anlegen.</div>'}</div>
@@ -4361,21 +4854,16 @@ var TTF_BASES = [
   'https://cdn.jsdelivr.net/gh/cihataykas/talktofit-3d-exercises@' + TTF_VER + '/data',
   'https://cihataykas.github.io/talktofit-3d-exercises/data'
 ];
-// Testumfang: deine Übungen → 3D-Clip, Muskeln (Anteil) und häufige Fehler, auf Deutsch
-var TTF_MAP = {
-  kzn:   { id: 'pull-ups', m: [['Latissimus', 1], ['Oberer Rücken', .8], ['Bizeps', .7], ['Hintere Schulter', .4], ['Unterarme', .5], ['Trapez', .3]],
-           f: [['half', 'elbows', 'Kinn bleibt unter der Stange'], ['kick', 'hips', 'Beine schwingen mit'], ['neck', 'neck', 'Kinn reckt sich zur Stange']] },
-  pike:  { id: 'pike-push-up', m: [['Vordere Schulter', 1], ['Seitliche Schulter', .6], ['Trizeps', .8], ['Trapez', .3], ['Rumpf', .3]],
-           f: [['half', 'elbows', 'Nur halber Weg nach unten'], ['flare', 'elbows', 'Ellenbogen gehen zu weit raus']] },
-  nlh:   { id: 'decline-barbell-bench-press', m: [['Brust', 1], ['Trizeps', .6], ['Vordere Schulter', .4]],
-           f: [['flare', 'elbows', 'Ellenbogen gehen zu weit raus'], ['half', 'chest', 'Nur halber Weg nach unten']] },
-  kzf45: { id: 'cable-bench-chest-fly', m: [['Brust', 1], ['Vordere Schulter', .5], ['Bizeps', .25]],
-           f: [['bent', 'elbows', 'Arme beugen sich zum Drücken'], ['far', 'shoulders', 'Arme gehen zu tief'], ['hips', 'hips', 'Hüfte hebt von der Bank ab']] },
-  sh:    { id: 'dumbbell-lateral-raise', m: [['Seitliche Schulter', 1], ['Vordere Schulter', .4], ['Trapez', .4]],
-           f: [['swing', 'back', 'Körper schwingt mit'], ['high', 'shoulders', 'Arme gehen zu hoch'], ['bent', 'elbows', 'Ellenbogen zu stark gebeugt']] }
-};
 var ttf = null;   // { player, map, ex, sex, sel, mis, wrong, speed }
-function ttfFor(ex){ return ex && TTF_MAP[ex.id] ? TTF_MAP[ex.id] : null; }
+function ttfFor(ex){ if (!ex) return null; return ex.id && ex.id.startsWith('tt_') ? ex.id.slice(3) : (TTF_MAP[ex.id] || null); }
+// Katalog (Muskeln, häufige Fehler) einmal laden — danach aus dem Offline-Speicher
+let _ttfCat = null;
+async function ttfCatalog(base){
+  if (_ttfCat) return _ttfCat;
+  const r = await fetch(base + '/catalog.json'); if (!r.ok) throw new Error('Katalog ' + r.status);
+  const list = await r.json(); _ttfCat = new Map(list.map(e => [e.id, e])); return _ttfCat;
+}
+function ttfMeta(e){ return { id: e.id, m: e.muscles.map(m => [TTF_MUS[m.name] || m.name, m.share]), f: (e.mistakes || []).map(x => [x.id, x.region, TTF_MIS[x.label] || x.label]) }; }
 async function ttfBase(){
   const forced = localStorage.getItem('cutplan_3dbase'); if (forced) return forced;
   const known = localStorage.getItem('kz_3dbase'); if (known && TTF_BASES.includes(known)) return known;   // gemerkt → klappt auch offline
@@ -4390,6 +4878,7 @@ function ttfEnsure(){
   el.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">3D-ANSICHT</span><button class="pb-close" data-tt="close" aria-label="Schließen">${PB_ICO.x}</button></div>
     <div class="pb-body ttf-body">
       <h2 class="pb-h" id="ttfTitle"></h2>
+      <p class="ttf-tip" id="ttfTip" hidden></p>
       <div class="ttf-stage"><canvas id="ttfCanvas"></canvas><div class="ttf-msg" id="ttfMsg">Lade 3D-Modell …</div></div>
       <div class="ttf-ctl">
         <button class="pb-chip sm" data-tt="play" id="ttfPlay">Pause</button>
@@ -4398,7 +4887,7 @@ function ttfEnsure(){
       </div>
       <div class="pb-sec">Muskeln <span class="pb-sec-r">antippen zum Hervorheben</span></div>
       <div class="pb-chips" id="ttfMus"></div>
-      <div class="pb-sec">Häufige Fehler</div>
+      <div class="pb-sec" id="ttfMisH">Häufige Fehler</div>
       <div class="pb-chips" id="ttfMis"></div>
       <div class="ttf-seg" id="ttfSeg" hidden><button class="pb-chip sm on" data-tt="wrong" data-v="1">Falsch</button><button class="pb-chip sm" data-tt="wrong" data-v="0">Richtig</button></div>
       <p class="ttf-hint">Ziehen zum Drehen · zwei Finger zum Zoomen · auf einen Muskel tippen</p>
@@ -4425,6 +4914,7 @@ function ttfChips(){
   const m = ttf.map;
   document.getElementById('ttfMus').innerHTML = [['Alle', 0]].concat(m.m.map((x, i) => [x[0], i + 1])).map(([l, i]) =>
     `<button class="pb-chip sm${ttf.sel === i ? ' on' : ''}" data-tt="mus" data-v="${i}">${pbEsc(l)}</button>`).join('');
+  document.getElementById('ttfMisH').hidden = !m.f.length;
   document.getElementById('ttfMis').innerHTML = m.f.map((x, i) => `<button class="pb-chip sm${ttf.mis === i ? ' on' : ''}" data-tt="mis" data-v="${i}">${pbEsc(x[2])}</button>`).join('');
   const seg = document.getElementById('ttfSeg'); seg.hidden = ttf.mis === null;
   seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', (x.dataset.v === '1') === ttf.wrong));
@@ -4453,15 +4943,18 @@ async function ttfLoad(){
     msg.textContent = navigator.onLine === false ? 'Offline — diese Übung wurde noch nicht geladen. Mit Internet einmal öffnen, danach geht es auch offline.' : '3D-Daten gerade nicht erreichbar. Bild & Video funktionieren weiterhin.';
   }
 }
-function ttfOpen(id){
-  const ex = pbById(id), map = ttfFor(ex); if (!map) return;
+async function ttfOpen(id){
+  const ex = pbById(id), cid = ttfFor(ex); if (!cid) return;
   ttfEnsure();
-  ttf = { player: null, map, ex, sex: localStorage.getItem('cutplan_3dsex') || 'male', sel: 0, mis: null, wrong: true };
-  document.querySelectorAll('#ttfSheet [data-tt=sex]').forEach(x => x.classList.toggle('on', x.dataset.v === ttf.sex));
+  ttf = { player: null, map: { id: cid, m: [], f: [] }, ex, sex: localStorage.getItem('cutplan_3dsex') || 'male', sel: 0, mis: null, wrong: true };
+  const me = ttf;
+  document.querySelectorAll('#ttfSheet [data-tt=sex]').forEach(x => x.classList.toggle('on', x.dataset.v === me.sex));
   document.getElementById('ttfTitle').textContent = ex.n;
+  const tip = document.getElementById('ttfTip'); tip.textContent = ex.t || ''; tip.hidden = !ex.t;
   ttfChips();
   document.getElementById('ttfSheet').classList.add('open'); document.body.classList.add('as-lock');
-  ttfLoad();
+  try { const cat = await ttfCatalog(await ttfBase()); const e = cat.get(cid); if (e && ttf === me) { me.map = ttfMeta(e); ttfChips(); } } catch(err) { console.warn('3D-Katalog', err); }
+  if (ttf === me) ttfLoad();
 }
 function ttfClose(){
   const el = document.getElementById('ttfSheet'); if (el) el.classList.remove('open'); document.body.classList.remove('as-lock');
@@ -4473,6 +4966,7 @@ function ttfClose(){
 
 function pbShowImg(id){
   const ex = pbById(id); if (!ex) return;
+  if (ttfFor(ex)) return ttfOpen(id);   // v25.0: gibt es eine 3D-Ansicht, ersetzt sie Bild & Video
   const ov = document.getElementById('pbImgOv') || (pbEnsureSheet(), document.getElementById('pbImgOv'));
   const src = i => PB_IMG_BASE + ex.img + '/' + i + '.jpg';
   ov.innerHTML = `<div class="pb-img-card" role="dialog" aria-label="${pbEsc(ex.n)}"><div class="pb-img-h"><b>${pbEsc(ex.n)}</b><button class="pb-close" data-act="imgclose" aria-label="Schließen">${PB_ICO.x}</button></div>
@@ -6372,7 +6866,7 @@ function renderTodayEntry(){
         <div class="vol-box" data-volfor="${ex.name}"></div>
         ${copyBtn}
         <div class="qc-extra">
-          ${(() => { try { const x = pbExOf({ n: ex.name }); return x ? `<button class="qc-how" data-pbid="${x.id}">${x.img ? PB_ICO.img : PB_ICO.play}<span>So geht's · ${x.img ? 'Bild &amp; ' : ''}Video</span></button>` : ''; } catch(e) { return ''; } })()}
+          ${(() => { try { const x = pbExOf({ n: ex.name }); return x ? (ttfFor(x) ? `<button class="qc-how" data-pbid="${x.id}"><b class="qc-3d">3D</b><span>So geht's · 3D-Ansicht</span></button>` : `<button class="qc-how" data-pbid="${x.id}">${x.img ? PB_ICO.img : PB_ICO.play}<span>So geht's · ${x.img ? 'Bild &amp; ' : ''}Video</span></button>`) : ''; } catch(e) { return ''; } })()}
           ${ex.note ? `<details class="qc-tech"><summary>Technik &amp; Hinweise</summary><div>${ex.note}</div></details>` : ''}
         </div>
       </div>
@@ -8710,7 +9204,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v24.9 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v25.0 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
