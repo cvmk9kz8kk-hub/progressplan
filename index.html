@@ -856,6 +856,8 @@
   .vc-spin{ width:42px; height:42px; margin:20px auto 12px; border-radius:50%; border:4px solid var(--line); border-top-color:var(--lime); animation:vcSpin .8s linear infinite; } @keyframes vcSpin{ to{ transform:rotate(360deg); } }
   .vc-ok{ font-size:16px; font-weight:800; color:var(--up, var(--lime)); margin-bottom:8px; }
   .vc-list div{ display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14.5px; } .vc-list em{ font-style:normal; color:var(--ink-dim); white-space:nowrap; font-size:13px; }
+  .vc-key{ margin-top:14px; font-size:12.5px; color:var(--ink-dim); line-height:1.5; } .vc-key summary{ font-weight:700; padding:6px 0; } .vc-key input{ width:100%; margin:8px 0; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:16px; }
+  .vc-miss{ margin-top:12px; font-size:13px; } .vc-miss b{ display:block; margin-bottom:6px; } .vc-miss button{ display:block; width:100%; text-align:left; margin-bottom:6px; padding:10px 12px; border-radius:10px; border:1px dashed var(--amber, var(--line)); background:transparent; color:var(--ink); font-size:14px; }
   .vc-note{ font-size:12px; color:var(--ink-dim); margin-top:8px; line-height:1.45; }
   .ds-entry{ display:flex; align-items:center; gap:12px; width:100%; margin:8px 0 6px; padding:12px 14px; border-radius:14px; border:1.5px solid color-mix(in srgb, var(--lime) 55%, var(--line)); background:color-mix(in srgb, var(--lime) 9%, var(--card)); color:var(--ink); text-align:left; }
   .ds-entry>span:first-child{ font-size:22px; } .ds-entry>span:last-child{ display:flex; flex-direction:column; gap:2px; } .ds-entry b{ font-size:15px; } .ds-entry small{ font-size:12.5px; color:var(--ink-dim); }
@@ -2132,7 +2134,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v25.2</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v25.3</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -9278,7 +9280,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v25.2 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v25.3 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -9811,6 +9813,70 @@ function nutToast(msg, undo){
   const b = t.querySelector('button'); if (b) b.onclick = () => { nutUndo(undo); t.classList.remove('show'); };
 }
 
+// ---------- v25.3: Auswertung ohne Claude (lokal) — Verlauf, Routinen, Lebensmittel-Datenbank ----------
+const LP_NUM = { ein: 1, eine: 1, einen: 1, einem: 1, einer: 1, eins: 1, zwei: 2, drei: 3, vier: 4, 'fünf': 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, halb: 0.5, halbe: 0.5, halben: 0.5, anderthalb: 1.5, paar: 2 };
+const LP_UNIT = { g: 1, gramm: 1, gr: 1, kg: 1000, ml: 1, milliliter: 1, l: 1000, liter: 1000, el: 15, 'esslöffel': 15, tl: 5, 'teelöffel': 5, prise: 1, tasse: 200, tassen: 200, glas: 250, 'gläser': 250, becher: 200, scheibe: 45, scheiben: 45, stück: 0, portion: 0, portionen: 0, handvoll: 30, schale: 250, schüssel: 300, dose: 0, flasche: 500 };
+const LP_PIECE = [[/\bei(er)?\b/, 60], [/brötchen|semmel|schrippe/, 60], [/toast/, 28], [/banane/, 120], [/apfel|äpfel/, 150], [/orange/, 160], [/kiwi/, 75], [/croissant/, 60], [/riegel|bar\b/, 45], [/brezel/, 80], [/wurst|würstchen/, 50], [/käse/, 25], [/espresso/, 30], [/kaffee|cappuccino|latte/, 200]];
+const LP_STOP = /^(mein|meine|meinen|meinem|dein|der|die|das|den|dem|ein|eine|einen|etwas|bisschen|noch|dazu|und|zum|zur|als|heute|morgens|mittags|abends|ich|hab|habe|hatte|gegessen|getrunken|frühstück|mittagessen|abendessen|snack)$/;
+function lpSlot(t){ t = t.toLowerCase(); if (/frühstück|morgens|zum kaffee am morgen/.test(t)) return 'Frühstück'; if (/mittag/.test(t)) return 'Mittagessen'; if (/abend/.test(t)) return 'Abendessen'; if (/snack|zwischendurch/.test(t)) return 'Snack'; return null; }
+// Deutsche Komposita: das Grundwort steht hinten — „Butterkäse“ ist ein Käse, „Käsekuchen“ ein Kuchen
+function lpScore(name, q){
+  const nl = String(name || '').toLowerCase(), words = nl.split(/[\s,()\/%-]+/).filter(Boolean);
+  if (nl === q) return 0;
+  if (words[0] === q) return 0.8;
+  if (words.includes(q)) return 1;
+  if (words.some(w => w.endsWith(q) && w.length - q.length <= 8)) return 2;
+  const r = rankScore(name, q); return r < 99 ? r + 3 : 99;
+}
+function lpFind(q){
+  const hist = foodHistory();
+  let pool = []; try { pool = searchLocal(q.length > 4 ? q.slice(0, 4) : q).concat(searchLocal(q)); } catch(e) {}
+  pool = pool.concat(loadCustomFoods(), FOOD_DB.filter(f => f.n.toLowerCase().includes(q.replace(/(en|n|e|s)$/, ''))));
+  const tries = [q, q.replace(/(en|n|e|s)$/, ''), q.split(' ').slice(-1)[0]].filter((v, i, a) => v && v.length >= 3 && a.indexOf(v) === i);
+  let best = null;
+  for (const t of tries) {
+    hist.forEach(f => { const sc = lpScore(f.n, t) - 0.5; if (sc < 98 && (!best || sc < best.s || (sc === best.s && best.src === 'verlauf' && f.count > best.f.count))) best = { f, s: sc, src: 'verlauf' }; });
+    pool.forEach(f => { const sc = lpScore(f.n, t) + (f.n.length > 30 ? 0.3 : 0); if (sc < 98 && (!best || sc < best.s)) best = { f, s: sc, src: 'datenbank' }; });
+    if (best && best.s <= 2) break;
+  }
+  return best;
+}
+function localParse(text){
+  const slot = lpSlot(text), meals = loadMyMeals(), out = [], miss = [];
+  const segs = text.replace(/[.!?]/g, ',').split(/,|;|\n|\bund\b|\bsowie\b|\bplus\b|\bmit\b|\bdazu\b/i).map(s => s.trim()).filter(Boolean);
+  segs.forEach(seg => {
+    let s = seg.toLowerCase().replace(/(\d),(\d)/g, '$1.$2');
+    // Routine beim Namen
+    const rt = meals.find(m => s.includes(m.name.toLowerCase()));
+    let n = 1, grams = null;
+    const mNum = s.match(/(\d+(?:\.\d+)?)\s*([a-zäöüß]+)?/);
+    if (mNum) { const v = +mNum[1], u = (mNum[2] || '').toLowerCase();
+      if (u && LP_UNIT[u] !== undefined) { if (LP_UNIT[u] > 0) grams = v * LP_UNIT[u]; else n = v; s = s.replace(mNum[0], ' '); }
+      else { n = v; s = s.replace(mNum[1], ' '); } }
+    const words = s.split(/\s+/).filter(Boolean);
+    const w0 = words.findIndex(w => LP_NUM[w] !== undefined);
+    if (w0 >= 0 && !mNum) { n = LP_NUM[words[w0]]; words.splice(w0, 1); }
+    const uIdx = words.findIndex(w => LP_UNIT[w] !== undefined);
+    if (uIdx >= 0) { const u = LP_UNIT[words[uIdx]]; if (u > 0 && grams === null) grams = n * u; words.splice(uIdx, 1); }
+    if (rt) { out.push({ rt, factor: n }); return; }
+    const q = words.filter(w => !LP_STOP.test(w)).join(' ').trim();
+    if (q.length < 2) return;
+    const hit = lpFind(q);
+    if (!hit) { miss.push(seg); return; }
+    const f = hit.f;
+    if (grams === null) {
+      if (f.lastAmount && n === 1) grams = f.lastAmount;
+      else if (f.por && f.por.length && n !== 1) grams = n * f.por[0][1];
+      else { const pc = LP_PIECE.find(([re]) => re.test(q)); grams = pc ? n * pc[1] : n * (f.lastAmount || defaultGrams(f)); }
+    }
+    out.push({ food: { name: f.n, brand: f.brand || '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, por: f.por || null }, amount: Math.round(grams), unit: unitOf(f), est: hit.src !== 'verlauf' || !f.lastAmount ? 1 : undefined, said: seg });
+  });
+  const entries = [];
+  out.forEach(o => { if (o.rt) (o.rt.items || []).forEach(it => entries.push(Object.assign({}, it, { amount: Math.round(it.amount * o.factor * 10) / 10, rt: o.rt.name, unit: unitOf({ n: it.name }) })));
+    else entries.push(Object.assign({}, o.food, { amount: o.amount, unit: o.unit, est: o.est })); });
+  return { slot, entries, miss };
+}
+
 // ---------- Sprechen ----------
 const VC = { rec: null, text: '', final: '', state: 'idle', mode: 'voice', silT: null, res: null, cancel: false };
 function voiceSupported(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
@@ -9820,7 +9886,6 @@ function openVoice(mode){
     document.body.appendChild(ov); ov.querySelector('#vcClose').onclick = closeVoice; }
   ov.classList.add('open'); document.body.classList.add('as-lock'); const nt = document.getElementById('nutToast'); if (nt) nt.classList.remove('show');
   Object.assign(VC, { text: '', final: '', res: null, cancel: false, mode: mode || (voiceSupported() ? 'voice' : 'text') });
-  if (!localStorage.getItem(KZ_KEY)) return vcRender('key');
   if (VC.mode === 'voice') vcStart(); else vcRender('text');
 }
 function closeVoice(){ VC.cancel = true; try { VC.rec && VC.rec.abort(); } catch(e) {} clearTimeout(VC.silT); const ov = document.getElementById('voiceSheet'); if (ov) ov.classList.remove('open'); document.body.classList.remove('as-lock'); try { renderNutToday(); } catch(e) {} }
@@ -9839,6 +9904,7 @@ function vcStart(){
     if (VC.err === 'service-not-allowed' || VC.err === 'language-not-supported') return vcRender('text', 'Die Spracherkennung ist in der Home-Bildschirm-App auf diesem iPhone nicht freigegeben. Tipp auf das Mikrofon unten auf der Tastatur — das geht genauso schnell.');
     vcRender('retry'); };
   VC.err = null; vcRender('listen');
+  clearTimeout(VC.noT); VC.noT = setTimeout(() => { if (VC.state === 'listen' && !VC.text) { VC.cancel = true; try { r.abort(); } catch(e) {} vcRender('text', 'Ich habe nichts gehört. Diktier hier über das Mikrofon der Tastatur und tippe dann auf „Eintragen“.'); } }, 9000);
   try { r.start(); } catch(e) { vcRender('text', 'Spracherkennung konnte nicht starten — bitte über die Tastatur diktieren.'); }
 }
 function vcRender(state, msg){
@@ -9858,26 +9924,39 @@ function vcRender(state, msg){
     document.getElementById('vcAgain').onclick = vcStart; document.getElementById('vcMic').onclick = vcStart; document.getElementById('vcType').onclick = () => vcRender('text');
   } else if (state === 'text' || state === 'key') {
     const key = !!localStorage.getItem(KZ_KEY);
-    b.innerHTML = `${msg ? `<div class="vc-msg">${svgEsc(msg)}</div>` : state === 'text' ? '<div class="vc-ex" style="margin-top:4px">Schreib es auf oder tippe aufs Mikrofon unten auf der Tastatur. Gespeicherte Routinen kannst du beim Namen nennen.</div>' : ''}
-      <textarea id="vcText" rows="4" placeholder="z. B. Morgenkaffee, 2 Brötchen mit Käse">${svgEsc(VC.text)}</textarea>
-      ${key ? `<button class="ck-go" id="vcGo">Eintragen</button>${voiceSupported() ? '<button class="vc-alt" id="vcVoice">🎙 Doch sprechen</button>' : ''}` :
-        `<div class="sc-key"><b>Einmalig nötig: dein Claude-API-Schlüssel</b> (console.anthropic.com → API Keys). Er bleibt nur auf diesem iPhone und kommt in kein Backup.<input id="vcKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="vcKeySave">Speichern</button></div>`}
-      <div class="hk-status" id="vcErr"></div>`;
-    const t = document.getElementById('vcText'); t.oninput = () => { VC.text = t.value; }; if (key) setTimeout(() => t.focus(), 60);
-    const g = document.getElementById('vcGo'); if (g) g.onclick = () => { if (VC.text.trim().length > 1) vcProcess(VC.text.trim()); };
+    b.innerHTML = `<textarea id="vcText" rows="3" enterkeyhint="done" placeholder="z. B. Morgenkaffee, 2 Brötchen mit Käse">${svgEsc(VC.text)}</textarea>
+      <button class="ck-go" id="vcGo">✓ Eintragen</button>
+      <div class="hk-status" id="vcErr"></div>
+      ${msg ? `<div class="vc-msg">${svgEsc(msg)}</div>` : '<div class="vc-ex">Schreib es auf oder tippe aufs Mikrofon unten auf der Tastatur, dann auf „Eintragen“. Routinen kannst du beim Namen nennen.</div>'}
+      ${voiceSupported() ? '<button class="vc-alt" id="vcVoice">🎙 Doch über die App sprechen</button>' : ''}
+      ${key ? '' : `<details class="vc-key"><summary>Genauer mit Claude (optional)</summary><div>Ohne Schlüssel erkennt die App alles aus deinem Verlauf, deinen Routinen und der Lebensmittel-Datenbank. Mit deinem Claude-API-Schlüssel (console.anthropic.com → API Keys) versteht sie auch freie Beschreibungen und schätzt Unbekanntes. Er bleibt nur auf diesem iPhone und kommt in kein Backup.
+        <input id="vcKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="vcKeySave">Speichern</button></div></details>`}`;
+    const t = document.getElementById('vcText'); const sync = () => { VC.text = t.value; };
+    ['input', 'change', 'keyup', 'compositionend', 'blur'].forEach(ev => t.addEventListener(ev, sync));
+    setTimeout(() => t.focus(), 60);
+    document.getElementById('vcGo').onclick = () => { const v = (t.value || VC.text || '').trim(); VC.text = v;
+      if (v.length < 2) { document.getElementById('vcErr').textContent = 'Bitte zuerst eingeben, was du gegessen hast.'; t.focus(); return; } t.blur(); vcProcess(v); };
     const v = document.getElementById('vcVoice'); if (v) v.onclick = vcStart;
-    const ks = document.getElementById('vcKeySave'); if (ks) ks.onclick = () => { const val = document.getElementById('vcKey').value.trim(); if (val.startsWith('sk-')) { localStorage.setItem(KZ_KEY, val); VC.mode === 'voice' && voiceSupported() ? vcStart() : vcRender('text'); } else document.getElementById('vcErr').textContent = 'Der Schlüssel beginnt mit „sk-ant-".'; };
+    const ks = document.getElementById('vcKeySave'); if (ks) ks.onclick = () => { const val = document.getElementById('vcKey').value.trim(); VC.text = t.value; if (val.startsWith('sk-')) { localStorage.setItem(KZ_KEY, val); vcRender('text', 'Schlüssel gespeichert — ab jetzt wertet Claude aus.'); } else document.getElementById('vcErr').textContent = 'Der Schlüssel beginnt mit „sk-ant-".'; };
   } else if (state === 'think') {
     b.innerHTML = `<div class="vc-said">„${svgEsc(VC.text)}“</div><div class="vc-spin"></div><div class="vc-hint">Wird ausgewertet …</div>`;
   } else if (state === 'done') {
-    const R = VC.res, kc = Math.round(R.items.reduce((s, x) => s + (x.kcal || 0) * x.amount / 100, 0)), p = Math.round(R.items.reduce((s, x) => s + (x.p || 0) * x.amount / 100, 0));
+    const R = VC.res;
+    if (!R.items.length) { b.innerHTML = `<div class="vc-said">„${svgEsc(VC.text)}“</div><div class="vc-msg">Dazu habe ich nichts in deinem Verlauf oder der Datenbank gefunden.</div>
+      <div class="vc-miss">${(R.miss || []).map((m, i) => `<button data-ms="${i}">${svgEsc(m)} · suchen ›</button>`).join('')}</div><button class="vc-alt" id="vcBack">‹ Text ändern</button>`;
+      b.querySelectorAll('[data-ms]').forEach(x => x.onclick = () => { const q = R.miss[+x.dataset.ms], sl = R.slot; closeVoice(); openAddSheet(sl); const inp = document.getElementById('asQ'); inp.value = q; asSearch(q); });
+      document.getElementById('vcBack').onclick = () => vcRender('text'); return; }
+    const kc = Math.round(R.items.reduce((s, x) => s + (x.kcal || 0) * x.amount / 100, 0)), p = Math.round(R.items.reduce((s, x) => s + (x.p || 0) * x.amount / 100, 0));
     b.innerHTML = `<div class="vc-said">„${svgEsc(VC.text)}“</div>
       <div class="vc-ok">✓ ${R.items.length} ${R.items.length === 1 ? 'Eintrag' : 'Einträge'} in ${R.slot} · ${kc} kcal · ${p} g Eiweiß</div>
       <div class="vc-list">${R.items.map(x => `<div><span>${svgEsc(cleanFoodName(x.name))}</span><em>${x.est ? '≈ ' : ''}${fmtNum(Math.round(x.amount))} ${x.unit || 'g'} · ${Math.round((x.kcal || 0) * x.amount / 100)} kcal</em></div>`).join('')}</div>
+      ${(R.miss || []).length ? `<div class="vc-miss"><b>Nicht gefunden:</b>${R.miss.map((m, i) => `<button data-ms="${i}">${svgEsc(m)} · suchen ›</button>`).join('')}</div>` : ''}
       ${R.items.some(x => x.est) ? '<div class="vc-note">≈ = Menge oder Werte geschätzt. Ändern kannst du alles direkt im Tagebuch.</div>' : ''}
+      ${R.note ? `<div class="vc-note">${svgEsc(R.note)}</div>` : ''}
       <button class="ck-go" id="vcDone">Fertig</button>
       <div class="vc-row"><button class="vc-alt" id="vcUndo">Rückgängig</button>${R.items.length >= 2 ? '<button class="vc-alt" id="vcSaveRt">Als Routine speichern</button>' : ''}<button class="vc-alt" id="vcMore">🎙 Noch etwas</button></div>`;
     document.getElementById('vcDone').onclick = closeVoice;
+    b.querySelectorAll('[data-ms]').forEach(x => x.onclick = () => { const q = R.miss[+x.dataset.ms], sl = R.slot; closeVoice(); openAddSheet(sl); const inp = document.getElementById('asQ'); inp.value = q; asSearch(q); });
     document.getElementById('vcUndo').onclick = () => { nutUndo(R.undo); closeVoice(); pbToast('Rückgängig gemacht'); };
     document.getElementById('vcMore').onclick = () => { VC.text = ''; voiceSupported() ? vcStart() : vcRender('text'); };
     const sr = document.getElementById('vcSaveRt'); if (sr) sr.onclick = () => {
@@ -9886,8 +9965,19 @@ function vcRender(state, msg){
       sr.textContent = '✓ „' + name + '“ gespeichert'; sr.disabled = true; };
   }
 }
+function vcCommit(slot, entries, miss, note){
+  const s = loadNutrition(), d = currentNutDate; s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
+  const start = s[d][slot].length;
+  entries.forEach(e => { const o = Object.assign({}, e); delete o.unit; s[d][slot].push(o); });
+  if (entries.length) { saveNutrition(s); entries.forEach(e => { if (!e.rt) addRecent({ n: e.name, kcal: e.kcal, p: e.p, c: e.c, f: e.f, por: e.por }); }); }
+  VC.res = { slot, items: entries, miss: miss || [], note, undo: { d, slot, start, n: entries.length } };
+  try { renderNutToday(); } catch(e) {}
+  vcRender('done');
+}
+function vcLocal(text, note){ const r = localParse(text); vcCommit(r.slot || nowSlot(), r.entries, r.miss, note); }
 async function vcProcess(text){
   VC.text = text; vcRender('think');
+  if (!localStorage.getItem(KZ_KEY)) { try { return vcLocal(text); } catch(e) { console.warn(e); return vcRender('text', 'Auswertung fehlgeschlagen: ' + e.message); } }
   try {
     const today = localDateStr(Date.now()), slot0 = nowSlot();
     const hist = foodHistory().sort((a, b) => b.count - a.count || (b.lastDate || '').localeCompare(a.lastDate || '')).slice(0, 90);
@@ -9929,15 +10019,11 @@ Antworte NUR mit JSON ohne Codeblock: {"mahlzeit":null,"items":[{"routine":null,
       entries.push({ name: rr.food.n, brand: rr.food.brand || '', kcal: rr.food.kcal, p: rr.food.p, c: rr.food.c, f: rr.food.f, amount: rr.g, por: rr.food.por || null, unit: rr.unit, est: rr.src === 'geschätzt' || rr.amt === 'geschätzt' ? 1 : undefined });
     });
     if (!entries.length) throw new Error('Keine Lebensmittel erkannt — bitte etwas genauer sagen.');
-    const s = loadNutrition(), d = currentNutDate; s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
-    const start = s[d][slot].length;
-    entries.forEach(e => { const o = Object.assign({}, e); delete o.unit; s[d][slot].push(o); });
-    saveNutrition(s); entries.forEach(e => { if (!e.rt) addRecent({ n: e.name, kcal: e.kcal, p: e.p, c: e.c, f: e.f, por: e.por }); });
-    VC.res = { slot, items: entries, undo: { d, slot, start, n: entries.length } };
-    try { renderNutToday(); } catch(e) {}
-    vcRender('done');
+    vcCommit(slot, entries, []);
   } catch(e) {
-    vcRender('text', e.message === 'Failed to fetch' ? 'Keine Internetverbindung — bitte später nochmal.' : e.message);
+    // Claude nicht erreichbar oder Fehler → lokal auswerten, damit nichts verloren geht
+    try { vcLocal(text, 'Claude war nicht erreichbar (' + (e.message === 'Failed to fetch' ? 'keine Verbindung' : e.message) + ') — aus Verlauf und Datenbank eingetragen.'); }
+    catch(e2) { vcRender('text', e.message); }
   }
 }
 
@@ -14459,6 +14545,7 @@ const MYMEALS_KEY = 'cutplan_mymeals_v1';
 
 // Eingebaute Datenbank — Werte pro 100 g (bzw. 100 ml bei Flüssigem)
 const FOOD_DB = [
+  {n:"Käse (Gouda, 45 % F. i. Tr.)", kcal:356, p:25, c:0, f:28, por:[["1 Scheibe",25],["2 Scheiben",50]]},
   {n:"Bodylab EAA Essential Amino Acids, Fruit Punch", brand:"Bodylab", kcal:298, p:54, c:5.8, f:0.5, sugar:2.6, satfat:0.2, salt:0.24, por:[["1 Portion",12],["½ Portion",6]]},
   {n:"ESN Designer Flavor Powder, Chocolate Fudge", brand:"ESN", kcal:289, p:5.5, c:19, f:8.3, sugar:13, satfat:5, fiber:55, salt:0.04, por:[["1 Portion",3],["2 Portionen",6],["1 Esslöffel",8]]},
   {n:"Hähnchenbrust, roh", kcal:107, p:23.1, c:0, f:1.2, por:[["Kleines Filet",120],["Mittleres Filet",160],["Großes Filet",200]]},
