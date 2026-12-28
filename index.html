@@ -825,6 +825,20 @@
     color:var(--lime); font-size:24px; font-weight:700; line-height:1; display:flex; align-items:center; justify-content:center; }
   .as-add.done{ background:var(--up); border-color:var(--up); color:#fff; font-size:18.5px; }
   .as-empty{ font-size:14px; color:var(--ink-dim); padding:26px 6px; text-align:center; line-height:1.5; }
+  .ds-entry{ display:flex; align-items:center; gap:12px; width:100%; margin:8px 0 6px; padding:12px 14px; border-radius:14px; border:1.5px solid color-mix(in srgb, var(--lime) 55%, var(--line)); background:color-mix(in srgb, var(--lime) 9%, var(--card)); color:var(--ink); text-align:left; }
+  .ds-entry>span:first-child{ font-size:22px; } .ds-entry>span:last-child{ display:flex; flex-direction:column; gap:2px; } .ds-entry b{ font-size:15px; } .ds-entry small{ font-size:12.5px; color:var(--ink-dim); }
+  .ds-wrap{ padding:4px 2px 24px; }
+  .ds-back{ border:none; background:transparent; color:var(--ink-dim); font-size:14px; font-weight:700; padding:6px 0; }
+  .ds-h{ font-size:20px; font-weight:800; margin:6px 0 4px; } .ds-sub{ font-size:13px; color:var(--ink-dim); line-height:1.5; margin-bottom:12px; }
+  #dsText{ width:100%; padding:14px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:16px; line-height:1.5; font-family:inherit; }
+  .ds-note{ font-size:12px; color:var(--ink-dim); line-height:1.5; margin-top:14px; }
+  .ds-row{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); } .ds-row.off{ opacity:.4; } .ds-row.off .as-n{ text-decoration:line-through; }
+  .ds-rb{ flex:1; min-width:0; }
+  .ds-b{ display:inline-block; font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:6px; margin-right:4px; } .ds-b.ok{ color:var(--up, var(--lime)); background:color-mix(in srgb, var(--up, var(--lime)) 14%, transparent); } .ds-b.est{ color:var(--amber, #E0A040); background:color-mix(in srgb, var(--amber, #E0A040) 16%, transparent); }
+  .ds-amt{ display:flex; align-items:center; gap:3px; padding:6px 8px; border-radius:10px; border:1.5px solid var(--line); background:var(--card); } .ds-amt.est{ border-style:dashed; border-color:var(--amber, #E0A040); }
+  .ds-amt input{ width:52px; border:none; background:transparent; color:var(--ink); font-size:16px; font-weight:700; text-align:right; font-family:var(--num-font); } .ds-amt span{ font-size:12px; color:var(--ink-dim); }
+  .ds-x{ border:none; background:transparent; color:var(--ink-dim); font-size:16px; padding:6px; }
+  .ds-tot{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:14px 0 4px; } .ds-tot div{ text-align:center; padding:8px 4px; border-radius:12px; background:var(--card); border:1px solid var(--line); } .ds-tot span{ display:block; font-size:10.5px; color:var(--ink-dim); } .ds-tot b{ font-family:var(--num-font); font-size:16px; }
   .as-newown{ display:block; width:100%; margin:8px 0 6px; padding:12px; border-radius:12px; border:1px dashed var(--lime);
     background:transparent; color:var(--lime); font-weight:700; font-size:14.5px; }
   .as-back{ border:none; background:transparent; color:var(--lime); font-weight:700; font-size:15px; padding:6px 0 10px; }
@@ -1695,6 +1709,34 @@
   .ck-go{ display:block; width:100%; margin-top:14px; padding:16px; border:none; border-radius:15px; background:var(--lime); color:var(--acc-ink); font-size:16px; font-weight:800; }
   .ck-nav{ display:flex; justify-content:space-between; margin-top:22px; }
   .ck-nav button{ border:none; background:transparent; color:var(--ink-dim); font-size:14px; font-weight:700; padding:8px 2px; } .ck-nav button:disabled{ opacity:.3; }
+  .ck-test{ font-style:normal; color:#5CC8FF; letter-spacing:.06em; }
+  .ql-link{ display:flex; align-items:center; gap:12px; width:100%; margin-top:14px; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-align:left; }
+  .ql-link>span:first-child{ font-size:22px; } .ql-link>span:nth-child(2){ flex:1; display:flex; flex-direction:column; gap:2px; } .ql-link small{ color:var(--ink-dim); font-size:12.5px; } .ql-link em{ font-style:normal; color:var(--ink-dim); font-size:20px; }
+  .ql-lab{ margin-top:6px; }
+  .ql-legend{ display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:10.5px; color:var(--ink-dim); margin:4px 0 10px; } .ql-legend span{ display:flex; align-items:center; gap:5px; } .ql-legend .ql-pt{ position:static; transform:none; }
+  .ql-row{ padding:12px 0; border-top:1px solid var(--line); } .ql-row.off{ opacity:.5; }
+  .ql-h{ display:flex; justify-content:space-between; gap:10px; align-items:flex-start; } .ql-h b{ font-size:14px; line-height:1.35; font-weight:700; } .ql-st{ font-size:11px; font-weight:800; white-space:nowrap; text-transform:uppercase; letter-spacing:.06em; }
+  .ql-bar{ position:relative; height:16px; margin:9px 0 6px; border-radius:8px; background:var(--ring-track); }
+  .ql-zero{ position:absolute; left:50%; top:-3px; bottom:-3px; width:1.5px; background:var(--ink-dim); opacity:.5; }
+  .ql-ci{ position:absolute; top:4px; height:8px; border-radius:4px; background:color-mix(in srgb, var(--ink-dim) 45%, transparent); }
+  .ql-pt{ position:absolute; top:50%; width:12px; height:12px; border-radius:50%; transform:translate(-50%,-50%); display:inline-block; border:2px solid var(--card); }
+  .ql-pt.up{ background:var(--up, var(--lime)); } .ql-pt.dn{ background:var(--down); }
+  .ql-na{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:10.5px; color:var(--ink-dim); }
+  .ql-s{ font-size:12px; color:var(--ink-dim); line-height:1.5; }
+  .ql-tg{ margin-top:6px; border:none; background:transparent; color:var(--ink-dim); font-size:12px; font-weight:700; padding:4px 0; text-decoration:underline; }
+  .ql-note{ font-size:12px; color:var(--ink-dim); line-height:1.55; margin:14px 0 4px; padding:12px; border-radius:12px; background:var(--card); border:1px solid var(--line); }
+  .qh-item{ padding:12px; border-radius:12px; border:1px solid var(--line); background:var(--card); margin-bottom:8px; } .qh-item b{ display:block; font-size:14px; } .qh-item small{ display:block; font-size:12px; color:var(--ink-dim); margin-top:4px; line-height:1.45; }
+  .qh-btns{ display:flex; gap:6px; margin-top:8px; }
+  .blitz{ position:fixed; left:12px; right:12px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:60; padding:14px; border-radius:18px; background:var(--card); border:1px solid var(--line); box-shadow:0 14px 40px rgba(0,0,0,.35); transform:translateY(140%); opacity:0; transition:transform .3s, opacity .3s; pointer-events:none; max-width:520px; margin:0 auto; }
+  .blitz.open{ transform:none; opacity:1; pointer-events:auto; }
+  .bz-top{ display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--amber, var(--ink-dim)); }
+  .bz-x{ border:none; background:transparent; color:var(--ink-dim); font-size:16px; padding:2px 4px; }
+  .bz-q{ font-size:17px; font-weight:800; margin:8px 0 12px; line-height:1.3; }
+  .bz-s{ display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .bz-s button{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:9px 2px; border-radius:12px; border:1.5px solid var(--line); background:transparent; color:var(--ink); }
+  .bz-s button b{ font-family:var(--num-font); font-size:18px; } .bz-s button small{ font-size:10px; color:var(--ink-dim); line-height:1.15; text-align:center; }
+  .bz-s button.on{ border-color:var(--lime); background:color-mix(in srgb, var(--lime) 18%, transparent); }
+  .bz-off{ display:block; margin:10px auto 0; border:none; background:transparent; color:var(--ink-dim); font-size:11.5px; text-decoration:underline; }
   .ck-done{ width:64px; height:64px; margin:8px auto 10px; border-radius:50%; background:var(--up); color:#06130F; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; }
   .mw-box{ margin-top:12px; padding:12px; border-radius:12px; font-size:13px; line-height:1.55; color:var(--ink-dim); border:1px solid var(--line); }
   .mw-box b{ color:var(--ink); } .mw-box.watch{ border-color:color-mix(in srgb, var(--rec-mid) 50%, transparent); } .mw-box.warn{ border-color:color-mix(in srgb, var(--rec-lo) 55%, transparent); }
@@ -2058,7 +2100,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v25.0</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v25.1</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -9204,7 +9246,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v25.0 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v25.1 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -9341,7 +9383,8 @@ function renderAsList(){
     empty = 'Noch keine eigenen Lebensmittel.';
   }
   if (AS.q.length < 2) st.textContent = '';
-  const ownBtn = ((AS.tab === 'own' && AS.q.length < 2) || (AS.q.length >= 2 && !items.length)
+  AS.desc = false;
+  const ownBtn = (AS.q.length < 2 ? `<button class="ds-entry" id="asDesc"><span>🎙</span><span><b>Beschreiben statt suchen</b><small>„2 Eier, Toast mit Butter, Kaffee mit Milch“ — tippen oder diktieren</small></span></button>` : '') + ((AS.tab === 'own' && AS.q.length < 2) || (AS.q.length >= 2 && !items.length)
     ? `<button class="as-newown" id="asNewOwn">＋ Neu anlegen</button>` : '')
     + (AS.tab === 'own' && AS.q.length < 2 ? `<button class="as-newown alt" id="asBrands">⤓ Marken importieren · ESN, Myprotein, Bodybuilding Depot …</button>` : '');
   if (!items.length) { listEl.innerHTML = ownBtn + (AS.q.length >= 2 ? '' : `<div class="as-empty">${empty}</div>`); bindNewOwn(); return; }
@@ -9371,7 +9414,7 @@ function renderAsList(){
   });
   bindNewOwn();
 }
-function bindNewOwn(){ const b = document.getElementById('asNewOwn'); if (b) b.onclick = () => { const q = AS.q, slot = AS.slot; closeAddSheet(); openCreate('root', { name: q, slot }); };
+function bindNewOwn(){ const ds = document.getElementById('asDesc'); if (ds) ds.onclick = openDescribe; const b = document.getElementById('asNewOwn'); if (b) b.onclick = () => { const q = AS.q, slot = AS.slot; closeAddSheet(); openCreate('root', { name: q, slot }); };
   const m = document.getElementById('asBrands'); if (m) m.onclick = showBrandImport; }
 
 // ---------- Suche ----------
@@ -9540,6 +9583,108 @@ function addFoodToDiary(f, grams, slot){
     if (!AS.detail) renderAsList();
   };
   try { renderNutToday(); } catch(e) {}
+}
+
+// ================= v25.1: ESSEN BESCHREIBEN (Tippen oder Diktieren) → Claude zerlegt in Einträge =================
+const DESC = { text: '', items: null, busy: false, err: '' };
+function openDescribe(){
+  AS.detail = null; AS.desc = true; DESC.items = null; DESC.err = '';
+  document.getElementById('asTabs').style.display = 'none'; document.getElementById('asList').style.display = 'none'; document.getElementById('asStatus').textContent = '';
+  renderDescribe();
+  setTimeout(() => { const t = document.getElementById('dsText'); if (t && !DESC.items) t.focus(); }, 80);
+}
+function closeDescribe(){ AS.desc = false; renderAsTabs(); renderAsList(); }
+function renderDescribe(){
+  const el = document.getElementById('asDetail'), hasKey = !!localStorage.getItem(KZ_KEY);
+  if (DESC.items) return renderDescReview();
+  el.innerHTML = `<div class="ds-wrap">
+    <button class="ds-back" id="dsBack">‹ Zurück zur Suche</button>
+    <div class="ds-h">Was hast du gegessen?</div>
+    <div class="ds-sub">Schreib oder diktiere es wie einer Person — Mengen, wenn du sie weißt. Tipp: Mikrofon unten auf der Tastatur.</div>
+    <textarea id="dsText" rows="4" placeholder="z. B. 3 Eier, 2 Scheiben Vollkornbrot mit Butter, 200 g Skyr mit Heidelbeeren und ein Kaffee mit Milch">${svgEsc(DESC.text)}</textarea>
+    ${hasKey ? `<button class="ck-go" id="dsGo" ${DESC.busy ? 'disabled' : ''}>${DESC.busy ? 'Claude rechnet …' : 'Auswerten'}</button>` :
+      `<div class="sc-key"><b>Dafür brauchst du einmalig deinen Claude-API-Schlüssel</b> (console.anthropic.com → API Keys). Er bleibt nur auf diesem iPhone und kommt in kein Backup.
+        <input id="dsKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="dsKeySave">Speichern</button></div>`}
+    <div class="hk-status" id="dsMsg">${svgEsc(DESC.err)}</div>
+    <div class="ds-note">Bekannte Lebensmittel aus deinem Verlauf werden mit deinen echten Werten übernommen. Alles andere schätzt Claude — du siehst vorher jede Position und kannst Mengen ändern. Kostet etwa 0,1 Cent pro Mahlzeit.</div>
+  </div>`;
+  document.getElementById('dsBack').onclick = closeDescribe;
+  const t = document.getElementById('dsText'); t.oninput = () => { DESC.text = t.value; };
+  const g = document.getElementById('dsGo'); if (g) g.onclick = runDescribe;
+  const ks = document.getElementById('dsKeySave'); if (ks) ks.onclick = () => { const v = document.getElementById('dsKey').value.trim(); if (v.startsWith('sk-')) { localStorage.setItem(KZ_KEY, v); renderDescribe(); } else document.getElementById('dsMsg').textContent = 'Der Schlüssel beginnt mit „sk-ant-".'; };
+}
+async function runDescribe(){
+  const text = (DESC.text || '').trim(); if (text.length < 2 || DESC.busy) return;
+  DESC.busy = true; DESC.err = ''; renderDescribe();
+  try {
+    const hist = foodHistory().sort((a, b) => b.count - a.count || (b.lastDate || '').localeCompare(a.lastDate || '')).slice(0, 80);
+    const own = loadCustomFoods().slice(0, 40).map(f => f.n);
+    const known = [...new Set(hist.map(h => h.n).concat(own))].slice(0, 110);
+    const prompt = `Zerlege diese Beschreibung einer Mahlzeit (${AS.slot}) in einzelne Lebensmittel mit Menge und Nährwerten.
+Beschreibung: """${text.slice(0, 1200)}"""
+Bekannte Lebensmittel dieser Person (exakte Namen, bitte wiederverwenden, wenn eines eindeutig gemeint ist):
+${JSON.stringify(known)}
+Regeln:
+- Ein Eintrag pro Lebensmittel; Beilagen wie Butter, Öl, Soße, Milch im Kaffee als eigene Einträge.
+- "menge" immer in Gramm (feste Lebensmittel) oder Milliliter (Getränke) umrechnen, mit realistischen deutschen Portionsgrößen (1 Ei M ≈ 60 g ohne Schale, 1 Scheibe Vollkornbrot ≈ 45 g, 1 TL Butter ≈ 5 g, 1 Kaffee ≈ 200 ml).
+- "bekannt": exakter Name aus der Liste oben, wenn es passt, sonst null.
+- "quelle": "genannt", wenn die Menge in der Beschreibung steht, sonst "geschätzt".
+- Nährwerte pro 100 g bzw. 100 ml nach deutschen Durchschnittswerten (BLS/Packungsangaben).
+Antworte NUR mit JSON ohne Codeblock: {"items":[{"name":"kurzer deutscher Name","bekannt":null,"menge":0,"einheit":"g","quelle":"geschätzt","kcal100":0,"p100":0,"c100":0,"f100":0}]}`;
+    const key = localStorage.getItem(KZ_KEY);
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 1500, messages: [{ role: 'user', content: prompt }] }) });
+    if (r.status === 401) throw new Error('Der API-Schlüssel ist ungültig — bitte unter Mehr → Design & Daten prüfen.');
+    if (r.status === 429) throw new Error('Zu viele Anfragen — bitte kurz warten.');
+    if (!r.ok) throw new Error('Auswertung fehlgeschlagen (' + r.status + ')');
+    const j = await r.json(), t = (j.content || []).map(c => c.text || '').join(''), a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a < 0) throw new Error('Claude hat nichts erkannt — bitte etwas genauer beschreiben.');
+    const out = (JSON.parse(t.slice(a, b + 1)).items || []).filter(x => x && x.name && +x.menge > 0);
+    if (!out.length) throw new Error('Keine Lebensmittel erkannt — bitte etwas genauer beschreiben.');
+    DESC.items = out.map(descResolve);
+  } catch(e) { DESC.err = e.message === 'Failed to fetch' ? 'Keine Verbindung — bitte später nochmal.' : e.message; }
+  DESC.busy = false; renderDescribe();
+}
+// Werte aus eigenem Verlauf / Datenbank haben Vorrang vor Claudes Schätzung
+function descResolve(x){
+  const r1 = v => Math.round((+v || 0) * 10) / 10, unit = x.einheit === 'ml' ? 'ml' : 'g';
+  const hist = foodHistory(), norm = s => String(s || '').toLowerCase().trim();
+  let f = null, src = 'geschätzt';
+  if (x.bekannt) { f = hist.find(h => h.n === x.bekannt) || loadCustomFoods().find(c => c.n === x.bekannt); if (f) src = 'verlauf'; }
+  if (!f) { const h = hist.find(h => norm(h.n) === norm(x.name)); if (h) { f = h; src = 'verlauf'; } }
+  if (!f) { try { const l = searchLocal(x.name).find(z => norm(z.n) === norm(x.name)); if (l) { f = l; src = 'datenbank'; } } catch(e) {} }
+  const food = f ? { n: f.n, kcal: f.kcal, p: f.p, c: f.c, f: f.f, por: f.por || null, brand: f.brand || '' }
+               : { n: String(x.name).slice(0, 60), kcal: Math.round(+x.kcal100 || 0), p: r1(x.p100), c: r1(x.c100), f: r1(x.f100), por: null, unit };
+  return { food, g: Math.round(+x.menge), unit: f ? unitOf(f) : unit, src, amt: x.quelle === 'genannt' ? 'genannt' : 'geschätzt', on: true };
+}
+function renderDescReview(){
+  const el = document.getElementById('asDetail'), it = DESC.items, on = it.filter(x => x.on);
+  const tot = k => on.reduce((s, x) => s + (x.food[k] || 0) * x.g / 100, 0);
+  const SRC = { verlauf: ['✓ dein Verlauf', 'ok'], datenbank: ['✓ Datenbank', 'ok'], 'geschätzt': ['≈ geschätzt', 'est'] };
+  el.innerHTML = `<div class="ds-wrap">
+    <button class="ds-back" id="dsEdit">‹ Text ändern</button>
+    <div class="ds-h">${it.length} ${it.length === 1 ? 'Eintrag' : 'Einträge'} erkannt</div>
+    <div class="ds-sub">Prüf die Mengen — ≈ heißt geschätzt. Antippen zum Ändern.</div>
+    <div class="ds-list">${it.map((x, i) => `<div class="ds-row${x.on ? '' : ' off'}">
+      <div class="ds-rb"><div class="as-n">${svgEsc(x.food.n)}</div>
+        <div class="as-s"><span class="ds-b ${SRC[x.src][1]}">${SRC[x.src][0]}</span> ${Math.round((x.food.kcal || 0) * x.g / 100)} kcal · ${fmtNum(Math.round((x.food.p || 0) * x.g / 10) / 10)} g Eiweiß</div></div>
+      <label class="ds-amt${x.amt === 'geschätzt' ? ' est' : ''}"><input type="number" inputmode="decimal" min="0" value="${x.g}" data-g="${i}"><span>${x.unit}</span></label>
+      <button class="ds-x" data-x="${i}" aria-label="${x.on ? 'entfernen' : 'wieder aufnehmen'}">${x.on ? '✕' : '↺'}</button></div>`).join('')}</div>
+    <div class="ds-tot"><div><span>kcal</span><b>${Math.round(tot('kcal'))}</b></div><div><span>Eiweiß</span><b>${Math.round(tot('p'))} g</b></div><div><span>Kohlenh.</span><b>${Math.round(tot('c'))} g</b></div><div><span>Fett</span><b>${Math.round(tot('f'))} g</b></div></div>
+    <button class="ck-go" id="dsAdd" ${on.length ? '' : 'disabled'}>${on.length} ${on.length === 1 ? 'Eintrag' : 'Einträge'} zu ${AS.slot} hinzufügen</button>
+  </div>`;
+  document.getElementById('dsEdit').onclick = () => { DESC.items = null; renderDescribe(); };
+  el.querySelectorAll('[data-g]').forEach(inp => inp.onchange = () => { const v = parseFloat(String(inp.value).replace(',', '.')); if (v >= 0) { it[+inp.dataset.g].g = Math.round(v); it[+inp.dataset.g].amt = 'genannt'; } setTimeout(renderDescReview, 0); });
+  el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { const x = it[+b.dataset.x]; x.on = !x.on; renderDescReview(); });
+  document.getElementById('dsAdd').onclick = () => {
+    const sel = it.filter(x => x.on && x.g > 0);
+    sel.forEach(x => addFoodEntry(x.food, x.g, AS.slot, currentNutDate));
+    const kc = Math.round(sel.reduce((s, x) => s + (x.food.kcal || 0) * x.g / 100, 0));
+    DESC.items = null; DESC.text = ''; AS.desc = false;
+    closeAddSheet();
+    pbToast(`✓ ${sel.length} ${sel.length === 1 ? 'Eintrag' : 'Einträge'} · ${kc} kcal → ${AS.slot}`);
+  };
 }
 
 // ---------- Mahlzeit "wie zuletzt" kopieren ----------
@@ -9775,8 +9920,14 @@ function renderGoalSheet(){
 
 // ================= COCKPIT =================
 const CHECKIN_KEY = 'cutplan_checkin_v1';
-function loadCheckins(){ try { return JSON.parse(localStorage.getItem(CHECKIN_KEY) || '{}') || {}; } catch(e) { return {}; } }
-function saveCheckins(d){ try { localStorage.setItem(CHECKIN_KEY, JSON.stringify(d)); } catch(e) {} }
+function loadCheckinsRaw(){ try { return JSON.parse(localStorage.getItem(CHECKIN_KEY) || '{}') || {}; } catch(e) { return {}; } }
+let _ciMemo = null;   // v25.1: während großer Auswertungen nur einmal lesen
+function loadCheckins(){ return _ciMemo || loadCheckinsRaw(); }
+// Wurde die Frage an diesem Tag gestellt? Alte Tage ohne Markierung hatten den kompletten Fragebogen.
+let _ckLegacy = null;   // Fragen, die es vor v25.1 jeden Abend gab
+const ckLegacy = id => { if (!_ckLegacy) { try { _ckLegacy = new Set(CK_QUESTIONS.map(q => q.id)); } catch(e) { return true; } } return _ckLegacy.has(id); };
+const ckAskedC = (c, id) => !!c && (c.asked ? c.asked.includes(id) : !!c.checkout && ckLegacy(id));
+function saveCheckins(d){ _ciMemo = null; try { localStorage.setItem(CHECKIN_KEY, JSON.stringify(d)); } catch(e) {} }
 const CHECK_Q = [
   ['lust', 'Lust auf Training', ['keine', 'gering', 'mittel', 'groß', 'riesig']],
   ['energy', 'Energie', ['leer', 'müde', 'okay', 'fit', 'top']],
@@ -12319,13 +12470,13 @@ function fcFeatures(D){
   const s = strainScore(y); if (s) f.strain = s.score;
   if (st[y]) f.steps = +st[y];
   const t = intakeOf(y); if (t) { f.kcal = t.kcal; f.protein = t.p; }
-  if (Object.keys(cD).length) f.alc = cD.alc ? 1 : 0;
+  if (cD.alc || ckAskedC(cY, 'alc') || Object.keys(cD).some(k => k !== 'asked')) f.alc = cD.alc ? 1 : 0;
   if (cY.mood) f.moodY = cY.mood; if (cY.energy) f.energyY = cY.energy; if (cY.stress) f.stressY = cY.stress;
-  if (cY.rumin) f.ruminY = cY.rumin; if (cY.joy) f.joyY = cY.joy; if (Object.keys(cY).length) f.lamp = +pY.lamp || 0;
+  if (cY.rumin) f.ruminY = cY.rumin; if (cY.joy) f.joyY = cY.joy; if (pY.lamp || ckAskedC(cY, 'lamp')) f.lamp = +pY.lamp || 0;
   try { const n = nervOfDay(y); if (n !== null) f.nervY = n; const c = cafToday(y); if (c) f.cafY = c; else if (cY.cafN !== undefined) f.cafY = cY.cafN * 80; } catch(e) {}
-  if (Object.keys(cY).length) { f.sun = pY.sun ? 1 : 0; f.cafCut = pY.cafCut ? 1 : 0; f.eveLight = pY.eveLight ? 1 : 0; f.social = pY.social ? 1 : 0; }
+  [['sun', 'sun'], ['cafCut', 'cafLate'], ['eveLight', 'eveLight'], ['social', 'social']].forEach(([k, q]) => { if (pY[k] || ckAskedC(cY, q)) f[k] = pY[k] ? 1 : 0; });   // nicht gefragt = unbekannt, nicht „nein“
   if (hx[y] && hx[y].daylight !== undefined) f.daylight = hx[y].daylight;
-  const mv = (+pY.zone2 || 0) + ((hx[y] || {}).woC || 0); if (mv || Object.keys(cY).length || hx[y]) f.move = mv;
+  const mv = (+pY.zone2 || 0) + ((hx[y] || {}).woC || 0); if (mv || ckAskedC(cY, 'zone2') || hx[y]) f.move = mv;
   const w = W[D], wy = W[y];
   if (w) { f.wxSun = w.sun; f.wxRain = w.rain; f.wxTemp = w.tmax; f.dayLen = w.dayLen; if (w.pr !== null && wy && wy.pr !== null) f.wxPr = Math.round((w.pr - wy.pr) * 10) / 10; }
   const wd = new Date(D + 'T12:00:00').getDay(); f.off = (cD.off || wd === 0 || wd === 6) ? 1 : 0;
@@ -12360,7 +12511,7 @@ function trainForecast(target){                                 // target: 'mood
   const ys = rows.map(r => r.y); res.mean = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 3;
   if (rows.length < 14) { _fcCache[key] = res; return res; }
   // nur Merkmale nutzen, die in mindestens 40 % der Tage vorkommen und variieren
-  const feats = FC_FEATURES.map(x => x[0]).filter(k => { const v = rows.map(r => r.f[k]).filter(v => v !== undefined); return v.length >= rows.length * 0.4 && Math.max(...v) > Math.min(...v); });
+  const feats = FC_FEATURES.map(x => x[0]).filter(k => { const v = rows.map(r => r.f[k]).filter(v => v !== undefined); return v.length >= rows.length * 0.3 && Math.max(...v) > Math.min(...v); });
   const stat = {}; feats.forEach(k => { const v = rows.map(r => r.f[k]).filter(v => v !== undefined), m = v.reduce((a, b) => a + b, 0) / v.length;
     stat[k] = { m, s: Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length) || 1 }; });
   const Z = f => feats.map(k => f[k] === undefined ? 0 : (f[k] - stat[k].m) / stat[k].s);   // fehlende Werte = eigener Durchschnitt
@@ -12522,12 +12673,14 @@ CK_QUESTIONS.forEach(x => { if (x.t === 'scale') { x.get = d => ckGet(d, x.id); 
 let CK = null;
 function openCheckout(day){
   day = day || ((typeof cockpitDate !== 'undefined' && cockpitDate) || localDateStr(Date.now()));
-  CK = { day, i: 0, A: {} };
+  CK = { day, i: 0, A: {}, all: false };
+  { const a = loadCheckins(); if (!a[day] || !a[day].checkout) { a[day] = a[day] || {}; a[day].asked = a[day].asked || []; saveCheckins(a); } }
+  try { CK.plan = qlPlan(day).map(x => x.id); } catch(e) { console.warn('Fragebogen', e); CK.plan = null; }
   document.getElementById('ckSheet').classList.add('open'); document.body.classList.add('as-lock');
   ckNext(0);
 }
 function closeCheckout(){ document.getElementById('ckSheet').classList.remove('open'); document.body.classList.remove('as-lock'); CK = null; try { renderHeute(); } catch(e) {} }
-function ckVisible(){ return CK_QUESTIONS.filter(x => !x.when || x.when(CK.day, CK.A)); }
+function ckVisible(){ const all = qlAll(); return all.filter(x => (CK.all || !CK.plan || CK.plan.includes(x.id)) && (!x.when || x.when(CK.day, CK.A))); }
 function ckNext(dir){
   const qs = ckVisible();
   if (dir) CK.i += dir;
@@ -12540,22 +12693,24 @@ function ckNext(dir){
   else if (x.t === 'yesno') ans = `<div class="ck-yn"><button class="ck-b${cur === true ? ' on' : ''}" data-v="1">Ja</button><button class="ck-b${cur === false ? ' on' : ''}" data-v="0">Nein</button></div>`;
   else if (x.t === 'cnt') ans = `<div class="ck-min">${[0, 1, 2, 3, 4, 5].map(v => `<button class="ck-b${cur === v ? ' on' : ''}" data-v="${v}">${v === 0 ? 'keins' : v === 5 ? '5 oder mehr' : v}</button>`).join('')}</div>`;
   else if (x.t === 'min') ans = `<div class="ck-min">${[0, 5, 10, 15, 20, 30, 45, 60, 90].map(v => `<button class="ck-b${(+cur || 0) === v && cur !== undefined ? ' on' : ''}" data-v="${v}">${v === 0 ? 'keine' : v + ' min'}</button>`).join('')}</div>`;
+  else if (x.t === 'opts') ans = `<div class="ck-scale">${x.opts.map(([v, l]) => `<button class="ck-s ck-o${cur === v ? ' on' : ''}" data-v="${v}"><small style="color:var(--ink)">${l}</small></button>`).join('')}</div>`;
   else ans = `<textarea id="ckText" rows="4" placeholder="Stichworte genügen …">${cur ? svgEsc(cur) : ''}</textarea><button class="ck-go" id="ckTextGo">Weiter</button>`;
   const hint = x.hint ? x.hint(CK.day) : '';
   body.innerHTML = `
     <div class="ck-prog"><i style="width:${pct}%"></i></div>
-    <div class="ck-meta"><span>${x.b}</span><span>${CK.i + 1} / ${qs.length}</span></div>
-    <div class="ck-q">${x.q}</div>
+    <div class="ck-meta"><span>${x.b}${CK.plan && !CK.all && !QL_CORE.includes(x.id) && !QL_TRACK.includes(x.id) && !QL_TEXT.includes(x.id) && !QL_PRIV.includes(x.id) && !QL_CONTEXT.includes(x.id) ? ' · <em class="ck-test">🧪 Testfrage</em>' : ''}</span><span>${CK.i + 1} / ${qs.length}</span></div>
+    <div class="ck-q">${x.custom ? pbEsc(x.q) : x.q}</div>
     ${hint ? `<div class="ck-hint">${hint}</div>` : ''}
     <div class="ck-ans">${ans}</div>
-    <div class="ck-nav"><button id="ckBack" ${CK.i ? '' : 'disabled'}>‹ Zurück</button><button id="ckSkip">${x.opt ? 'Überspringen' : 'Weiß nicht'} ›</button></div>`;
+    <div class="ck-nav"><button id="ckBack" ${CK.i ? '' : 'disabled'}>‹ Zurück</button>${CK.plan && !CK.all && CK.i === 0 ? '<button id="ckAll">Alle Fragen</button>' : ''}<button id="ckSkip">${x.opt ? 'Überspringen' : 'Weiß nicht'} ›</button></div>`;
   body.querySelector('.ck-q').animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 180 });
-  const answer = v => { CK.A[x.id] = v; x.set(CK.day, v); setTimeout(() => ckNext(1), 160); };
+  const answer = v => { CK.A[x.id] = v; x.set(CK.day, v); ckMarkAsked(CK.day, x.id); setTimeout(() => ckNext(1), 160); };
   body.querySelectorAll('.ck-s').forEach(b => b.onclick = () => { b.classList.add('on'); answer(+b.dataset.v); });
   body.querySelectorAll('.ck-yn .ck-b').forEach(b => b.onclick = () => { b.classList.add('on'); answer(b.dataset.v === '1'); });
   body.querySelectorAll('.ck-min .ck-b').forEach(b => b.onclick = () => { b.classList.add('on'); answer(+b.dataset.v); });
   const tg = document.getElementById('ckTextGo'); if (tg) tg.onclick = () => answer(document.getElementById('ckText').value.trim());
   document.getElementById('ckBack').onclick = () => ckNext(-1);
+  const ca = document.getElementById('ckAll'); if (ca) ca.onclick = () => { CK.all = true; ckNext(0); };
   document.getElementById('ckSkip').onclick = () => { if (x.id === 'privAsk') CK.A.privAsk = false; ckNext(1); };
 }
 function ckFinish(){
@@ -12574,6 +12729,7 @@ function ckFinish(){
     ${warn ? warnHTML(warn) : ''}
     ${riskCardHTML(day, false)}
     ${outlookHTML(day)}
+    ${qlFinishHTML()}
     <button class="ck-go" onclick="closeCheckout()">Fertig · Gute Nacht 🌙</button>`;
 }
 
@@ -12630,7 +12786,7 @@ function checkoutCardHTML(day, realToday){
   if (done) {
     const keys = [['mood', 'Stimmung'], ['energy', 'Energie'], ['joy', 'Freude'], ['rumin', 'Grübeln'], ['stress', 'Stress']].filter(([k]) => c[k]);
     return `<div class="card ck-card done"><div class="ck-c-top"><div><div class="card-title" style="margin:0">Checkout ✓</div><div class="ck-c-sub">${dayLabel(day).replace(/^./, s => s.toUpperCase())}</div></div>
-      <button class="ck-c-btn ghost" id="ckOpen">Bearbeiten</button></div>
+      <span style="display:flex;gap:6px"><button class="ck-c-btn ghost" onclick="openQlLab()" aria-label="Fragen-Labor">🧪</button><button class="ck-c-btn ghost" id="ckOpen">Bearbeiten</button></span></div>
       <div class="ck-c-vals">${keys.map(([k, l]) => `<span>${l} <b>${c[k]}</b></span>`).join('')}</div></div>`;
   }
   return `<div class="card ck-card${ev || day !== realToday ? ' hot' : ''}"><div class="ck-c-top"><div>
@@ -12639,6 +12795,292 @@ function checkoutCardHTML(day, realToday){
       <button class="ck-c-btn" id="ckOpen" ${yMiss ? `data-d="${addDays(day, -1)}"` : ''}>🌙 Starten</button></div></div>`;
 }
 
+
+// ================= v25.1: LERNENDER FRAGEBOGEN =================
+// Jeden Abend: feste Kernfragen + 2–4 Testfragen, die am meisten Neues versprechen.
+// Geklärte Fragen (klarer Effekt / sicher kein Effekt / immer gleiche Antwort) werden seltener gestellt, neue rücken aus dem Pool nach.
+const QL_CORE = ['mood', 'energy', 'stress', 'sleepQ', 'sore', 'lust', 'sick', 'off', 'alc'];            // immer
+const QL_CONTEXT = ['cafN', 'creatine', 'coffee'];                                                   // nur wenn nicht schon anders erfasst (eigene Bedingung)
+const QL_TRACK = ['joy', 'focus', 'rumin', 'nerv', 'satisf'];                                        // Befinden: reihum 2 pro Abend
+const QL_TEXT = ['grat', 'note'];                                                                    // gelegentlich
+const QL_PRIV = ['privAsk', 'sexA', 'sexM'];
+const QL_STATE_KEY = 'cutplan_qlab_v1', QL_CUSTOM_KEY = 'cutplan_qcustom_v1';
+// Neue Testfragen, die nachrücken, sobald andere geklärt sind
+const QL_POOL = [
+  { b: 'Training', id: 'carbHigh', q: 'Hast du heute viele Kohlenhydrate gegessen (z. B. Reis, Kartoffeln, Nudeln, Brot)?', t: 'yesno' },
+  { b: 'Training', id: 'preMeal', q: 'Hast du 1–3 Stunden vor dem Training etwas gegessen?', t: 'yesno', when: d => trainedToday(d) },
+  { b: 'Training', id: 'warmup', q: 'Hast du dich vor dem Training mindestens 10 Minuten aufgewärmt?', t: 'yesno', when: d => trainedToday(d) },
+  { b: 'Training', id: 'lateTrain', q: 'Hast du nach 19 Uhr trainiert?', t: 'yesno', when: d => trainedToday(d) },
+  { b: 'Körper', id: 'water', q: 'Wie viel hast du heute getrunken (Wasser, Tee)?', t: 'opts', opts: [[1, 'unter 1 l'], [2, '1–1,5 l'], [3, '1,5–2 l'], [4, '2–3 l'], [5, 'über 3 l']] },
+  { b: 'Körper', id: 'stretch', q: 'Hast du heute gedehnt oder Mobility gemacht?', t: 'yesno' },
+  { b: 'Körper', id: 'nap', q: 'Hast du tagsüber ein Nickerchen gemacht?', t: 'yesno' },
+  { b: 'Körper', id: 'sitLong', q: 'Hast du heute mehr als 8 Stunden gesessen?', t: 'yesno' },
+  { b: 'Licht & Bewegung', id: 'outdoor', q: 'Wie viele Minuten warst du heute draußen?', t: 'min' },
+  { b: 'Licht & Bewegung', id: 'walkMeal', q: 'Bist du nach einer Mahlzeit spazieren gegangen?', t: 'yesno' },
+  { b: 'Kopf', id: 'deadline', q: 'Hattest du heute Termindruck oder schwierige Gespräche?', t: 'yesno' },
+  { b: 'Heute Abend', id: 'sweetEve', q: 'Hattest du heute Abend Süßes?', t: 'yesno' },
+  { b: 'Heute Abend', id: 'phoneBed', q: 'Schaust du heute im Bett noch aufs Handy?', t: 'yesno' },
+  { b: 'Heute Abend', id: 'readBed', q: 'Liest du vor dem Schlafen (Buch statt Bildschirm)?', t: 'yesno' },
+  { b: 'Heute Abend', id: 'coolRoom', q: 'Ist dein Schlafzimmer heute kühl (unter ca. 19 °C)?', t: 'yesno' },
+];
+// Ergebnisgrößen, an denen jede Testfrage gemessen wird (Werte vom Folgetag bzw. der Folgenacht)
+const QL_OUT = [
+  ['energy', 'Energie morgen', d => (loadCheckins()[addDays(d, 1)] || {}).energy],
+  ['mood', 'Stimmung morgen', d => (loadCheckins()[addDays(d, 1)] || {}).mood],
+  ['sleepQ', 'Schlaf danach', d => (loadCheckins()[addDays(d, 1)] || {}).sleepQ],
+  ['lust', 'Trainingslust morgen', d => (loadCheckins()[addDays(d, 1)] || {}).lust],
+  ['perf', 'Trainingsleistung morgen', d => { try { const p = qlPerf()[addDays(d, 1)]; return p === undefined ? undefined : p; } catch(e) { return undefined; } }],
+];
+let _qlPerf = null;
+function qlPerf(){
+  if (_qlPerf && _qlPerf.t > Date.now() - 60000) return _qlPerf.v;
+  const v = {}; try { const r = performanceByDate(); Object.keys(r || {}).forEach(d => { const x = r[d]; const pi = typeof x === 'number' ? x : x && (x.pi !== undefined ? x.pi : x.score); if (pi !== undefined && pi !== null && isFinite(pi)) v[d] = +pi; }); } catch(e) {}
+  _qlPerf = { t: Date.now(), v }; return v;
+}
+// Während der Auswertung die Check-ins nur einmal lesen (sonst hunderte JSON-Parses)
+function qlMemo(fn){ const outer = _ciMemo === null; if (outer) _ciMemo = loadCheckinsRaw(); try { return fn(); } finally { if (outer) _ciMemo = null; } }
+function qlLoad(){ try { return JSON.parse(localStorage.getItem(QL_STATE_KEY) || '{}') || {}; } catch(e) { return {}; } }
+function qlSave(s){ try { localStorage.setItem(QL_STATE_KEY, JSON.stringify(s)); } catch(e) {} }
+function qlCustom(){ try { const a = JSON.parse(localStorage.getItem(QL_CUSTOM_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e) { return []; } }
+// Wurde eine Frage an diesem Tag wirklich beantwortet (auch mit „Nein“)? Alte Tage ohne Markierung: kompletter Fragebogen.
+function ckAsked(d, id){ return ckAskedC(loadCheckins()[d], id); }
+function ckMarkAsked(d, id){ const a = loadCheckins(); a[d] = a[d] || {}; const s = new Set(a[d].asked || []); s.add(id); a[d].asked = [...s]; saveCheckins(a); }
+function qlDef(x){   // Pool-/Claude-Fragen bekommen Speicher in den bisherigen Feldern
+  const q = Object.assign({}, x);
+  if (!q.get) { q.get = d => { const v = pGet(d, 'q_' + q.id); return v === undefined && ckAsked(d, q.id) && q.t === 'yesno' ? false : v; }; q.set = (d, v) => pSet(d, 'q_' + q.id, v); }
+  if (typeof q.when === 'string') q.when = null;
+  return q;
+}
+function qlAll(){
+  const pool = QL_POOL.concat(qlCustom().map(c => Object.assign({ custom: true }, c))).map(qlDef);
+  return CK_QUESTIONS.concat(pool);
+}
+// Statistik je Testfrage: Effekt (Cohens d) auf die Ergebnisgrößen + Unsicherheit
+function qlStats(x, ref){
+  ref = ref || localDateStr(Date.now());
+  const days = []; for (let i = 1; i <= 180; i++) days.push(addDays(ref, -i));
+  const obs = [];
+  days.forEach(d => { if (!ckAsked(d, x.id)) return; let v = x.get(d); if (v === undefined || v === null || v === '') v = x.t === 'yesno' ? false : (x.t === 'min' ? 0 : undefined); if (v === undefined) return; obs.push({ d, v }); });
+  const n = obs.length; if (!n) return { n: 0, status: 'neu', outs: [] };
+  let bin;
+  if (x.t === 'yesno') bin = o => o.v === true;
+  else { const vals = obs.map(o => +o.v).sort((a, b) => a - b), med = vals[Math.floor(vals.length / 2)]; const thr = x.t === 'min' ? 0 : med; bin = o => +o.v > thr; }
+  const yes = obs.filter(bin).length, share = yes / n;
+  const outs = QL_OUT.map(([k, lbl, f]) => {
+    const g1 = [], g0 = []; obs.forEach(o => { const y = f(o.d); if (y === undefined || y === null || !isFinite(y)) return; (bin(o) ? g1 : g0).push(+y); });
+    if (g1.length < 3 || g0.length < 3) return { k, lbl, n1: g1.length, n0: g0.length };
+    const m1 = _mean(g1), m0 = _mean(g0), sp = Math.sqrt(((g1.length - 1) * (_sd(g1) || 0) ** 2 + (g0.length - 1) * (_sd(g0) || 0) ** 2) / (g1.length + g0.length - 2)) || 0.5;
+    const dd = (m1 - m0) / Math.max(sp, 0.25), se = Math.sqrt(1 / g1.length + 1 / g0.length);
+    return { k, lbl, n1: g1.length, n0: g0.length, m1, m0, d: dd, se, lo: dd - 1.96 * se, hi: dd + 1.96 * se };
+  });
+  const ok = outs.filter(o => o.d !== undefined);
+  const best = ok.slice().sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
+  let status;
+  if (n >= 14 && (share < 0.1 || share > 0.9)) status = 'einseitig';
+  else if (!ok.length) status = 'sammelt';
+  else if (ok.some(o => o.lo > 0.25 || o.hi < -0.25)) status = 'effekt';
+  else if (n >= 30 && ok.length >= 2 && ok.every(o => Math.abs(o.lo) < 0.35 && Math.abs(o.hi) < 0.35)) status = 'kein';
+  else status = 'offen';
+  return { n, yes, share, outs, best, status };
+}
+const QL_ST = { neu: ['neu', '#5CC8FF'], sammelt: ['sammelt Daten', 'var(--ink-dim)'], offen: ['noch offen', 'var(--amber)'], effekt: ['Effekt gefunden', 'var(--up, var(--lime))'], kein: ['kein Effekt', 'var(--ink-dim)'], einseitig: ['immer gleich', 'var(--ink-dim)'], pause: ['pausiert', 'var(--ink-dim)'] };
+function qlLastAsked(id, ref){ for (let i = 1; i <= 60; i++) if (ckAsked(addDays(ref, -i), id)) return i; return 99; }
+// Auswahl für heute
+function qlPlan(day){ return qlMemo(() => qlPlan0(day)); }
+function qlPlan0(day){
+  const st = qlLoad(), all = qlAll(), A = (CK && CK.A) || {};
+  const vis = x => !x.when || x.when(day, A);
+  const pick = new Set(QL_CORE.concat(QL_CONTEXT));
+  // Befinden: zwei, die am längsten nicht dran waren
+  QL_TRACK.map(id => [id, qlLastAsked(id, day)]).sort((a, b) => b[1] - a[1]).slice(0, 2).forEach(([id]) => pick.add(id));
+  // Testfragen nach Informationswert
+  const tests = all.filter(x => !QL_CORE.includes(x.id) && !QL_CONTEXT.includes(x.id) && !QL_TRACK.includes(x.id) && !QL_TEXT.includes(x.id) && !QL_PRIV.includes(x.id));
+  const isPool = x => QL_POOL.some(p => p.id === x.id) || !!x.custom;
+  const isActive = x => st[x.id] ? st[x.id].active !== false : !isPool(x);
+  const nTest = 4;
+  // Neue Fragen aus dem Pool nachrücken lassen: wenn zu wenig offene Fragen übrig sind, sonst spätestens jede Woche eine
+  const openNow = tests.filter(isActive).filter(vis).map(x => qlStats(x, day).status).filter(s => ['neu', 'sammelt', 'offen'].includes(s)).length;
+  const lastNew = Math.max(0, ...Object.values(st).map(v => v && v.since ? new Date(v.since + 'T12:00:00').getTime() : 0));
+  if (!Object.values(st).some(v => v && v.since === day)) {
+    let add = openNow < nTest ? Math.min(3, nTest - openNow) : (Date.now() - lastNew > 7 * 864e5 ? 1 : 0);
+    tests.filter(x => isPool(x) && !st[x.id] && vis(x)).slice(0, add).forEach(x => { st[x.id] = { active: true, since: day }; });
+    if (add) qlSave(st);
+  }
+  const scored = tests.filter(isActive).filter(vis).map(x => {
+    const s = qlStats(x, day), ago = qlLastAsked(x.id, day);
+    const base = { neu: 4, sammelt: 3.2, offen: 3 + Math.min(1.5, (s.best && s.best.se) || 1), effekt: ago >= 7 ? 2 : -1, kein: ago >= 12 ? 1.5 : -1, einseitig: ago >= 14 ? 1 : -1 }[s.status];
+    const jitter = ((day + x.id).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) / 997) * 0.6;
+    return { x, s, score: base + Math.min(2, ago / 4) + jitter, ago };
+  }).filter(o => o.score > 0).sort((a, b) => b.score - a.score);
+  scored.slice(0, nTest).forEach(o => pick.add(o.x.id));
+  // Text gelegentlich, privat wöchentlich
+  if (qlLastAsked('note', day) >= 4) pick.add('note');
+  if (qlLastAsked('grat', day) >= 6) pick.add('grat');
+  if (qlLastAsked('privAsk', day) >= 7 || A.privAsk === true) QL_PRIV.forEach(id => pick.add(id));
+  return all.filter(x => pick.has(x.id));
+}
+// Fragen-Labor: Übersicht aller Testfragen mit Effektgrafik
+function qlLabHTML(){ return qlMemo(qlLabHTML0); }
+function qlLabHTML0(){
+  const st = qlLoad(), today = localDateStr(Date.now());
+  const tests = qlAll().filter(x => !QL_CORE.includes(x.id) && !QL_CONTEXT.includes(x.id) && !QL_TRACK.includes(x.id) && !QL_TEXT.includes(x.id) && !QL_PRIV.includes(x.id));
+  const rows = tests.map(x => { const isPool = QL_POOL.some(p => p.id === x.id) || x.custom; const s = qlStats(x, today); const act = st[x.id] ? st[x.id].active !== false : !isPool; return { x, s, act }; });
+  const order = { effekt: 0, offen: 1, sammelt: 2, neu: 3, kein: 4, einseitig: 5 };
+  rows.sort((a, b) => (a.act === b.act ? 0 : a.act ? -1 : 1) || order[a.s.status] - order[b.s.status]);
+  const bar = o => { if (!o || o.d === undefined) return '<div class="ql-bar"><span class="ql-na">zu wenig Daten</span></div>';
+    const cl = v => Math.max(-1.2, Math.min(1.2, v)), pos = v => ((cl(v) + 1.2) / 2.4 * 100).toFixed(1);
+    return `<div class="ql-bar"><i class="ql-zero"></i><i class="ql-ci" style="left:${pos(o.lo)}%;width:${(pos(o.hi) - pos(o.lo)).toFixed(1)}%"></i><i class="ql-pt ${o.d > 0 ? 'up' : 'dn'}" style="left:${pos(o.d)}%"></i></div>`; };
+  const txt = (o, x) => { if (!o || o.d === undefined) return ''; const diff = o.m1 - o.m0; return `${o.lbl}: ${diff >= 0 ? '+' : ''}${fmtNum(Math.round(diff * 10) / 10)}${o.k === 'perf' ? ' %' : ' (Skala 1–5)'} an ${x.t === 'yesno' ? '„Ja“-Tagen' : 'Tagen mit mehr'}`; };
+  return `<div class="ql-lab">
+    <div class="ql-legend"><span><i class="ql-pt dn"></i>schlechter</span><span>Punkt = geschätzter Effekt, Balken = Unsicherheit</span><span>besser<i class="ql-pt up"></i></span></div>
+    ${rows.map(({ x, s, act }) => { const [lbl, col] = act ? QL_ST[s.status] : QL_ST.pause;
+      return `<div class="ql-row${act ? '' : ' off'}"><div class="ql-h"><b>${pbEsc(x.q)}</b><span class="ql-st" style="color:${col}">${lbl}</span></div>
+        ${bar(s.best)}<div class="ql-s">${s.n ? `${s.n} Antworten${x.t === 'yesno' ? ` · ${Math.round((s.share || 0) * 100)} % Ja` : ''}${s.best && s.best.d !== undefined ? ' · ' + txt(s.best, x) : ''}` : 'noch nicht gefragt'}${x.custom ? ' · von Claude vorgeschlagen' : ''}</div>
+        <button class="ql-tg" data-ql="${x.id}">${act ? 'Pausieren' : 'Wieder testen'}</button></div>`; }).join('')}
+    <p class="ql-note">So arbeitet der Fragebogen: Jeden Abend kommen deine Kernfragen und 4 Testfragen. Gefragt wird, was am meisten Neues verspricht — offene Fragen oft, geklärte selten, neue rücken nach. „Effekt gefunden“ heißt: Der Unterschied ist größer als der Zufall erklären würde. Es bleibt ein Zusammenhang, kein Beweis — andere Dinge können mitspielen.</p>
+  </div>`;
+}
+function openQlLab(){
+  let ov = document.getElementById('qlSheet');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'qlSheet'; ov.className = 'pb-ov'; ov.setAttribute('role', 'dialog');
+    ov.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">FRAGEN-LABOR</span><button class="pb-close" data-qx="close" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body" id="qlBody"></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener('click', e => { const b = e.target.closest('[data-qx],[data-ql],[data-qh]'); if (!b) return;
+      if (b.dataset.qx === 'close') { ov.classList.remove('open'); document.body.classList.remove('as-lock'); return; }
+      if (b.dataset.ql) { const s = qlLoad(), id = b.dataset.ql, cur = s[id] ? s[id].active !== false : !QL_POOL.some(p => p.id === id) && !qlCustom().some(c => c.id === id); s[id] = Object.assign(s[id] || {}, { active: !cur }); qlSave(s); qlLabRender(); return; }
+      if (b.dataset.qh) return qhRun();
+    }); }
+  ov.classList.add('open'); document.body.classList.add('as-lock'); qlLabRender();
+}
+function qlLabRender(){
+  const b = document.getElementById('qlBody'); if (!b) return;
+  const bl = blitzLoad(), last = qhLoad().ts;
+  b.innerHTML = `<h2 class="pb-h">Was deine Antworten zeigen</h2>
+    <p class="pb-p">Jede Testfrage wird an deinem nächsten Tag gemessen: Energie, Stimmung, Schlaf, Trainingslust und Trainingsleistung. Gezeigt wird die stärkste Wirkung.</p>
+    ${qlLabHTML()}
+    <div class="pb-sec">Neue Ideen von Claude</div>
+    <div class="ql-hyp" id="qhBox">${qhBoxHTML()}</div>
+    <div class="pb-sec">Blitzfragen tagsüber</div><div class="ql-s" style="margin-bottom:10px">Ab und zu beim Öffnen der App (8–20 Uhr, höchstens 2× am Tag) eine einzige Frage zu deinem Zustand gerade — z. B. vor dem Training. So lernt die App, wie sich Tagesform und Leistung zusammen verhalten.</div>
+    <button class="pb-chip sm${localStorage.getItem('cutplan_blitz_off') === '1' ? '' : ' on'}" id="bzTg" onclick="localStorage.setItem('cutplan_blitz_off', localStorage.getItem('cutplan_blitz_off') === '1' ? '0' : '1'); qlLabRender()">${localStorage.getItem('cutplan_blitz_off') === '1' ? 'Aus — einschalten' : 'An'}</button>
+    ${bl.length ? `<div class="ql-s" style="margin:10px 0 24px">${bl.length} Momentaufnahmen gesammelt · Ø „fit fürs Training“: ${(() => { const f = bl.filter(x => x.q === 'preFit'); return f.length ? fmtNum(Math.round(_mean(f.map(x => x.v)) * 10) / 10) : '–'; })()}</div>` : ''}`;
+}
+
+function qlFinishHTML(){
+  try { const f = qlMemo(() => { const today = localDateStr(Date.now()); return qlAll().filter(x => (CK && CK.plan || []).includes(x.id) && !QL_CORE.includes(x.id)).map(x => [x, qlStats(x, today)]).filter(([x, s]) => s.status === 'effekt'); });
+    const hyp = qhDue() && localStorage.getItem(KZ_KEY) && Object.keys(loadCheckins()).length >= 21;
+    return `<button class="ql-link" onclick="closeCheckout();openQlLab()"><span>🧪</span><span><b>Fragen-Labor</b><small>${f.length ? `${f.length} deiner heutigen Fragen zeigen schon einen Effekt` : 'Was deine Antworten bisher zeigen'}${hyp ? ' · neue Testfragen von Claude verfügbar' : ''}</small></span><em>›</em></button>`;
+  } catch(e) { return ''; }
+}
+// ================= v25.1: BLITZFRAGEN — ab und zu eine einzige Momentfrage beim Öffnen =================
+const BLITZ_KEY = 'cutplan_blitz_v1';
+function blitzLoad(){ try { const a = JSON.parse(localStorage.getItem(BLITZ_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e) { return []; } }
+function blitzSave(a){ try { localStorage.setItem(BLITZ_KEY, JSON.stringify(a.slice(-800))); } catch(e) {} }
+const BLITZ_Q = {
+  preFit:  ['Wie fit fühlst du dich gerade fürs Training?', ['platt', 'müde', 'okay', 'fit', 'topfit']],
+  postTr:  ['Wie fühlst du dich nach dem Training?', ['erledigt', 'müde', 'okay', 'gut', 'super']],
+  energyN: ['Wie viel Energie hast du gerade?', ['leer', 'wenig', 'okay', 'viel', 'voll da']],
+  moodN:   ['Wie ist deine Stimmung gerade?', ['mies', 'gedrückt', 'neutral', 'gut', 'sehr gut']],
+  focusN:  ['Wie konzentriert bist du gerade?', ['vernebelt', 'zerstreut', 'okay', 'klar', 'messerscharf']],
+  hungerN: ['Wie hungrig bist du gerade?', ['gar nicht', 'etwas', 'mittel', 'deutlich', 'sehr']],
+};
+function blitzPick(){
+  const now = new Date(), today = localDateStr(Date.now());
+  let trained = false, planned = false;
+  try { const t = restTodayList(today); trained = t.length > 0 && (Date.now() - t[t.length - 1].tsDone) < 3 * 3600e3; } catch(e) {}
+  try { const dk = todayDayKey(); planned = !!(dk && data.trainingDays[dk] && !data.trainingDays[dk].rest); } catch(e) {}
+  if (trained) return 'postTr';
+  if (planned && !trainedToday(today)) return 'preFit';
+  const rest = ['energyN', 'moodN', 'focusN', 'hungerN'], done = new Set(blitzLoad().filter(x => x.ts > Date.now() - 2 * 864e5).map(x => x.q));
+  const free = rest.filter(q => !done.has(q)); const list = free.length ? free : rest;
+  return list[Math.floor(Math.random() * list.length)];
+}
+function blitzMaybe(){
+  try {
+    const h = new Date().getHours(); if (h < 8 || h >= 20) return;                                   // abends gibt es den Checkout
+    if (document.querySelector('.pb-ov.open, .as-overlay.open, #ckSheet.open, #addSheet.open, #scanSheet.open')) return;
+    if (localStorage.getItem('cutplan_blitz_off') === '1') return;
+    try { const r = restTodayList(localDateStr(Date.now())); if (r.length && Date.now() - r[r.length - 1].tsDone < 15 * 60e3) return; } catch(e) {}   // mitten im Training nicht stören
+    const L = blitzLoad(), last = L.length ? L[L.length - 1].ts : 0, shown = +localStorage.getItem('cutplan_blitz_shown') || 0;
+    if (Date.now() - Math.max(last, shown) < 5 * 3600e3) return;                                    // höchstens alle 5 Stunden
+    if (L.filter(x => localDateStr(x.ts) === localDateStr(Date.now())).length >= 2) return;           // höchstens 2 pro Tag
+    if (Math.random() > 0.45) return;                                                                 // „ab und zu“, nicht bei jedem Öffnen
+    blitzShow(blitzPick());
+  } catch(e) { console.warn('Blitzfrage', e); }
+}
+function blitzShow(q){
+  localStorage.setItem('cutplan_blitz_shown', Date.now());
+  let el = document.getElementById('blitzCard');
+  if (!el) { el = document.createElement('div'); el.id = 'blitzCard'; el.className = 'blitz'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); }
+  const [txt, labels] = BLITZ_Q[q];
+  el.innerHTML = `<div class="bz-top"><span>⚡ Blitzfrage · 3 Sekunden</span><button class="bz-x" aria-label="Schließen">✕</button></div>
+    <div class="bz-q">${txt}</div>
+    <div class="bz-s">${labels.map((l, i) => `<button data-v="${i + 1}"><b>${i + 1}</b><small>${l}</small></button>`).join('')}</div>
+    <button class="bz-off">Keine Blitzfragen mehr</button>`;
+  el.classList.add('open');
+  const close = () => el.classList.remove('open');
+  el.querySelector('.bz-x').onclick = close;
+  el.querySelector('.bz-off').onclick = () => { localStorage.setItem('cutplan_blitz_off', '1'); close(); pbToast('Blitzfragen aus — im Fragen-Labor wieder einschaltbar'); };
+  el.querySelectorAll('.bz-s button').forEach(b => b.onclick = () => { const a = blitzLoad(); a.push({ ts: Date.now(), q, v: +b.dataset.v }); blitzSave(a); b.classList.add('on'); setTimeout(close, 350); pbToast('Danke ✓'); });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(blitzMaybe, 1500); });
+window.addEventListener('load', () => setTimeout(blitzMaybe, 2500));
+
+// ================= v25.1: NEUE HYPOTHESEN VON CLAUDE (1× im Monat) =================
+const QH_KEY = 'cutplan_qhyp_v1';
+function qhLoad(){ try { return JSON.parse(localStorage.getItem(QH_KEY) || '{}') || {}; } catch(e) { return {}; } }
+function qhSave(o){ try { localStorage.setItem(QH_KEY, JSON.stringify(o)); } catch(e) {} }
+function qhDue(){ const h = qhLoad(); return !h.ts || Date.now() - h.ts > 28 * 864e5; }
+function qhBoxHTML(){
+  const h = qhLoad(), key = !!localStorage.getItem(KZ_KEY), sug = (h.sug || []).filter(s => !qlCustom().some(c => c.id === s.id) && !(h.dismissed || []).includes(s.id));
+  if (!key) return `<p class="ql-s">Dafür braucht die App deinen Claude-Schlüssel (Mehr → Design & Daten). Es werden nur zusammengefasste Werte geschickt — keine Notizen, keine privaten Antworten.</p>`;
+  const list = sug.length ? sug.map(s => `<div class="qh-item"><b>${pbEsc(s.q)}</b><small>${pbEsc(s.why || '')}</small>
+      <div class="qh-btns"><button class="pb-chip sm on" data-qa="${pbEsc(s.id)}">Testen</button><button class="pb-chip sm" data-qd="${pbEsc(s.id)}">Nein danke</button></div></div>`).join('') : '';
+  return `${list}${qhDue() ? `<button class="ck-c-btn" data-qh="1" id="qhGo">✨ Neue Testfragen vorschlagen lassen</button>` : `<p class="ql-s">Nächste Vorschläge ab ${fmtDate(localDateStr(h.ts + 28 * 864e5))}.${!sug.length ? ' Alle bisherigen Vorschläge sind bearbeitet.' : ''}</p>`}<div class="ql-s" id="qhMsg"></div>`;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-qa],[data-qd]'); if (!a) return;
+  const h = qhLoad(), id = a.dataset.qa || a.dataset.qd, s = (h.sug || []).find(x => x.id === id); if (!s) return;
+  if (a.dataset.qa) { const c = qlCustom(); c.push({ b: s.b || 'Neu', id: s.id, q: s.q, t: s.t }); try { localStorage.setItem(QL_CUSTOM_KEY, JSON.stringify(c)); } catch(err) {}
+    const st = qlLoad(); st[s.id] = { active: true, since: localDateStr(Date.now()) }; qlSave(st); pbToast('Wird ab heute Abend getestet'); }
+  else { h.dismissed = (h.dismissed || []).concat(id); qhSave(h); }
+  qlLabRender();
+});
+async function qhRun(){ _ciMemo = loadCheckinsRaw(); try { return await qhRun0(); } finally { _ciMemo = null; } }
+async function qhRun0(){
+  const msg = document.getElementById('qhMsg'), btn = document.getElementById('qhGo');
+  const key = localStorage.getItem(KZ_KEY); if (!key) return;
+  if (btn) { btn.disabled = true; btn.textContent = 'Claude denkt nach …'; }
+  try {
+    const today = localDateStr(Date.now()), ci = loadCheckins();
+    const tests = qlAll().filter(x => !QL_PRIV.includes(x.id) && !QL_TEXT.includes(x.id));
+    const summary = tests.map(x => { const s = qlStats(x, today); return { frage: x.q, status: s.status, antworten: s.n, staerksterEffekt: s.best && s.best.d !== undefined ? { auf: s.best.lbl, d: Math.round(s.best.d * 100) / 100 } : null }; });
+    const last30 = []; for (let i = 1; i <= 30; i++) { const c = ci[addDays(today, -i)]; if (c && c.checkout) last30.push(c); }
+    const avg = k => { const v = last30.map(c => c[k]).filter(Boolean); return v.length ? Math.round(_mean(v) * 10) / 10 : null; };
+    let trainDays = 0; for (let i = 1; i <= 30; i++) if (trainedToday(addDays(today, -i))) trainDays++;
+    const ctx = { ziel: 'Fettabbau mit Kraft- und Muskelerhalt, danach Aufbau; funktionelle Fitness, Calisthenics, Beweglichkeit', trainingstage30: trainDays, checkouts30: last30.length,
+      mittelwerte30: { stimmung: avg('mood'), energie: avg('energy'), stress: avg('stress'), schlaf: avg('sleepQ'), muskelkater: avg('sore'), trainingslust: avg('lust') }, fragen: summary };
+    const prompt = `Du hilfst einer Person, mit einem täglichen Abend-Fragebogen herauszufinden, was ihr Training, ihre Leistung, Energie und ihren Schlaf beeinflusst. Hier ist der aktuelle Stand (JSON):
+${JSON.stringify(ctx)}
+Schlage 4 NEUE Testfragen vor, die noch nicht abgedeckt sind und die nach Studienlage oder den Daten plausibel Einfluss auf Trainingsleistung, Erholung, Energie oder Schlaf haben. Berücksichtige, was schon geklärt ist (status "effekt", "kein", "einseitig"), und wo es noch offene Muster gibt.
+Regeln: Fragen kurz, auf Deutsch, Du-Form, am selben Abend beantwortbar, keine medizinischen Diagnosen, keine Fragen zu Sexualität, Gewicht, Essstörungen oder Psyche im engeren Sinn. Typ "yesno" (Ja/Nein) oder "min" (Minuten).
+Antworte NUR mit JSON, ohne Codeblock: {"fragen":[{"id":"kurz_ohne_leerzeichen","b":"Bereich","q":"Frage?","t":"yesno|min","why":"1 Satz, warum das interessant ist"}]}`;
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 900, messages: [{ role: 'user', content: prompt }] }) });
+    if (!r.ok) throw new Error(r.status === 401 ? 'API-Schlüssel ungültig' : 'Fehler ' + r.status);
+    const j = await r.json(), t = (j.content || []).map(c => c.text || '').join(''), a = t.indexOf('{'), b = t.lastIndexOf('}');
+    const out = JSON.parse(t.slice(a, b + 1)).fragen || [];
+    const have = new Set(qlAll().map(x => x.id));
+    const sug = out.filter(f => f && f.q && ['yesno', 'min'].includes(f.t)).map(f => ({ id: 'c_' + String(f.id || f.q).toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 20), b: String(f.b || 'Neu').slice(0, 24), q: String(f.q).slice(0, 160), t: f.t, why: String(f.why || '').slice(0, 200) }))
+      .filter(f => !have.has(f.id)).slice(0, 5);
+    const h = qhLoad(); h.ts = Date.now(); h.sug = (h.sug || []).concat(sug); qhSave(h);
+    qlLabRender();
+  } catch(err) {
+    console.warn('Hypothesen', err);
+    if (btn) { btn.disabled = false; btn.textContent = '✨ Neue Testfragen vorschlagen lassen'; }
+    if (msg) msg.textContent = 'Hat nicht geklappt: ' + err.message;
+  }
+}
 
 // Kompakte Wochenübersicht fürs Cockpit — Details stehen im Wochenbericht
 function weekMiniHTML(ref){
@@ -12664,14 +13106,14 @@ const MEHR_MENU = [
   ['Du', [['goals', '🎯', 'Deine Ziele', 'Worauf die App besonders achten soll']]],
   ['Dein Plan', [['woche', '📅', 'Wochenplan', 'Trainingstage und Ablauf'], ['training', '🏋️', 'Übungen', 'Technik und Hinweise je Übung'], ['mahlzeiten', '🥗', 'Ernährungsplan', 'Musterernährung und Tagesziele'],
     ['supps', '💊', 'Supplements', 'Was wirkt, wann und wie viel'], ['roadmap', '🗺️', 'Roadmap', 'Phasen bis zum Ziel'], ['bewegung', '📖', 'Prinzipien', 'Die Grundlagen hinter dem Plan']]],
-  ['Daten', [['mydb', '🗂', 'Meine Datenbank', 'Eigene Lebensmittel, Supplements, Backup'], ['health', '😴', 'Schlaf & Schritte', 'Verläufe, Einträge, Apple-Health-Import, Backup'], ['ziel', '👤', 'Profil', 'Größe, Alter, Ziele']]],
+  ['Daten', [['mydb', '🗂', 'Meine Datenbank', 'Eigene Lebensmittel, Supplements, Backup'], ['health', '😴', 'Schlaf & Schritte', 'Verläufe, Einträge, Apple-Health-Import, Backup'], ['ziel', '👤', 'Profil', 'Größe, Alter, Ziele'], ['qlab', '🧪', 'Fragen-Labor', 'Was deine Abendfragen über dich zeigen']]],
   ['App', [['einstellungen', '⚙️', 'Einstellungen', 'Hell/Dunkel, Startansicht, Gewichtssprünge, App-Sperre']]],
 ];
 function renderMehrMenu(){
   const el = document.getElementById('mehrMenu'); if (!el) return;
   el.innerHTML = MEHR_MENU.map(([g, items]) => `<div class="mm-g">${g}</div><div class="card mm-card">${items.map(([v, ic, t, s]) =>
     `<button class="mm-row" data-v="${v}"><span class="mm-ic">${ic}</span><span class="mm-tx"><b>${t}</b><small>${s}</small></span><em>›</em></button>`).join('')}</div>`).join('');
-  el.querySelectorAll('.mm-row').forEach(b => b.onclick = () => { showView(b.dataset.v); try { window.scrollTo({ top: 0 }); } catch(e) {} });
+  el.querySelectorAll('.mm-row').forEach(b => b.onclick = () => { if (b.dataset.v === 'qlab') return openQlLab(); showView(b.dataset.v); try { window.scrollTo({ top: 0 }); } catch(e) {} });
 }
 function ensureMehrBack(viewId){
   const sec = document.getElementById('view-' + viewId); if (!sec || sec.querySelector(':scope > .mm-back')) return;
@@ -12878,10 +13320,10 @@ function riskRadar(ref){
   S.stress3 = avg(days(3).map(d => (ci[d] || {}).stress)); S.rumin3 = avg(days(3).map(d => (ci[d] || {}).rumin));
   S.nerv3 = avg(days(3).map(nervOfDay)); S.nervB = base(nervOfDay, 3, 45);
   S.en3 = avg(days(3).map(d => (ci[d] || {}).energy)); S.enB = base(d => (ci[d] || {}).energy, 3, 45);
-  S.lateCaf = days(2).some(d => ci[d] && ci[d].p && ci[d].mood !== undefined && !ci[d].p.cafCut);
+  S.lateCaf = days(2).some(d => ci[d] && ckAskedC(ci[d], 'cafLate') && !(ci[d].p || {}).cafCut);
   S.alc = [addDays(ref, 1), ref].some(d => (ci[d] || {}).alc);
-  S.social = days(5).filter(d => ((ci[d] || {}).p || {}).social).length; S.socialKnown = days(5).filter(d => ci[d] && ci[d].checkout).length;
-  S.eve = days(3).filter(d => ((ci[d] || {}).p || {}).eveLight).length;
+  S.social = days(5).filter(d => ((ci[d] || {}).p || {}).social).length; S.socialKnown = days(5).filter(d => ckAskedC(ci[d], 'social')).length;
+  S.eve = days(3).filter(d => ((ci[d] || {}).p || {}).eveLight).length; S.eveKnown = days(3).filter(d => ckAskedC(ci[d], 'eveLight')).length;
   const kc = avg(days(5).map(d => (intakeOf(d) || {}).kcal)); S.deficit = kc ? (goalsForDate(ref).kcal - kc) : null;
   const W = loadWeather(), next = [1, 2, 3].map(i => W[addDays(ref, i)]).filter(Boolean); S.sunNext = next.length ? avg(next.map(w => w.sun)) : null;
   const mon = +ref.slice(5, 7); S.winter = mon >= 10 || mon <= 2;
@@ -12929,7 +13371,7 @@ function riskRadar(ref){
     [S.lateCaf, 'Koffein nach 14 Uhr', 'Heute Koffein nur bis 12 Uhr'],
     [S.alc, 'Alkohol', 'Heute kein Alkohol'],
     [S.stress3 !== null && S.stress3 >= 3.5, 'Hoher Stress', 'Abends 10 min NSDR oder Atemübung'],
-    [S.socialKnown >= 2 && S.eve === 0, 'Abends selten gedimmtes Licht', 'Ab 21 Uhr Licht und Bildschirme dimmen'],
+    [S.eveKnown >= 2 && S.eve === 0, 'Abends selten gedimmtes Licht', 'Ab 21 Uhr Licht und Bildschirme dimmen'],
   ]);
   const goals = lifeGoals();
   R.sort((a, b) => (goals.includes(b.goal) - goals.includes(a.goal)) || b.sc - a.sc);
