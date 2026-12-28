@@ -825,6 +825,38 @@
     color:var(--lime); font-size:24px; font-weight:700; line-height:1; display:flex; align-items:center; justify-content:center; }
   .as-add.done{ background:var(--up); border-color:var(--up); color:#fff; font-size:18.5px; }
   .as-empty{ font-size:14px; color:var(--ink-dim); padding:26px 6px; text-align:center; line-height:1.5; }
+  .vc-hero{ display:flex; align-items:center; gap:14px; width:100%; padding:14px; margin-bottom:12px; border-radius:16px; border:1.5px solid var(--lime); background:color-mix(in srgb, var(--lime) 10%, var(--bg2)); color:var(--ink); text-align:left; }
+  .vc-hero-ic{ flex:0 0 52px; height:52px; border-radius:50%; background:var(--lime); color:var(--acc-ink); display:flex; align-items:center; justify-content:center; font-size:24px; }
+  .vc-hero>span:last-child{ display:flex; flex-direction:column; gap:3px; } .vc-hero b{ font-size:15.5px; } .vc-hero small{ font-size:12.5px; color:var(--ink-dim); line-height:1.4; }
+  .nut-now{ margin-top:12px; } .nn-empty{ font-size:12.5px; color:var(--ink-dim); line-height:1.5; padding:4px 2px; }
+  .nn-h{ display:flex; justify-content:space-between; align-items:baseline; margin:2px 2px 6px; } .nn-h span{ font-size:11.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-dim); } .nn-h small{ font-size:11px; color:var(--ink-dim); }
+  .nn-row{ display:flex; align-items:center; gap:10px; padding:9px 2px; border-top:1px solid var(--line); }
+  .nn-ic{ width:22px; text-align:center; color:var(--ink-dim); font-size:15px; } .nn-b{ flex:1; min-width:0; } .nn-b b{ display:block; font-size:14.5px; } .nn-b small{ display:block; font-size:12px; color:var(--ink-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nn-add{ flex:0 0 36px; height:36px; border-radius:50%; border:1.5px solid var(--lime); background:transparent; color:var(--lime); font-size:22px; line-height:1; }
+  .nn-add:active{ background:var(--lime); color:var(--acc-ink); }
+  .nn-sug{ margin-top:8px; padding:12px; border-radius:14px; border:1px dashed var(--lime); background:color-mix(in srgb, var(--lime) 6%, transparent); }
+  .nn-sug-t{ font-size:13px; font-weight:700; line-height:1.4; } .nn-sug-i{ font-size:12px; color:var(--ink-dim); margin:4px 0 10px; line-height:1.45; }
+  .nn-sug-f{ display:flex; gap:6px; flex-wrap:wrap; } .nn-sug-f input{ flex:1 1 140px; min-width:0; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:16px; }
+  .nn-save{ padding:9px 12px; border:none; border-radius:10px; background:var(--lime); color:var(--acc-ink); font-weight:800; font-size:13px; } .nn-no{ padding:9px 10px; border:none; background:transparent; color:var(--ink-dim); font-size:13px; }
+  .nut-toast{ position:fixed; left:12px; right:12px; bottom:calc(88px + env(safe-area-inset-bottom)); z-index:300; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border-radius:14px; background:var(--ink); color:var(--bg); font-size:13.5px; font-weight:700; transform:translateY(160%); opacity:0; transition:transform .25s, opacity .25s; max-width:520px; margin:0 auto; }
+  .nut-toast.show{ transform:none; opacity:1; } .nut-toast button{ border:none; background:transparent; color:var(--lime); font-weight:800; font-size:13.5px; white-space:nowrap; }
+  .vc-body{ padding:10px 18px 30px; overflow-y:auto; }
+  .vc-mic{ position:relative; width:110px; height:110px; margin:26px auto 14px; border-radius:50%; background:var(--bg2); border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:44px; }
+  .vc-mic.on{ background:var(--lime); border-color:var(--lime); }
+  .vc-mic.on span{ position:absolute; inset:-10px; border-radius:50%; border:3px solid var(--lime); animation:vcPulse 1.4s ease-out infinite; }
+  @keyframes vcPulse{ from{ transform:scale(.9); opacity:.9; } to{ transform:scale(1.35); opacity:0; } }
+  .vc-hint{ text-align:center; font-size:14px; color:var(--ink-dim); margin-bottom:12px; }
+  .vc-live{ min-height:70px; padding:14px; border-radius:14px; background:var(--card); border:1px solid var(--line); font-size:18px; font-weight:700; line-height:1.4; }
+  .vc-ex{ font-size:12px; color:var(--ink-dim); margin:10px 2px 4px; line-height:1.5; }
+  .vc-alt{ display:block; margin:10px auto 0; border:none; background:transparent; color:var(--ink-dim); font-size:14px; font-weight:700; padding:8px; }
+  .vc-row{ display:flex; justify-content:center; flex-wrap:wrap; gap:4px 14px; } .vc-row .vc-alt{ margin:8px 0 0; }
+  .vc-msg{ font-size:13px; line-height:1.5; color:var(--ink); padding:12px; border-radius:12px; border:1px solid var(--amber, var(--line)); margin:6px 0 12px; }
+  #vcText{ width:100%; padding:14px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:17px; line-height:1.5; font-family:inherit; }
+  .vc-said{ font-size:15px; color:var(--ink-dim); font-style:italic; margin:12px 2px 14px; line-height:1.45; }
+  .vc-spin{ width:42px; height:42px; margin:20px auto 12px; border-radius:50%; border:4px solid var(--line); border-top-color:var(--lime); animation:vcSpin .8s linear infinite; } @keyframes vcSpin{ to{ transform:rotate(360deg); } }
+  .vc-ok{ font-size:16px; font-weight:800; color:var(--up, var(--lime)); margin-bottom:8px; }
+  .vc-list div{ display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14.5px; } .vc-list em{ font-style:normal; color:var(--ink-dim); white-space:nowrap; font-size:13px; }
+  .vc-note{ font-size:12px; color:var(--ink-dim); margin-top:8px; line-height:1.45; }
   .ds-entry{ display:flex; align-items:center; gap:12px; width:100%; margin:8px 0 6px; padding:12px 14px; border-radius:14px; border:1.5px solid color-mix(in srgb, var(--lime) 55%, var(--line)); background:color-mix(in srgb, var(--lime) 9%, var(--card)); color:var(--ink); text-align:left; }
   .ds-entry>span:first-child{ font-size:22px; } .ds-entry>span:last-child{ display:flex; flex-direction:column; gap:2px; } .ds-entry b{ font-size:15px; } .ds-entry small{ font-size:12.5px; color:var(--ink-dim); }
   .ds-wrap{ padding:4px 2px 24px; }
@@ -2100,7 +2132,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v25.1</span></div>
+  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v25.2</span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -2487,10 +2519,11 @@
       <div class="card" id="nutMealPlan"></div>
 
       <div class="card add-card">
+        <button class="vc-hero" id="voiceHero" onclick="openVoice()"><span class="vc-hero-ic">🎙</span><span><b>Antippen und sagen, was du gegessen hast</b><small>„Mein Morgenkaffee und zwei Brötchen mit Käse“ — wird direkt eingetragen</small></span></button>
         <div class="search-row">
           <button class="add-trigger" id="openAddTop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <span>Lebensmittel suchen</span>
+            <span>Suchen</span>
           </button>
           <button class="scan-btn" title="Verpackung fotografieren" onclick="openCreate('root')" aria-label="Neues Lebensmittel oder Supplement anlegen">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
@@ -2501,8 +2534,7 @@
             </svg>
           </button>
         </div>
-        <div class="add-recents-lbl">Zuletzt gegessen · antippen zum Hinzufügen</div>
-        <div class="add-recents" id="addRecentsRow"></div>
+        <div class="nut-now" id="nutNow"></div>
         <div style="display:none">
           <input type="text" id="nutSearch" autocomplete="off">
           <div id="nutSearchStatus" class="nut-status"></div>
@@ -2546,9 +2578,9 @@
       </div>
 
       <div class="card">
-        <div class="card-title">Schnellaktionen</div>
+        <div class="card-title">Routinen &amp; Schnellaktionen</div>
         <button id="copyPrevDay" class="prog-btn" style="width:100%; margin-bottom:8px;">Gestrigen Tag kopieren</button>
-        <button id="saveAsMeal" class="prog-btn" style="width:100%; background:var(--bg2); color:var(--lime); border:1px solid var(--lime);">Heutige Mahlzeit als Vorlage speichern</button>
+        <button id="saveAsMeal" class="prog-btn" style="width:100%; background:var(--bg2); color:var(--lime); border:1px solid var(--lime);">Heutige Mahlzeit als Routine speichern</button>
         <div id="myMealsList" style="margin-top:12px;"></div>
       </div>
     </div>
@@ -9246,7 +9278,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v25.1 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v25.2 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -9384,7 +9416,7 @@ function renderAsList(){
   }
   if (AS.q.length < 2) st.textContent = '';
   AS.desc = false;
-  const ownBtn = (AS.q.length < 2 ? `<button class="ds-entry" id="asDesc"><span>🎙</span><span><b>Beschreiben statt suchen</b><small>„2 Eier, Toast mit Butter, Kaffee mit Milch“ — tippen oder diktieren</small></span></button>` : '') + ((AS.tab === 'own' && AS.q.length < 2) || (AS.q.length >= 2 && !items.length)
+  const ownBtn = (AS.q.length < 2 ? `<button class="ds-entry" id="asDesc"><span>🎙</span><span><b>Sprechen statt suchen</b><small>„2 Eier, Toast mit Butter, Kaffee mit Milch“ — wird direkt eingetragen</small></span></button>` : '') + ((AS.tab === 'own' && AS.q.length < 2) || (AS.q.length >= 2 && !items.length)
     ? `<button class="as-newown" id="asNewOwn">＋ Neu anlegen</button>` : '')
     + (AS.tab === 'own' && AS.q.length < 2 ? `<button class="as-newown alt" id="asBrands">⤓ Marken importieren · ESN, Myprotein, Bodybuilding Depot …</button>` : '');
   if (!items.length) { listEl.innerHTML = ownBtn + (AS.q.length >= 2 ? '' : `<div class="as-empty">${empty}</div>`); bindNewOwn(); return; }
@@ -9414,7 +9446,7 @@ function renderAsList(){
   });
   bindNewOwn();
 }
-function bindNewOwn(){ const ds = document.getElementById('asDesc'); if (ds) ds.onclick = openDescribe; const b = document.getElementById('asNewOwn'); if (b) b.onclick = () => { const q = AS.q, slot = AS.slot; closeAddSheet(); openCreate('root', { name: q, slot }); };
+function bindNewOwn(){ const ds = document.getElementById('asDesc'); if (ds) ds.onclick = () => { closeAddSheet(); openVoice(); }; const b = document.getElementById('asNewOwn'); if (b) b.onclick = () => { const q = AS.q, slot = AS.slot; closeAddSheet(); openCreate('root', { name: q, slot }); };
   const m = document.getElementById('asBrands'); if (m) m.onclick = showBrandImport; }
 
 // ---------- Suche ----------
@@ -9685,6 +9717,228 @@ function renderDescReview(){
     closeAddSheet();
     pbToast(`✓ ${sel.length} ${sel.length === 1 ? 'Eintrag' : 'Einträge'} · ${kc} kcal → ${AS.slot}`);
   };
+}
+
+// ================= v25.2: SPRECHEN STATT SUCHEN + ROUTINEN =================
+// ---------- Routinen (gespeichert als „Vorlagen“ in MYMEALS_KEY) ----------
+const RT_DISMISS_KEY = 'cutplan_rtdismiss_v1';
+const rtKey = names => names.map(n => cleanFoodName(n).toLowerCase()).sort().join('|');
+function rtItemsKcal(m){ return Math.round((m.items || []).reduce((s, it) => s + (it.kcal || 0) * (it.amount || 0) / 100, 0)); }
+function rtDesc(m){ return (m.items || []).map(it => `${fmtNum(Math.round(it.amount || 0))} ${unitOf({ n: it.name })} ${cleanFoodName(it.name)}`).join(' · '); }
+// Wiederkehrende Kombinationen der letzten 6 Wochen finden (mindestens an 3 Tagen zusammen gegessen)
+function rtLearn(){
+  const store = loadNutrition(), today = localDateStr(Date.now()), from = addDays(today, -42);
+  const have = new Set(loadMyMeals().map(m => rtKey((m.items || []).map(i => i.name))));
+  const dism = new Set(_js(RT_DISMISS_KEY) instanceof Array ? _js(RT_DISMISS_KEY) : []);
+  const sets = {};
+  Object.keys(store).filter(d => d >= from && d <= today).forEach(d => Object.keys(store[d] || {}).forEach(slot => {
+    if (slot === 'Importiert') return;
+    const items = (store[d][slot] || []).filter(it => it && it.name && it.amount);
+    const uniq = []; const seen = new Set();
+    items.forEach(it => { const n = cleanFoodName(it.name); if (!seen.has(n)) { seen.add(n); uniq.push(Object.assign({}, it, { name: n })); } });
+    const arr = uniq.slice(0, 8), n = arr.length; if (n < 2) return;
+    for (let mask = 1; mask < (1 << n); mask++) {
+      let c = 0; for (let b = 0; b < n; b++) if (mask & (1 << b)) c++;
+      if (c < 2 || c > 5) continue;
+      const sub = arr.filter((_, b) => mask & (1 << b)), k = rtKey(sub.map(x => x.name));
+      const e = sets[k] || (sets[k] = { k, names: sub.map(x => x.name), days: new Set(), occ: [], slots: {} });
+      if (!e.days.has(d)) { e.days.add(d); e.occ.push(sub); e.slots[slot] = (e.slots[slot] || 0) + 1; }
+    }
+  }));
+  let cand = Object.values(sets).filter(e => e.days.size >= 3 && !have.has(e.k) && !dism.has(e.k));
+  // nur „ganze“ Kombinationen: Teilmengen fallen weg, wenn die größere fast genauso oft vorkommt
+  cand = cand.filter(e => !cand.some(o => o !== e && o.names.length > e.names.length && e.names.every(n => o.names.includes(n)) && o.days.size >= e.days.size * 0.75));
+  cand.sort((a, b) => b.days.size * Math.sqrt(b.names.length) - a.days.size * Math.sqrt(a.names.length));
+  // keine Obermengen von bestehenden Routinen oder besseren Vorschlägen („Morgenkaffee + Skyr“ ist Morgenkaffee plus Skyr)
+  const ex = loadMyMeals().map(m => (m.items || []).map(i => cleanFoodName(i.name)));
+  const keep = []; cand.forEach(e => { const sup = o => o.every(n => e.names.includes(n)), sub = o => e.names.every(n => o.includes(n)); if (!ex.some(sup) && !ex.some(sub) && !keep.some(k => sup(k.names))) keep.push(e); }); cand = keep;
+  const used = new Set(loadMyMeals().map(m => m.name));
+  return cand.slice(0, 3).map(e => {
+    const med = a => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+    const items = e.names.map(n => { const all = e.occ.map(o => o.find(x => x.name === n)).filter(Boolean), last = all[all.length - 1];
+      return { name: n, brand: last.brand || '', kcal: last.kcal, p: last.p, c: last.c, f: last.f, amount: med(all.map(x => +x.amount)), por: last.por || null }; });
+    const slot = Object.keys(e.slots).sort((a, b) => e.slots[b] - e.slots[a])[0];
+    let name = rtSuggestName(items, slot); if (used.has(name)) name = items.slice(0, 2).map(i => i.name.split(/[\s,(]/)[0]).join(' + '); used.add(name);
+    return { k: e.k, days: e.days.size, slot, items, name };
+  });
+}
+function rtSuggestName(items, slot){
+  const t = items.map(i => i.name.toLowerCase()).join(' ');
+  if (/kaffee|espresso|cappuccino|latte/.test(t) && slot === 'Frühstück') return 'Morgenkaffee';
+  if (/kaffee|espresso|cappuccino|latte/.test(t)) return 'Kaffee wie immer';
+  if (/shake|whey|protein/.test(t)) return 'Mein Shake';
+  const short = n => n.replace(/\s*\(.*?\)\s*/g, ' ').split(/[,]/)[0].trim().split(/\s+/).slice(0, 2).join(' ');
+  return items.slice(0, 2).map(i => short(i.name)).join(' + ');
+}
+function rtAdd(m, slot, factor){
+  factor = factor || 1;
+  const s = loadNutrition(), d = currentNutDate; s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
+  const start = s[d][slot].length;
+  (m.items || []).forEach(it => s[d][slot].push(Object.assign({}, it, { amount: Math.round((it.amount || 0) * factor * 10) / 10, rt: m.name })));
+  saveNutrition(s);
+  const all = loadMyMeals(), i = all.findIndex(x => x.name === m.name); if (i >= 0) { all[i].uses = (all[i].uses || 0) + 1; all[i].last = Date.now(); saveMyMeals(all); }
+  return { d, slot, start, n: (m.items || []).length };
+}
+function nutUndo(u){ const s = loadNutrition(); if (s[u.d] && s[u.d][u.slot]) { s[u.d][u.slot].splice(u.start, u.n); saveNutrition(s); } try { renderNutToday(); } catch(e) {} }
+function nowSlot(){ return currentNutDate === localDateStr(Date.now()) ? slotByTime() : 'Snack'; }
+// „Jetzt passend“: Routinen und häufige Lebensmittel für diese Tageszeit, ein Tipp trägt ein
+function renderNowCard(){
+  const el = document.getElementById('nutNow'); if (!el) return;
+  const slot = nowSlot(), meals = loadMyMeals();
+  const rts = meals.map((m, i) => ({ m, i, sc: (m.slot === slot ? 10 : 0) + (m.uses || 0) })).sort((a, b) => b.sc - a.sc).slice(0, 4);
+  let sug = []; try { sug = rtLearn(); } catch(e) {}
+  const s0 = sug[0];
+  const inRt = new Set(rts.flatMap(r => (r.m.items || []).map(it => cleanFoodName(it.name))).concat(s0 ? s0.items.map(i => i.name) : []));
+  const freq = foodHistory().filter(f => (f.slots[slot] || 0) >= 2 && !inRt.has(f.n)).sort((a, b) => (b.slots[slot] || 0) - (a.slots[slot] || 0)).slice(0, rts.length >= 3 ? 2 : 4);
+  if (!rts.length && !freq.length && !s0) { el.innerHTML = `<div class="nn-empty">Hier erscheinen bald deine Routinen — z. B. dein Morgenkaffee mit einem Tipp. Die App lernt aus dem, was du einträgst.</div>`; return; }
+  el.innerHTML = `<div class="nn-h"><span>Jetzt passend · ${slot}</span><small>gelernt aus deinen Tagen</small></div>
+    ${rts.map(r => `<div class="nn-row"><span class="nn-ic">↻</span><div class="nn-b"><b>${svgEsc(r.m.name)}</b><small>${svgEsc(rtDesc(r.m))} · ${rtItemsKcal(r.m)} kcal</small></div><button class="nn-add" data-rt="${r.i}" aria-label="${svgEsc(r.m.name)} eintragen">+</button></div>`).join('')}
+    ${freq.map((f, i) => `<div class="nn-row"><span class="nn-ic">•</span><div class="nn-b"><b>${svgEsc(f.n)}</b><small>${fmtNum(defaultGrams(f))} ${unitOf(f)} · ${kcalFor(f, defaultGrams(f))} kcal</small></div><button class="nn-add" data-fq="${i}" aria-label="${svgEsc(f.n)} eintragen">+</button></div>`).join('')}
+    ${s0 ? `<div class="nn-sug"><div class="nn-sug-t">✨ Neu erkannt: Das isst du oft zusammen (${s0.days}× in 6 Wochen, meist ${s0.slot}):</div>
+      <div class="nn-sug-i">${svgEsc(rtDesc(s0))} · ${rtItemsKcal(s0)} kcal</div>
+      <div class="nn-sug-f"><input id="nnName" value="${svgEsc(s0.name)}" aria-label="Name der Routine"><button class="nn-save" id="nnSave">Als Routine speichern</button><button class="nn-no" id="nnNo">Nein</button></div></div>` : ''}`;
+  el.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { const m = meals[+b.dataset.rt], u = rtAdd(m, slot); renderNutToday(); nutToast(`✓ ${m.name} → ${slot} · ${rtItemsKcal(m)} kcal`, u); });
+  el.querySelectorAll('[data-fq]').forEach(b => b.onclick = () => { const f = freq[+b.dataset.fq], g = defaultGrams(f), s = loadNutrition(), d = currentNutDate; s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
+    s[d][slot].push({ name: f.n, brand: f.brand || '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: g, por: f.por || null }); saveNutrition(s); const u = { d, slot, start: s[d][slot].length - 1, n: 1 }; renderNutToday(); nutToast(`✓ ${f.n} → ${slot}`, u); });
+  const sv = document.getElementById('nnSave'); if (sv) sv.onclick = () => { const name = (document.getElementById('nnName').value || s0.name).trim().slice(0, 40); const all = loadMyMeals(); all.push({ name, slot: s0.slot, items: s0.items, auto: true, uses: 0 }); saveMyMeals(all); renderNutToday(); pbToast('Routine „' + name + '“ gespeichert'); };
+  const no = document.getElementById('nnNo'); if (no) no.onclick = () => { const a = _js(RT_DISMISS_KEY); const arr = a instanceof Array ? a : []; arr.push(s0.k); localStorage.setItem(RT_DISMISS_KEY, JSON.stringify(arr)); renderNowCard(); };
+}
+function nutToast(msg, undo){
+  let t = document.getElementById('nutToast');
+  if (!t) { t = document.createElement('div'); t.id = 'nutToast'; t.className = 'nut-toast'; document.body.appendChild(t); }
+  t.innerHTML = `<span>${svgEsc(msg)}</span>${undo ? '<button>Rückgängig</button>' : ''}`; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 4500);
+  const b = t.querySelector('button'); if (b) b.onclick = () => { nutUndo(undo); t.classList.remove('show'); };
+}
+
+// ---------- Sprechen ----------
+const VC = { rec: null, text: '', final: '', state: 'idle', mode: 'voice', silT: null, res: null, cancel: false };
+function voiceSupported(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function openVoice(mode){
+  let ov = document.getElementById('voiceSheet');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'voiceSheet'; ov.className = 'as-overlay'; ov.innerHTML = `<div class="as-panel vc-panel"><div class="as-head"><button class="as-close" id="vcClose" aria-label="schließen">✕</button><div class="as-title" id="vcTitle">Sprechen</div><span style="width:36px"></span></div><div id="vcBody" class="vc-body"></div></div>`;
+    document.body.appendChild(ov); ov.querySelector('#vcClose').onclick = closeVoice; }
+  ov.classList.add('open'); document.body.classList.add('as-lock'); const nt = document.getElementById('nutToast'); if (nt) nt.classList.remove('show');
+  Object.assign(VC, { text: '', final: '', res: null, cancel: false, mode: mode || (voiceSupported() ? 'voice' : 'text') });
+  if (!localStorage.getItem(KZ_KEY)) return vcRender('key');
+  if (VC.mode === 'voice') vcStart(); else vcRender('text');
+}
+function closeVoice(){ VC.cancel = true; try { VC.rec && VC.rec.abort(); } catch(e) {} clearTimeout(VC.silT); const ov = document.getElementById('voiceSheet'); if (ov) ov.classList.remove('open'); document.body.classList.remove('as-lock'); try { renderNutToday(); } catch(e) {} }
+function vcStart(){
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) return vcRender('text', 'Spracherkennung ist hier nicht verfügbar — tippe auf das Mikrofon der Tastatur.');
+  VC.final = ''; VC.text = ''; VC.cancel = false;
+  const r = new R(); VC.rec = r; r.lang = 'de-DE'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+  r.onresult = e => { let fin = '', tmp = ''; for (let i = 0; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else tmp += t; }
+    VC.final = fin; VC.text = (fin + tmp).trim(); const el = document.getElementById('vcLive'); if (el) el.textContent = VC.text || '…';
+    clearTimeout(VC.silT); VC.silT = setTimeout(() => { try { r.stop(); } catch(x) {} }, 2200); };   // nach kurzer Pause automatisch fertig
+  r.onerror = e => { VC.err = e.error; };
+  r.onend = () => { clearTimeout(VC.silT); if (VC.cancel) return;
+    if (VC.text.trim().length > 1) return vcProcess(VC.text.trim());
+    if (VC.err === 'not-allowed') return vcRender('text', 'Kein Zugriff aufs Mikrofon. Erlaube es unter Einstellungen → Apps → Safari → Mikrofon — oder tippe/diktiere hier über die Tastatur.');
+    if (VC.err === 'service-not-allowed' || VC.err === 'language-not-supported') return vcRender('text', 'Die Spracherkennung ist in der Home-Bildschirm-App auf diesem iPhone nicht freigegeben. Tipp auf das Mikrofon unten auf der Tastatur — das geht genauso schnell.');
+    vcRender('retry'); };
+  VC.err = null; vcRender('listen');
+  try { r.start(); } catch(e) { vcRender('text', 'Spracherkennung konnte nicht starten — bitte über die Tastatur diktieren.'); }
+}
+function vcRender(state, msg){
+  VC.state = state; const b = document.getElementById('vcBody'); if (!b) return;
+  const slot = nowSlot();
+  document.getElementById('vcTitle').textContent = state === 'done' ? 'Eingetragen' : 'Was hast du gegessen?';
+  if (state === 'listen') {
+    b.innerHTML = `<div class="vc-mic on" id="vcMic"><span></span>🎙</div><div class="vc-hint">Ich höre zu … sag einfach, was du gegessen hast.</div>
+      <div class="vc-live" id="vcLive">…</div><div class="vc-ex">z. B. „Mein Morgenkaffee und zwei Brötchen mit Käse“ · „Zum Mittag 200 g Hähnchen mit Reis“</div>
+      <button class="ck-go" id="vcStop">Fertig</button><button class="vc-alt" id="vcType">Lieber tippen</button>`;
+    document.getElementById('vcStop').onclick = () => { try { VC.rec.stop(); } catch(e) {} };
+    document.getElementById('vcMic').onclick = () => { try { VC.rec.stop(); } catch(e) {} };
+    document.getElementById('vcType').onclick = () => { VC.cancel = true; try { VC.rec.abort(); } catch(e) {} vcRender('text'); };
+  } else if (state === 'retry') {
+    b.innerHTML = `<div class="vc-mic" id="vcMic">🎙</div><div class="vc-hint">Nichts verstanden — nochmal versuchen?</div>
+      <button class="ck-go" id="vcAgain">Nochmal sprechen</button><button class="vc-alt" id="vcType">Lieber tippen</button>`;
+    document.getElementById('vcAgain').onclick = vcStart; document.getElementById('vcMic').onclick = vcStart; document.getElementById('vcType').onclick = () => vcRender('text');
+  } else if (state === 'text' || state === 'key') {
+    const key = !!localStorage.getItem(KZ_KEY);
+    b.innerHTML = `${msg ? `<div class="vc-msg">${svgEsc(msg)}</div>` : state === 'text' ? '<div class="vc-ex" style="margin-top:4px">Schreib es auf oder tippe aufs Mikrofon unten auf der Tastatur. Gespeicherte Routinen kannst du beim Namen nennen.</div>' : ''}
+      <textarea id="vcText" rows="4" placeholder="z. B. Morgenkaffee, 2 Brötchen mit Käse">${svgEsc(VC.text)}</textarea>
+      ${key ? `<button class="ck-go" id="vcGo">Eintragen</button>${voiceSupported() ? '<button class="vc-alt" id="vcVoice">🎙 Doch sprechen</button>' : ''}` :
+        `<div class="sc-key"><b>Einmalig nötig: dein Claude-API-Schlüssel</b> (console.anthropic.com → API Keys). Er bleibt nur auf diesem iPhone und kommt in kein Backup.<input id="vcKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="vcKeySave">Speichern</button></div>`}
+      <div class="hk-status" id="vcErr"></div>`;
+    const t = document.getElementById('vcText'); t.oninput = () => { VC.text = t.value; }; if (key) setTimeout(() => t.focus(), 60);
+    const g = document.getElementById('vcGo'); if (g) g.onclick = () => { if (VC.text.trim().length > 1) vcProcess(VC.text.trim()); };
+    const v = document.getElementById('vcVoice'); if (v) v.onclick = vcStart;
+    const ks = document.getElementById('vcKeySave'); if (ks) ks.onclick = () => { const val = document.getElementById('vcKey').value.trim(); if (val.startsWith('sk-')) { localStorage.setItem(KZ_KEY, val); VC.mode === 'voice' && voiceSupported() ? vcStart() : vcRender('text'); } else document.getElementById('vcErr').textContent = 'Der Schlüssel beginnt mit „sk-ant-".'; };
+  } else if (state === 'think') {
+    b.innerHTML = `<div class="vc-said">„${svgEsc(VC.text)}“</div><div class="vc-spin"></div><div class="vc-hint">Wird ausgewertet …</div>`;
+  } else if (state === 'done') {
+    const R = VC.res, kc = Math.round(R.items.reduce((s, x) => s + (x.kcal || 0) * x.amount / 100, 0)), p = Math.round(R.items.reduce((s, x) => s + (x.p || 0) * x.amount / 100, 0));
+    b.innerHTML = `<div class="vc-said">„${svgEsc(VC.text)}“</div>
+      <div class="vc-ok">✓ ${R.items.length} ${R.items.length === 1 ? 'Eintrag' : 'Einträge'} in ${R.slot} · ${kc} kcal · ${p} g Eiweiß</div>
+      <div class="vc-list">${R.items.map(x => `<div><span>${svgEsc(cleanFoodName(x.name))}</span><em>${x.est ? '≈ ' : ''}${fmtNum(Math.round(x.amount))} ${x.unit || 'g'} · ${Math.round((x.kcal || 0) * x.amount / 100)} kcal</em></div>`).join('')}</div>
+      ${R.items.some(x => x.est) ? '<div class="vc-note">≈ = Menge oder Werte geschätzt. Ändern kannst du alles direkt im Tagebuch.</div>' : ''}
+      <button class="ck-go" id="vcDone">Fertig</button>
+      <div class="vc-row"><button class="vc-alt" id="vcUndo">Rückgängig</button>${R.items.length >= 2 ? '<button class="vc-alt" id="vcSaveRt">Als Routine speichern</button>' : ''}<button class="vc-alt" id="vcMore">🎙 Noch etwas</button></div>`;
+    document.getElementById('vcDone').onclick = closeVoice;
+    document.getElementById('vcUndo').onclick = () => { nutUndo(R.undo); closeVoice(); pbToast('Rückgängig gemacht'); };
+    document.getElementById('vcMore').onclick = () => { VC.text = ''; voiceSupported() ? vcStart() : vcRender('text'); };
+    const sr = document.getElementById('vcSaveRt'); if (sr) sr.onclick = () => {
+      const all = loadMyMeals(); const name = rtSuggestName(R.items.map(x => ({ name: x.name })), R.slot) + (all.some(m => m.name === rtSuggestName(R.items.map(x => ({ name: x.name })), R.slot)) ? ' 2' : '');
+      all.push({ name, slot: R.slot, items: R.items.map(x => ({ name: x.name, brand: x.brand || '', kcal: x.kcal, p: x.p, c: x.c, f: x.f, amount: x.amount, por: x.por || null })), uses: 1 }); saveMyMeals(all);
+      sr.textContent = '✓ „' + name + '“ gespeichert'; sr.disabled = true; };
+  }
+}
+async function vcProcess(text){
+  VC.text = text; vcRender('think');
+  try {
+    const today = localDateStr(Date.now()), slot0 = nowSlot();
+    const hist = foodHistory().sort((a, b) => b.count - a.count || (b.lastDate || '').localeCompare(a.lastDate || '')).slice(0, 90);
+    const known = [...new Set(hist.map(h => h.n).concat(loadCustomFoods().slice(0, 40).map(f => f.n)))].slice(0, 120);
+    const rts = loadMyMeals().map(m => ({ name: m.name, inhalt: rtDesc(m) }));
+    const hh = new Date().getHours() + ':' + String(new Date().getMinutes()).padStart(2, '0');
+    const prompt = `Die Person hat per Sprache gesagt, was sie gegessen hat (Spracherkennung, kann Tippfehler enthalten):
+"""${text.slice(0, 1500)}"""
+Uhrzeit: ${hh}. Standard-Mahlzeit: ${slot0}.
+Gespeicherte Routinen dieser Person (wenn sie eine davon meint, z. B. "mein Morgenkaffee", nutze das Feld "routine" mit dem exakten Namen und "faktor" für die Anzahl):
+${JSON.stringify(rts)}
+Bekannte Lebensmittel (exakte Namen bitte in "bekannt" wiederverwenden, wenn eines eindeutig gemeint ist):
+${JSON.stringify(known)}
+Regeln:
+- Ein Eintrag pro Lebensmittel; Butter, Öl, Soße, Milch im Kaffee als eigene Einträge.
+- "menge" immer in Gramm (fest) oder Milliliter (Getränke), mit realistischen deutschen Portionen (1 Ei M ≈ 60 g, 1 Brötchen ≈ 60 g, 1 Scheibe Brot ≈ 45 g, 1 Scheibe Käse ≈ 20 g, 1 TL Butter ≈ 5 g, 1 Tasse Kaffee ≈ 200 ml).
+- "quelle": "genannt", wenn die Menge gesagt wurde, sonst "geschätzt".
+- Nährwerte pro 100 g/ml nach deutschen Durchschnittswerten.
+- "mahlzeit": nur wenn ausdrücklich gesagt (Frühstück, Mittagessen, Abendessen, Snack), sonst null.
+Antworte NUR mit JSON ohne Codeblock: {"mahlzeit":null,"items":[{"routine":null,"faktor":1,"name":"kurzer deutscher Name","bekannt":null,"menge":0,"einheit":"g","quelle":"geschätzt","kcal100":0,"p100":0,"c100":0,"f100":0}]}`;
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': localStorage.getItem(KZ_KEY), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 1600, messages: [{ role: 'user', content: prompt }] }) });
+    if (r.status === 401) throw new Error('Der API-Schlüssel ist ungültig — bitte unter Mehr → Design & Daten prüfen.');
+    if (r.status === 429 || r.status === 529) throw new Error('Claude ist gerade ausgelastet — bitte gleich nochmal.');
+    if (!r.ok) throw new Error('Auswertung fehlgeschlagen (' + r.status + ')');
+    const j = await r.json(), t = (j.content || []).map(c => c.text || '').join(''), a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a < 0) throw new Error('Nichts erkannt — bitte etwas genauer sagen.');
+    const out = JSON.parse(t.slice(a, b + 1));
+    const slot = ADD_SLOTS.includes(out.mahlzeit) ? out.mahlzeit : slot0;
+    const meals = loadMyMeals(), entries = [];
+    (out.items || []).forEach(x => {
+      if (!x) return;
+      const m = x.routine && meals.find(mm => mm.name.toLowerCase() === String(x.routine).toLowerCase());
+      if (m) { const fa = +x.faktor > 0 ? +x.faktor : 1; (m.items || []).forEach(it => entries.push(Object.assign({}, it, { amount: Math.round(it.amount * fa * 10) / 10, rt: m.name, unit: unitOf({ n: it.name }) })));
+        const all = loadMyMeals(), i = all.findIndex(z => z.name === m.name); if (i >= 0) { all[i].uses = (all[i].uses || 0) + 1; saveMyMeals(all); } return; }
+      if (!x.name || !(+x.menge > 0)) return;
+      const rr = descResolve(x);
+      entries.push({ name: rr.food.n, brand: rr.food.brand || '', kcal: rr.food.kcal, p: rr.food.p, c: rr.food.c, f: rr.food.f, amount: rr.g, por: rr.food.por || null, unit: rr.unit, est: rr.src === 'geschätzt' || rr.amt === 'geschätzt' ? 1 : undefined });
+    });
+    if (!entries.length) throw new Error('Keine Lebensmittel erkannt — bitte etwas genauer sagen.');
+    const s = loadNutrition(), d = currentNutDate; s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
+    const start = s[d][slot].length;
+    entries.forEach(e => { const o = Object.assign({}, e); delete o.unit; s[d][slot].push(o); });
+    saveNutrition(s); entries.forEach(e => { if (!e.rt) addRecent({ n: e.name, kcal: e.kcal, p: e.p, c: e.c, f: e.f, por: e.por }); });
+    VC.res = { slot, items: entries, undo: { d, slot, start, n: entries.length } };
+    try { renderNutToday(); } catch(e) {}
+    vcRender('done');
+  } catch(e) {
+    vcRender('text', e.message === 'Failed to fetch' ? 'Keine Internetverbindung — bitte später nochmal.' : e.message);
+  }
 }
 
 // ---------- Mahlzeit "wie zuletzt" kopieren ----------
@@ -13469,6 +13723,7 @@ function nutCoachHTML(date, tot, goals){
     if (tot.p >= goals.p * 0.9) return `<div class="nut-coach ok">✓ Eiweißziel ${date < today ? 'erreicht' : 'heute erreicht'} (${tot.p} g).</div>`;
     return `<div class="nut-coach">${date < today ? 'An diesem Tag' : 'Heute'} ${goals.p - tot.p} g Eiweiß unter Ziel. Morgen am einfachsten mit einem eiweißreichen Frühstück ausgleichen.</div>`;
   }
+  if (pRem > 0) return '';   // v25.2: kein „Noch offen“-Hinweis mehr — steht in den Zahlen oben
   const open = ['Frühstück', 'Mittagessen', 'Abendessen'].filter(s => !(day[s] || []).length && hr < MEAL_END[s]);
   if (pRem <= 0) return `<div class="nut-coach ok">✓ Eiweißziel schon erreicht.${kRem > 150 ? ` Noch ${kRem} kcal frei.` : ''}</div>`;
   const per = open.length ? Math.round(pRem / open.length) : pRem;
@@ -14591,7 +14846,7 @@ function renderMyMeals(){
       <span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${m.name} <span style="color:var(--ink-dim); font-size:11px;">(${m.items.length} Zutaten)</span></span>
       <button class="mm-add mma" data-i="${i}">+ Heute</button>
       <span class="food-del mmd" data-i="${i}">✕</span>
-    </div>`).join('') : '<div style="font-size:12px; color:var(--ink-dim);">Noch keine Vorlagen gespeichert.</div>';
+    </div>`).join('') : '<div style="font-size:12px; color:var(--ink-dim);">Noch keine Routinen — die App schlägt dir welche vor, sobald sie Muster erkennt.</div>';
   el.querySelectorAll('.mma').forEach(b => b.onclick = () => {
     const m = loadMyMeals()[parseInt(b.dataset.i,10)];
     const s = loadNutrition();
@@ -14963,6 +15218,7 @@ function renderNutToday(){
       : '<div class="ar-empty">Erscheint, sobald du etwas eingetragen hast.</div>';
     rr.querySelectorAll('.ar-chip').forEach(c => c.onclick = () => openAddSheet(slotByTime(), rec[+c.dataset.i]));
   }
+  try { renderNowCard(); } catch(e) { console.warn('Jetzt passend', e); }
   initAddSheet();
 
   renderWater();
