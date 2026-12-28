@@ -856,6 +856,124 @@
   .vc-spin{ width:42px; height:42px; margin:20px auto 12px; border-radius:50%; border:4px solid var(--line); border-top-color:var(--lime); animation:vcSpin .8s linear infinite; } @keyframes vcSpin{ to{ transform:rotate(360deg); } }
   .vc-ok{ font-size:16px; font-weight:800; color:var(--up, var(--lime)); margin-bottom:8px; }
   .vc-list div{ display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14.5px; } .vc-list em{ font-style:normal; color:var(--ink-dim); white-space:nowrap; font-size:13px; }
+  #nightScreen{ position:fixed; inset:0; z-index:9999; background:#000; color:#8a8f98; display:flex; align-items:center; justify-content:center; touch-action:none; user-select:none; -webkit-user-select:none; }
+  body.nm-lock{ overflow:hidden; }
+  .nm-c{ text-align:center; transition:opacity 1.2s, transform 2s; padding:24px; max-width:380px; }
+  .nm-clock{ font-family:var(--num-font); font-size:84px; font-weight:300; color:#6b7079; letter-spacing:-.02em; line-height:1; }
+  .nm-sub{ font-size:13px; color:#5b616b; margin:14px 0 26px; line-height:1.5; }
+  .nm-tip{ font-size:12.5px; color:#474c55; line-height:1.5; margin-bottom:30px; }
+  .nm-btns{ display:flex; flex-direction:column; gap:10px; align-items:center; }
+  .nm-btns button{ background:transparent; border:1px solid #2a2e35; color:#6b7079; border-radius:999px; padding:12px 22px; font-size:14px; font-weight:700; }
+  .nm-stop{ position:relative; overflow:hidden; } .nm-stop span{ position:absolute; left:0; top:0; bottom:0; width:0; background:#1c2330; z-index:-1; }
+  .nm-stop.hold span{ width:100%; transition:width 1.5s linear; }
+  #nightScreen.nm-alarm{ background:#0e1420; flex-direction:column; gap:14px; }
+  .nm-a-t{ font-family:var(--num-font); font-size:72px; color:#dfe6f2; } .nm-a-h{ font-size:22px; color:#dfe6f2; font-weight:800; margin-bottom:24px; }
+  .nm-a-btn{ width:260px; padding:20px; border-radius:20px; border:none; background:var(--lime); color:var(--acc-ink); font-size:20px; font-weight:900; }
+  .nm-a-sn{ width:260px; padding:14px; border-radius:16px; border:1px solid #2d3748; background:transparent; color:#b6c2d6; font-size:15px; font-weight:700; }
+  .ns-steps{ display:grid; gap:8px; margin:6px 0 10px; } .ns-steps div{ display:flex; gap:10px; align-items:center; font-size:14px; } .ns-steps b{ flex:0 0 26px; height:26px; border-radius:50%; background:var(--lime); color:var(--acc-ink); display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .ns-row{ display:flex; align-items:center; gap:12px; padding:8px 0; } .ns-row>span{ flex:1; } .ns-row b{ display:block; font-size:14.5px; } .ns-row small{ display:block; font-size:12px; color:var(--ink-dim); line-height:1.45; margin-top:2px; } .ns-row input[type=checkbox]{ width:24px; height:24px; accent-color:var(--lime); }
+  .ns-al{ padding:4px 0 8px; } .ns-al input[type=time]{ font-size:22px; font-family:var(--num-font); padding:8px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); margin-bottom:8px; }
+  .ns-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; } .ns-warn{ display:block; font-size:12px; color:var(--amber, var(--ink-dim)); line-height:1.45; margin-top:4px; }
+  .ns-note{ font-size:12px; color:var(--ink-dim); line-height:1.5; margin-top:6px; }
+  .nm-card .ck-go{ margin-top:4px; }
+  .nm-rep{ margin-top:4px; } .nm-r-h{ display:flex; flex-direction:column; gap:2px; margin-bottom:8px; } .nm-r-h span{ font-size:11.5px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.06em; font-weight:800; } .nm-r-h b{ font-size:16px; } .nm-r-h small{ font-size:12px; color:var(--amber, var(--ink-dim)); }
+  .nm-svg{ width:100%; height:auto; display:block; }
+  .nm-legend{ display:flex; flex-wrap:wrap; gap:4px 12px; font-size:11px; color:var(--ink-dim); margin:6px 0 12px; } .nm-legend i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; } .nm-legend i.hatch{ background:repeating-linear-gradient(45deg, var(--line) 0 2px, transparent 2px 4px); }
+  .nm-tiles{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-bottom:10px; }
+  .nm-tile{ padding:10px 12px; border-radius:12px; background:var(--bg2); border:1px solid var(--line); } .nm-tile b{ display:block; font-family:var(--num-font); font-size:20px; } .nm-tile span{ display:block; font-size:12px; color:var(--ink-dim); } .nm-tile small{ display:block; font-size:11px; color:var(--ink-dim); margin-top:3px; }
+  .nm-mood{ display:flex; align-items:center; gap:10px; margin:10px 0; font-size:14px; font-weight:700; } .nm-mood button{ font-size:26px; border:1px solid var(--line); background:var(--card); border-radius:12px; padding:4px 10px; }
+  .nm-clip{ display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); } .nm-clip span{ flex:1; } .nm-clip b{ display:block; font-size:14px; } .nm-clip small{ font-size:12px; color:var(--ink-dim); }
+  .nm-play{ width:36px; height:36px; border-radius:50%; border:1.5px solid var(--lime); background:transparent; color:var(--lime); font-size:14px; } .nm-del{ border:none; background:transparent; color:var(--ink-dim); font-size:15px; padding:6px; }
+  .nm-sync{ font-size:12.5px; line-height:1.5; color:var(--up, var(--lime)); margin:4px 0 10px; }
+  .nm-ck{ margin:0 0 12px; }
+  .ib-hid{ display:none !important; }
+  .ib-open .ib-hid, .ib-hid.ib-show{ display:block !important; animation:ibIn .2s ease; }
+  @keyframes ibIn{ from{ opacity:0; transform:translateY(-3px); } to{ opacity:1; transform:none; } }
+  .ib-btn{ display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin-left:8px; border-radius:50%; border:1.3px solid var(--ink-dim); background:transparent; color:var(--ink-dim); font:italic 700 12px/1 Georgia, serif; vertical-align:middle; padding:0; flex:none; opacity:.75; }
+  .ib-btn.on{ background:var(--ink-dim); color:var(--bg); opacity:1; }
+  .ib-btn.ib-inline{ width:auto; height:24px; border-radius:12px; padding:0 9px 0 4px; gap:5px; font:600 11.5px/1 inherit; font-style:normal; margin:4px 0 2px; letter-spacing:.02em; }
+  .ib-btn.ib-inline span{ display:inline-flex; width:15px; height:15px; border-radius:50%; border:1.2px solid currentColor; align-items:center; justify-content:center; font:italic 700 10px/1 Georgia, serif; }
+  .qc-acts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .qc-act{ display:inline-flex; align-items:center; gap:6px; padding:7px 12px !important; border-radius:999px !important; border:1px solid var(--line) !important; background:transparent !important; color:var(--ink-dim) !important; font-size:12.5px !important; font-weight:700 !important; margin:0 !important; width:auto !important; }
+  .qc-act.on{ color:var(--ink) !important; border-color:var(--ink-dim) !important; } .qc-act svg{ width:14px; height:14px; } .qc-act .qc-3d{ font-size:10px; padding:1px 4px; }
+  .qc-techbox{ margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--bg2); font-size:13px; line-height:1.55; color:var(--ink-dim); }
+  .fc-wx{ margin-top:10px; } .fc-wx summary{ list-style:none; font-size:12.5px; font-weight:700; color:var(--ink-dim); cursor:pointer; } .fc-wx summary::-webkit-details-marker{ display:none; } .fc-wx .fc-loc{ margin-top:8px; }
+  .nf-box > summary{ list-style:none; } .nf-box > summary::-webkit-details-marker{ display:none; }
+  .nf-sum{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink-dim); cursor:pointer; } .nf-sum em{ margin-left:auto; font-style:normal; font-weight:700; color:var(--lime); font-size:12px; }
+  .nf-box[open] .nf-sum em{ visibility:hidden; } .nf-box[open] .nf-top{ margin-top:8px; }
+  .ib-btn.ib-inline{ width:20px !important; height:20px !important; padding:0 !important; border-radius:50% !important; font:italic 700 12px/1 Georgia, serif !important; margin:2px 0 !important; }
+  .lock-set input{ min-width:0; width:100%; letter-spacing:.15em; font-size:16px; }
+  #mealSubtabs{ overflow-x:auto; scrollbar-width:none; } #mealSubtabs::-webkit-scrollbar{ display:none; } #mealSubtabs .subtab-btn{ flex:0 0 auto; white-space:nowrap; max-width:none; }
+  .lt-body{ padding-bottom:40px; } .lt-ic{ font-size:40px; margin-top:6px; } .lt-h{ margin:4px 0 6px !important; line-height:1.2; } .lt-what{ font-size:13.5px; color:var(--ink-dim); margin:0 0 6px; }
+  .lt-steps{ display:grid; gap:8px; margin:14px 0; } .lt-steps div{ display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.4; } .lt-steps b{ flex:0 0 24px; height:24px; border-radius:50%; background:var(--bg2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12px; }
+  .lt-big{ font-family:var(--num-font); font-size:64px; font-weight:300; text-align:center; margin:16px 0 8px; line-height:1; } .lt-big small{ font-size:22px; color:var(--ink-dim); }
+  .lt-dots{ display:flex; justify-content:center; gap:8px; margin-bottom:16px; } .lt-dots span{ min-width:44px; padding:6px 8px; border-radius:10px; border:1px solid var(--line); text-align:center; font-family:var(--num-font); font-size:13px; color:var(--ink-dim); } .lt-dots span.on{ border-color:var(--lime); color:var(--ink); }
+  .lt-man{ margin-top:14px; font-size:13px; color:var(--ink-dim); } .lt-man summary{ cursor:pointer; font-weight:700; } .lt-man small{ display:block; margin-top:6px; }
+  .lt-row{ display:flex; gap:8px; margin-top:8px; } .lt-row input, .lt-2 input{ flex:1; min-width:0; padding:12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:18px; font-family:var(--num-font); }
+  .lt-2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; } .lt-2 label{ display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--ink-dim); font-weight:700; }
+  .lt-react{ height:220px; border-radius:20px; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; font-size:20px; font-weight:800; margin:16px 0; background:var(--bg2); border:1px solid var(--line); user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+  .lt-react.wait{ background:#7a1f2b; color:#fff; border-color:transparent; } .lt-react.go{ background:#1f9d55; color:#fff; font-size:34px; border-color:transparent; } .lt-react.early{ background:var(--amber, #F2C14E); color:#222; }
+  .lt-srt{ display:grid; gap:10px; margin:14px 0; } .lt-srt > div{ display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:var(--bg2); border:1px solid var(--line); } .lt-srt span{ flex:1; font-size:13.5px; font-weight:700; } .lt-srt label{ font-size:12px; color:var(--ink-dim); display:flex; gap:4px; align-items:center; }
+  .lt-stp{ display:flex; align-items:center; gap:8px; } .lt-stp button{ width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:18px; } .lt-stp b{ min-width:16px; text-align:center; font-family:var(--num-font); font-size:18px; }
+  .lt-form{ padding:12px 14px; border-radius:14px; border:1.5px solid; margin:8px 0 12px; } .lt-form b{ display:block; font-size:17px; } .lt-form span{ font-size:13px; color:var(--ink-dim); line-height:1.45; }
+  .lt-res > div{ display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); } .lt-res span{ flex:1; font-size:14px; } .lt-res b{ font-family:var(--num-font); font-size:17px; } .lt-res em{ font-style:normal; font-size:12.5px; font-weight:700; min-width:56px; text-align:right; color:var(--ink-dim); }
+  .lt-prog{ display:flex; align-items:center; gap:12px; width:100%; margin-top:10px; padding:14px; border-radius:16px; border:1px solid var(--line); background:var(--bg2); color:var(--ink); text-align:left; } .lt-prog > span:first-child{ font-size:24px; } .lt-prog > span:nth-child(2){ flex:1; display:flex; flex-direction:column; gap:2px; } .lt-prog b{ font-size:15.5px; } .lt-prog small{ font-size:12px; color:var(--ink-dim); line-height:1.35; } .lt-prog em{ font-style:normal; font-size:20px; color:var(--ink-dim); }
+  .lt-prog[data-prog="check"]{ border-color:var(--lime); background:color-mix(in srgb, var(--lime) 9%, var(--bg2)); }
+  .lt-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .lt-card{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; color:var(--ink); margin:0 !important; padding:12px 14px !important; }
+  .lt-ct{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:800; color:var(--ink-dim); } .lt-card b{ font-family:var(--num-font); font-size:22px; margin-top:4px; } .lt-card small{ font-size:11.5px; color:var(--ink-dim); } .lt-spark{ width:100%; height:34px; margin-top:6px; }
+  .kz-onb{ z-index:350; } .kz-wrap{ min-height:100%; display:flex; flex-direction:column; max-width:520px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); }
+  .kz-top{ display:flex; align-items:center; gap:12px; margin-bottom:10px; } .kz-back{ border:none; background:transparent; color:var(--ink); font-size:28px; padding:0 8px 0 0; } .kz-prog{ flex:1; display:flex; gap:6px; } .kz-prog i{ flex:1; height:4px; border-radius:2px; background:var(--line); } .kz-prog i.on{ background:var(--lime); }
+  .kz-body{ flex:1; } .kz-foot{ position:sticky; bottom:0; padding-top:14px; background:linear-gradient(transparent, var(--bg) 30%); }
+  .kz-logo{ font-size:44px; font-weight:900; color:var(--lime); margin:28px 0 8px; letter-spacing:.05em; } .kz-h1{ font-size:32px; line-height:1.15; font-weight:900; margin:0 0 20px; } .kz-h2{ font-size:22px; line-height:1.25; font-weight:800; margin:4px 0 18px; }
+  .kz-step{ font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--lime); margin-top:10px; }
+  .kz-feat{ display:grid; gap:10px; margin-bottom:18px; } .kz-feat div{ display:grid; grid-template-columns:36px 1fr; column-gap:10px; align-items:center; padding:12px 14px; border-radius:16px; background:var(--card); border:1px solid var(--line); } .kz-feat span{ grid-row:span 2; font-size:26px; } .kz-feat b{ font-size:15.5px; } .kz-feat small{ font-size:12.5px; color:var(--ink-dim); }
+  .kz-note{ font-size:13.5px; line-height:1.5; color:var(--ink-dim); margin-bottom:14px; } .kz-note b{ color:var(--ink); }
+  .kz-ok{ display:flex; gap:12px; align-items:flex-start; padding:14px; border-radius:16px; border:1.5px solid var(--line); background:var(--card); font-size:12.5px; line-height:1.5; color:var(--ink-dim); } .kz-ok b{ color:var(--ink); } .kz-ok input{ width:24px; height:24px; flex:none; accent-color:var(--lime); margin-top:2px; } .kz-ok a{ color:var(--lime); }
+  .kz-f{ display:flex; flex-direction:column; gap:6px; margin-bottom:14px; font-size:12.5px; font-weight:700; color:var(--ink-dim); } .kz-f i, .kz-lbl i{ font-style:normal; font-weight:500; opacity:.8; }
+  .kz-f input{ padding:14px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:18px; font-family:inherit; min-width:0; } .kz-f input:focus{ border-color:var(--lime); outline:none; }
+  .kz-3{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; } .kz-lbl{ font-size:12.5px; font-weight:700; color:var(--ink-dim); margin:16px 0 8px; }
+  .kz-chips{ display:grid; gap:8px; } .kz-chips.wrap{ display:flex; flex-wrap:wrap; } .kz-chip{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:14px 16px; border-radius:16px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); text-align:left; } .kz-chip b{ font-size:15.5px; } .kz-chip small{ font-size:12.5px; color:var(--ink-dim); } .kz-chip.on{ border-color:var(--lime); background:color-mix(in srgb, var(--lime) 12%, var(--card)); } .kz-chip.sm{ padding:9px 12px; border-radius:12px; } .kz-chip.sm b{ font-size:13.5px; }
+  .kz-hint{ font-size:12.5px; color:var(--ink-dim); margin-top:10px; line-height:1.5; min-height:1em; }
+  .kz-res{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 4px; } .kz-res div{ padding:14px; border-radius:16px; background:var(--card); border:1px solid var(--line); } .kz-res b{ display:block; font-family:var(--num-font); font-size:26px; } .kz-res span{ font-size:12px; color:var(--ink-dim); }
+  .kz-txt{ font-size:13.5px; line-height:1.6; } .kz-txt p{ margin:0 0 10px; } .kz-txt ul{ margin:0 0 10px; padding-left:18px; } .kz-txt li{ margin-bottom:6px; } .kz-ph{ color:var(--amber, #F2C14E); } .kz-small{ font-size:12px; color:var(--ink-dim); }
+  .kz-links{ display:flex; flex-direction:column; gap:2px; margin-top:8px; } .kz-links button{ border:none; background:transparent; color:var(--lime); font-weight:700; font-size:13.5px; text-align:left; padding:8px 0; }
+  .kz-ai{ display:block; width:100%; font-size:11.5px; color:var(--ink-dim); line-height:1.45; margin-top:8px; }
+  #progToday.kz-noplan > :not(#kzNoPlan){ display:none !important; } .kz-np{ text-align:center; padding:28px 20px !important; } .kz-np-ic{ font-size:44px; } .kz-np h2{ font-size:20px; margin:8px 0 6px; } .kz-np p{ font-size:13.5px; color:var(--ink-dim); line-height:1.5; margin:0 0 16px; }
+  .sl-note{ font-size:12.5px; color:var(--ink-dim); line-height:1.55; margin-top:10px; }
+  .sl-h{ display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:10px; } .sl-h small{ text-transform:none; letter-spacing:0; font-weight:600; margin-left:auto; }
+  .sl-hero{ padding-top:18px; }
+  .sl-live{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; margin-bottom:12px; padding:10px; border-radius:12px; border:1px solid var(--amber, var(--line)); }
+  .sl-al{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .sl-al-time{ position:relative; display:flex; flex-direction:column; } .sl-al-k{ font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-dim); }
+  .sl-al-time b{ font-family:var(--num-font); font-size:64px; font-weight:300; line-height:1.05; letter-spacing:-.02em; }
+  .sl-al-time input{ position:absolute; inset:0; opacity:0; width:100%; height:100%; font-size:16px; }
+  .sl-tg{ width:58px; height:34px; border-radius:17px; border:none; background:var(--line); position:relative; flex:none; transition:background .2s; } .sl-tg i{ position:absolute; top:3px; left:3px; width:28px; height:28px; border-radius:50%; background:#fff; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+  .sl-tg.on{ background:var(--lime); } .sl-tg.on i{ transform:translateX(24px); }
+  .sl-al-sub{ font-size:13px; color:var(--ink-dim); margin:2px 0 10px; }
+  .sl-seg{ display:flex; gap:4px; padding:3px; border-radius:12px; background:var(--bg2); border:1px solid var(--line); } .sl-seg button{ flex:1; padding:8px 4px; border:none; border-radius:9px; background:transparent; color:var(--ink-dim); font-size:13px; font-weight:700; }
+  .sl-seg button.on{ background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.15); } .sl-seg.sm button{ padding:5px 8px; font-size:12px; }
+  .sl-snd .sl-seg button{ flex:none; min-width:42px; white-space:nowrap; }
+  .sl-snd{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:14px 0 4px; font-size:13.5px; color:var(--ink-dim); } .sl-snd .sl-seg{ flex:0 0 auto; }
+  .sl-go{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:16px; padding:18px; border:none; border-radius:18px; background:linear-gradient(135deg, #3B4FB8, #6E5BD8); color:#fff; font-size:18px; font-weight:800; letter-spacing:.01em; box-shadow:0 8px 24px rgba(80,90,220,.3); }
+  .sl-go span{ font-size:22px; } .sl-go:active{ transform:scale(.98); }
+  .sl-ck{ display:block; margin:10px auto 0; border:none; background:transparent; color:var(--lime); font-size:13.5px; font-weight:700; }
+  .sl-top{ display:flex; align-items:center; gap:16px; margin-bottom:8px; } .sl-ring{ flex:none; } .sl-ring-n{ font-family:var(--num-font); font-size:36px; font-weight:700; fill:var(--ink); } .sl-ring-l{ font-size:11px; font-weight:700; fill:var(--ink-dim); }
+  .sl-kpis{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:10px 8px; } .sl-kpis b{ display:block; font-family:var(--num-font); font-size:19px; } .sl-kpis span{ display:block; font-size:11.5px; color:var(--ink-dim); line-height:1.3; }
+  .sl-kpis div:first-child{ grid-column:1 / -1; } .sl-kpis div:first-child b{ font-size:26px; }
+  .sl-hyp, .sl-svg{ width:100%; height:auto; display:block; } .sl-ax{ font-size:9.5px; fill:var(--ink-dim); } .sl-val{ font-size:10.5px; font-weight:700; fill:var(--ink); } .sl-bl{ font-size:11.5px; font-weight:700; fill:var(--ink); }
+  .sl-leg{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11.5px; color:var(--ink-dim); margin:4px 0 8px; } .sl-leg i{ display:inline-block; width:10px; height:6px; border-radius:2px; margin-right:5px; vertical-align:1px; }
+  .sl-parts{ display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin-top:6px; } .sl-parts div{ font-size:11.5px; color:var(--ink-dim); } .sl-parts i{ display:block; height:5px; border-radius:3px; background:var(--ring-track, var(--line)); margin-top:3px; overflow:hidden; } .sl-parts em{ display:block; height:100%; border-radius:3px; }
+  .sl-mood{ display:flex; align-items:center; gap:8px; margin:10px 0; font-size:14px; font-weight:700; } .sl-mood button{ font-size:24px; border:1px solid var(--line); background:var(--bg2); border-radius:12px; padding:3px 10px; }
+  .sl-rg{ margin-left:auto; text-transform:none; letter-spacing:0; }
+  .sl-avg{ display:flex; gap:18px; font-size:12.5px; color:var(--ink-dim); margin:2px 0 6px; } .sl-avg b{ font-family:var(--num-font); font-size:16px; color:var(--ink); margin-left:4px; }
+  .sl-sub{ font-size:11.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-dim); margin:14px 0 4px; }
+  .sl-minis{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } .sl-mini-v{ font-size:11.5px; color:var(--ink-dim); } .sl-mini-v b{ font-family:var(--num-font); font-size:15px; color:var(--ink); }
+  .sl-empty{ font-size:12.5px; color:var(--ink-dim); padding:12px 0; line-height:1.5; }
+  .sl-fx{ padding:8px 0; border-top:1px solid var(--line); } .sl-fx span{ display:block; font-size:13.5px; font-weight:600; line-height:1.35; } .sl-fx-b{ height:6px; border-radius:3px; background:var(--ring-track, var(--line)); margin:6px 0 3px; overflow:hidden; } .sl-fx-b i{ display:block; height:100%; border-radius:3px; } .sl-fx small{ font-size:11.5px; color:var(--ink-dim); }
+  .sl-more{ display:block; width:100%; margin:4px 0 20px; padding:12px; border:none; background:transparent; color:var(--ink-dim); font-size:13.5px; font-weight:700; }
+  .sa-hero{ display:flex; } .sa-head b{ display:block; font-family:var(--num-font); font-size:40px; color:var(--lime); line-height:1.1; } .sa-head span{ font-size:13.5px; color:var(--ink-dim); line-height:1.45; }
+  .sa-r{ font-size:12.5px; font-weight:700; margin-top:6px; }
+  .sa-cmp{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .sa-cmp div{ padding:14px; border-radius:14px; background:var(--bg2); border:1px solid var(--line); text-align:center; } .sa-cmp span{ display:block; font-size:12px; color:var(--ink-dim); } .sa-cmp b{ display:block; font-family:var(--num-font); font-size:28px; margin:4px 0; } .sa-cmp small{ font-size:11px; color:var(--ink-dim); }
   .vc-key{ margin-top:14px; font-size:12.5px; color:var(--ink-dim); line-height:1.5; } .vc-key summary{ font-weight:700; padding:6px 0; } .vc-key input{ width:100%; margin:8px 0; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:16px; }
   .vc-miss{ margin-top:12px; font-size:13px; } .vc-miss b{ display:block; margin-bottom:6px; } .vc-miss button{ display:block; width:100%; text-align:left; margin-bottom:6px; padding:10px 12px; border-radius:10px; border:1px dashed var(--amber, var(--line)); background:transparent; color:var(--ink); font-size:14px; }
   .vc-note{ font-size:12px; color:var(--ink-dim); margin-top:8px; line-height:1.45; }
@@ -2134,7 +2252,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health · <span style="color:var(--ink-dim)">v25.3</span></div>
+  <div class="eyebrow">Kaizen Health</div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
@@ -2454,6 +2572,10 @@
 
   <section class="view" id="view-tplan"><div id="tplanBox"></div></section>
   <section class="view" id="view-mob"><div id="mobBox"></div></section>
+  <section class="view" id="view-schlafhome"><div id="slHome"></div></section>
+  <section class="view" id="view-tests"><div id="testsBox"></div></section>
+  <section class="view" id="view-legal"><div id="legalBox"></div></section>
+  <section class="view" id="view-schlafana"><div id="slAna"></div></section>
   <section class="view" id="view-schlaf">
     <div class="insight"><b>Aus deinem Withings-Report:</b> Die letzten erfassten Nächte zeigten nur ca. 2h Schlaf — entweder ein Tracking-Fehler oder realer Schlafmangel. Falls Letzteres: das ist der stillste Muskel-Killer im Defizit, wichtiger als jede Makro-Feinjustierung.</div>
     <div class="card">
@@ -3228,6 +3350,147 @@ const data = {
     ["Essrhythmus","3 Hauptmahlzeiten","+ Cappuccino morgens"],
   ]
 };
+
+// ================= v27.0: FÜR WEITERE NUTZER — Besitzer-Erkennung, Ersteinrichtung, einfache Ansicht, Rechtliches =================
+// Impressum: vor der Weitergabe ausfüllen (Name, ladungsfähige Anschrift, E-Mail). Leere Felder werden als Platzhalter angezeigt.
+const KZ_LEGAL = { name: '', street: '', city: '', email: '' };
+const KZ_AI_NOTE = 'Mit dem Speichern stimmst du zu, dass die App die jeweilige Eingabe (Text oder Foto) zur Auswertung an Anthropic (Claude) sendet. Ohne Schlüssel bleibt alles auf deinem Gerät.';
+function kzOwner(){ return localStorage.getItem('cutplan_owner') === '1'; }
+function kzSimple(){ return localStorage.getItem('cutplan_simple') === '1'; }
+// Bestehende Installation (mit Daten) = Besitzer: alles bleibt wie gewohnt. Neue Installation = allgemeiner Modus mit Ersteinrichtung.
+(function kzBoot(){ try {
+  if (localStorage.getItem('cutplan_owner') !== null) return;
+  const has = ['cutplan_progress_v1', 'cutplan_checkin_v1', 'cutplan_nutrition_v1', 'cutplan_sleep_v1', 'cutplan_weight_v1', 'cutplan_sessions_v1', 'cutplan_pb_v1']
+    .some(k => { const v = localStorage.getItem(k); return v && v.length > 20; });
+  localStorage.setItem('cutplan_owner', has ? '1' : '0');
+  if (has) localStorage.setItem('cutplan_onboarded', '1'); else { localStorage.setItem('cutplan_blitz_off', '1'); localStorage.setItem('cutplan_simple', '1'); }
+} catch(e) {} })();
+const KZ_PERSONAL_VIEWS = ['roadmap', 'supps', 'mahlzeiten', 'bewegung', 'woche'];
+const KZ_ADV_VIEWS = ['motivation', 'wbericht'];
+const KZ_ADV_MENU = ['qlab'];
+function kzHidden(v){ if (v === 'training' && !kzOwner()) { try { if (!pbActivePlan()) return true; } catch(e) {} } return (!kzOwner() && KZ_PERSONAL_VIEWS.includes(v)) || (kzSimple() && (KZ_ADV_VIEWS.includes(v) || KZ_ADV_MENU.includes(v))); }
+
+// ---------- Ersteinrichtung ----------
+const KZ_ONB = { step: 0, d: { name: '', sex: 'm', age: '', height: '', weight: '', goal: 'cut', life: ['strength', 'fatloss'], act: 1.55, time: 'abends', simple: true, ok: false } };
+function kzOnbNeeded(){ return !kzOwner() && localStorage.getItem('cutplan_onboarded') !== '1'; }
+function openOnboarding(){
+  KZ_ONB.step = 0;
+  try { const p = loadProfile(), g = loadGoalCfg() || {}; Object.assign(KZ_ONB.d, { age: p.age || '', height: p.height || '', weight: p.startWeight || '', sex: g.sex || 'm', goal: g.goal || 'cut', act: g.activity || 1.55, time: g.trainTime || 'abends', name: localStorage.getItem('cutplan_name') || '', simple: kzSimple() }); } catch(e) {}
+  let ov = document.getElementById('kzOnb');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'kzOnb'; ov.className = 'pb-ov kz-onb'; document.body.appendChild(ov); }
+  ov.classList.add('open'); document.body.classList.add('as-lock'); kzOnbRender();
+}
+function kzOnbRender(){
+  const ov = document.getElementById('kzOnb'), d = KZ_ONB.d, s = KZ_ONB.step, N = 5;
+  const chips = (key, opts) => `<div class="kz-chips">${opts.map(([v, l, sub]) => `<button class="kz-chip${String(d[key]) === String(v) ? ' on' : ''}" data-k="${key}" data-v="${v}"><b>${l}</b>${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>`;
+  let body = '', next = 'Weiter', can = true;
+  if (s === 0) {
+    can = d.ok;
+    body = `<div class="kz-logo">改善</div><h1 class="kz-h1">Willkommen bei<br>Kaizen Health</h1>
+      <div class="kz-feat"><div><span>🏋️</span><b>Training</b><small>Plan, Fortschritt, Tagesform</small></div><div><span>🌙</span><b>Schlaf</b><small>Wecker, Nacht, Erholung</small></div><div><span>🥗</span><b>Ernährung</b><small>Einfach sprechen statt suchen</small></div></div>
+      <div class="kz-note"><b>Deine Daten bleiben auf deinem iPhone.</b> Es gibt kein Konto und keinen Server. Sichere sie ab und zu über „Backup“.</div>
+      <label class="kz-ok"><input type="checkbox" id="kzOk" ${d.ok ? 'checked' : ''}><span><b>Gesundheitshinweis gelesen.</b> Kaizen Health ist eine Fitness- und Wellness-App. Sie stellt keine Diagnosen, ersetzt keine ärztliche Beratung und ist kein Medizinprodukt. Alle Werte sind Schätzungen. Bei Beschwerden, Vorerkrankungen oder vor größeren Veränderungen bei Training und Ernährung sprich mit einer Ärztin oder einem Arzt. <a href="#" id="kzLegalLnk">Datenschutz &amp; Hinweise</a></span></label>`;
+    next = 'Los geht\'s';
+  } else if (s === 1) {
+    can = +d.age >= 16 && +d.age <= 99 && +d.height >= 120 && +d.height <= 230 && +d.weight >= 35 && +d.weight <= 250;
+    body = `<div class="kz-step">Über dich</div><h2 class="kz-h2">Damit die App deinen Bedarf berechnen kann</h2>
+      <label class="kz-f"><span>Vorname <i>optional</i></span><input id="kzName" value="${pbEsc(d.name)}" autocomplete="given-name"></label>
+      <div class="kz-lbl">Geschlecht <i>für die Grundumsatz-Formel</i></div>${chips('sex', [['m', 'Männlich'], ['w', 'Weiblich']])}
+      <div class="kz-3"><label class="kz-f"><span>Alter</span><input id="kzAge" type="number" inputmode="numeric" value="${d.age}"></label><label class="kz-f"><span>Größe (cm)</span><input id="kzH" type="number" inputmode="numeric" value="${d.height}"></label><label class="kz-f"><span>Gewicht (kg)</span><input id="kzW" type="number" inputmode="decimal" value="${d.weight}"></label></div>
+      <div class="kz-hint" id="kzErr">${can ? '' : 'Bitte Alter (ab 16), Größe und Gewicht eintragen.'}</div>`;
+  } else if (s === 2) {
+    body = `<div class="kz-step">Dein Ziel</div><h2 class="kz-h2">Was möchtest du erreichen?</h2>
+      ${chips('goal', [['cut', 'Fett verlieren', 'langsam, Muskeln erhalten'], ['maintain', 'Fitter werden', 'Gewicht halten'], ['bulk', 'Muskeln aufbauen', 'leichter Überschuss']])}
+      <div class="kz-lbl">Worauf soll die App besonders achten? <i>mehrere möglich</i></div>
+      <div class="kz-chips wrap">${LIFE_GOALS.map(([k, ic, l]) => `<button class="kz-chip sm${d.life.includes(k) ? ' on' : ''}" data-life="${k}"><b>${ic} ${l}</b></button>`).join('')}</div>`;
+  } else if (s === 3) {
+    body = `<div class="kz-step">Dein Alltag</div><h2 class="kz-h2">Wie aktiv bist du — ohne Training?</h2>
+      ${chips('act', [[1.4, 'Überwiegend sitzend', 'Büro, wenig Wege'], [1.55, 'Etwas aktiv', 'regelmäßig zu Fuß'], [1.7, 'Aktiv', 'viel auf den Beinen'], [1.85, 'Sehr aktiv', 'körperliche Arbeit']])}
+      <div class="kz-lbl">Wann trainierst du meistens?</div>${chips('time', [['morgens', 'Morgens'], ['mittags', 'Mittags'], ['nachmittags', 'Nachmittags'], ['abends', 'Abends']])}`;
+  } else if (s === 4) {
+    body = `<div class="kz-step">Ansicht</div><h2 class="kz-h2">Wie viel möchtest du sehen?</h2>
+      ${chips('simple', [[true, 'Einfach', 'Das Wichtigste — empfohlen für den Start'], [false, 'Alle Funktionen', 'Auch Selbst-Experimente, Erkenntnisse, Wochenbericht']])}
+      <div class="kz-hint">Kannst du jederzeit unter Mehr → Einstellungen ändern.</div>`;
+    next = 'Fertig';
+  } else {
+    let g = null; try { g = computeAutoGoals(loadGoalCfg()); } catch(e) {}
+    body = `<div class="kz-logo">✓</div><h1 class="kz-h1">${d.name ? 'Alles bereit, ' + pbEsc(d.name) + '!' : 'Alles bereit!'}</h1>
+      ${g ? `<div class="kz-res"><div><b>${fmtNum(g.kcal)}</b><span>kcal pro Tag</span></div><div><b>${g.p} g</b><span>Eiweiß</span></div><div><b>${g.c} g</b><span>Kohlenhydrate</span></div><div><b>${g.f} g</b><span>Fett</span></div></div>
+        <div class="kz-hint">${pbEsc(g.method)} · ${pbEsc(g.deltaTxt)}. Die App passt das mit deinen echten Daten an.</div>` : ''}
+      <button class="ck-go" id="kzPlan" style="margin-top:20px">🏋️ Trainingsplan erstellen · 2 min</button>
+      <button class="vc-alt" id="kzLater">Später — erst umschauen</button>`;
+  }
+  ov.innerHTML = `<div class="kz-wrap">${s > 0 && s < N ? `<div class="kz-top"><button class="kz-back" id="kzBack">‹</button><div class="kz-prog">${[1, 2, 3, 4].map(i => `<i class="${i <= s ? 'on' : ''}"></i>`).join('')}</div><span></span></div>` : ''}
+    <div class="kz-body">${body}</div>
+    ${s < N ? `<div class="kz-foot"><button class="ck-go" id="kzNext" ${can ? '' : 'disabled'}>${next}</button></div>` : ''}</div>`;
+  const $ = id => document.getElementById(id);
+  ov.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k, v = b.dataset.v; d[k] = k === 'act' ? +v : k === 'simple' ? v === 'true' : v; kzOnbRender(); });
+  ov.querySelectorAll('[data-life]').forEach(b => b.onclick = () => { const k = b.dataset.life; d.life = d.life.includes(k) ? d.life.filter(x => x !== k) : d.life.concat(k); kzOnbRender(); });
+  const ok = $('kzOk'); if (ok) ok.onchange = () => { d.ok = ok.checked; kzOnbRender(); };
+  const ll = $('kzLegalLnk'); if (ll) ll.onclick = e => { e.preventDefault(); kzLegalSheet(); };
+  const bind = (id, key) => { const e = $(id); if (e) e.oninput = () => { d[key] = e.value.trim(); const nx = $('kzNext'); const okk = +d.age >= 16 && +d.age <= 99 && +d.height >= 120 && +d.height <= 230 && +d.weight >= 35 && +d.weight <= 250; if (nx && s === 1) { nx.disabled = !okk; $('kzErr').textContent = okk ? '' : 'Bitte Alter (ab 16), Größe und Gewicht eintragen.'; } }; };
+  bind('kzName', 'name'); bind('kzAge', 'age'); bind('kzH', 'height'); bind('kzW', 'weight');
+  const bk = $('kzBack'); if (bk) bk.onclick = () => { KZ_ONB.step--; kzOnbRender(); };
+  const nx = $('kzNext'); if (nx) nx.onclick = () => { if (nx.disabled) return; if (KZ_ONB.step === 4) kzOnbSave(); KZ_ONB.step++; kzOnbRender(); };
+  const pl = $('kzPlan'); if (pl) pl.onclick = () => { kzOnbClose(); switchTab('train'); showView('tplan'); setTimeout(() => { try { pbOpenWizard(); } catch(e) {} }, 150); };
+  const lt = $('kzLater'); if (lt) lt.onclick = kzOnbClose;
+}
+function kzOnbSave(){
+  const d = KZ_ONB.d, w = Math.round(parseFloat(String(d.weight).replace(',', '.')) * 10) / 10;
+  const p = loadProfile(); p.age = String(d.age); p.height = String(d.height); if (!p.startWeight) p.startWeight = String(w); saveProfile(p);
+  try { const wl = _js('cutplan_weight_v1'); wl[localDateStr(Date.now())] = w; localStorage.setItem('cutplan_weight_v1', JSON.stringify(wl)); } catch(e) {}
+  const g = Object.assign({}, GOAL_DEFAULTS, loadGoalCfg() || {}, { mode: 'auto', goal: d.goal, sex: d.sex, activity: d.act, trainTime: d.time, rate: d.goal === 'cut' ? 0.5 : 0.25 }); saveGoalCfg(g);
+  try { saveArr('cutplan_lifegoals_v1', d.life); } catch(e) {}
+  if (d.name) localStorage.setItem('cutplan_name', d.name); else localStorage.removeItem('cutplan_name');
+  localStorage.setItem('cutplan_simple', d.simple ? '1' : '0');
+  localStorage.setItem('cutplan_onboarded', '1'); if (!localStorage.getItem('cutplan_onb_date')) localStorage.setItem('cutplan_onb_date', localDateStr(Date.now()));
+}
+function kzOnbClose(){ const ov = document.getElementById('kzOnb'); if (ov) ov.classList.remove('open'); document.body.classList.remove('as-lock'); try { renderNav(); switchTab('dashboard'); } catch(e) {} }
+
+// ---------- Rechtliches ----------
+function kzLegalHTML(){
+  const L = KZ_LEGAL, ph = (v, t) => v ? pbEsc(v) : `<span class="kz-ph">[${t}]</span>`;
+  return `<div class="card"><div class="card-title">Gesundheitshinweis</div><div class="kz-txt">
+      <p>Kaizen Health ist eine App für Fitness, Training, Ernährung und Wohlbefinden. Sie ist <b>kein Medizinprodukt</b>, stellt keine Diagnosen und gibt keine Behandlungsempfehlungen.</p>
+      <p>Alle Kennzahlen — etwa Kalorienbedarf, Erholung, Schlafprofil, Schnarchen, Tagesform oder Prognosen — sind <b>Schätzungen</b> aus deinen Eingaben und Sensordaten. Sie können ungenau sein.</p>
+      <p>Sprich vor größeren Veränderungen bei Training oder Ernährung, bei Vorerkrankungen, Schwangerschaft, Schmerzen oder anderen Beschwerden mit einer Ärztin oder einem Arzt. Brich Übungen und Tests bei Schmerzen, Schwindel oder Atemnot sofort ab.</p></div></div>
+    <div class="card"><div class="card-title">Datenschutz</div><div class="kz-txt">
+      <p><b>Kurz gesagt:</b> Deine Daten bleiben auf deinem Gerät. Es gibt kein Konto, keine Werbung, kein Tracking und keinen eigenen Server.</p>
+      <p><b>Speicherung.</b> Alles, was du einträgst (Training, Ernährung, Schlaf, Körperwerte, Antworten), wird nur im Speicher dieser App auf deinem Gerät abgelegt. Backups erstellst du selbst als Datei und entscheidest, wo du sie speicherst.</p>
+      <p><b>Mikrofon und Bewegungssensor</b> (Nachtmodus, Sprechen, Sprungtest) werden nur während der jeweiligen Funktion genutzt und direkt auf dem Gerät ausgewertet. Es werden keine Tonaufnahmen gespeichert oder übertragen.</p>
+      <p><b>Dienste, die die App nur bei Bedarf aufruft</b> — dabei wird technisch deine IP-Adresse übertragen:</p>
+      <ul><li>Bereitstellung der App: GitHub Pages (GitHub Inc.)</li>
+        <li>Barcode-Suche: Open Food Facts — nur der gescannte Code</li>
+        <li>Wetter für Prognosen: Open-Meteo — nur wenn du einen Ort oder Standort freigibst</li>
+        <li>Übungsbilder und 3D-Modelle: GitHub / jsDelivr — beim Öffnen einer Übung</li>
+        <li>Videos: YouTube — nur wenn du einen Videolink antippst</li>
+        <li><b>Optional, KI-Funktionen:</b> Anthropic (Claude) — nur wenn du selbst einen API-Schlüssel einträgst. Dann wird die jeweilige Eingabe (z. B. Essensbeschreibung, Etikettfoto, zusammengefasste Werte für Vorschläge) an Anthropic gesendet. Der Schlüssel bleibt nur auf deinem Gerät und kommt in kein Backup.</li></ul>
+      <p><b>Apple Health</b> wird nur über einen Kurzbefehl gelesen, den du selbst einrichtest.</p>
+      <p><b>Deine Rechte.</b> Da die App keine Daten auf einem Server speichert, liegen sie allein bei dir. Löschen: Einstellungen → Daten, oder die App vom Home-Bildschirm entfernen und die Website-Daten in Safari löschen.</p></div></div>
+    <div class="card"><div class="card-title">Impressum</div><div class="kz-txt">
+      <p>Angaben gemäß § 5 DDG<br>${ph(L.name, 'Vor- und Nachname')}<br>${ph(L.street, 'Straße und Hausnummer')}<br>${ph(L.city, 'PLZ und Ort')}</p>
+      <p>Kontakt: ${L.email ? `<a href="mailto:${pbEsc(L.email)}">${pbEsc(L.email)}</a>` : '<span class="kz-ph">[E-Mail]</span>'}</p>
+      <p class="kz-small">Quellen für Übungsdaten: free-exercise-db (gemeinfrei), talktofit-3d-exercises (MIT-Lizenz), Open Food Facts (ODbL).</p></div></div>`;
+}
+function renderLegal(){ const el = document.getElementById('legalBox'); if (el) el.innerHTML = kzLegalHTML(); }
+function kzLegalSheet(){
+  let ov = document.getElementById('kzLegal');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'kzLegal'; ov.className = 'pb-ov'; ov.style.zIndex = '400'; document.body.appendChild(ov); }
+  ov.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">HINWEISE</span><button class="pb-close" id="kzLX" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body">${kzLegalHTML()}</div>`;
+  ov.classList.add('open'); document.getElementById('kzLX').onclick = () => ov.classList.remove('open');
+}
+// Einstellungen: Ansicht, Einrichtung, Rechtliches
+function kzSettingsHTML(){
+  return `<div class="card"><div class="card-title">Ansicht</div>
+    <div class="sl-seg" style="margin-bottom:8px"><button class="${kzSimple() ? 'on' : ''}" data-simple="1">Einfach</button><button class="${kzSimple() ? '' : 'on'}" data-simple="0">Alle Funktionen</button></div>
+    <div class="ana-note">„Einfach“ blendet Erkenntnisse, Wochenbericht und das Fragen-Labor aus. Deine Daten bleiben erhalten.</div>
+    <div class="kz-links"><button id="kzReOnb">Ersteinrichtung wiederholen ›</button><button onclick="switchTab('mehr');showView('legal')">Datenschutz, Hinweise &amp; Impressum ›</button></div></div>`;
+}
+function kzBindSettings(root){
+  root.querySelectorAll('[data-simple]').forEach(b => b.onclick = () => { localStorage.setItem('cutplan_simple', b.dataset.simple); try { renderNav(); } catch(e) {} switchTab('mehr'); showView('einstellungen'); });
+  const r = root.querySelector('#kzReOnb'); if (r) r.onclick = openOnboarding;
+}
+window.addEventListener('load', () => { try { if (kzOnbNeeded()) setTimeout(openOnboarding, 300); } catch(e) {} });
 
 // ================= TRAININGSPLAN-BAUER: Muskeln & Übungsdatenbank =================
 // Bilder: free-exercise-db (github.com/yuhonas/free-exercise-db, laut Projekt gemeinfrei/Unlicense) — nur auf Knopfdruck geladen.
@@ -4273,7 +4536,8 @@ function pbActivePlan(){ const st = pbLoad(); return (st.active && st.plans.find
 // ---------- Aktiven Plan in die ganze App übernehmen (läuft vor dem Übungskatalog) ----------
 function pbApplyActive(){
   PB_WD.forEach(k => { if (data.trainingDays[k]) data.trainingDays[k].kind = PB_ORIG_KIND[k]; });
-  const p = pbActivePlan(); if (!p) return;
+  const p = pbActivePlan();
+  if (!p) { if (!kzOwner()) { const td = {}; PB_WD.forEach((k, i) => { td[k] = { label: PB_WDS[k] + ' · noch kein Plan', sub: 'Erstelle deinen Trainingsplan unter Training → Plan', exercises: [], rest: true, kind: 'rest' }; const dd = data.days[i] || {}; dd.training = 'Noch kein Plan'; dd.type = 'kein Plan'; dd.vol = '—'; }); data.trainingDays = td; } return; }
   try {
     const td = {};
     PB_WD.forEach((k, i) => {
@@ -4427,7 +4691,7 @@ function pbFillGaps(plan){
   return added;
 }
 // ---------- Vorlagen ----------
-const PB_DEF_ANS = () => ({ ziel: ((loadGoalCfg() || {}).goal === 'bulk') ? 'muskel' : 'cut', tage: 5, dauer: 45, geraete: ['studio', 'stange', 'ringe'], level: 'fort' });
+const PB_DEF_ANS = () => { const g = (loadGoalCfg() || {}).goal, own = kzOwner(); return { ziel: g === 'bulk' ? 'muskel' : g === 'maintain' ? 'fit' : 'cut', tage: own ? 5 : 3, dauer: own ? 45 : 60, geraete: own ? ['studio', 'stange', 'ringe'] : ['studio'], level: own ? 'fort' : 'neu' }; };
 const PB_DEF_MUSCLES = () => PB_MUSCLES.map(m => m[0]).filter(m => !['forearm', 'adductors', 'glute_med'].includes(m));
 const PB_TEMPLATES = [
   { id: 'orig', n: 'Dein Original-Plan', sub: 'Ober/Unter + Core & Walk-Run', orig: true },
@@ -5618,10 +5882,10 @@ function renderPlanView(){
       <button class="pb-newrow" id="pbNewTpl"><span class="pb-ni"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg></span><span><b>Aus Vorlage</b><small>Fertigen Plan wählen und anpassen</small></span><i>›</i></button>
       <button class="pb-newrow" id="pbNewEmpty"><span class="pb-ni"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><span><b>Frei bauen</b><small>Leere Woche, alles selbst festlegen</small></span><i>›</i></button></div>
     <div class="pb-sec" id="pbTplSec">Vorlagen</div>
-    <div class="pb-tpls">${PB_TEMPLATES.map(t => `<button class="pb-tpl" data-tpl="${t.id}"><b>${t.n}</b><small>${t.sub}</small></button>`).join('')}</div>
+    <div class="pb-tpls">${PB_TEMPLATES.filter(t => kzOwner() || !t.orig).map(t => `<button class="pb-tpl" data-tpl="${t.id}"><b>${t.n}</b><small>${t.sub}</small></button>`).join('')}</div>
     <div class="pb-sec">Meine Pläne</div>
     <div class="card list pb-mine">
-      <div class="pb-plan${act ? '' : ' on'}"><div><b>Original-Plan (Cut 2026)</b><small>fest eingebaut${act ? '' : ' · aktiv'}</small></div>${act ? '<button class="pb-btn2 sm" data-pact="orig">Aktivieren</button>' : '<span class="pb-badge">aktiv</span>'}</div>
+      ${kzOwner() ? '' : '<!--'}<div class="pb-plan${act ? '' : ' on'}"><div><b>Original-Plan (Cut 2026)</b><small>fest eingebaut${act ? '' : ' · aktiv'}</small></div>${act ? '<button class="pb-btn2 sm" data-pact="orig">Aktivieren</button>' : '<span class="pb-badge">aktiv</span>'}</div>${kzOwner() ? '' : '-->'}
       ${plans.map(x => `<div class="pb-plan${x.id === st.active ? ' on' : ''}"><div><b>${pbEsc(x.name)}</b><small>${PB_WD.filter(k => x.week[k]).length} Tage · geändert ${fmtDate(localDateStr(x.updated || Date.now()))}${x.id === st.active ? ' · aktiv' : ''}</small></div>
         <span class="pb-planbtns">${x.id === st.active ? '<span class="pb-badge">aktiv</span>' : `<button class="pb-btn2 sm" data-pact="${x.id}">Aktivieren</button>`}<button class="pb-ib" data-pedit="${x.id}" aria-label="Bearbeiten"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg></button><button class="pb-ib" data-pexp="${x.id}" aria-label="Teilen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"></path></svg></button><button class="pb-ib del" data-pdel="${x.id}" aria-label="Löschen">${PB_ICO.x}</button></span></div>`).join('')}
       <label class="pb-import">Plan aus Datei importieren<input type="file" accept=".json,application/json" id="pbImport" hidden></label></div>
@@ -5794,6 +6058,7 @@ function renderSupps(){
 
 function renderKpis(){
   const el = document.getElementById('kpiList');
+  if (!kzOwner()) { const c = el && el.closest('.card'); if (c) c.style.display = 'none'; return; }
   el.innerHTML = data.kpis.map(([label,val,note]) => `
     <div class="kpi-row">
       <span class="kpi-label">${label}</span>
@@ -5806,19 +6071,25 @@ const navGroups = [
   {id:'dashboard', title:'Cockpit', icon:'M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5',
    views:[{v:'dashboard', label:'Cockpit'}]},
   {id:'train', title:'Training', icon:'M6.5 6.5l11 11M4 20l4-1 1-4-1-3-3 1-1 4-4 1zM20 4l-4 1-1 4 1 3 3-1 1-4 4-1z',
-   views:[{v:'progress', label:'Training'},{v:'tplan', label:'Plan'},{v:'mob', label:'Mobility'}]},
+   views:[{v:'progress', label:'Training'},{v:'tplan', label:'Plan'},{v:'mob', label:'Mobility'},{v:'tests', label:'Tests'}]},
   {id:'food', title:'Ernährung', icon:'M6 3v8a3 3 0 006 0V3M9 11v10M17 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6zM17 12v9',
    views:[{v:'ernaehrung', label:'Tagebuch'}]},
+  {id:'sleep', title:'Schlaf', icon:'M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z',
+   views:[{v:'schlafhome', label:'Schlaf'}]},
   {id:'analyse', title:'Analyse', icon:'M3 3v18h18M7 15l4-4 3 3 5-6',
-   views:[{v:'trends', label:'Trends'},{v:'analyse', label:'Leistung'},{v:'wbericht', label:'Woche'},{v:'motivation', label:'Erkenntnisse'},{v:'koerper', label:'Körper'}]},
+   views:[{v:'trends', label:'Trends'},{v:'analyse', label:'Leistung'},{v:'schlafana', label:'Schlaf'},{v:'wbericht', label:'Woche'},{v:'motivation', label:'Erkenntnisse'},{v:'koerper', label:'Körper'}]},
   {id:'mehr', title:'Mehr', icon:'M5 12h.01M12 12h.01M19 12h.01M5 12a1 1 0 100-.01M12 12a1 1 0 100-.01M19 12a1 1 0 100-.01',
    views:[{v:'mehrmenu', label:'Übersicht'},{v:'goals', label:'Deine Ziele'},{v:'mydb', label:'Meine Datenbank'},{v:'woche', label:'Wochenplan'},{v:'training', label:'Übungen'},{v:'roadmap', label:'Roadmap'},{v:'supps', label:'Supps'},
-          {v:'mahlzeiten', label:'Ernährungsplan'},{v:'bewegung', label:'Prinzipien'},{v:'ziel', label:'Profil'},{v:'health', label:'Schlaf & Schritte'},{v:'einstellungen', label:'Design & Daten'}]},
+          {v:'mahlzeiten', label:'Ernährungsplan'},{v:'bewegung', label:'Prinzipien'},{v:'ziel', label:'Profil'},{v:'health', label:'Schlaf & Schritte'},{v:'einstellungen', label:'Design & Daten'},{v:'legal', label:'Rechtliches'}]},
 ];
 
 const viewMeta = {
   dashboard:{title:'Cockpit', sub:'Tagesstand, Check-in & Körperwerte'},
   analyse:{title:'Analyse', sub:'Leistung, Hebel & Zusammenhänge'},
+  schlafhome:{title:'Schlaf', sub:'Wecker, letzte Nacht & Verlauf'},
+  tests:{title:'Leistungstest', sub:'Tagesform & Fitness-Marker'},
+  legal:{title:'Datenschutz & Hinweise', sub:'Gesundheitshinweis, Datenschutz, Impressum'},
+  schlafana:{title:'Schlaf & Leistung', sub:'Wie dein Schlaf dein Training beeinflusst'},
   trends:{title:'Trends', sub:'Erholung, Belastung und Schlaf im Verlauf'},
   wbericht:{title:'Wochenbericht', sub:'Bilanz und Anpassungen für die neue Woche'},
   motivation:{title:'Erkenntnisse', sub:'Was die App über dich gelernt hat'},
@@ -5863,19 +6134,24 @@ function showView(viewId){
   if (viewId==='progress') { try { currentProgTab = 'today'; switchProgView(); } catch(e) {} }
   if (viewId==='tplan') { try { renderPlanView(); } catch(e) { console.error(e); } }
   if (viewId==='mob') { try { renderMobView(); } catch(e) { console.error(e); } }
-  if (viewId==='einstellungen') renderSettings();
+  if (viewId==='einstellungen') { renderSettings(); try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzSettingsHTML()); kzBindSettings(as); } catch(e) { console.warn(e); } }
+  if (viewId==='legal') renderLegal();
   if (viewId==='ernaehrung') { try { renderNutToday(); } catch(e) {} }
   if (viewId==='motivation') { try { renderMotivation(); } catch(e) {} }
   if (viewId==='wbericht') { try { renderWeekReport(); } catch(e) {} }
   if (viewId==='trends') { try { renderTrends(); } catch(e) {} }
   if (viewId==='ziel') renderProfile();
+  if (viewId==='health') { try { switchHlView(); } catch(e) {} }
+  if (viewId==='tests') { try { renderTests(); } catch(e) { console.error(e); } }
+  if (viewId==='schlafhome') { try { renderSleepHome(); } catch(e) { console.error(e); } }
+  if (viewId==='schlafana') { try { renderSleepAnalysis(); } catch(e) { console.error(e); } }
   window.scrollTo(0,0);
 }
 
 function switchTab(groupId){
   currentGroup = groupId;
   const fab = document.getElementById('momFab'); if (fab) fab.style.display = groupId === 'dashboard' ? '' : 'none';   // im Training ausgeblendet (v24.2)
-  const g = navGroups.find(x=>x.id===groupId);
+  const g0 = navGroups.find(x=>x.id===groupId), g = Object.assign({}, g0, { views: g0.views.filter(v => !kzHidden(v.v)) });
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.id===groupId));
   const sn = document.getElementById('subNav');
   if (g.views.length > 1 && groupId !== 'mehr') {
@@ -6807,6 +7083,11 @@ function restBlocks(listEl, list, live, running){
 }
 
 function renderTodayEntry(){
+  { const pt = document.getElementById('progToday'); let np = document.getElementById('kzNoPlan');
+    const none = !kzOwner() && !pbActivePlan();
+    if (pt) { pt.classList.toggle('kz-noplan', none);
+      if (none && !np) { pt.insertAdjacentHTML('afterbegin', `<div id="kzNoPlan" class="card kz-np"><div class="kz-np-ic">🏋️</div><h2>Noch kein Trainingsplan</h2><p>Beantworte ein paar Fragen — die App stellt dir einen Plan passend zu Ziel, Zeit und Ausstattung zusammen.</p><button class="ck-go" onclick="showView('tplan');setTimeout(()=>pbOpenWizard(),120)">Plan erstellen · 2 min</button><button class="vc-alt" onclick="showView('tplan')">Vorlage wählen</button></div>`); }
+      if (none) return; } }
   if (!migrationDone) { migrateProgressNames(); migrationDone = true; }
   renderDataStatus();
   renderSessionTimer();
@@ -6862,7 +7143,7 @@ function renderTodayEntry(){
       const d = lastDate.split('-');
       lastTxt = `Letztes Mal (${d[2]}.${d[1]}.): ${parts.join(' · ')}`;
     } else {
-      lastTxt = 'Noch kein früherer Eintrag — heute ist dein Startwert.';
+      lastTxt = 'Erstes Mal — heute ist dein Startwert.';
     }
 
     const rows = [];
@@ -6933,7 +7214,7 @@ function renderTodayEntry(){
         <span class="qc-chev">⌄</span>
       </div>
       <div class="qcard-body">
-        ${ex.extra ? '' : `<div class="qc-swaprow">${ex.swappedFrom ? `<span>Plan: <b>${ex.swappedFrom}</b></span><button class="qc-swapbtn" data-orig="${ex.swappedFrom}">Ändern</button><button class="qc-swapbtn ghost" data-back="${ex.swappedFrom}">Original</button>` : `<button class="qc-swapbtn" data-orig="${ex.name}">⇄ Gerät besetzt? Heute tauschen</button>`}</div>`}
+        ${ex.swappedFrom ? `<div class="qc-swaprow"><span>Plan: <b>${ex.swappedFrom}</b></span><button class="qc-swapbtn" data-orig="${ex.swappedFrom}">Ändern</button><button class="qc-swapbtn ghost" data-back="${ex.swappedFrom}">Original</button></div>` : ''}
         ${isBodyweightExercise(ex.name) && exerciseKind(ex.sets) === 'reps' ? bwBoxHTML(ex.name, today) : ''}
         <div class="qcard-last prev-line">${lastTxt}</div>
         ${(() => { try { return nextGoalLine(ex, hist, today); } catch(e) { return ''; } })()}
@@ -6941,16 +7222,19 @@ function renderTodayEntry(){
         ${kind !== 'duration' || ex.extra ? `<div class="qc-addrow">${kind !== 'duration' ? `<button class="qc-addset" data-ex="${ex.name}">＋ Satz <small>nur heute</small></button>` : ''}${kind !== 'duration' && (ex.extraSets || (ex.extra && nSets > 1)) ? `<button class="qc-delset" data-ex="${ex.name}">− Satz</button>` : ''}${ex.extra ? `<button class="qc-delex" data-ex="${ex.name}">Entfernen</button>` : ''}</div>` : ''}
         <div class="vol-box" data-volfor="${ex.name}"></div>
         ${copyBtn}
-        <div class="qc-extra">
-          ${(() => { try { const x = pbExOf({ n: ex.name }); return x ? (ttfFor(x) ? `<button class="qc-how" data-pbid="${x.id}"><b class="qc-3d">3D</b><span>So geht's · 3D-Ansicht</span></button>` : `<button class="qc-how" data-pbid="${x.id}">${x.img ? PB_ICO.img : PB_ICO.play}<span>So geht's · ${x.img ? 'Bild &amp; ' : ''}Video</span></button>`) : ''; } catch(e) { return ''; } })()}
-          ${ex.note ? `<details class="qc-tech"><summary>Technik &amp; Hinweise</summary><div>${ex.note}</div></details>` : ''}
+        <div class="qc-acts">
+          ${ex.extra || ex.swappedFrom ? '' : `<button class="qc-swapbtn qc-act" data-orig="${ex.name}" title="Gerät besetzt? Nur für heute tauschen">⇄ Tauschen</button>`}
+          ${(() => { try { const x = pbExOf({ n: ex.name }); return x ? (ttfFor(x) ? `<button class="qc-how qc-act" data-pbid="${x.id}"><b class="qc-3d">3D</b><span>So geht's</span></button>` : `<button class="qc-how qc-act" data-pbid="${x.id}">${x.img ? PB_ICO.img : PB_ICO.play}<span>So geht's · ${x.img ? 'Bild &amp; ' : ''}Video</span></button>`) : ''; } catch(e) { return ''; } })()}
+          ${ex.note ? `<button class="qc-act" type="button" onclick="const t=this.parentElement.nextElementSibling;t.hidden=!t.hidden;this.classList.toggle('on',!t.hidden)">Technik</button>` : ''}
+        </div>
+        ${ex.note ? `<div class="qc-techbox" hidden>${ex.note}</div>` : ''}
         </div>
       </div>
     </div>`;
   }).join('');
 
   try { if (deloadActive()) listEl.insertAdjacentHTML('afterbegin', `<div class="ins ins-info" style="margin-bottom:12px"><div class="ins-ic">🧘</div><div class="ins-b"><div class="ins-t">Deload-Woche</div><div class="ins-s">Etwa 60 % deiner üblichen Gewichte, je Übung ein Satz weniger. Saubere Technik statt Rekorde.</div></div></div>`); } catch(e) {}
-  listEl.insertAdjacentHTML('beforeend', `<button class="qc-addex" id="qcAddEx"><b>＋ Übung hinzufügen</b><span>Noch Kraft? Z. B. Bauch am Ende — nur heute, dein Plan bleibt unverändert.</span></button>`);
+  listEl.insertAdjacentHTML('beforeend', `<button class="qc-addex" id="qcAddEx"><b>＋ Übung hinzufügen</b><span>nur für heute</span></button>`);
   document.getElementById('qcAddEx').onclick = () => xtOpen();
   if (ordOn(localDateStr(Date.now()), currentProgDayKey)) {
     listEl.insertAdjacentHTML('beforeend', `<button class="qc-ordreset" id="qcOrdReset">↺ Plan-Reihenfolge wiederherstellen</button>`);
@@ -9188,7 +9472,7 @@ function renderHeuteAlt(){
   };
   save('cutplan_weight_v1', 'qW', v => Math.round(v * 10) / 10, v => v >= 40 && v <= 250, 'Gewicht');
   save('cutplan_steps_v1', 'qS', v => Math.round(v), v => v >= 0 && v <= 100000, 'Schritte');
-  save('cutplan_sleep_v1', 'qL', (v, old) => Object.assign({}, old || {}, { h: Math.round(v * 10) / 10 }), v => v >= 0 && v <= 16, 'Schlaf');
+  save('cutplan_sleep_v1', 'qL', (v, old) => Object.assign({}, old || {}, { h: Math.round(v * 10) / 10, hN: undefined }), v => v >= 0 && v <= 16, 'Schlaf');
 
   if (a) heuteTick = setInterval(() => {
     const c = document.getElementById('heuteClock');
@@ -9280,7 +9564,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v25.3 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
+    <div class="set-info">Kaizen Health v27.0 · ${Math.round(used / 1024)} KB Daten auf diesem iPhone · alles bleibt lokal</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -9638,7 +9922,7 @@ function renderDescribe(){
     <textarea id="dsText" rows="4" placeholder="z. B. 3 Eier, 2 Scheiben Vollkornbrot mit Butter, 200 g Skyr mit Heidelbeeren und ein Kaffee mit Milch">${svgEsc(DESC.text)}</textarea>
     ${hasKey ? `<button class="ck-go" id="dsGo" ${DESC.busy ? 'disabled' : ''}>${DESC.busy ? 'Claude rechnet …' : 'Auswerten'}</button>` :
       `<div class="sc-key"><b>Dafür brauchst du einmalig deinen Claude-API-Schlüssel</b> (console.anthropic.com → API Keys). Er bleibt nur auf diesem iPhone und kommt in kein Backup.
-        <input id="dsKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="dsKeySave">Speichern</button></div>`}
+        <input id="dsKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="dsKeySave">Speichern</button><small class="kz-ai">${KZ_AI_NOTE}</small></div>`}
     <div class="hk-status" id="dsMsg">${svgEsc(DESC.err)}</div>
     <div class="ds-note">Bekannte Lebensmittel aus deinem Verlauf werden mit deinen echten Werten übernommen. Alles andere schätzt Claude — du siehst vorher jede Position und kannst Mengen ändern. Kostet etwa 0,1 Cent pro Mahlzeit.</div>
   </div>`;
@@ -9930,7 +10214,7 @@ function vcRender(state, msg){
       ${msg ? `<div class="vc-msg">${svgEsc(msg)}</div>` : '<div class="vc-ex">Schreib es auf oder tippe aufs Mikrofon unten auf der Tastatur, dann auf „Eintragen“. Routinen kannst du beim Namen nennen.</div>'}
       ${voiceSupported() ? '<button class="vc-alt" id="vcVoice">🎙 Doch über die App sprechen</button>' : ''}
       ${key ? '' : `<details class="vc-key"><summary>Genauer mit Claude (optional)</summary><div>Ohne Schlüssel erkennt die App alles aus deinem Verlauf, deinen Routinen und der Lebensmittel-Datenbank. Mit deinem Claude-API-Schlüssel (console.anthropic.com → API Keys) versteht sie auch freie Beschreibungen und schätzt Unbekanntes. Er bleibt nur auf diesem iPhone und kommt in kein Backup.
-        <input id="vcKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="vcKeySave">Speichern</button></div></details>`}`;
+        <input id="vcKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="vcKeySave">Speichern</button><small class="kz-ai">${KZ_AI_NOTE}</small></div></details>`}`;
     const t = document.getElementById('vcText'); const sync = () => { VC.text = t.value; };
     ['input', 'change', 'keyup', 'compositionend', 'blur'].forEach(ev => t.addEventListener(ev, sync));
     setTimeout(() => t.focus(), 60);
@@ -10025,6 +10309,873 @@ Antworte NUR mit JSON ohne Codeblock: {"mahlzeit":null,"items":[{"routine":null,
     try { vcLocal(text, 'Claude war nicht erreichbar (' + (e.message === 'Failed to fetch' ? 'keine Verbindung' : e.message) + ') — aus Verlauf und Datenbank eingetragen.'); }
     catch(e2) { vcRender('text', e.message); }
   }
+}
+
+// ================= v25.4: NACHTMODUS — Analyse-Engine (läuft auf dem Gerät, speichert keine Daueraufnahme) =================
+// Eingang: alle 100 ms ein Frame mit Gesamtpegel (dB, relativ) und Energieanteil in drei Frequenzbändern.
+//   tief 60–400 Hz (Schnarchen, Atmen) · mittel 400–2000 Hz (Sprache, Husten) · hoch 2–6 kHz (Rascheln der Decke)
+// Ausgang: Ereignisse (Bewegung, Schnarchen, Sprechen, Husten, Geräusch) und eine Minutenreihe für Bericht und Schlaf/Wach-Schätzung.
+function nmNew(start){
+  return { start, floor: null, ev: null, quiet: 0, cands: [], snoreUntil: 0, lastImp: null, events: [], min: {}, play: false, gapFrom: null };
+}
+function nmMin(S, t){ const m = Math.floor((t - S.start) / 60000); return S.min[m] || (S.min[m] = { s: 0, n: 0, mx: 0, mv: 0, sn: 0, tk: 0, cf: 0, nz: 0, gp: 0, pl: 0 }); }
+function nmFrame(S, t, db, lo, mid, hi){
+  if (S.floor === null) S.floor = db;
+  // Grundrauschen: sinkt schnell, steigt langsam (≈ 1 min) — so werden Lüfter, Heizung, Regen nicht zu Ereignissen
+  S.floor += (db - S.floor) * (db < S.floor ? 0.05 : 0.0015);
+  const M = nmMin(S, t); M.s += db; M.n++; if (db > M.mx) M.mx = db; if (S.play) M.pl = 1;
+  const rel = db - S.floor, tot = lo + mid + hi || 1;
+  if (!S.ev) {
+    if (rel > 7 && !S.play) S.ev = { t0: t, t1: t, pk: rel, lo: 0, mid: 0, hi: 0, env: [] };
+  }
+  if (S.ev) {
+    const e = S.ev;
+    e.env.push(rel); e.lo += lo / tot; e.mid += mid / tot; e.hi += hi / tot; if (rel > e.pk) e.pk = rel;
+    if (rel > 4) { e.t1 = t; S.quiet = 0; } else S.quiet++;
+    if (S.quiet >= 3 || e.env.length > 300) { S.ev = null; S.quiet = 0; nmClassify(S, e); }
+  }
+}
+function nmClassify(S, e){
+  const n = e.env.length, dur = (e.t1 - e.t0) / 1000 + 0.1;
+  const lr = e.lo / n, mr = e.mid / n, hr = e.hi / n;
+  let mods = 0; for (let i = 1; i < n - 1; i++) if (e.env[i] > e.env[i - 1] && e.env[i] >= e.env[i + 1] && e.env[i] - Math.min(...e.env.slice(Math.max(0, i - 3), i)) > 3) mods++;
+  const mps = mods / dur, base = { t: e.t0, d: Math.round(dur * 10) / 10, pk: Math.round(e.pk) };
+  // 1) Atem-/Schnarchgeräusch: tieffrequent, 0,4–3,5 s
+  if (dur >= 0.4 && dur <= 3.5 && lr >= 0.5 && hr < 0.25) {
+    S.cands.push(e.t0); S.cands = S.cands.filter(x => e.t0 - x < 40000);
+    if (e.t0 < S.snoreUntil) return nmEmit(S, Object.assign(base, { k: 'snore' }));
+    const c = S.cands.slice(-4);
+    if (c.length >= 3) {
+      const iv = []; for (let i = 1; i < c.length; i++) iv.push((c[i] - c[i - 1]) / 1000);
+      const mean = iv.reduce((a, b) => a + b, 0) / iv.length, sd = Math.sqrt(iv.reduce((a, b) => a + (b - mean) ** 2, 0) / iv.length);
+      if (iv.every(x => x >= 1.8 && x <= 8) && sd / mean < 0.4) {       // regelmäßiger Atemrhythmus ⇒ Schnarchen
+        S.snoreUntil = e.t0 + 12000;
+        c.forEach(ct => nmEmit(S, { t: ct, d: base.d, pk: base.pk, k: 'snore', first: ct === c[0] }));
+        return;
+      }
+    }
+    return;   // einzelnes lautes Atmen zählt nicht
+  }
+  // 2) Sprechen: mittlere Frequenzen, Silbenrhythmus
+  if (dur >= 0.8 && dur <= 15 && mr >= 0.4 && mps >= 1.5) return nmEmit(S, Object.assign(base, { k: 'talk' }));
+  // 3) Impuls (Husten, Klopfen): kurz und laut — Husten kommt meist mehrfach hintereinander
+  if (dur <= 0.8 && e.pk >= 18 && hr < 0.45 && mr >= 0.35) {
+    if (S.lastImp && e.t0 - S.lastImp.t < 3500) { if (S.lastImp.k !== 'cough') { const M = nmMin(S, S.lastImp.t); M[NM_FIELD[S.lastImp.k]] = Math.max(0, M[NM_FIELD[S.lastImp.k]] - 1); M.cf++; S.lastImp.k = 'cough'; } return nmEmit(S, Object.assign(base, { k: 'cough' })); }
+    S.lastImp = nmEmit(S, Object.assign(base, { k: e.pk >= 24 ? 'noise' : 'move' })); return;
+  }
+  // 4) Lautes oder langes Geräusch von außen (Tür, Auto, Partner)
+  if (e.pk >= 24 || dur > 15) return nmEmit(S, Object.assign(base, { k: 'noise' }));
+  // 5) Sonst: Bewegung im Bett (Rascheln)
+  return nmEmit(S, Object.assign(base, { k: 'move' }));
+}
+const NM_FIELD = { move: 'mv', snore: 'sn', talk: 'tk', cough: 'cf', noise: 'nz' };
+function nmEmit(S, ev){
+  if (S.events.some(x => x.t === ev.t && x.k === ev.k)) return ev;
+  S.events.push(ev); const M = nmMin(S, ev.t);
+  if (ev.k === 'snore') M.sn += Math.max(1, ev.d); else M[NM_FIELD[ev.k]]++;
+  if (S.onEvent) try { S.onEvent(ev); } catch(x) {}
+  return ev;
+}
+function nmGap(S, t0, t1){ for (let t = t0; t < t1; t += 60000) nmMin(S, t).gp = 1; }
+// Minutenreihe → Schlaf/Wach (an Aktigraphie angelehnt: Bewegung im Umfeld ±2 min gewichtet)
+function nmSeries(S, end){
+  const N = Math.max(1, Math.ceil((end - S.start) / 60000)), ser = [];
+  for (let m = 0; m < N; m++) { const M = S.min[m] || { s: 0, n: 0, mx: 0, mv: 0, sn: 0, tk: 0, cf: 0, nz: 0, gp: S.min[m] ? 0 : 1, pl: 0 };
+    ser.push([M.n ? Math.round(M.s / M.n) : null, Math.round(M.mx), M.mv, Math.round(M.sn), M.tk, M.cf, M.nz, M.gp, M.pl]); }
+  const act = ser.map(r => r[2] + r[4] * 2 + r[5] * 0.5), W = [0.15, 0.25, 0.5, 0.25, 0.15];
+  const lvl = ser.map((r, m) => {
+    if (r[7] && !r[0]) return -1;                                   // Lücke (Bildschirm gesperrt)
+    let s = 0; for (let k = -2; k <= 2; k++) s += (act[m + k] || 0) * W[k + 2];
+    if (r[3] >= 5) return 0;                                         // wer schnarcht, schläft
+    return s >= 1.6 ? 3 : s >= 0.8 ? 2 : s > 0.15 ? 1 : 0;           // 3 wach · 2 unruhig · 1 leicht unruhig · 0 ruhig
+  });
+  return { ser, lvl };
+}
+function nmSummary(S, end){
+  const { ser, lvl } = nmSeries(S, end), N = ser.length;
+  const asleep = m => lvl[m] >= 0 && lvl[m] <= 2 && !(lvl[m] === 2 && (ser[m][2] >= 3));
+  let onset = null; for (let m = 0; m + 10 <= N; m++) { let ok = true; for (let k = 0; k < 10; k++) if (!asleep(m + k) && lvl[m + k] !== -1) { ok = false; break; } if (ok) { onset = m; break; } }
+  let wake = N; for (let m = N - 1; m >= 0; m--) { if (asleep(m)) { wake = m + 1; break; } }
+  let sleepMin = 0, awk = 0, run = 0, gaps = 0;
+  for (let m = 0; m < N; m++) { if (lvl[m] === -1) gaps++; }
+  if (onset !== null) for (let m = onset; m < wake; m++) { if (asleep(m) || lvl[m] === -1) { if (run >= 3) awk++; run = 0; sleepMin++; } else run++; }
+  const sum = k => S.events.filter(e => e.k === k).length;
+  const snoreSec = ser.reduce((a, r) => a + r[3], 0), dbs = ser.map(r => r[0]).filter(v => v !== null);
+  const sleepH = Math.max(0.25, (onset === null ? N : sleepMin) / 60);
+  return {
+    start: S.start, end, inBed: N, onset: onset === null ? null : onset, sleepMin: onset === null ? 0 : sleepMin, wakeMin: wake,
+    eff: onset === null ? 0 : Math.round(sleepMin / N * 100), awk, snoreMin: ser.filter(r => r[3] > 0).length, snorePct: Math.min(100, Math.round(ser.filter(r => r[3] > 0).length / Math.max(1, sleepMin || N) * 100)), snoreSec: Math.round(snoreSec),
+    moves: sum('move'), movesH: Math.round((onset === null ? sum('move') : ser.slice(onset, wake).reduce((a, r) => a + r[2], 0)) / sleepH * 10) / 10, talk: sum('talk'), cough: sum('cough'), noise: sum('noise'),
+    quietPct: onset === null ? 0 : Math.round(lvl.slice(onset, wake).filter(v => v === 0).length / Math.max(1, wake - onset) * 100),
+    avgDb: dbs.length ? Math.round(dbs.reduce((a, b) => a + b, 0) / dbs.length) : null, maxDb: Math.max(0, ...ser.map(r => r[1])), gaps,
+    ser, lvl, ev: S.events.filter(e => e.k !== 'move' && (e.k !== 'snore' || e.first)).slice(0, 300).map(e => [Math.round((e.t - S.start) / 1000), e.k, e.pk])
+  };
+}
+// Smart-Wecker: im Weckfenster bei Bewegung in den letzten 3 Minuten (leichter Schlaf / schon halb wach)
+function nmLight(S, now){ const m = Math.floor((now - S.start) / 60000); let mv = 0; for (let k = 0; k < 3; k++) { const M = S.min[m - k]; if (M) mv += M.mv + M.tk * 2; } return mv >= 2; }
+
+// ================= v25.4: NACHTMODUS — Aufnahme, Nachtbildschirm, Wecker, Bericht =================
+const NM_CFG_KEY = 'cutplan_nightcfg_v1', NM_NIGHTS_KEY = 'cutplan_nights_v1', NM_LIVE_KEY = 'cutplan_night_live';
+function nmCfg(){ return Object.assign({ alarm: false, alarmT: '06:30', win: 30, sound: 0, clips: true }, _js(NM_CFG_KEY)); }
+function nmCfgSave(c){ localStorage.setItem(NM_CFG_KEY, JSON.stringify(c)); }
+function nmNights(){ const o = _js(NM_NIGHTS_KEY); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+// Nacht → Schlafdaten des Aufwachtags: Watch-Stunden haben Vorrang, die Nachtwerte ergänzen
+function nmToSleep(R){
+  if (!R || R.onset === null || R.sleepMin < 60) return;
+  const sl = loadSleep(), wd = localDateStr(R.end), o = Object.assign({}, sl[wd] || {});
+  Object.assign(o, { nEff: R.eff, nAwk: R.awk, nLat: R.onset, nSnore: R.snoreMin, nRest: R.movesH, nQuiet: R.quietPct, nh: Math.round(R.sleepMin / 6) / 10 });
+  if (!o.h || o.hN) { o.h = o.nh; o.hN = 1; }
+  sl[wd] = o; saveSleep(sl);
+}
+// Nachtruhe 0–1 für die Erholung: ruhige Anteile, Effizienz, Wachphasen, Schnarchen
+function nmCalm(e){
+  if (!e || e.nEff === undefined) return null;
+  const cl = x => Math.max(0, Math.min(1, x));
+  return cl((e.nQuiet || 0) / 100 * 0.35 + cl(((e.nEff || 0) - 70) / 25) * 0.3 + (1 - Math.min(1, (e.nAwk || 0) / 5)) * 0.25 + (1 - Math.min(1, (e.nSnore || 0) / 90)) * 0.1);
+}
+function nmNightKey(ts){ return localDateStr(ts - 12 * 3600e3); }     // Nacht gehört zum Abend, an dem sie beginnt
+function nmSaveNight(R){
+  const all = nmNights(), k = nmNightKey(R.start); all[k] = R;
+  const keys = Object.keys(all).sort(); keys.slice(0, Math.max(0, keys.length - 30)).forEach(x => { delete all[x].ser; delete all[x].lvl; delete all[x].ev; });
+  keys.slice(0, Math.max(0, keys.length - 120)).forEach(x => delete all[x]);
+  try { localStorage.setItem(NM_NIGHTS_KEY, JSON.stringify(all)); } catch(e) { console.warn('Nacht speichern', e); }
+  return k;
+}
+// v25.5: früher gespeicherte Clips einmalig löschen
+window.addEventListener('load', () => { try { if (!localStorage.getItem('cutplan_nmclips_gone')) { indexedDB.deleteDatabase('kaizen-night'); localStorage.setItem('cutplan_nmclips_gone', '1'); } } catch(e) {} });
+// ---------- Laufzeit ----------
+const NM = { on: false, S: null, cfg: null, ac: null, stream: null, an: null, sp: null, iv: null, wl: null, ring: null, ringPos: 0, rate: 8000, faceDown: false, revealT: null, alarmOn: false, noise: null, clipN: {}, lastSave: 0, night: null };
+async function nmStart(resumeLive){
+  const cfg = nmCfg(); NM.cfg = cfg;
+  // Alles, was iOS nur direkt nach einem Tipp erlaubt, zuerst anstoßen (ohne vorher zu warten)
+  let wlP = null; try { if ('wakeLock' in navigator) wlP = navigator.wakeLock.request('screen').catch(() => null); } catch(e) {}
+  let orP = null; try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) orP = DeviceOrientationEvent.requestPermission().catch(() => null); } catch(e) {}
+  try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch(e) {}
+  const AC = window.AudioContext || window.webkitAudioContext; NM.ac = new AC(); NM.ac.resume();
+  let st;
+  try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+  catch(e) { try { NM.ac.close(); } catch(x) {} pbToast(e && e.name === 'NotAllowedError' ? 'Kein Mikrofon-Zugriff — bitte in den iPhone-Einstellungen erlauben' : 'Mikrofon nicht verfügbar'); return false; }
+  NM.stream = st;
+  try { NM.wl = wlP ? await wlP : null; } catch(e) { NM.wl = null; }
+  try { if (orP) await orP; } catch(e) {}
+  nmWire();
+  if (resumeLive) { NM.S = resumeLive.S; NM.S.onEvent = nmOnEvent; if (resumeLive.lastSave) nmGap(NM.S, resumeLive.lastSave, Date.now()); }
+  else { NM.S = nmNew(Date.now()); NM.S.onEvent = nmOnEvent; }
+  NM.night = nmNightKey(NM.S.start); NM.clipN = {}; NM.on = true; NM.alarmOn = false;
+  NM.iv = setInterval(nmTick, 100);
+  if (cfg.sound > 0 && !resumeLive) nmSoundStart(cfg.sound);
+  window.addEventListener('deviceorientation', nmOrient);
+  document.addEventListener('visibilitychange', nmVis);
+  nmScreen(); nmPersist(true);
+  return true;
+}
+function nmWire(){
+  const ac = NM.ac, src = ac.createMediaStreamSource(NM.stream);
+  NM.an = ac.createAnalyser(); NM.an.fftSize = 2048; NM.an.smoothingTimeConstant = 0; src.connect(NM.an);
+  NM.buf = new Float32Array(NM.an.frequencyBinCount);
+}
+function nmTick(){
+  if (!NM.on || !NM.an) return;
+  const a = NM.buf; NM.an.getFloatFrequencyData(a);
+  const hz = NM.ac.sampleRate / NM.an.fftSize; let lo = 0, mid = 0, hi = 0;
+  for (let i = Math.ceil(60 / hz), n = Math.min(a.length, Math.floor(6000 / hz)); i < n; i++) { const p = Math.pow(10, a[i] / 10), f = i * hz; if (f < 400) lo += p; else if (f < 2000) mid += p; else hi += p; }
+  const tot = lo + mid + hi; if (!(tot > 0)) return;
+  nmFrame(NM.S, Date.now(), 10 * Math.log10(tot) + 100, lo, mid, hi);
+  const now = Date.now();
+  if (now - NM.lastSave > 60000) nmPersist();
+  NM.tk = (NM.tk || 0) + 1; if (NM.tk % 100 === 0) { nmAlarmCheck(now); nmClock(); }
+}
+function nmOnEvent(ev){}   // v25.5: keine Aufnahmen — nur Auswertung
+function nmPersist(force){
+  if (!NM.S) return; NM.lastSave = Date.now();
+  const S = NM.S, keep = { start: S.start, floor: S.floor, min: S.min, events: S.events.filter(e => e.k !== 'move').slice(-400).concat(S.events.filter(e => e.k === 'move').slice(-600)), snoreUntil: S.snoreUntil, cands: S.cands };
+  try { localStorage.setItem(NM_LIVE_KEY, JSON.stringify({ S: keep, cfg: NM.cfg, lastSave: NM.lastSave })); } catch(e) {}
+}
+function nmVis(){
+  if (!NM.on) return;
+  if (document.hidden) { NM.S.gapFrom = Date.now(); return; }
+  if (NM.S.gapFrom) { nmGap(NM.S, NM.S.gapFrom, Date.now()); NM.S.gapFrom = null; }
+  try { NM.ac.resume(); } catch(e) {}
+  try { if ('wakeLock' in navigator && (!NM.wl || NM.wl.released)) navigator.wakeLock.request('screen').then(w => NM.wl = w).catch(() => {}); } catch(e) {}
+  const tr = NM.stream && NM.stream.getAudioTracks()[0];
+  if (!tr || tr.readyState === 'ended') navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(st => { NM.stream = st; nmWire(); }).catch(() => {});
+  nmReveal();
+}
+function nmOrient(e){
+  if (e.beta === null || e.beta === undefined) return;
+  const down = Math.abs(e.beta) > 150;
+  if (down !== NM.faceDown) { NM.faceDown = down; if (down) nmHide(); else nmReveal(); }
+}
+// ---------- Einschlafgeräusch (braunes Rauschen, blendet aus) ----------
+function nmSoundStart(min){
+  const ac = NM.ac, len = ac.sampleRate * 8, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); let last = 0;
+  for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; }
+  const s = ac.createBufferSource(); s.buffer = buf; s.loop = true; const g = ac.createGain(); g.gain.value = 0.0001; s.connect(g); g.connect(ac.destination); s.start();
+  const t = ac.currentTime; g.gain.exponentialRampToValueAtTime(0.35, t + 4); g.gain.setValueAtTime(0.35, t + min * 60 - 90); g.gain.linearRampToValueAtTime(0.0001, t + min * 60);
+  NM.noise = { s, g }; NM.S.play = true;
+  NM.noiseT = setTimeout(nmSoundStop, min * 60000 + 500);
+}
+function nmSoundStop(){ if (!NM.noise) return; try { NM.noise.s.stop(); } catch(e) {} NM.noise = null; if (NM.S) NM.S.play = false; clearTimeout(NM.noiseT); nmClock(); }
+// ---------- Smart-Wecker ----------
+function nmAlarmTime(){ const c = NM.cfg, [h, m] = c.alarmT.split(':').map(Number), d = new Date(NM.S.start); d.setHours(h, m, 0, 0); if (d.getTime() <= NM.S.start + 30 * 60000) d.setDate(d.getDate() + 1); return d.getTime(); }
+function nmAlarmCheck(now){
+  if (!NM.cfg.alarm || NM.alarmOn) return;
+  const T = nmAlarmTime(); if (now < T - NM.cfg.win * 60000) return;
+  if (now >= T || nmLight(NM.S, now)) nmAlarm();
+}
+function nmAlarm(){
+  NM.alarmOn = true; nmSoundStop();
+  const ac = NM.ac, master = ac.createGain(); master.gain.value = 0.03; master.connect(ac.destination); NM.alarmG = master;
+  master.gain.linearRampToValueAtTime(0.9, ac.currentTime + 120);
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  const ring = () => { if (!NM.alarmOn) return; const t = ac.currentTime; notes.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + i * 0.35); g.gain.linearRampToValueAtTime(0.6, t + i * 0.35 + 0.05); g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.35 + 1.6); o.connect(g); g.connect(master); o.start(t + i * 0.35); o.stop(t + i * 0.35 + 1.7); }); NM.alarmT = setTimeout(ring, 3000); };
+  ring(); nmScreen('alarm');
+}
+function nmAlarmStop(){ NM.alarmOn = false; clearTimeout(NM.alarmT); try { NM.alarmG.disconnect(); } catch(e) {} }
+function nmSnooze(){ nmAlarmStop(); NM.cfg = Object.assign({}, NM.cfg); const d = new Date(Date.now() + 9 * 60000); NM.cfg.alarmT = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); NM.cfg.win = 0; NM.alarmOn = false; nmScreen(); }
+// ---------- Ende ----------
+function nmStop(){
+  if (!NM.on) return null;
+  NM.on = false; clearInterval(NM.iv); nmAlarmStop(); nmSoundStop();
+  window.removeEventListener('deviceorientation', nmOrient); document.removeEventListener('visibilitychange', nmVis);
+  try { NM.stream.getTracks().forEach(t => t.stop()); } catch(e) {}
+  try { NM.sp.disconnect(); NM.ac.close(); } catch(e) {}
+  try { NM.wl && NM.wl.release(); } catch(e) {}
+  const R = nmSummary(NM.S, Date.now()); R.cfgAlarm = NM.cfg.alarm ? NM.cfg.alarmT : null;
+  const k = nmSaveNight(R); localStorage.removeItem(NM_LIVE_KEY); try { nmToSleep(R); } catch(e) { console.warn(e); }
+  const ov = document.getElementById('nightScreen'); if (ov) ov.remove();
+  document.body.classList.remove('nm-lock');
+  return k;
+}
+// ---------- Nachtbildschirm ----------
+function nmScreen(mode){
+  let ov = document.getElementById('nightScreen');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'nightScreen'; document.body.appendChild(ov); document.body.classList.add('nm-lock');
+    ov.addEventListener('touchstart', () => nmReveal(), { passive: true }); ov.addEventListener('mousedown', () => nmReveal()); }
+  if (mode === 'alarm') {
+    ov.className = 'nm-alarm';
+    ov.innerHTML = `<div class="nm-a-t" id="nmClockA"></div><div class="nm-a-h">Guten Morgen ☀️</div>
+      <button class="nm-a-btn" id="nmWake">Ich bin wach</button><button class="nm-a-sn" id="nmSnz">Schlummern · 9 min</button>`;
+    document.getElementById('nmWake').onclick = () => { nmStop(); nmAfter(); };
+    document.getElementById('nmSnz').onclick = nmSnooze; nmClock(); return;
+  }
+  ov.className = 'nm-black';
+  const c = NM.cfg;
+  ov.innerHTML = `<div class="nm-c" id="nmContent">
+      <div class="nm-clock" id="nmClock"></div>
+      <div class="nm-sub" id="nmSub"></div>
+      <div class="nm-tip">Leg das iPhone mit dem Display nach unten neben dein Bett — am Ladekabel, Mikrofon frei.</div>
+      <div class="nm-btns">${NM.noise ? '<button id="nmSnd">Geräusch aus</button>' : ''}<button id="nmStop" class="nm-stop"><span></span>Zum Beenden gedrückt halten</button></div>
+    </div>`;
+  const b = document.getElementById('nmStop'); let ht = null;
+  const down = ev => { ev.preventDefault(); b.classList.add('hold'); ht = setTimeout(() => { nmStop(); nmAfter(); }, 1500); };
+  const up = () => { b.classList.remove('hold'); clearTimeout(ht); };
+  b.addEventListener('touchstart', down); b.addEventListener('mousedown', down); ['touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach(x => b.addEventListener(x, up));
+  const sn = document.getElementById('nmSnd'); if (sn) sn.onclick = () => { nmSoundStop(); nmScreen(); };
+  nmClock(); nmReveal();
+}
+function nmClock(){
+  const now = new Date(), s = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+  const a = document.getElementById('nmClock') || document.getElementById('nmClockA'); if (a) a.textContent = s;
+  const sub = document.getElementById('nmSub'); if (sub && NM.S) {
+    const mins = Math.round((Date.now() - NM.S.start) / 60000), ev = NM.S.events.filter(e => e.k !== 'move' && (e.k !== 'snore' || e.first)).length;
+    sub.textContent = `Aufnahme läuft · ${Math.floor(mins / 60)} h ${mins % 60} min${NM.cfg.alarm ? ' · Wecker ' + (NM.cfg.win ? (() => { const T = nmAlarmTime(), f = new Date(T - NM.cfg.win * 60000); return f.getHours() + ':' + String(f.getMinutes()).padStart(2, '0') + '–'; })() : '') + NM.cfg.alarmT : ''}${ev ? ' · ' + ev + ' Ereignisse' : ''}${NM.noise ? ' · Einschlafgeräusch' : ''}`;
+    const c = document.getElementById('nmContent'); if (c) { c.style.transform = `translateY(${(now.getMinutes() % 6) * 8 - 20}px)`; }   // gegen Einbrennen leicht wandern
+  }
+}
+function nmReveal(){ const c = document.getElementById('nmContent'); if (!c) return; if (NM.faceDown) return nmHide(); c.style.opacity = '1'; clearTimeout(NM.revealT); NM.revealT = setTimeout(nmHide, 12000); nmClock(); }
+function nmHide(){ const c = document.getElementById('nmContent'); if (c) c.style.opacity = '0'; }
+// ---------- Start-Fenster ----------
+function openNightStart(){
+  const live = _js(NM_LIVE_KEY);
+  let ov = document.getElementById('nmStartSheet');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'nmStartSheet'; ov.className = 'pb-ov'; document.body.appendChild(ov); }
+  const c = nmCfg(), today = localDateStr(Date.now()), ck = (loadCheckins()[today] || {}).checkout;
+  const wl = 'wakeLock' in navigator;
+  ov.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">NACHTMODUS</span><button class="pb-close" id="nsX" aria-label="Schließen">${PB_ICO.x}</button></div>
+    <div class="pb-body">
+      <h2 class="pb-h">Schlaf aufzeichnen</h2>
+      <div class="ns-steps"><div><b>1</b><span>iPhone ans Ladekabel</span></div><div><b>2</b><span>Neben das Bett legen, Display nach unten, Mikrofon frei</span></div><div><b>3</b><span>Morgens gedrückt halten zum Beenden — oder der Wecker beendet</span></div></div>
+      ${wl ? '' : '<div class="vc-msg">Dein iPhone kann die Sperre aus der App heraus nicht verhindern. Stell für die Nacht Einstellungen → Anzeige &amp; Helligkeit → Automatische Sperre auf „Nie“.</div>'}
+      <div class="pb-sec">Smart-Wecker</div>
+      <label class="ns-row"><span><b>Im leichten Schlaf wecken</b><small>Weckt im Fenster vor der Weckzeit, sobald du dich bewegst</small></span><input type="checkbox" id="nsAl" ${c.alarm ? 'checked' : ''}></label>
+      <div class="ns-al" id="nsAlBox" style="${c.alarm ? '' : 'display:none'}"><input type="time" id="nsT" value="${c.alarmT}"><div class="ns-chips">${[0, 15, 30, 45].map(w => `<button class="pb-chip sm${c.win === w ? ' on' : ''}" data-w="${w}">${w ? w + ' min vorher' : 'genau'}</button>`).join('')}</div>
+        <small class="ns-warn">Stell anfangs trotzdem deinen iPhone-Wecker als Sicherheit — z. B. auf das Ende des Fensters. Ton kommt über den Lautsprecher, bitte nicht stummschalten.</small></div>
+      <div class="pb-sec">Einschlafgeräusch</div>
+      <div class="ns-chips">${[[0, 'aus'], [15, '15 min'], [30, '30 min'], [45, '45 min'], [60, '60 min']].map(([v, l]) => `<button class="pb-chip sm${c.sound === v ? ' on' : ''}" data-s="${v}">${l}</button>`).join('')}</div>
+      <small class="ns-note">Braunes Rauschen, das langsam ausblendet. Solange es läuft, wertet die App keine Geräusche aus.</small>
+      ${ck ? '' : '<button class="ql-link" id="nsCk"><span>🌙</span><span><b>Abend-Checkout noch offen</b><small>Damit die App Zusammenhänge mit deinem Schlaf findet</small></span><em>›</em></button>'}
+      <button class="ck-go" id="nsGo" style="margin-top:18px">🌙 Nachtmodus starten</button>
+      <p class="ns-note">Die App wertet Geräusche direkt auf dem iPhone aus — es wird nichts aufgenommen oder gespeichert, nur die Ergebnisse. Die Nacht fließt automatisch in Schlaf, Erholung, Trainingsempfehlung und deine Analysen ein. Schlafphasen aus Geräuschen sind eine Schätzung — für Tief- und REM-Schlaf bleibt die Apple Watch genauer.</p>
+    </div>`;
+  ov.classList.add('open'); document.body.classList.add('as-lock');
+  const close = () => { ov.classList.remove('open'); document.body.classList.remove('as-lock'); };
+  document.getElementById('nsX').onclick = close;
+  const cur = nmCfg(), save = () => nmCfgSave(cur);
+  document.getElementById('nsAl').onchange = e => { cur.alarm = e.target.checked; document.getElementById('nsAlBox').style.display = cur.alarm ? '' : 'none'; save(); };
+  document.getElementById('nsT').onchange = e => { cur.alarmT = e.target.value || '06:30'; save(); };
+  ov.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { cur.win = +b.dataset.w; save(); ov.querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x === b)); });
+  ov.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { cur.sound = +b.dataset.s; save(); ov.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('on', x === b)); });
+  const ckb = document.getElementById('nsCk'); if (ckb) ckb.onclick = () => { close(); openCheckout(today); };
+  document.getElementById('nsGo').onclick = async () => { const ok = await nmStart(); if (ok) close(); };
+}
+// Nach Neustart der App: unterbrochene Nacht fortsetzen oder auswerten
+function nmLiveState(){ const L = _js(NM_LIVE_KEY); return L && L.S && L.S.start ? L : null; }
+async function nmResume(){ const L = nmLiveState(); if (!L) return; const S = Object.assign(nmNew(L.S.start), L.S); NM.cfg = L.cfg; nmCfgSave(Object.assign(nmCfg(), L.cfg)); await nmStart({ S, lastSave: L.lastSave }); }
+function nmFinishLive(){ const L = nmLiveState(); if (!L) return null; const S = Object.assign(nmNew(L.S.start), L.S); nmGap(S, L.lastSave, L.lastSave + 60000);
+  const R = nmSummary(S, L.lastSave); R.cut = true; const k = nmSaveNight(R); try { nmToSleep(R); } catch(e) {} localStorage.removeItem(NM_LIVE_KEY); return k; }
+window.addEventListener('load', function nmBoot(){ try { const L = nmLiveState(); if (L && Date.now() - L.lastSave > 3 * 3600e3) nmFinishLive(); } catch(e) {} });
+
+// ---------- Morgenbericht ----------
+const NM_LVL = [['ruhig', '#2F4AA8'], ['leicht unruhig', '#5874D8'], ['unruhig', '#9DB0EE'], ['wach', '#F2C14E']];
+const NM_EVK = { snore: ['Schnarchen', '#E8803A'], talk: ['Sprechen', '#5CC8FF'], cough: ['Husten', '#FF6B6B'], noise: ['Lärm', '#9AA4B2'] };
+function nmFmtH(min){ return Math.floor(min / 60) + ' h ' + String(Math.round(min % 60)).padStart(2, '0'); }
+function nmT(ts){ const d = new Date(ts); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function nmChartSVG(R){
+  if (!R.ser || !R.ser.length) return '';
+  const N = R.ser.length, W = 340, x = m => 8 + m / N * (W - 16), H1 = 34, y0 = 10;
+  const bw = Math.max(0.6, (W - 16) / N + 0.4);
+  let s = `<svg viewBox="0 0 ${W} 150" class="nm-svg" role="img" aria-label="Verlauf der Nacht">`;
+  // Ruhe-Band
+  R.lvl.forEach((v, m) => { s += v < 0 ? `<rect x="${x(m)}" y="${y0}" width="${bw}" height="${H1}" fill="url(#nmHatch)"/>` : `<rect x="${x(m)}" y="${y0 + v * 0}" width="${bw}" height="${H1}" fill="${NM_LVL[v][1]}"/>`; });
+  s = s.replace('class="nm-svg" role="img" aria-label="Verlauf der Nacht">', 'class="nm-svg" role="img" aria-label="Verlauf der Nacht"><defs><pattern id="nmHatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--bg2)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--line)" stroke-width="2"/></pattern></defs>');
+  // Schnarch-Leiste
+  const ys = y0 + H1 + 8; R.ser.forEach((r, m) => { if (r[3] > 0) s += `<rect x="${x(m)}" y="${ys}" width="${bw}" height="8" fill="#E8803A" opacity="${Math.min(1, 0.35 + r[3] / 30)}"/>`; });
+  // Lautstärke
+  const dbs = R.ser.map(r => r[0]).filter(v => v !== null), lo = Math.min(...dbs, 100), hi = Math.max(...dbs, lo + 10), yl = v => 128 - (v - lo) / (hi - lo) * 54;
+  let path = '', pen = false; R.ser.forEach((r, m) => { if (r[0] === null) { pen = false; return; } path += (pen ? 'L' : 'M') + x(m).toFixed(1) + ' ' + yl(r[0]).toFixed(1); pen = true; });
+  s += `<path d="${path}" fill="none" stroke="var(--ink-dim)" stroke-width="1" opacity=".8"/>`;
+  // Ereignisse
+  (R.ev || []).forEach(([sec, k]) => { if (k === 'snore' || !NM_EVK[k]) return; const m = sec / 60; s += `<circle cx="${x(m).toFixed(1)}" cy="${ys + 22}" r="3.2" fill="${NM_EVK[k][1]}"/>`; });
+  // Stunden
+  const st = new Date(R.start); for (let m = (60 - st.getMinutes()) % 60; m < N; m += 60) { const h = new Date(R.start + m * 60000).getHours(); if ((h % 2 === 0) || N < 300) s += `<text x="${x(m)}" y="146" font-size="9" text-anchor="middle" fill="var(--ink-dim)">${h}</text><line x1="${x(m)}" y1="${y0}" x2="${x(m)}" y2="136" stroke="var(--line)" stroke-width=".5"/>`; }
+  return s + '</svg>';
+}
+function nmReportHTML(k, R){
+  const sl = loadSleep(), wd = localDateStr(R.end), watch = sl[wd] && sl[wd].h && !sl[wd].hN ? sl[wd].h : null;
+  const tile = (v, l, sub) => `<div class="nm-tile"><b>${v}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const evs = Object.keys(NM_EVK).map(x => [x, x === 'snore' ? R.snoreMin : R[x]]).filter(([, n]) => n > 0);
+  return `<div class="nm-rep">
+    <div class="nm-r-h"><span>${fmtDate(k)} → ${fmtDate(wd)}</span><b>${nmT(R.start)} – ${nmT(R.end)} · ${nmFmtH(R.inBed)} im Bett</b>${R.cut ? '<small>Aufnahme wurde unterbrochen — ausgewertet bis ' + nmT(R.end) + '</small>' : ''}</div>
+    ${nmChartSVG(R)}
+    <div class="nm-legend">${NM_LVL.map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}<span><i style="background:#E8803A"></i>Schnarchen</span>${R.gaps ? '<span><i class="hatch"></i>Lücke</span>' : ''}</div>
+    <div class="nm-tiles">
+      ${tile(R.onset === null ? '–' : nmFmtH(R.sleepMin), 'Schlaf (geschätzt)', watch ? `Apple Watch: ${fmtNum(Math.round(watch * 10) / 10)} h` : `Effizienz ${R.eff} %`)}
+      ${tile(R.onset === null ? '–' : R.onset + ' min', 'bis zum Einschlafen', R.onset !== null && R.onset <= 20 ? 'gut (unter 20 min)' : R.onset !== null && R.onset > 30 ? 'lang (über 30 min)' : '')}
+      ${tile(R.awk, R.awk === 1 ? 'Wachphase' : 'Wachphasen', 'ab 3 min')}
+      ${tile(R.snoreMin + ' min', 'Schnarchen', R.snoreMin ? R.snorePct + ' % der Schlafzeit' : 'nichts erkannt')}
+      ${tile(fmtNum(R.movesH), 'Bewegungen pro Stunde', R.quietPct + ' % ruhig')}
+      ${tile(R.noise, 'Störgeräusche', R.talk || R.cough ? `${R.talk} × Sprechen · ${R.cough} × Husten` : '')}
+    </div>
+    ${R.sleepMin > 60 ? `<div class="nm-sync">✓ In deine Daten übernommen: ${watch ? 'Schlafdauer von der Apple Watch, dazu Unruhe, Wachphasen und Schnarchen' : 'geschätzte Schlafdauer, Unruhe, Wachphasen und Schnarchen'} → Erholung, Trainingsempfehlung, Prognose und Analysen.</div>` : ''}
+    ${R.mood ? '' : `<div class="nm-mood"><span>Wie fühlst du dich?</span>${[['😫', 1], ['😐', 3], ['😊', 5]].map(([e, v]) => `<button data-mood="${v}" data-k="${k}">${e}</button>`).join('')}</div>`}
+    <p class="ns-note">Schlaf und Unruhe werden aus Bewegungsgeräuschen geschätzt (wie bei Sleep Cycle), Schnarchen an Klang und Atemrhythmus erkannt. Echte Schlafphasen misst nur deine Apple Watch oder ein Schlaflabor.</p>
+  </div>`;
+}
+function nmBindReport(root, k){
+  root.querySelectorAll('[data-mood]').forEach(b => b.onclick = () => { const all = nmNights(); if (all[k]) { all[k].mood = +b.dataset.mood; localStorage.setItem(NM_NIGHTS_KEY, JSON.stringify(all)); } b.parentElement.innerHTML = '<span>Danke ✓</span>'; });
+}
+function nmShowReport(k, fresh){
+  const R = nmNights()[k]; if (!R) return;
+  let ov = document.getElementById('nmRepSheet');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'nmRepSheet'; ov.className = 'pb-ov'; document.body.appendChild(ov); }
+  ov.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">DEINE NACHT</span><button class="pb-close" id="nrX" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body">${fresh ? '<h2 class="pb-h">Guten Morgen</h2>' : ''}${nmReportHTML(k, R)}<div style="height:30px"></div></div>`;
+  ov.classList.add('open'); document.body.classList.add('as-lock');
+  document.getElementById('nrX').onclick = () => { ov.classList.remove('open'); document.body.classList.remove('as-lock'); try { nmCardRender(); renderDashboard(); } catch(e) {} };
+  nmBindReport(ov, k);
+}
+// Karte in „Schlaf & Schritte“: Start + letzte Nacht + Verlauf
+function nmTrendSVG(){
+  const all = nmNights(), ks = Object.keys(all).sort().slice(-14); if (ks.length < 2) return '';
+  const W = 320, bw = (W - 20) / 14, mx = Math.max(30, ...ks.map(k => all[k].snoreMin || 0));
+  return `<div class="pb-sec">Letzte ${ks.length} Nächte</div><svg viewBox="0 0 ${W} 90" class="nm-svg">${ks.map((k, i) => { const R = all[k], h = (R.snoreMin || 0) / mx * 50, sl = Math.min(1, (R.sleepMin || 0) / 540);
+    return `<rect x="${10 + i * bw + 2}" y="${62 - sl * 50}" width="${bw - 8}" height="${sl * 50}" rx="2" fill="#2F4AA8" opacity=".55"/><rect x="${10 + i * bw + 2}" y="${62 - h}" width="${(bw - 8) / 2}" height="${h}" fill="#E8803A"/><text x="${10 + i * bw + bw / 2 - 2}" y="76" font-size="8.5" text-anchor="middle" fill="var(--ink-dim)">${k.slice(8)}.</text>`; }).join('')}
+    <text x="10" y="88" font-size="9" fill="var(--ink-dim)">Balken: Schlaf (geschätzt) · orange: Schnarchminuten</text></svg>`;
+}
+function nmCardRender(){
+  const el = document.getElementById('nmCard'); if (!el) return;
+  const all = nmNights(), ks = Object.keys(all).sort(), k = ks[ks.length - 1], L = nmLiveState();
+  el.innerHTML = `<div class="card nm-card">
+    <div class="card-title">🌙 Nachtmodus</div>
+    ${L && !NM.on ? `<div class="vc-msg">Eine Aufnahme von ${nmT(L.S.start)} wurde unterbrochen. <button class="pb-chip sm on" id="nmRes">Fortsetzen</button> <button class="pb-chip sm" id="nmFin">Beenden &amp; auswerten</button></div>` : ''}
+    <button class="ck-go" id="nmGo">Schlaf aufzeichnen</button>
+    <div class="ns-note" style="margin-top:8px">Erkennt Schlaf, Unruhe, Wachphasen, Schnarchen und Störgeräusche — mit Smart-Wecker und Einschlafgeräusch. Fließt in Erholung und Training ein.</div>
+    ${k ? `<div class="pb-sec">Letzte Nacht</div>${nmReportHTML(k, all[k])}` : ''}
+    ${nmTrendSVG()}
+  </div>`;
+  document.getElementById('nmGo').onclick = openNightStart;
+  const r = document.getElementById('nmRes'); if (r) r.onclick = nmResume;
+  const f = document.getElementById('nmFin'); if (f) f.onclick = () => { const kk = nmFinishLive(); nmCardRender(); if (kk) nmShowReport(kk); };
+  if (k) nmBindReport(el, k);
+}
+// Cockpit: abends Start-Knopf, morgens Kurzbericht
+function ltCockpitHTML(){ try { const h = new Date().getHours(), d = localDateStr(Date.now()); if (h < 5 || h >= 14 || !ltOf('jump').length || ltDay('jump', d) !== null) return '';
+  return `<button class="ql-link nm-ck" onclick="openLeistungstest('check')"><span>⚡</span><span><b>Tagesform-Check</b><small>2 Minuten · Sprung + Reaktion</small></span><em>›</em></button>`; } catch(e) { return ''; } }
+function nmAfter(){ try { switchTab('sleep'); } catch(e) {} }
+function nmCockpitHTML(){
+  const h = new Date().getHours(), all = nmNights(), ks = Object.keys(all).sort(), k = ks[ks.length - 1], R = k && all[k];
+  if (nmLiveState() && !NM.on) return `<button class="ql-link nm-ck" onclick="switchTab('sleep')"><span>🌙</span><span><b>Nachtaufnahme unterbrochen</b><small>Fortsetzen oder auswerten</small></span><em>›</em></button>`;
+  if (R && Date.now() - R.end < 10 * 3600e3) return `<button class="ql-link nm-ck" onclick="switchTab('sleep')"><span>🌙</span><span><b>Deine Nacht: ${R.onset === null ? '–' : nmFmtH(R.sleepMin)} Schlaf</b><small>${R.snoreMin} min Schnarchen · ${fmtNum(R.movesH)} Bewegungen/h · ${R.awk} Wachphasen</small></span><em>›</em></button>`;
+  if (h >= 20 || h < 3) return `<button class="ql-link nm-ck" onclick="switchTab('sleep')"><span>🌙</span><span><b>Schlafen gehen</b><small>Wecker stellen &amp; Nacht aufzeichnen</small></span><em>›</em></button>`;
+  return '';
+}
+
+// ================= v26.0: INFO-KNÖPFE — Erklärungen standardmäßig eingeklappt =================
+const IB_SEL = '.wk-hint, .sess-hint, .fc-learn, .ana-note, .insight, .ns-note, .ql-note, .pb-note, .sc-note, .vol-note, .meal-note, .ci-note, .set-note, .mp-note, .sp-note, .nm-sync, .sl-note';
+function ibApply(){
+  document.querySelectorAll(IB_SEL).forEach(el => {
+    if (el.dataset.ib) return; el.dataset.ib = '1';
+    if (el.closest('#nightScreen, .ck-panel, #ckSheet')) return;
+    el.classList.add('ib-hid');
+    const host = el.closest('.card, .pb-body, .nm-rep');
+    const title = host && host.querySelector(':scope > .card-title, :scope > .sl-h, :scope > .pb-h');
+    if (title && !title.querySelector('.ib-btn')) {
+      const b = document.createElement('button'); b.className = 'ib-btn'; b.type = 'button'; b.setAttribute('aria-label', 'Erklärung anzeigen'); b.textContent = 'i';
+      b.onclick = e => { e.stopPropagation(); host.classList.toggle('ib-open'); b.classList.toggle('on', host.classList.contains('ib-open')); };
+      title.appendChild(b);
+    } else if (!title) {
+      const b = document.createElement('button'); b.className = 'ib-btn ib-inline'; b.type = 'button'; b.setAttribute('aria-label', 'Erklärung anzeigen'); b.innerHTML = 'i';
+      b.onclick = e => { e.stopPropagation(); el.classList.toggle('ib-show'); b.classList.toggle('on'); };
+      el.parentNode.insertBefore(b, el);
+    }
+  });
+}
+let _ibRaf = 0;
+new MutationObserver(() => { if (_ibRaf) return; _ibRaf = requestAnimationFrame(() => { _ibRaf = 0; try { ibApply(); } catch(e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
+
+// ================= v26.0: SCHLAF ALS EIGENER BEREICH =================
+// Schlaf-Score einer Nacht (Aufwachtag d): Dauer gegen Bedarf, Effizienz, Einschlafen, Wachphasen, Ruhe, Regelmäßigkeit
+function sleepNightScore(d){
+  const sl = loadSleep()[d]; if (!sl || !sl.h) return null;
+  const cl = x => Math.max(0, Math.min(1, x)), P = [];
+  let need = 7.5; try { need = sleepNeed(d).need; } catch(e) {}
+  P.push(['Dauer', cl(sl.h / need), 0.45]);
+  if (sl.nEff !== undefined) P.push(['Effizienz', cl((sl.nEff - 70) / 25), 0.12]);
+  if (sl.nLat !== undefined) P.push(['Einschlafen', cl(1 - (sl.nLat - 10) / 35), 0.1]);
+  if (sl.nAwk !== undefined) P.push(['Wachphasen', cl(1 - sl.nAwk / 5), 0.1]);
+  if (sl.nQuiet !== undefined) P.push(['Ruhe', cl(sl.nQuiet / 85), 0.08]);
+  const bt = slBedOf(d), prev = [1, 2, 3, 4, 5, 6, 7].map(i => slBedOf(addDays(d, -i))).filter(v => v !== null);
+  if (bt !== null && prev.length >= 3) P.push(['Regelmäßigkeit', cl(1 - Math.abs(bt - prev.reduce((a, b) => a + b, 0) / prev.length) / 2), 0.1]);
+  const q = (loadCheckins()[d] || {}).sleepQ; if (q) P.push(['Gefühl', (q - 1) / 4, 0.1]);
+  const w = P.reduce((a, p) => a + p[2], 0), sc = Math.round(P.reduce((a, p) => a + p[1] * p[2], 0) / w * 100);
+  return { score: sc, parts: P, h: sl.h, need };
+}
+// Bettzeit als Stunde (über Mitternacht fortlaufend: 23 → 23, 0:30 → 24,5)
+function slBedOf(d){
+  const n = nmNights()[addDays(d, -1)]; let ts = n ? n.start + (n.onset || 0) * 60000 : null;
+  if (ts === null) { const hx = _js('cutplan_hkdaily_v1')[d]; if (hx && hx.bed !== undefined) { const b = +hx.bed; return b < 12 ? b + 24 : b; } return null; }
+  const t = new Date(ts), h = t.getHours() + t.getMinutes() / 60; return h < 12 ? h + 24 : h;
+}
+const SL_COL = s => s >= 80 ? 'var(--up, #3DDC97)' : s >= 65 ? 'var(--lime)' : s >= 50 ? 'var(--amber, #F2C14E)' : 'var(--down, #FF6B6B)';
+const SL_WORD = s => s >= 85 ? 'Sehr gut' : s >= 70 ? 'Gut' : s >= 55 ? 'Okay' : s >= 40 ? 'Schwach' : 'Schlecht';
+function slRing(score, size){
+  const r = size / 2 - 7, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, score / 100));
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="sl-ring"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--ring-track, var(--line))" stroke-width="9"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${SL_COL(score)}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+    <text x="50%" y="${size / 2 + 6}" text-anchor="middle" class="sl-ring-n">${score}</text><text x="50%" y="${size / 2 + 24}" text-anchor="middle" class="sl-ring-l">${SL_WORD(score)}</text></svg>`;
+}
+// Schlafprofil wie bei Sleep Cycle: geglättete Stufenkurve wach → ruhig mit Farbverlauf
+function slHypno(R, W){
+  W = W || 340; const H = 150, top = 8, bot = 118, N = R.lvl.length; if (!N) return '';
+  const sm = R.lvl.map((v, i) => { if (v < 0) return -1; const w = R.lvl.slice(Math.max(0, i - 2), i + 3).filter(x => x >= 0).sort((a, b) => a - b); return w[Math.floor(w.length / 2)]; });
+  const x = m => 6 + m / N * (W - 12), y = v => top + (3 - v) / 3 * (bot - top);
+  let d = '', area = '', pen = false;
+  sm.forEach((v, m) => { if (v < 0) { if (pen) { area += `L${x(m).toFixed(1)} ${bot}Z`; } pen = false; return; }
+    if (!pen) { d += `M${x(m).toFixed(1)} ${y(v).toFixed(1)}`; area += `M${x(m).toFixed(1)} ${bot}L${x(m).toFixed(1)} ${y(v).toFixed(1)}`; pen = true; }
+    else { d += `L${x(m).toFixed(1)} ${y(v).toFixed(1)}`; area += `L${x(m).toFixed(1)} ${y(v).toFixed(1)}`; } });
+  if (pen) area += `L${x(N).toFixed(1)} ${bot}Z`;
+  const lab = ['wach', 'unruhig', 'leicht', 'ruhig'];
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="sl-hyp" role="img" aria-label="Schlafprofil"><defs><linearGradient id="slG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C14E" stop-opacity=".9"/><stop offset=".4" stop-color="#7C8CF0" stop-opacity=".7"/><stop offset="1" stop-color="#2F4AA8" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="slL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C14E"/><stop offset=".5" stop-color="#8FA0FF"/><stop offset="1" stop-color="#4F6BE0"/></linearGradient></defs>`;
+  [0, 1, 2, 3].forEach(v => s += `<line x1="6" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width=".6" stroke-dasharray="2 4"/><text x="${W - 8}" y="${y(v) + (v === 3 ? 11 : -3)}" text-anchor="end" class="sl-ax">${lab[3 - v]}</text>`);
+  s += `<path d="${area}" fill="url(#slG)"/><path d="${d}" fill="none" stroke="url(#slL)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  R.ser.forEach((r, m) => { if (r[3] > 0) s += `<rect x="${x(m)}" y="${bot + 6}" width="${Math.max(1, (W - 12) / N + .3)}" height="5" rx="1" fill="#E8803A"/>`; });
+  const st = new Date(R.start); for (let m = (60 - st.getMinutes()) % 60; m < N; m += 60) { const h = new Date(R.start + m * 60000).getHours(); if (h % 2 === 0) s += `<text x="${x(m)}" y="${H - 4}" text-anchor="middle" class="sl-ax">${h}:00</text>`; }
+  return s + '</svg>';
+}
+let slRange = 7;
+function slSeries(n){
+  const today = localDateStr(Date.now()), sl = loadSleep(), out = [];
+  for (let i = n - 1; i >= 0; i--) { const d = addDays(today, -i), e = sl[d] || {}, sc = sleepNightScore(d), night = nmNights()[addDays(d, -1)];
+    out.push({ d, h: e.h || null, sc: sc ? sc.score : null, need: sc ? sc.need : null, snore: e.nSnore, rest: e.nRest, awk: e.nAwk, night }); }
+  return out;
+}
+function slBarsSVG(S){
+  const W = 340, H = 150, b = 120, mx = Math.max(10, ...S.map(x => x.h || 0)), bw = (W - 30) / S.length, y = v => b - v / mx * (b - 12);
+  const need = S.map(x => x.need).filter(Boolean), nd = need.length ? need.reduce((a, c) => a + c, 0) / need.length : 7.5;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="sl-svg" role="img" aria-label="Schlafdauer pro Nacht">`;
+  [4, 6, 8, 10].filter(v => v <= mx).forEach(v => s += `<line x1="24" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width=".5"/><text x="20" y="${y(v) + 3}" text-anchor="end" class="sl-ax">${v}h</text>`);
+  S.forEach((x, i) => { if (!x.h) return; const X = 28 + i * bw, w = Math.max(3, bw - (S.length > 14 ? 2 : 8));
+    s += `<rect x="${X}" y="${y(x.h)}" width="${w}" height="${b - y(x.h)}" rx="${Math.min(4, w / 2)}" fill="${x.sc !== null ? SL_COL(x.sc) : 'var(--ink-dim)'}" opacity=".9"/>`;
+    if (S.length <= 7) s += `<text x="${X + w / 2}" y="${y(x.h) - 4}" text-anchor="middle" class="sl-val">${fmtNum(Math.round(x.h * 10) / 10)}</text>`; });
+  s += `<line x1="24" x2="${W}" y1="${y(nd)}" y2="${y(nd)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4" opacity=".6"/><text x="${W - 2}" y="${y(nd) - 4}" text-anchor="end" class="sl-ax">Bedarf ${fmtNum(Math.round(nd * 10) / 10)} h</text>`;
+  const step = S.length > 14 ? 5 : 1;
+  S.forEach((x, i) => { if (i % step && i !== S.length - 1) return; const X = 28 + i * bw + (bw - 8) / 2, dt = new Date(x.d + 'T12:00:00');
+    s += `<text x="${X}" y="${H - 14}" text-anchor="middle" class="sl-ax">${S.length <= 7 ? ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][dt.getDay()] : x.d.slice(8) + '.'}</text>`; });
+  return s + '</svg>';
+}
+function slWindowSVG(S){
+  const P = S.map(x => x.night ? { d: x.d, a: x.night.start + (x.night.onset || 0) * 60000, b: x.night.start + x.night.wakeMin * 60000, sc: x.sc } : null);
+  if (P.filter(Boolean).length < 2) return '';
+  const hr = ts => { const t = new Date(ts), h = t.getHours() + t.getMinutes() / 60; return h < 15 ? h + 24 : h; };
+  const W = 340, H = 140, y0 = 20, y1 = 34, x = h => 30 + (h - y0) / (y1 - y0) * (W - 40);
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="sl-svg" role="img" aria-label="Schlafenszeiten">`;
+  [20, 22, 24, 26, 28, 30, 32, 34].forEach(h => s += `<line x1="${x(h)}" x2="${x(h)}" y1="6" y2="${H - 18}" stroke="var(--line)" stroke-width=".5"/><text x="${x(h)}" y="${H - 5}" text-anchor="middle" class="sl-ax">${h % 24}:00</text>`);
+  const rh = (H - 30) / S.length;
+  P.forEach((p, i) => { if (!p) return; const a = Math.max(y0, hr(p.a)), b = Math.min(y1, hr(p.b)); if (b <= a) return;
+    s += `<rect x="${x(a)}" y="${8 + i * rh + rh * .2}" width="${x(b) - x(a)}" height="${Math.max(2, rh * .6)}" rx="${Math.min(4, rh * .3)}" fill="${p.sc !== null ? SL_COL(p.sc) : '#5874D8'}" opacity=".85"/>`; });
+  return s + '</svg>';
+}
+function slMiniSVG(S, key, col, unit){
+  const v = S.map(x => x[key]).filter(x => x !== undefined && x !== null); if (v.length < 2) return '<div class="sl-empty">Noch keine Daten aus dem Nachtmodus</div>';
+  const W = 160, H = 64, mx = Math.max(1, ...v), bw = (W - 4) / S.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="sl-svg">`;
+  S.forEach((x, i) => { const val = x[key]; if (val === undefined || val === null) return; const h = val / mx * (H - 12); s += `<rect x="${2 + i * bw}" y="${H - 2 - h}" width="${Math.max(1.5, bw - 2)}" height="${Math.max(1, h)}" rx="1.5" fill="${col}"/>`; });
+  const avg = v.reduce((a, b) => a + b, 0) / v.length;
+  return s + `</svg><div class="sl-mini-v"><b>${fmtNum(Math.round(avg * 10) / 10)}</b> ${unit} Ø</div>`;
+}
+// Was deinen Schlaf beeinflusst: stärkste Effekte aus dem Fragen-Labor auf Schlafgrößen
+function slFactors(){
+  try { return qlMemo(() => {
+    const today = localDateStr(Date.now()), out = [];
+    qlAll().filter(x => !QL_CORE.includes(x.id) && !QL_TEXT.includes(x.id) && !QL_PRIV.includes(x.id)).forEach(x => {
+      const s = qlStats(x, today); (s.outs || []).filter(o => ['sleepQ', 'snore', 'rest'].includes(o.k) && o.d !== undefined).forEach(o => { if (Math.abs(o.d) >= 0.35 && (o.lo > 0 || o.hi < 0 || Math.abs(o.d) > 0.6)) out.push({ q: x.q, o, sure: o.lo > 0 || o.hi < 0 }); }); });
+    return out.sort((a, b) => Math.abs(b.o.d) - Math.abs(a.o.d)).slice(0, 4); }); } catch(e) { return []; }
+}
+function renderSleepHome(){
+  const el = document.getElementById('slHome'); if (!el) return;
+  const c = nmCfg(), today = localDateStr(Date.now()), live = nmLiveState();
+  const all = nmNights(), ks = Object.keys(all).sort(), lastK = ks[ks.length - 1], R = lastK ? all[lastK] : null;
+  const lastWake = R ? localDateStr(R.end) : today, sc = sleepNightScore(lastWake) || sleepNightScore(today);
+  const S = slSeries(slRange), win = c.win ? (() => { const [h, m] = c.alarmT.split(':').map(Number), t = new Date(2000, 0, 1, h, m - c.win); return t.getHours() + ':' + String(t.getMinutes()).padStart(2, '0'); })() : null;
+  const ck = (loadCheckins()[today] || {}).checkout, h = new Date().getHours();
+  const facts = slFactors();
+  el.innerHTML = `
+  <div class="card sl-hero">
+    ${live && !NM.on ? `<div class="sl-live">Aufnahme von ${nmT(live.S.start)} unterbrochen <button class="pb-chip sm on" id="nmRes">Fortsetzen</button><button class="pb-chip sm" id="nmFin">Auswerten</button></div>` : ''}
+    <div class="sl-al">
+      <label class="sl-al-time"><span class="sl-al-k">${c.alarm ? 'Wecker' : 'Kein Wecker'}</span><input type="time" id="slT" value="${c.alarmT}" ${c.alarm ? '' : 'disabled'}><b>${c.alarm ? c.alarmT : '––:––'}</b></label>
+      <button class="sl-tg${c.alarm ? ' on' : ''}" id="slAl" role="switch" aria-checked="${c.alarm}" aria-label="Wecker an/aus"><i></i></button>
+    </div>
+    ${c.alarm ? `<div class="sl-al-sub">${win ? `Smart: weckt zwischen ${win} und ${c.alarmT}` : 'Weckt genau zur Uhrzeit'}</div>
+    <div class="sl-seg">${[0, 15, 30, 45].map(w => `<button class="${c.win === w ? 'on' : ''}" data-w="${w}">${w ? w + ' min' : 'genau'}</button>`).join('')}</div>` : ''}
+    <div class="sl-snd"><span>Einschlafgeräusch</span><div class="sl-seg sm">${[[0, 'aus'], [15, '15'], [30, '30'], [60, '60']].map(([v, l]) => `<button class="${c.sound === v ? 'on' : ''}" data-s="${v}">${l}${v ? '′' : ''}</button>`).join('')}</div></div>
+    <button class="sl-go" id="slGo"><span>🌙</span>Schlafen gehen</button>
+    ${!ck && (h >= 18 || h < 3) ? '<button class="sl-ck" id="slCk">Abend-Checkout noch offen ›</button>' : ''}
+    <div class="sl-note">iPhone ans Ladekabel, mit dem Display nach unten neben das Bett legen. Die App hört nur zu und wertet direkt aus — nichts wird aufgenommen. Smart-Wecker: weckt im Fenster, sobald du dich bewegst (leichter Schlaf). Stell anfangs zusätzlich deinen iPhone-Wecker als Sicherheit.</div>
+  </div>
+  ${sc || R ? `<div class="card sl-last">
+    <div class="sl-h">Letzte Nacht${R ? ` <small>${nmT(R.start)} – ${nmT(R.end)}</small>` : ''}</div>
+    <div class="sl-top">${sc ? slRing(sc.score, 118) : ''}<div class="sl-kpis">
+      <div><b>${sc ? fmtNum(Math.round(sc.h * 10) / 10) + ' h' : '–'}</b><span>Schlaf${sc ? ' · Bedarf ' + fmtNum(sc.need) + ' h' : ''}</span></div>
+      ${R && R.onset !== null ? `<div><b>${R.onset} min</b><span>bis zum Einschlafen</span></div><div><b>${R.awk}</b><span>${R.awk === 1 ? 'Wachphase' : 'Wachphasen'}</span></div><div><b>${R.snoreMin} min</b><span>Schnarchen</span></div>` : ''}
+    </div></div>
+    ${R && R.lvl && R.lvl.length ? slHypno(R) + '<div class="sl-leg"><span><i style="background:#E8803A"></i>Schnarchen</span><span>' + R.quietPct + ' % ruhig · ' + fmtNum(R.movesH) + ' Bewegungen/h · ' + R.noise + ' Störgeräusche</span></div>' : ''}
+    ${R && !R.mood && Date.now() - R.end < 5 * 3600e3 ? `<div class="sl-mood"><span>Wie fühlst du dich?</span>${[['😫', 1], ['😐', 3], ['😊', 5]].map(([e, v]) => `<button data-mood="${v}" data-k="${lastK}">${e}</button>`).join('')}</div>` : ''}
+    ${sc ? `<div class="sl-parts">${sc.parts.map(p => `<div><span>${p[0]}</span><i><em style="width:${Math.round(p[1] * 100)}%;background:${SL_COL(p[1] * 100)}"></em></i></div>`).join('')}</div>` : ''}
+    <div class="sl-note">Der Schlaf-Score (0–100) bewertet Dauer gegen deinen Bedarf (steigt nach harten Tagen und bei Schlafschuld), Effizienz, Einschlafzeit, Wachphasen, ruhige Anteile, Regelmäßigkeit und dein Gefühl im Check-in. Schlafprofil und Unruhe kommen aus den Geräuschen im Nachtmodus; echte Schlafphasen misst nur die Apple Watch.</div>
+  </div>` : ''}
+  <div class="card sl-trend">
+    <div class="sl-h">Verlauf <div class="sl-seg sm sl-rg">${[7, 30].map(n => `<button class="${slRange === n ? 'on' : ''}" data-rg="${n}">${n} Tage</button>`).join('')}</div></div>
+    ${S.some(x => x.h) ? slBarsSVG(S) : '<div class="sl-empty">Noch keine Schlafdaten in diesem Zeitraum</div>'}
+    ${(() => { const v = S.filter(x => x.sc !== null); return v.length ? `<div class="sl-avg"><span>Ø Score <b style="color:${SL_COL(Math.round(v.reduce((a, x) => a + x.sc, 0) / v.length))}">${Math.round(v.reduce((a, x) => a + x.sc, 0) / v.length)}</b></span><span>Ø Schlaf <b>${fmtNum(Math.round(S.filter(x => x.h).reduce((a, x) => a + x.h, 0) / Math.max(1, S.filter(x => x.h).length) * 10) / 10)} h</b></span></div>` : ''; })()}
+    ${(() => { const w = slWindowSVG(S); return w ? `<div class="sl-sub">Schlafenszeiten</div>${w}` : ''; })()}
+    <div class="sl-minis"><div><div class="sl-sub">Schnarchen</div>${slMiniSVG(S, 'snore', '#E8803A', 'min')}</div><div><div class="sl-sub">Unruhe</div>${slMiniSVG(S, 'rest', '#7C8CF0', '/h')}</div></div>
+    <div class="sl-note">Balkenfarbe = Schlaf-Score der Nacht. Gestrichelt: dein Schlafbedarf. Schlafenszeiten zeigen, wie regelmäßig du ins Bett gehst — Regelmäßigkeit ist einer der stärksten Hebel für erholsamen Schlaf.</div>
+  </div>
+  ${facts.length ? `<div class="card"><div class="sl-h">Was deinen Schlaf beeinflusst</div>${facts.map(f => { const good = f.o.d > 0; return `<div class="sl-fx"><span>${pbEsc(f.q)}</span><div class="sl-fx-b"><i style="width:${Math.min(100, Math.abs(f.o.d) * 70)}%;background:${good ? 'var(--up, #3DDC97)' : 'var(--down, #FF6B6B)'}"></i></div><small>${good ? 'besser' : 'schlechter'}: ${f.o.lbl}${f.sure ? '' : ' · noch unsicher'}</small></div>`; }).join('')}
+    <div class="sl-note">Aus deinen Abendfragen: verglichen werden Nächte nach „Ja“ mit Nächten nach „Nein“. Ein Zusammenhang, kein Beweis.</div></div>` : ''}
+  <button class="sl-more" onclick="switchTab('mehr');showView('health')">Schlaf eintragen, Apple-Health-Import ›</button>`;
+  // Bedienung
+  const save = cc => { nmCfgSave(cc); renderSleepHome(); };
+  document.getElementById('slAl').onclick = () => { const cc = nmCfg(); cc.alarm = !cc.alarm; save(cc); };
+  const t = document.getElementById('slT'); t.onchange = () => { const cc = nmCfg(); cc.alarmT = t.value || '06:30'; save(cc); };
+  el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const cc = nmCfg(); cc.win = +b.dataset.w; save(cc); });
+  el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const cc = nmCfg(); cc.sound = +b.dataset.s; save(cc); });
+  el.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { slRange = +b.dataset.rg; renderSleepHome(); });
+  document.getElementById('slGo').onclick = async () => { await nmStart(); };
+  const ckb = document.getElementById('slCk'); if (ckb) ckb.onclick = () => openCheckout(today);
+  const r = document.getElementById('nmRes'); if (r) r.onclick = nmResume;
+  const f = document.getElementById('nmFin'); if (f) f.onclick = () => { nmFinishLive(); renderSleepHome(); };
+  el.querySelectorAll('[data-mood]').forEach(b => b.onclick = () => { const a = nmNights(); if (a[b.dataset.k]) { a[b.dataset.k].mood = +b.dataset.mood; localStorage.setItem(NM_NIGHTS_KEY, JSON.stringify(a)); } renderSleepHome(); });
+}
+
+// ================= v26.0: ANALYSE — SCHLAF & LEISTUNG =================
+function slPerfData(){
+  const perf = performanceByDate(), sl = loadSleep(), rows = [];
+  const days = new Set(Object.keys(perf).concat(Object.keys(sl)));
+  days.forEach(d => { const e = sl[d]; if (!e || !e.h) return; const sc = sleepNightScore(d); let rec = null; try { const r = recoveryScore(d); rec = r ? r.score : null; } catch(x) {}
+    rows.push({ d, h: +e.h, sc: sc ? sc.score : null, pi: perf[d] ? perf[d].pi : null, rec, awk: e.nAwk, rest: e.nRest, snore: e.nSnore }); });
+  return rows.sort((a, b) => a.d.localeCompare(b.d));
+}
+function slBucketsSVG(rows, key, unit, title){
+  const B = [['< 6 h', r => r.h < 6], ['6–7 h', r => r.h >= 6 && r.h < 7], ['7–8 h', r => r.h >= 7 && r.h < 8], ['≥ 8 h', r => r.h >= 8]];
+  const G = B.map(([l, f]) => { const v = rows.filter(r => r[key] !== null && r[key] !== undefined && f(r)).map(r => r[key]); return { l, n: v.length, m: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null }; });
+  const vals = G.filter(g => g.m !== null).map(g => g.m); if (vals.length < 2) return null;
+  const W = 340, H = 168, zero = key === 'pi', mn = zero ? Math.min(0, ...vals) : 0, mx = Math.max(...vals, zero ? 1 : 10), y = v => 128 - (v - mn) / ((mx - mn) || 1) * 100, bw = (W - 40) / 4;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="sl-svg" role="img" aria-label="${title}">`;
+  if (zero) s += `<line x1="20" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink-dim)" stroke-width=".8"/>`;
+  G.forEach((g, i) => { const X = 30 + i * bw + 10, w = bw - 20; if (g.m === null) { s += `<text x="${X + w / 2}" y="120" text-anchor="middle" class="sl-ax">–</text>`; }
+    else { const top = Math.min(y(g.m), y(zero ? 0 : mn)), hgt = Math.max(2, Math.abs(y(g.m) - y(zero ? 0 : mn)));
+      const col = zero ? (g.m >= 0 ? 'var(--up, #3DDC97)' : 'var(--down, #FF6B6B)') : (g.m >= 67 ? 'var(--up, #3DDC97)' : g.m >= 50 ? 'var(--lime)' : 'var(--amber, #F2C14E)');
+      s += `<rect x="${X}" y="${top}" width="${w}" height="${hgt}" rx="6" fill="${col}"/><text x="${X + w / 2}" y="${(g.m >= 0 ? top : top + hgt) + (g.m >= 0 ? -6 : 14)}" text-anchor="middle" class="sl-val">${g.m >= 0 && zero ? '+' : ''}${fmtNum(Math.round(g.m * 10) / 10)}${unit}</text>`.replace(`y="${(g.m >= 0 ? top : top + hgt) + (g.m >= 0 ? -6 : 14)}"`, `y="${g.m >= 0 ? top - 6 : y(0) - 6}"`); }
+    s += `<text x="${X + w / 2}" y="${H - 22}" text-anchor="middle" class="sl-bl">${g.l}</text><text x="${X + w / 2}" y="${H - 8}" text-anchor="middle" class="sl-ax">${g.n} ${g.n === 1 ? 'Tag' : 'Tage'}</text>`; });
+  return { svg: s + '</svg>', G };
+}
+function slScatterSVG(rows){
+  const P = rows.filter(r => r.sc !== null && r.pi !== null); if (P.length < 4) return null;
+  const W = 340, H = 190, xs = P.map(p => p.sc), ys = P.map(p => p.pi), x0 = Math.min(30, ...xs), x1 = 100, y0 = Math.min(-5, ...ys), y1 = Math.max(5, ...ys);
+  const X = v => 36 + (v - x0) / (x1 - x0) * (W - 46), Y = v => 160 - (v - y0) / (y1 - y0) * 145;
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
+  let sxy = 0, sxx = 0, syy = 0; P.forEach(p => { sxy += (p.sc - mx) * (p.pi - my); sxx += (p.sc - mx) ** 2; syy += (p.pi - my) ** 2; });
+  const k = sxx ? sxy / sxx : 0, r = sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="sl-svg" role="img" aria-label="Schlaf-Score und Kraftleistung">`;
+  s += `<line x1="36" x2="${W - 10}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink-dim)" stroke-width=".7" stroke-dasharray="3 3"/>`;
+  [40, 60, 80, 100].filter(v => v >= x0).forEach(v => s += `<text x="${X(v)}" y="${H - 14}" text-anchor="middle" class="sl-ax">${v}</text>`);
+  s += `<text x="${W / 2 + 10}" y="${H - 1}" text-anchor="middle" class="sl-ax">Schlaf-Score der Nacht davor</text><text x="10" y="${Y(0) + 3}" class="sl-ax">0 %</text>`;
+  P.forEach(p => s += `<circle cx="${X(p.sc)}" cy="${Y(p.pi)}" r="4.5" fill="${p.pi >= 0 ? 'var(--up, #3DDC97)' : 'var(--down, #FF6B6B)'}" opacity=".75"/>`);
+  s += `<line x1="${X(x0)}" y1="${Y(my + k * (x0 - mx))}" x2="${X(x1)}" y2="${Y(my + k * (x1 - mx))}" stroke="var(--lime)" stroke-width="2.2" stroke-linecap="round"/>`;
+  return { svg: s + '</svg>', r, k, n: P.length };
+}
+function renderSleepAnalysis(){
+  const el = document.getElementById('slAna'); if (!el) return;
+  const rows = slPerfData(), tr = rows.filter(r => r.pi !== null);
+  const bp = slBucketsSVG(tr, 'pi', ' %', 'Kraftleistung nach Schlafdauer'), br = slBucketsSVG(rows, 'rec', ' %', 'Erholung nach Schlafdauer'), sc = slScatterSVG(rows);
+  const calm = tr.filter(r => r.awk !== undefined), rough = calm.filter(r => r.awk >= 3 || r.rest >= 25), good = calm.filter(r => r.awk < 3 && r.rest < 25);
+  const avg = a => a.length ? a.reduce((x, r) => x + r.pi, 0) / a.length : null;
+  let head = '';
+  if (bp) { const g = bp.G, lo = g.slice(0, 2).filter(x => x.m !== null), hi = g.slice(2).filter(x => x.m !== null);
+    if (lo.length && hi.length) { const a = lo.reduce((s, x) => s + x.m * x.n, 0) / lo.reduce((s, x) => s + x.n, 0), b = hi.reduce((s, x) => s + x.m * x.n, 0) / hi.reduce((s, x) => s + x.n, 0);
+      head = `<div class="sa-head"><b>${b - a >= 0 ? '+' : '−'}${fmtNum(Math.round(Math.abs(b - a) * 10) / 10)} %</b><span>Kraftleistung nach Nächten mit 7 h und mehr — verglichen mit kürzeren Nächten</span></div>`; } }
+  el.innerHTML = rows.length < 5 ? `<div class="card"><div class="card-title">Schlaf &amp; Leistung</div><div class="sl-empty">Sobald genug Nächte und Trainings zusammenkommen (ab etwa 5), zeigt dir die App hier, wie dein Schlaf deine Leistung beeinflusst.</div></div>` : `
+    ${head ? `<div class="card sa-hero">${head}</div>` : ''}
+    ${bp ? `<div class="card"><div class="card-title">Kraftleistung nach Schlafdauer</div>${bp.svg}<div class="ana-note">Leistung = geschätzte Maximalkraft einer Einheit gegenüber deinen letzten Einheiten derselben Übung (in %). Gruppiert nach der Schlafdauer der Nacht davor.</div></div>` : ''}
+    ${br ? `<div class="card"><div class="card-title">Erholung nach Schlafdauer</div>${br.svg}<div class="ana-note">Erholung aus HRV, Ruhepuls, Schlaf, Nachtruhe und Check-in — sie steuert deine empfohlene Ziel-Belastung.</div></div>` : ''}
+    ${sc ? `<div class="card"><div class="card-title">Schlaf-Score und Kraft</div>${sc.svg}<div class="sa-r">${Math.abs(sc.r) < 0.15 ? 'Bisher kaum Zusammenhang' : sc.r > 0 ? 'Besserer Schlaf, mehr Kraft' : 'Bisher eher gegenläufig'} · ${sc.n} Trainingstage · je 10 Score-Punkte ${sc.k >= 0 ? '+' : '−'}${fmtNum(Math.round(Math.abs(sc.k) * 100) / 10)} % Leistung</div><div class="ana-note">Jeder Punkt ist ein Trainingstag. Grün: stärker als zuletzt, rot: schwächer. Die Linie zeigt den Trend.</div></div>` : ''}
+    ${rough.length >= 2 && good.length >= 2 ? `<div class="card"><div class="card-title">Ruhige vs. unruhige Nächte</div><div class="sa-cmp">
+      <div><span>Ruhige Nacht</span><b style="color:${avg(good) >= 0 ? 'var(--up, #3DDC97)' : 'var(--down, #FF6B6B)'}">${avg(good) >= 0 ? '+' : '−'}${fmtNum(Math.round(Math.abs(avg(good)) * 10) / 10)} %</b><small>${good.length} Tage</small></div>
+      <div><span>Unruhige Nacht</span><b style="color:${avg(rough) >= 0 ? 'var(--up, #3DDC97)' : 'var(--down, #FF6B6B)'}">${avg(rough) >= 0 ? '+' : '−'}${fmtNum(Math.round(Math.abs(avg(rough)) * 10) / 10)} %</b><small>${rough.length} Tage</small></div></div>
+      <div class="ana-note">Unruhig = ab 3 Wachphasen oder viel Bewegung (Nachtmodus). Werte: Kraftleistung am Tag danach.</div></div>` : ''}`;
+}
+
+// ================= v26.2: LEISTUNGSTEST — geführt, jederzeit startbar =================
+const LT_KEY = 'cutplan_tests_v1';
+const LT = {
+  jump:    { n: 'Sprungkraft', u: 'cm', dec: 1, up: true, ic: '⤒', dur: '1 min', what: 'Tagesform der Muskulatur', info: 'Countermovement-Sprung: der am besten untersuchte Schnelltest für muskuläre Ermüdung. Die App misst die Flugzeit mit dem Bewegungssensor des iPhones und rechnet sie in Sprunghöhe um. Gewertet wird der Durchschnitt aus 3 Sprüngen — er zeigt Ermüdung empfindlicher an als der beste Sprung. Wichtig ist dein Verlauf, nicht der absolute Wert.' },
+  react:   { n: 'Reaktion', u: 'ms', dec: 0, up: false, ic: '⚡', dur: '1 min', what: 'Wachheit des Nervensystems', info: 'Fünf Reaktionen auf ein Signal, gewertet wird der Median. Langsamere Reaktion als sonst kann auf Müdigkeit oder schlechten Schlaf hinweisen. Ob das bei dir mit deiner Leistung zusammenhängt, prüft die App mit der Zeit selbst.' },
+  grip:    { n: 'Griffkraft', u: 'kg', dec: 1, up: true, ic: '✊', dur: '1 min', what: 'Gesamtkraft & Langlebigkeit', info: 'Griffkraft ist einer der stärksten einfachen Marker für Gesundheit im Alter: je 5 kg weniger gingen in einer großen Studie (140.000 Menschen) mit 16 % höherer Sterblichkeit einher. Dafür brauchst du ein Handdynamometer. Gewertet wird der Mittelwert der besten Versuche links und rechts.' },
+  balance: { n: 'Balance', u: 's', dec: 0, up: true, ic: '🦩', dur: '2 min', what: 'Gleichgewicht & Sturzschutz', info: 'Einbeinstand mit geschlossenen Augen, bis du die Augen öffnest oder den Fuß absetzt (max. 45 s). Gleichgewicht nimmt mit dem Alter ab und ist gut trainierbar. Gewertet wird der Mittelwert beider Beine.' },
+  srt:     { n: 'Sitz-Aufsteh-Test', u: 'Pkt.', dec: 1, up: true, ic: '🧘', dur: '1 min', what: 'Kraft, Beweglichkeit & Balance', info: 'Ohne Hilfe der Hände auf den Boden setzen und wieder aufstehen. 10 Punkte = ohne jede Stütze. Jede Stütze (Hand, Knie, Unterarm) kostet 1 Punkt, Wackeln 0,5. In einer Studie mit 4.282 Menschen (46–75 Jahre, ~12 Jahre beobachtet) sagte der Test die Sterblichkeit voraus. Nicht bei Knie- oder Hüftbeschwerden.' },
+  hrr:     { n: 'Herzfrequenz-Erholung', u: 'Schläge', dec: 0, up: true, ic: '❤️', dur: '4 min', what: 'Herz & Erholungsfähigkeit', info: 'Wie stark dein Puls in der ersten Minute nach einer harten Belastung fällt. Ein Abfall von 12 Schlägen oder weniger gilt als auffällig; höher ist besser. Ein sinkender Wert im Verlauf kann auf Ermüdung hinweisen. Puls liest du auf der Apple Watch ab.' },
+};
+const LT_PROG = { check: ['jump', 'react'], full: ['jump', 'react', 'grip', 'balance', 'srt', 'hrr'] };
+function ltAll(){ try { const a = JSON.parse(localStorage.getItem(LT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e) { return []; } }
+function ltSave(t, v, meta){ const a = ltAll(); a.push(Object.assign({ ts: Date.now(), d: localDateStr(Date.now()), t, v: Math.round(v * 10) / 10 }, meta || {})); try { localStorage.setItem(LT_KEY, JSON.stringify(a.slice(-2000))); } catch(e) {} }
+function ltOf(t){ return ltAll().filter(x => x.t === t).sort((a, b) => a.ts - b.ts); }
+function ltDay(t, d){ const v = ltOf(t).filter(x => x.d === d); return v.length ? v[v.length - 1].v : null; }
+// Basis: Median der letzten 10 Tests vor dem Tag
+function ltBase(t, d){ const v = ltOf(t).filter(x => x.d < d).slice(-10).map(x => x.v).sort((a, b) => a - b); return v.length >= 3 ? v[Math.floor(v.length / 2)] : null; }
+function ltRel(t, d){ const v = ltDay(t, d), b = ltBase(t, d); if (v === null || !b) return null; return LT[t].up ? v / b : b / v; }
+// Tagesform aus Sprung (und Reaktion): 1,00 = dein Normalwert
+function ltForm(d){ const j = ltRel('jump', d), r = ltRel('react', d); if (j === null && r === null) return null; return j !== null && r !== null ? j * 0.75 + r * 0.25 : (j !== null ? j : r); }
+function ltFormTxt(f){ if (f === null) return null; if (f < 0.93) return ['Deutlich unter deinem Normalwert — heute eher locker, Technik oder Mobility.', 'var(--down, #FF6B6B)'];
+  if (f < 0.97) return ['Etwas unter normal — Training wie geplant, aber ohne Rekordversuche.', 'var(--amber, #F2C14E)'];
+  if (f <= 1.03) return ['Normale Tagesform — Training wie geplant.', 'var(--lime)']; return ['Überdurchschnittliche Tagesform — guter Tag für Bestleistungen.', 'var(--up, #3DDC97)']; }
+function ltFmt(t, v){ return v === null || v === undefined ? '–' : fmtNum(Math.round(v * Math.pow(10, LT[t].dec)) / Math.pow(10, LT[t].dec)) + ' ' + LT[t].u; }
+// Ton für Startsignale
+let _ltAc = null;
+function ltBeep(f, ms){ try { _ltAc = _ltAc || new (window.AudioContext || window.webkitAudioContext)(); const o = _ltAc.createOscillator(), g = _ltAc.createGain(); o.frequency.value = f || 880; g.gain.setValueAtTime(0.25, _ltAc.currentTime); g.gain.exponentialRampToValueAtTime(0.001, _ltAc.currentTime + (ms || 180) / 1000); o.connect(g); g.connect(_ltAc.destination); o.start(); o.stop(_ltAc.currentTime + (ms || 180) / 1000); } catch(e) {} try { navigator.vibrate && navigator.vibrate(80); } catch(e) {} }
+
+// ---------- Sprungerkennung aus Beschleunigungsdaten (Flugphase ≈ Schwerelosigkeit) ----------
+function ltJumpDetect(S){
+  if (S.length < 10) return null;
+  let best = null, run = null;
+  for (let i = 0; i < S.length; i++) {
+    const low = S[i].a < 3.6;   // m/s² — im Flug misst der Sensor fast 0 g
+    if (low) { if (!run) run = { s: i, e: i }; else run.e = i; }
+    else if (run) { if (i + 1 < S.length && S[i + 1].a < 3.6 && S[i].a < 6) continue; const dur = (S[run.e].t - S[run.s].t) / 1000 + (S[1].t - S[0].t) / 1000; if (dur >= 0.12 && dur <= 1.0 && (!best || dur > best)) best = dur; run = null; }
+  }
+  if (!best) return null;
+  return Math.round(9.81 * best * best / 8 * 1000) / 10;   // cm
+}
+let _ltMot = null;
+function ltMotionStart(buf){ _ltMot = e => { const g = e.accelerationIncludingGravity; if (!g || g.x === null) return; buf.push({ t: performance.now(), a: Math.sqrt(g.x * g.x + g.y * g.y + g.z * g.z) }); }; window.addEventListener('devicemotion', _ltMot); }
+function ltMotionStop(){ if (_ltMot) window.removeEventListener('devicemotion', _ltMot); _ltMot = null; }
+
+// ---------- Ablauf ----------
+const LTR = { prog: [], i: 0, res: {} };
+function openLeistungstest(prog){
+  LTR.prog = Array.isArray(prog) ? prog : (LT_PROG[prog] || [prog]); LTR.i = 0; LTR.res = {};
+  let ov = document.getElementById('ltSheet');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'ltSheet'; ov.className = 'pb-ov'; document.body.appendChild(ov); }
+  ov.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl" id="ltStep"></span><button class="pb-close" id="ltX" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body lt-body" id="ltBody"></div>`;
+  ov.classList.add('open'); document.body.classList.add('as-lock');
+  document.getElementById('ltX').onclick = ltClose;
+  ltRender();
+}
+function ltClose(){ ltMotionStop(); clearInterval(LTR.tm); const ov = document.getElementById('ltSheet'); if (ov) ov.classList.remove('open'); document.body.classList.remove('as-lock'); try { renderTests(); } catch(e) {} }
+function ltNext(val, meta){ const t = LTR.prog[LTR.i]; if (val !== null && val !== undefined) { LTR.res[t] = val; ltSave(t, val, meta); } LTR.i++; clearInterval(LTR.tm); ltMotionStop(); ltRender(); }
+function ltHead(t){ const x = LT[t], last = ltOf(t).slice(-1)[0];
+  return `<div class="lt-ic">${x.ic}</div><h2 class="pb-h lt-h">${x.n}</h2><div class="lt-what">${x.what}${last ? ` · zuletzt ${ltFmt(t, last.v)}` : ''}</div><div class="sl-note">${x.info}</div>`; }
+function ltRender(){
+  const b = document.getElementById('ltBody'); if (!b) return;
+  document.getElementById('ltStep').textContent = LTR.i < LTR.prog.length ? `TEST ${LTR.i + 1} VON ${LTR.prog.length}` : 'ERGEBNIS';
+  if (LTR.i >= LTR.prog.length) return ltSummary(b);
+  const t = LTR.prog[LTR.i]; ({ jump: ltJump, react: ltReact, grip: ltGrip, balance: ltBalance, srt: ltSrt, hrr: ltHrr })[t](b, t);
+}
+const ltSkip = () => `<button class="vc-alt" id="ltSkip">Diesen Test überspringen</button>`;
+const ltBindSkip = () => { const s = document.getElementById('ltSkip'); if (s) s.onclick = () => ltNext(null); };
+
+// Sprung
+function ltJump(b, t){
+  const J = { h: [], buf: [] };
+  const draw = (state, msg) => {
+    b.innerHTML = `${ltHead(t)}
+      <div class="lt-steps"><div><b>1</b>iPhone mit beiden Händen fest vor die Brust drücken</div><div><b>2</b>Kurz in die Knie, maximal hochspringen, mit gestreckten Beinen landen</div><div><b>3</b>3 Sprünge, je auf das Signal</div></div>
+      <div class="lt-big" id="ltBig">${state === 'go' ? 'Spring!' : state === 'cd' ? msg : J.h.length ? fmtNum(J.h[J.h.length - 1]) + ' cm' : '–'}</div>
+      <div class="lt-dots">${[0, 1, 2].map(i => `<span class="${J.h[i] !== undefined ? 'on' : ''}">${J.h[i] !== undefined ? fmtNum(J.h[i]) : i + 1}</span>`).join('')}</div>
+      ${state === 'idle' ? `<button class="ck-go" id="ltGo">${J.h.length ? 'Nächster Sprung' : 'Start'}</button>` : ''}
+      ${state === 'err' ? `<div class="vc-msg">${msg}</div><button class="ck-go" id="ltGo">Nochmal</button>` : ''}
+      <details class="lt-man"><summary>Höhe manuell eintragen</summary><div class="lt-row"><input id="ltManV" type="number" inputmode="decimal" placeholder="cm"><button class="ck-c-btn" id="ltManGo">Übernehmen</button></div><small>z. B. aus der App „My Jump“ oder mit Maßband an der Wand</small></details>
+      ${ltSkip()}`;
+    ltBindSkip();
+    const g = document.getElementById('ltGo'); if (g) g.onclick = start;
+    document.getElementById('ltManGo').onclick = () => { const v = parseFloat(String(document.getElementById('ltManV').value).replace(',', '.')); if (v > 5 && v < 120) ltNext(v, { src: 'manuell' }); };
+  };
+  const start = async () => {
+    if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) { try { const p = await DeviceMotionEvent.requestPermission(); if (p !== 'granted') return draw('err', 'Kein Zugriff auf den Bewegungssensor. Erlaube ihn in den Einstellungen oder trag die Höhe manuell ein.'); } catch(e) {} }
+    J.buf = []; ltMotionStart(J.buf);
+    let n = 3; draw('cd', n);
+    LTR.tm = setInterval(() => { n--; if (n > 0) { draw('cd', n); ltBeep(660, 120); return; }
+      clearInterval(LTR.tm); J.buf.length = 0; ltBeep(1100, 300); draw('go');
+      setTimeout(() => { ltMotionStop();
+        if (J.buf.length < 20) return draw('err', 'Keine Sensordaten — auf diesem Gerät bitte die Höhe manuell eintragen.');
+        const h = ltJumpDetect(J.buf);
+        if (!h || h < 8 || h > 90) return draw('err', 'Sprung nicht erkannt. Handy fest an die Brust drücken und kräftig abspringen.');
+        J.h.push(h); if (J.h.length >= 3) { const avg = J.h.reduce((a, c) => a + c, 0) / J.h.length; return ltNext(avg, { jumps: J.h }); } draw('idle'); }, 3500);
+    }, 800);
+  };
+  draw('idle');
+}
+// Reaktion
+function ltReact(b, t){
+  const R = { v: [], st: 'intro', t0: 0, to: null };
+  const draw = () => {
+    b.innerHTML = `${ltHead(t)}<div class="lt-react ${R.st}" id="ltPad">${R.st === 'intro' ? 'Tippen zum Start' : R.st === 'wait' ? 'Warten …' : R.st === 'go' ? 'JETZT!' : R.st === 'early' ? 'Zu früh — tippen zum Wiederholen' : fmtNum(R.v[R.v.length - 1]) + ' ms · tippen für weiter'}</div>
+      <div class="lt-dots">${[0, 1, 2, 3, 4].map(i => `<span class="${R.v[i] !== undefined ? 'on' : ''}">${R.v[i] !== undefined ? R.v[i] : i + 1}</span>`).join('')}</div>${ltSkip()}`;
+    ltBindSkip();
+    document.getElementById('ltPad').addEventListener('pointerdown', tap);
+  };
+  const arm = () => { R.st = 'wait'; draw(); R.to = setTimeout(() => { R.st = 'go'; R.t0 = performance.now(); draw(); }, 1500 + Math.random() * 2500); };
+  const tap = e => { e.preventDefault();
+    if (R.st === 'wait') { clearTimeout(R.to); R.st = 'early'; return draw(); }
+    if (R.st === 'go') { R.v.push(Math.round(performance.now() - R.t0)); if (R.v.length >= 5) { const s = R.v.slice().sort((a, c) => a - c); return ltNext(s[2], { all: R.v }); } R.st = 'done'; return draw(); }
+    arm(); };
+  draw();
+}
+// Griffkraft
+function ltGrip(b, t){
+  b.innerHTML = `${ltHead(t)}<div class="lt-steps"><div><b>1</b>Aufrecht stehen, Arm locker neben dem Körper</div><div><b>2</b>3 Sekunden maximal drücken, je Hand 2 Versuche</div><div><b>3</b>Den besten Wert je Hand eintragen</div></div>
+    <div class="lt-2"><label>Rechts<input id="ltR" type="number" inputmode="decimal" placeholder="kg"></label><label>Links<input id="ltL" type="number" inputmode="decimal" placeholder="kg"></label></div>
+    <button class="ck-go" id="ltGo">Speichern</button><button class="vc-alt" id="ltSkip">Kein Dynamometer — überspringen</button>`;
+  ltBindSkip();
+  document.getElementById('ltGo').onclick = () => { const r = parseFloat(String(document.getElementById('ltR').value).replace(',', '.')), l = parseFloat(String(document.getElementById('ltL').value).replace(',', '.'));
+    const v = [r, l].filter(x => x > 5 && x < 150); if (v.length) ltNext(v.reduce((a, c) => a + c, 0) / v.length, { r: r || null, l: l || null }); };
+}
+// Balance
+function ltBalance(b, t){
+  const B = { legs: [], run: false, t0: 0 };
+  const draw = () => {
+    const leg = B.legs.length === 0 ? 'rechten' : 'linken';
+    b.innerHTML = `${ltHead(t)}<div class="lt-steps"><div><b>1</b>Barfuß, auf dem ${leg} Bein stehen, Hände in die Hüfte</div><div><b>2</b>Augen schließen und Start tippen (Partner oder Ton hilft)</div><div><b>3</b>Stopp, sobald du die Augen öffnest oder den Fuß absetzt</div></div>
+      <div class="lt-big" id="ltBig">${B.run ? '0 s' : B.legs.length ? B.legs[B.legs.length - 1] + ' s' : '–'}</div>
+      <button class="ck-go lt-tap" id="ltGo">${B.run ? 'Stopp' : `Start · ${leg} Bein`}</button>${ltSkip()}`;
+    ltBindSkip();
+    document.getElementById('ltGo').onclick = () => {
+      if (!B.run) { B.run = true; B.t0 = Date.now(); ltBeep(880); draw(); LTR.tm = setInterval(() => { const s = Math.floor((Date.now() - B.t0) / 1000); const el = document.getElementById('ltBig'); if (el) el.textContent = s + ' s'; if (s >= 45) stop(); }, 250); }
+      else stop(); };
+  };
+  const stop = () => { clearInterval(LTR.tm); B.run = false; B.legs.push(Math.min(45, Math.round((Date.now() - B.t0) / 1000))); ltBeep(500, 250);
+    if (B.legs.length >= 2) return ltNext((B.legs[0] + B.legs[1]) / 2, { r: B.legs[0], l: B.legs[1] }); draw(); };
+  draw();
+}
+// Sitz-Aufsteh-Test
+function ltSrt(b, t){
+  const S = { dn: 0, up: 0, wd: false, wu: false };
+  const sc = () => Math.max(0, 5 - S.dn - (S.wd ? 0.5 : 0)) + Math.max(0, 5 - S.up - (S.wu ? 0.5 : 0));
+  const draw = () => {
+    b.innerHTML = `${ltHead(t)}<div class="lt-steps"><div><b>1</b>Barfuß, Füße überkreuzen, ohne Hände auf den Boden setzen</div><div><b>2</b>Genauso ohne Hände wieder aufstehen</div><div><b>3</b>Ehrlich zählen, wie oft du dich abgestützt hast</div></div>
+      <div class="lt-srt"><div><span>Hinsetzen · Stützen</span><div class="lt-stp"><button data-k="dn" data-d="-1">−</button><b>${S.dn}</b><button data-k="dn" data-d="1">+</button></div><label><input type="checkbox" data-w="wd" ${S.wd ? 'checked' : ''}> wackelig</label></div>
+        <div><span>Aufstehen · Stützen</span><div class="lt-stp"><button data-k="up" data-d="-1">−</button><b>${S.up}</b><button data-k="up" data-d="1">+</button></div><label><input type="checkbox" data-w="wu" ${S.wu ? 'checked' : ''}> wackelig</label></div></div>
+      <div class="lt-big">${fmtNum(sc())} <small>/ 10</small></div>
+      <button class="ck-go" id="ltGo">Speichern</button>${ltSkip()}`;
+    ltBindSkip();
+    b.querySelectorAll('[data-k]').forEach(x => x.onclick = () => { S[x.dataset.k] = Math.max(0, Math.min(5, S[x.dataset.k] + +x.dataset.d)); draw(); });
+    b.querySelectorAll('[data-w]').forEach(x => x.onchange = () => { S[x.dataset.w] = x.checked; draw(); });
+    document.getElementById('ltGo').onclick = () => ltNext(sc(), { dn: S.dn, up: S.up });
+  };
+  draw();
+}
+// Herzfrequenz-Erholung
+function ltHrr(b, t){
+  const H = { ph: 'intro', left: 0, peak: null, after: null };
+  const draw = () => {
+    const tm = H.left > 0 ? `${Math.floor(H.left / 60)}:${String(H.left % 60).padStart(2, '0')}` : '';
+    b.innerHTML = `${ltHead(t)}
+      ${H.ph === 'intro' ? `<div class="lt-steps"><div><b>1</b>2 Minuten hart belasten: Burpees, Treppe oder Hampelmänner — am Ende wirklich anstrengend</div><div><b>2</b>Beim Signal sofort stehen bleiben und Puls auf der Watch ablesen</div><div><b>3</b>Nach genau 1 Minute Ruhe erneut ablesen</div></div><button class="ck-go" id="ltGo">Belastung starten (2:00)</button>` : ''}
+      ${H.ph === 'work' ? `<div class="lt-big">${tm}</div><div class="lt-what">Weiter, hart bleiben!</div><button class="vc-alt" id="ltEnd">Jetzt beenden</button>` : ''}
+      ${H.ph === 'rest' || H.ph === 'in' ? `${H.ph === 'rest' ? `<div class="lt-big">${tm}</div><div class="lt-what">Ruhig stehen bleiben</div>` : ''}
+        <div class="lt-2"><label>Puls direkt nach der Belastung<input id="ltP" type="number" inputmode="numeric" placeholder="z. B. 165" value="${H.peak || ''}"></label>
+        ${H.ph === 'in' ? `<label>Puls nach 1 Minute<input id="ltA" type="number" inputmode="numeric" placeholder="z. B. 135"></label>` : ''}</div>
+        ${H.ph === 'in' ? '<button class="ck-go" id="ltGo">Speichern</button>' : ''}` : ''}
+      ${ltSkip()}`;
+    ltBindSkip();
+    const p = document.getElementById('ltP'); if (p) p.oninput = () => { H.peak = +p.value || null; };
+    const go = document.getElementById('ltGo');
+    if (go && H.ph === 'intro') go.onclick = () => { H.ph = 'work'; H.left = 120; ltBeep(880); draw(); LTR.tm = setInterval(tick, 1000); };
+    if (go && H.ph === 'in') go.onclick = () => { const pk = +document.getElementById('ltP').value, af = +document.getElementById('ltA').value; if (pk > 60 && af > 40 && pk > af) ltNext(pk - af, { peak: pk, after: af }); };
+    const e = document.getElementById('ltEnd'); if (e) e.onclick = () => { H.left = 1; tick(); };
+  };
+  const tick = () => { H.left--; if (H.left > 0) { if (H.ph === 'work' || H.left <= 5) { const el = b.querySelector('.lt-big'); if (el) el.textContent = `${Math.floor(H.left / 60)}:${String(H.left % 60).padStart(2, '0')}`; } return; }
+    if (H.ph === 'work') { ltBeep(1100, 400); H.ph = 'rest'; H.left = 60; draw(); return; }
+    clearInterval(LTR.tm); ltBeep(1100, 400); H.ph = 'in'; draw(); };
+  draw();
+}
+// Zusammenfassung
+function ltSummary(b){
+  const d = localDateStr(Date.now()), keys = Object.keys(LTR.res), f = ltForm(d), ft = ltFormTxt(f);
+  b.innerHTML = `<h2 class="pb-h">Fertig 💪</h2>
+    ${ft ? `<div class="lt-form" style="border-color:${ft[1]}"><b style="color:${ft[1]}">Tagesform ${Math.round(f * 100)} %</b><span>${ft[0]}</span></div>` : ''}
+    ${keys.length ? `<div class="lt-res">${keys.map(t => { const v = LTR.res[t], prev = ltOf(t).filter(x => x.d < d).slice(-1)[0], dl = prev ? v - prev.v : null, good = dl !== null && (LT[t].up ? dl >= 0 : dl <= 0);
+      return `<div><span>${LT[t].ic} ${LT[t].n}</span><b>${ltFmt(t, v)}</b>${dl !== null ? `<em style="color:${good ? 'var(--up, #3DDC97)' : 'var(--down, #FF6B6B)'}">${dl >= 0 ? '+' : '−'}${fmtNum(Math.round(Math.abs(dl) * 10) / 10)}</em>` : '<em>erster Wert</em>'}</div>`; }).join('')}</div>` : '<div class="sl-empty">Keine Tests gespeichert.</div>'}
+    ${!ft && LTR.res.jump !== undefined ? '<div class="sl-note">Ab dem 4. Sprungtest vergleicht die App mit deinem Normalwert und schätzt deine Tagesform.</div>' : ''}
+    ${LTR.res.hrr !== undefined && LTR.res.hrr <= 12 ? '<div class="vc-msg">Dein Puls ist in der ersten Minute um 12 Schläge oder weniger gefallen. Das kann an Müdigkeit, Hitze oder einer ungenauen Messung liegen. Wiederhole den Test an einem ausgeruhten Tag. Bleibt der Wert so niedrig oder hast du Beschwerden, sprich mit einer Ärztin oder einem Arzt.</div>' : ''}
+    <button class="ck-go" id="ltDone" style="margin-top:16px">Fertig</button>`;
+  document.getElementById('ltDone').onclick = ltClose;
+}
+
+// ---------- Ansicht „Tests" ----------
+function ltSpark(t){
+  const v = ltOf(t).slice(-12); if (v.length < 2) return '';
+  const W = 120, H = 34, mn = Math.min(...v.map(x => x.v)), mx = Math.max(...v.map(x => x.v)), r = mx - mn || 1;
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * (W - 6) + 3).toFixed(1)},${(H - 4 - (x.v - mn) / r * (H - 8)).toFixed(1)}`).join(' ');
+  const last = v[v.length - 1], first = v[0], good = LT[t].up ? last.v >= first.v : last.v <= first.v;
+  return `<svg viewBox="0 0 ${W} ${H}" class="lt-spark"><polyline points="${pts}" fill="none" stroke="${good ? 'var(--up, #3DDC97)' : 'var(--amber, #F2C14E)'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts.split(' ').pop().split(',')[0]}" cy="${pts.split(' ').pop().split(',')[1]}" r="3" fill="${good ? 'var(--up, #3DDC97)' : 'var(--amber, #F2C14E)'}"/></svg>`;
+}
+function renderTests(){
+  const el = document.getElementById('testsBox'); if (!el) return;
+  const d = localDateStr(Date.now()), f = ltForm(d), ft = ltFormTxt(f), jd = ltDay('jump', d);
+  el.innerHTML = `<div class="card lt-hero">
+      <div class="sl-h">Leistungstest</div>
+      ${ft ? `<div class="lt-form" style="border-color:${ft[1]}"><b style="color:${ft[1]}">Tagesform heute ${Math.round(f * 100)} %</b><span>${ft[0]}</span></div>` : jd !== null ? `<div class="lt-what">Heute: Sprung ${ltFmt('jump', jd)}</div>` : ''}
+      <button class="lt-prog" data-prog="check"><span>⚡</span><span><b>Tagesform-Check</b><small>Sprung + Reaktion · ca. 2 min · ideal morgens oder vor dem Training</small></span><em>›</em></button>
+      <button class="lt-prog" data-prog="full"><span>🏁</span><span><b>Kompletter Test</b><small>Alle 6 Tests · ca. 12 min · alle 4–6 Wochen</small></span><em>›</em></button>
+      <div class="sl-note">Der Tagesform-Check vergleicht dich mit deinem eigenen Normalwert (Median deiner letzten 10 Tests). Er fließt in deine Erholung und damit in die empfohlene Ziel-Belastung ein. Der komplette Test enthält zusätzlich Marker, die in großen Studien mit gesundem Altern zusammenhängen.</div>
+    </div>
+    <div class="lt-grid">${Object.keys(LT).map(t => { const v = ltOf(t), last = v[v.length - 1];
+      return `<button class="card lt-card" data-one="${t}"><div class="lt-ct"><span>${LT[t].ic}</span>${LT[t].n}</div><b>${last ? ltFmt(t, last.v) : '–'}</b><small>${last ? fmtDate(last.d) + ' · ' + v.length + '×' : LT[t].what}</small>${ltSpark(t)}</button>`; }).join('')}</div>`;
+  el.querySelectorAll('[data-prog]').forEach(x => x.onclick = () => openLeistungstest(x.dataset.prog));
+  el.querySelectorAll('[data-one]').forEach(x => x.onclick = () => openLeistungstest([x.dataset.one]));
 }
 
 // ---------- Mahlzeit "wie zuletzt" kopieren ----------
@@ -10415,6 +11566,7 @@ function renderHeute(){
   el.innerHTML = `
     <div class="card dial-card">${dialsHTML(today)}</div>
     ${isPast ? '' : (() => { try { return forecastCardHTML(); } catch(e) { return ''; } })()}
+    ${(() => { try { return nmCockpitHTML() + ltCockpitHTML(); } catch(e) { return ''; } })()}
     ${checkoutCardHTML(today, realToday)}
     ${(() => { try { const w = moodWarning(today); return w && w.level !== 'ok' ? `<div class="card">${warnHTML(w)}</div>` : ''; } catch(e) { return ''; } })()}
     ${isPast ? '' : riskCardHTML(today, true)}
@@ -10425,7 +11577,7 @@ function renderHeute(){
       <div class="mw-head"><button class="mw-nav" id="mwPrev" aria-label="Vorwoche">‹</button>
         <div class="card-title" style="margin:0">${cockpitWeekOff ? 'Woche ab ' + fmtDate(monW) : 'Diese Woche'} · ${nTrainDays} ${nTrainDays === 1 ? 'Trainingstag' : 'Trainingstage'}</div>
         <button class="mw-nav" id="mwNext" aria-label="nächste Woche" ${cockpitWeekOff ? '' : 'disabled'}>›</button></div>
-      <div class="ci-hint" style="margin:0 0 8px">Tag antippen zum Ansehen und Nachtragen.</div>
+      
       <div class="mw-grid">${chips}</div>
     </div>
 
@@ -10516,7 +11668,7 @@ function renderHeute(){
     };
   };
   saveQ('cutplan_steps_v1', 'qS', v => { hkUnmark('steps', today); return Math.round(v); }, v => v >= 0 && v <= 100000, 'Schritte');
-  saveQ('cutplan_sleep_v1', 'qL', (v, old) => { hkUnmark('sleep', today); return Object.assign({}, old || {}, { h: Math.round(v * 10) / 10 }); }, v => v >= 0 && v <= 16, 'Schlaf');
+  saveQ('cutplan_sleep_v1', 'qL', (v, old) => { hkUnmark('sleep', today); return Object.assign({}, old || {}, { h: Math.round(v * 10) / 10, hN: undefined }); }, v => v >= 0 && v <= 16, 'Schlaf');
 
   const lim = { w: [30, 250], bf: [3, 60], fatKg: [1, 90], waterKg: [15, 90], muscle: [15, 120], water: [30, 80], bone: [1, 8], visceral: [1, 30], bmr: [800, 4000], hr: [30, 200], pwv: [3, 20], vasc: [10, 110], nerve: [0, 100] };
   el.querySelectorAll('input[data-b]').forEach(inp => inp.onchange = () => {
@@ -10887,7 +12039,7 @@ function applyHealthPayload(p, fallbackDate){
   const d = p.d || fallbackDate || localDateStr(Date.now()), done = [];
   const put = (key, fn) => { let o = {}; try { o = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch(e) {} fn(o); localStorage.setItem(key, JSON.stringify(o)); };
   if (p.steps !== undefined) { put('cutplan_steps_v1', o => { o[d] = p.steps; }); done.push(`Schritte ${p.steps.toLocaleString('de-DE')}`); }
-  if (p.sleep !== undefined) { put('cutplan_sleep_v1', o => { o[d] = Object.assign({}, o[d] || {}, { h: p.sleep }); }); done.push(`Schlaf ${fmtNum(p.sleep)} h`); }
+  if (p.sleep !== undefined) { put('cutplan_sleep_v1', o => { o[d] = Object.assign({}, o[d] || {}, { h: p.sleep, hN: undefined }); }); done.push(`Schlaf ${fmtNum(p.sleep)} h`); }
   if (p.hrv !== undefined || p.rhr !== undefined) { put('cutplan_vitals_v1', o => { o[d] = Object.assign({}, o[d] || {}); if (p.hrv !== undefined) o[d].hrv = p.hrv; if (p.rhr !== undefined) o[d].rhr = Math.round(p.rhr); });
     if (p.hrv !== undefined) done.push(`HRV ${fmtNum(p.hrv)} ms`); if (p.rhr !== undefined) done.push(`Ruhepuls ${Math.round(p.rhr)}`); }
   [['w','Gewicht','kg'],['bf','Körperfett','%'],['lean','Fettfreie Masse','kg'],['muscle','Muskelmasse','kg'],['water','Wasser','%'],['bone','Knochen','kg'],['visceral','Viszeralfett',''],['hr','Puls','bpm']]
@@ -11893,6 +13045,8 @@ function recoveryScore(date){
     if (hxr.resp) { const dl = _js('cutplan_hkdaily_v1'), bv = []; for (let i = 1; i <= 30; i++) { const x = dl[addDays(date, -i)]; if (x && x.resp) bv.push(x.resp); }
       if (bv.length >= 5) { const b = bv.reduce((a, c) => a + c, 0) / bv.length; parts.push(['Atemfrequenz', cl(0.5 - (hxr.resp - b) / b * 6), 0.08, `${fmtNum(hxr.resp)} /min · Ø ${fmtNum(Math.round(b * 10) / 10)}`]); } }
     if (sl) parts.push(['Schlafleistung', Math.min(1, sl.score / 100), 0.35, sl.score + ' %']);
+    { const ne = _js('cutplan_sleep_v1')[date], cv = nmCalm(ne); if (cv !== null) parts.push(['Nachtruhe', cv, 0.14, `${ne.nQuiet} % ruhig · ${ne.nAwk} Wachphasen${ne.nSnore ? ' · ' + ne.nSnore + ' min Schnarchen' : ''}`]); }
+    { const tf = (() => { try { return ltForm(date); } catch(e) { return null; } })(); if (tf !== null) parts.push(['Tagesform (Test)', cl(0.5 + (tf - 1) * 5), 0.15, Math.round(tf * 100) + ' % deines Normalwerts']); }
     if (c.energy) parts.push(['Energie', (c.energy - 1) / 4, 0.18, c.energy + ' / 5']);
     if (c.sore) parts.push(['Muskelkater', (5 - c.sore) / 4, 0.14, c.sore + ' / 5']);
     if (c.stress) parts.push(['Stress', (5 - c.stress) / 4, 0.12, c.stress + ' / 5']);
@@ -12572,12 +13726,17 @@ function journalFactors(tgt){
   F.push(['Ausdauer-Workouts' + sfx, d => { const x = hkDaily(L(d)); return x.woN === undefined && x.active === undefined ? null : (x.woC || 0); }, false, 'mehr Ausdauer']);
   F.push(['Krafttraining (Vortag)', d => { const x = hkDaily(addDays(d, -1)); return x.active === undefined && x.woN === undefined ? null : (x.woS || 0); }, false, 'mehr Krafttraining am Vortag']);
   F.push(['Belastung (Vortag)', d => { const s = strainScore(addDays(d, -1)); return s ? s.score : null; }, false, 'höhere Belastung am Vortag']);
+  if (tgt !== 'rec') F.push(['Sprungkraft (Test)', d => { try { return ltDay('jump', d); } catch(e) { return null; } }, false, 'höhere Sprungkraft']);
   F.push(['Schritte (Vortag)', d => st[addDays(d, -1)] ? +st[addDays(d, -1)] : null, false, 'mehr Schritte am Vortag']);
   F.push(['Kalorien (Vortag)', d => { const t = intakeOf(addDays(d, -1)); return t ? t.kcal : null; }, false, 'mehr Kalorien am Vortag']);
   F.push(['Kohlenhydrate (Vortag)', d => { const t = intakeOf(addDays(d, -1)); return t ? t.c : null; }, false, 'mehr Kohlenhydrate am Vortag']);
   F.push(['Eiweiß (Vortag)', d => { const t = intakeOf(addDays(d, -1)); return t ? t.p : null; }, false, 'mehr Eiweiß am Vortag']);
   if (tgt !== 'rec') {
     F.push(['Schlafdauer', d => sl[d] && sl[d].h ? +sl[d].h : null, false, 'mehr Schlaf']);
+    F.push(['Unruhe nachts', d => sl[d] && sl[d].nRest !== undefined ? +sl[d].nRest : null, false, 'unruhigere Nacht']);
+    F.push(['Wachphasen nachts', d => sl[d] && sl[d].nAwk !== undefined ? +sl[d].nAwk : null, false, 'mehr Wachphasen']);
+    F.push(['Schnarchen (min)', d => sl[d] && sl[d].nSnore !== undefined ? +sl[d].nSnore : null, false, 'mehr Schnarchen']);
+    F.push(['Einschlafdauer', d => sl[d] && sl[d].nLat !== undefined ? +sl[d].nLat : null, false, 'längeres Einschlafen']);
     if (tgt !== 'hrv') F.push(['HRV', d => ((_js('cutplan_vitals_v1')[d]) || {}).hrv || null, false, 'höhere HRV']);
     F.push(['Ruhepuls', d => ((_js('cutplan_vitals_v1')[d]) || {}).rhr || null, false, 'höherer Ruhepuls']);
     F.push(['Stress', d => C(d).stress || null, false, 'mehr Stress']);
@@ -12787,7 +13946,7 @@ async function setLocation(mode, name){
 
 // ---------- Merkmale eines Tages D (alles, was bis zum Morgen von D bekannt ist) ----------
 const FC_FEATURES = [
-  ['sleep', 'Schlaf letzte Nacht', 'h'], ['bed', 'Bettzeit', 'Uhr'], ['bedReg', 'Unregelmäßige Bettzeit', 'h'],
+  ['sleep', 'Schlaf letzte Nacht', 'h'], ['nRest', 'Unruhe letzte Nacht', '/h'], ['nAwk', 'Wachphasen letzte Nacht', ''], ['nSnore', 'Schnarchen letzte Nacht', 'min'], ['bed', 'Bettzeit', 'Uhr'], ['bedReg', 'Unregelmäßige Bettzeit', 'h'],
   ['hrv', 'HRV', 'ms'], ['rhr', 'Ruhepuls', 'bpm'], ['strain', 'Belastung gestern', ''], ['steps', 'Schritte gestern', ''],
   ['kcal', 'Kalorien gestern', 'kcal'], ['protein', 'Eiweiß gestern', 'g'], ['alc', 'Alkohol gestern', ''],
   ['moodY', 'Stimmung gestern', ''], ['energyY', 'Energie gestern', ''], ['stressY', 'Stress gestern', ''],
@@ -12803,6 +13962,7 @@ function fcFeatures(D){
   const sl = _js('cutplan_sleep_v1'), vit = _js('cutplan_vitals_v1'), st = _js('cutplan_steps_v1'), hx = _js('cutplan_hkdaily_v1'), W = loadWeather();
   const f = {};
   if (sl[D] && sl[D].h) f.sleep = +sl[D].h;
+  if (sl[D] && sl[D].nEff !== undefined) { f.nRest = +sl[D].nRest; f.nAwk = +sl[D].nAwk; f.nSnore = +sl[D].nSnore; }
   const bedOf = d => hx[d] && hx[d].bed !== undefined ? hx[d].bed : null;
   if (bedOf(D) !== null) { f.bed = bedOf(D); const prev = [1, 2, 3, 4, 5, 6, 7].map(i => bedOf(addDays(D, -i))).filter(v => v !== null);
     if (prev.length >= 3) f.bedReg = Math.abs(f.bed - prev.reduce((a, b) => a + b, 0) / prev.length); }
@@ -12927,7 +14087,7 @@ function forecastCardHTML(){
         return `<span class="${x.c > 0 ? 'c-up' : 'c-down'}">${x.c > 0 ? '▲' : '▼'} ${lb}</span>`; }).join(' ')}</div>`
       : `<div class="fc-learn">Das Modell lernt aus deinen Check-ins (Stimmung und Energie). Noch ${Math.max(0, 14 - n)} Tage bis zur ersten Prognose — bis dahin Tipps nach Studienlage.</div>`}
     ${tips.length ? `<div class="fc-tips">${tips.map(([k, ic, t]) => `<div><span>${ic}</span><p>${t}</p></div>`).join('')}</div>` : ''}
-    ${loc.lat ? '' : `<div class="fc-loc"><span>Wetter einbeziehen?</span><button id="fcGps">📍 Standort</button><input id="fcCity" placeholder="oder Ort"><button id="fcCityGo">OK</button></div>`}
+    ${loc.lat ? '' : `<details class="fc-wx"><summary>🌦 Wetter einbeziehen</summary><div class="fc-loc"><span>Für bessere Prognosen</span><button id="fcGps">📍 Standort</button><input id="fcCity" placeholder="oder Ort"><button id="fcCityGo">OK</button></div></details>`}
   </div>`;
 }
 function bindForecast(root){
@@ -13122,7 +14282,7 @@ function outlookHTML(ref){
 // Cockpit-Karte
 function checkoutCardHTML(day, realToday){
   const c = loadCheckins()[day] || {}, done = !!c.checkout, ev = new Date().getHours() >= 17;
-  const yMiss = day === realToday && !ev && !(loadCheckins()[addDays(day, -1)] || {}).checkout;
+  const yMiss = day === realToday && !ev && !(loadCheckins()[addDays(day, -1)] || {}).checkout && !(localStorage.getItem('cutplan_onb_date') && localStorage.getItem('cutplan_onb_date') >= day);
   if (done) {
     const keys = [['mood', 'Stimmung'], ['energy', 'Energie'], ['joy', 'Freude'], ['rumin', 'Grübeln'], ['stress', 'Stress']].filter(([k]) => c[k]);
     return `<div class="card ck-card done"><div class="ck-c-top"><div><div class="card-title" style="margin:0">Checkout ✓</div><div class="ck-c-sub">${dayLabel(day).replace(/^./, s => s.toUpperCase())}</div></div>
@@ -13169,6 +14329,8 @@ const QL_OUT = [
   ['mood', 'Stimmung morgen', d => (loadCheckins()[addDays(d, 1)] || {}).mood],
   ['sleepQ', 'Schlaf danach', d => (loadCheckins()[addDays(d, 1)] || {}).sleepQ],
   ['lust', 'Trainingslust morgen', d => (loadCheckins()[addDays(d, 1)] || {}).lust],
+  ['snore', 'Schnarchen in der Nacht', d => { const n = nmNights()[d]; return n && n.onset !== null ? n.snoreMin : undefined; }, true],
+  ['rest', 'Unruhe in der Nacht', d => { const n = nmNights()[d]; return n && n.onset !== null ? n.movesH : undefined; }, true],
   ['perf', 'Trainingsleistung morgen', d => { try { const p = qlPerf()[addDays(d, 1)]; return p === undefined ? undefined : p; } catch(e) { return undefined; } }],
 ];
 let _qlPerf = null;
@@ -13206,8 +14368,8 @@ function qlStats(x, ref){
   if (x.t === 'yesno') bin = o => o.v === true;
   else { const vals = obs.map(o => +o.v).sort((a, b) => a - b), med = vals[Math.floor(vals.length / 2)]; const thr = x.t === 'min' ? 0 : med; bin = o => +o.v > thr; }
   const yes = obs.filter(bin).length, share = yes / n;
-  const outs = QL_OUT.map(([k, lbl, f]) => {
-    const g1 = [], g0 = []; obs.forEach(o => { const y = f(o.d); if (y === undefined || y === null || !isFinite(y)) return; (bin(o) ? g1 : g0).push(+y); });
+  const outs = QL_OUT.map(([k, lbl, f, neg]) => {
+    const g1 = [], g0 = []; obs.forEach(o => { let y = f(o.d); if (neg && y !== undefined && y !== null) y = -y; if (y === undefined || y === null || !isFinite(y)) return; (bin(o) ? g1 : g0).push(+y); });
     if (g1.length < 3 || g0.length < 3) return { k, lbl, n1: g1.length, n0: g0.length };
     const m1 = _mean(g1), m0 = _mean(g0), sp = Math.sqrt(((g1.length - 1) * (_sd(g1) || 0) ** 2 + (g0.length - 1) * (_sd(g0) || 0) ** 2) / (g1.length + g0.length - 2)) || 0.5;
     const dd = (m1 - m0) / Math.max(sp, 0.25), se = Math.sqrt(1 / g1.length + 1 / g0.length);
@@ -13270,7 +14432,10 @@ function qlLabHTML0(){
   const bar = o => { if (!o || o.d === undefined) return '<div class="ql-bar"><span class="ql-na">zu wenig Daten</span></div>';
     const cl = v => Math.max(-1.2, Math.min(1.2, v)), pos = v => ((cl(v) + 1.2) / 2.4 * 100).toFixed(1);
     return `<div class="ql-bar"><i class="ql-zero"></i><i class="ql-ci" style="left:${pos(o.lo)}%;width:${(pos(o.hi) - pos(o.lo)).toFixed(1)}%"></i><i class="ql-pt ${o.d > 0 ? 'up' : 'dn'}" style="left:${pos(o.d)}%"></i></div>`; };
-  const txt = (o, x) => { if (!o || o.d === undefined) return ''; const diff = o.m1 - o.m0; return `${o.lbl}: ${diff >= 0 ? '+' : ''}${fmtNum(Math.round(diff * 10) / 10)}${o.k === 'perf' ? ' %' : ' (Skala 1–5)'} an ${x.t === 'yesno' ? '„Ja“-Tagen' : 'Tagen mit mehr'}`; };
+  const txt = (o, x) => { if (!o || o.d === undefined) return ''; const diff = o.m1 - o.m0, a = fmtNum(Math.round(Math.abs(diff) * 10) / 10), when = x.t === 'yesno' ? '„Ja“-Tagen' : 'Tagen mit mehr';
+    if (o.k === 'snore') return `${diff >= 0 ? a + ' min weniger' : a + ' min mehr'} Schnarchen nach ${when}`;
+    if (o.k === 'rest') return `${diff >= 0 ? a + ' weniger' : a + ' mehr'} Bewegungen/h nachts nach ${when}`;
+    return `${o.lbl}: ${diff >= 0 ? '+' : '−'}${a}${o.k === 'perf' ? ' %' : ' (Skala 1–5)'} an ${when}`; };
   return `<div class="ql-lab">
     <div class="ql-legend"><span><i class="ql-pt dn"></i>schlechter</span><span>Punkt = geschätzter Effekt, Balken = Unsicherheit</span><span>besser<i class="ql-pt up"></i></span></div>
     ${rows.map(({ x, s, act }) => { const [lbl, col] = act ? QL_ST[s.status] : QL_ST.pause;
@@ -13296,7 +14461,7 @@ function qlLabRender(){
   const b = document.getElementById('qlBody'); if (!b) return;
   const bl = blitzLoad(), last = qhLoad().ts;
   b.innerHTML = `<h2 class="pb-h">Was deine Antworten zeigen</h2>
-    <p class="pb-p">Jede Testfrage wird an deinem nächsten Tag gemessen: Energie, Stimmung, Schlaf, Trainingslust und Trainingsleistung. Gezeigt wird die stärkste Wirkung.</p>
+    <p class="pb-p">Jede Testfrage wird an deinem nächsten Tag gemessen: Energie, Stimmung, Schlaf, Trainingslust und Trainingsleistung — und mit Nachtmodus auch an Schnarchen und Unruhe. Gezeigt wird die stärkste Wirkung.</p>
     ${qlLabHTML()}
     <div class="pb-sec">Neue Ideen von Claude</div>
     <div class="ql-hyp" id="qhBox">${qhBoxHTML()}</div>
@@ -13446,12 +14611,12 @@ const MEHR_MENU = [
   ['Du', [['goals', '🎯', 'Deine Ziele', 'Worauf die App besonders achten soll']]],
   ['Dein Plan', [['woche', '📅', 'Wochenplan', 'Trainingstage und Ablauf'], ['training', '🏋️', 'Übungen', 'Technik und Hinweise je Übung'], ['mahlzeiten', '🥗', 'Ernährungsplan', 'Musterernährung und Tagesziele'],
     ['supps', '💊', 'Supplements', 'Was wirkt, wann und wie viel'], ['roadmap', '🗺️', 'Roadmap', 'Phasen bis zum Ziel'], ['bewegung', '📖', 'Prinzipien', 'Die Grundlagen hinter dem Plan']]],
-  ['Daten', [['mydb', '🗂', 'Meine Datenbank', 'Eigene Lebensmittel, Supplements, Backup'], ['health', '😴', 'Schlaf & Schritte', 'Verläufe, Einträge, Apple-Health-Import, Backup'], ['ziel', '👤', 'Profil', 'Größe, Alter, Ziele'], ['qlab', '🧪', 'Fragen-Labor', 'Was deine Abendfragen über dich zeigen']]],
-  ['App', [['einstellungen', '⚙️', 'Einstellungen', 'Hell/Dunkel, Startansicht, Gewichtssprünge, App-Sperre']]],
+  ['Daten', [['mydb', '🗂', 'Meine Datenbank', 'Eigene Lebensmittel, Supplements, Backup'], ['health', '😴', 'Schlaf & Schritte', 'Einträge, Apple-Health-Import, Backup'], ['ziel', '👤', 'Profil', 'Größe, Alter, Ziele'], ['qlab', '🧪', 'Fragen-Labor', 'Was deine Abendfragen über dich zeigen']]],
+  ['App', [['einstellungen', '⚙️', 'Einstellungen', 'Ansicht, Hell/Dunkel, Startansicht, App-Sperre'], ['legal', '⚖️', 'Datenschutz & Hinweise', 'Gesundheitshinweis, Datenschutz, Impressum']]],
 ];
 function renderMehrMenu(){
   const el = document.getElementById('mehrMenu'); if (!el) return;
-  el.innerHTML = MEHR_MENU.map(([g, items]) => `<div class="mm-g">${g}</div><div class="card mm-card">${items.map(([v, ic, t, s]) =>
+  el.innerHTML = MEHR_MENU.map(([g, items]) => [g, items.filter(it => !kzHidden(it[0]))]).filter(([g, items]) => items.length).map(([g, items]) => `<div class="mm-g">${g}</div><div class="card mm-card">${items.map(([v, ic, t, s]) =>
     `<button class="mm-row" data-v="${v}"><span class="mm-ic">${ic}</span><span class="mm-tx"><b>${t}</b><small>${s}</small></span><em>›</em></button>`).join('')}</div>`).join('');
   el.querySelectorAll('.mm-row').forEach(b => b.onclick = () => { if (b.dataset.v === 'qlab') return openQlLab(); showView(b.dataset.v); try { window.scrollTo({ top: 0 }); } catch(e) {} });
 }
@@ -13885,7 +15050,7 @@ function scanStep(){
     <div class="sc-imgs">${SCAN.imgs.map((x, i) => `<div><img src="data:${x.mt};base64,${x.b64}" alt=""><button data-rm="${i}">✕</button></div>`).join('')}</div>
     ${SCAN.imgs.length < 2 ? `<label class="hk-pick"><input type="file" id="scFile" accept="image/*" capture="environment" hidden>📷 ${SCAN.imgs.length ? 'Weiteres Foto' : 'Foto aufnehmen'}</label>` : ''}
     ${!hasKey ? `<div class="sc-key"><b>Für die automatische Erkennung</b> brauchst du einmalig einen eigenen Claude-API-Schlüssel: console.anthropic.com → API Keys → Schlüssel erstellen und hier einfügen. Kosten: etwa ein halber Cent pro Foto. Der Schlüssel bleibt nur auf diesem iPhone und ist nie im Backup.
-      <input id="scKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="scKeySave">Speichern</button></div>` : ''}
+      <input id="scKey" placeholder="sk-ant-…" autocomplete="off"><button class="ck-c-btn" id="scKeySave">Speichern</button><small class="kz-ai">${KZ_AI_NOTE}</small></div>` : ''}
     ${SCAN.imgs.length && hasKey ? `<button class="ck-go" id="scRead">Angaben auslesen</button>` : ''}
     </div></details>
     <button class="ck-c-btn ghost" id="scManual" style="width:100%;margin-top:10px">Ganz manuell eintragen</button>`;
@@ -15200,9 +16365,10 @@ function nutFlagHTML(d){
   else if (i.st === 'full') { txt = `Zählt in den Auswertungen (ab ${n0(i.min)} kcal, der Hälfte deines Ziels).`; cls = 'ok'; }
   else if (i.st === 'partial') { txt = running ? `Noch ${n0(i.min - i.kcal)} kcal bis der Tag in den Auswertungen zählt.` : `Nur ${n0(i.kcal)} kcal eingetragen — gilt als unvollständig und zählt nicht. Wenn du wirklich so wenig gegessen hast: „Vollständig“ wählen.`; cls = 'part'; }
   else { txt = running ? 'Noch nichts eingetragen.' : 'Nichts eingetragen — der Tag wird ausgelassen, nicht als 0 kcal gezählt.'; cls = 'off'; }
-  return `<div class="nf-box"><div class="nf-top"><span class="nf-l"><i class="nf-dot ${cls}"></i>In Auswertungen</span>
+  const short = i.flag === 'skip' ? 'Nicht getrackt' : i.flag === 'full' ? 'Als vollständig markiert' : cls === 'ok' ? 'Zählt in den Auswertungen' : running ? 'Zählt, sobald genug eingetragen ist' : 'Zählt nicht (unvollständig)';
+  return `<details class="nf-box"><summary class="nf-sum"><i class="nf-dot ${cls}"></i>${short}<em>ändern</em></summary><div class="nf-top">
     <div class="set-seg nf-seg">${[['', 'Auto'], ['full', 'Vollständig'], ['skip', 'Nicht getrackt']].map(([v, l]) => `<button class="${(i.flag || '') === v ? 'on' : ''}" data-nf="${v}">${l}</button>`).join('')}</div></div>
-    <div class="nf-txt">${txt}</div></div>`;
+    </div><div class="nf-txt">${txt}</div></details>`;
 }
 
 function renderNutToday(){
@@ -15902,7 +17068,7 @@ function switchHlView(){
   document.getElementById('hlSleep').style.display = currentHlTab==='sleep'?'block':'none';
   document.getElementById('hlSteps').style.display = currentHlTab==='steps'?'block':'none';
   document.getElementById('hlImport').style.display = currentHlTab==='import'?'block':'none';
-  if(currentHlTab==='sleep') renderSleep();
+  if(currentHlTab==='sleep') { renderSleep(); try { nmCardRender(); } catch(e) { console.warn('Nachtmodus', e); } }
   else if(currentHlTab==='steps') renderSteps();
   else initImport();
 }
@@ -15926,7 +17092,7 @@ function renderSleep(){
   sv.onclick=()=>{
     const d=di.value, hrs=parseFloat(document.getElementById('slHours').value);
     if(!d||!hrs){ alert('Bitte Datum und Stunden eingeben.'); return; }
-    const st=loadSleep(); st[d]={h:hrs,q:slQualSel}; saveSleep(st);
+    const st=loadSleep(); st[d]=Object.assign({}, st[d]||{}, {h:hrs,q:slQualSel,hN:undefined}); saveSleep(st);
     document.getElementById('slHours').value='';
     renderSleep();
   };
@@ -15934,7 +17100,7 @@ function renderSleep(){
   if(dates.length){
     const last = s[dates[dates.length-1]];
     document.getElementById('slLast').textContent = fmtHours(last.h);
-    document.getElementById('slQual').textContent = last.q + '/5';
+    document.getElementById('slQual').textContent = last.q ? last.q + '/5' : '–';
     document.getElementById('slBar').style.width = Math.min(100, last.h/8*100) + '%';
     document.getElementById('slBar').style.background = last.h < 6 ? 'var(--clay)' : (last.h < 7 ? 'var(--amber)' : 'var(--steps)');
   }
