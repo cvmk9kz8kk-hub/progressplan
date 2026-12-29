@@ -4022,7 +4022,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_TEST = (() => { try { return /^kaizen-test\./i.test(location.hostname) || localStorage.getItem('kz_edition') === 'test'; } catch(e) { return false; } })();
+const KZ_TEST = (() => { try { return /^kaizen-(user)?test\./i.test(location.hostname) || /\/kaizen-(user)?test[^/]*\//i.test(location.pathname) || localStorage.getItem('kz_edition') === 'test'; } catch(e) { return false; } })();
 if (KZ_TEST) { try { document.documentElement.dataset.edition = 'test'; } catch(e) {} }
 const KZ_MODS = [
   ['food', '🥗', 'Ernährung', 'Tagebuch mit Kalorien und Eiweiß, Barcode-Scanner, eigene Lebensmittel'],
@@ -4064,24 +4064,35 @@ function kzStandalone(){ try { return (window.matchMedia && matchMedia('(display
 function kzPlatform(){ const u = navigator.userAgent || '';
   if (/iPhone|iPod/.test(u) || (/iPad|Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return /CriOS|FxiOS|EdgiOS/.test(u) ? 'ios-other' : 'ios';
   if (/SamsungBrowser/.test(u)) return 'samsung'; if (/Android/.test(u)) return 'android'; return 'desktop'; }
+function kzNeedsWebApp(){ return kzPlatform().indexOf('ios') === 0 && !kzStandalone(); }
 function kzInstallNeeded(){ return KZ_TEST && !kzStandalone() && kzPlatform() !== 'desktop' && sessionStorage.getItem('kz_inst_skip') !== '1'; }
-function openInstallHelp(){
+function openInstallHelp(mode, onGo){
+  mode = mode || (KZ_TEST ? 'test' : 'full');
   const pf = kzPlatform(), share = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
-  const steps = pf === 'ios' ? [[`Unten in Safari auf ${share} <b>Teilen</b> tippen`, 'Das Quadrat mit dem Pfeil nach oben in der Leiste unten'], ['<b>„Zum Home-Bildschirm“</b> wählen', 'Eventuell etwas nach unten scrollen'], ['Oben rechts auf <b>„Hinzufügen“</b> tippen', ''], ['Kaizen ab jetzt über das neue Symbol auf dem Home-Bildschirm öffnen', 'Dort richtest du die App ein — deine Daten gehören zur installierten App']]
+  const synced = mode !== 'test' && (typeof _kzsOn !== 'undefined' && _kzsOn);
+  const last = mode === 'test' ? ['Kaizen ab jetzt über das neue Symbol auf dem Home-Bildschirm öffnen', 'Dort richtest du die App ein — deine Daten gehören zur installierten App']
+    : synced ? ['Kaizen über das neue Symbol öffnen und unter <b>„Ich nutze Kaizen schon auf einem anderen Gerät“</b> den Verbindungslink einfügen', 'Die Web-App hat einen eigenen Speicher — über die Synchronisation sind alle Daten nach einem Login wieder da. Link unten kopieren.']
+    : ['Kaizen über das neue Symbol öffnen', 'Die Web-App hat einen eigenen Speicher: vorher hier unter Mehr → Schlaf & Schritte → Import & Backup ein Backup erstellen und dort wieder einspielen'];
+  const steps = pf === 'ios' ? [[`In Safari auf ${share} <b>Teilen</b> tippen`, 'Bei der kompakten Leiste (iOS 26) steckt „Teilen“ hinter ••• unten rechts'], ['<b>„Zum Home-Bildschirm“</b> wählen', 'Eventuell etwas nach unten scrollen'], ['Schalter <b>„Als Web-App öffnen“</b> eingeschaltet lassen, dann <b>„Hinzufügen“</b>', 'Nur so startet Kaizen ohne Adressleiste im Vollbild'], last]
     : pf === 'ios-other' ? [[`Oben rechts auf ${share} <b>Teilen</b> tippen`, 'In Chrome: neben der Adresszeile'], ['<b>„Zum Home-Bildschirm“</b> wählen', ''], ['<b>„Hinzufügen“</b> tippen und Kaizen über das neue Symbol öffnen', '']]
     : pf === 'samsung' ? [['Unten rechts auf <b>☰ Menü</b> tippen', ''], ['<b>„Seite hinzufügen zu“</b> → <b>„Startbildschirm“</b>', ''], ['Kaizen über das neue Symbol öffnen', '']]
     : [['Oben rechts auf <b>⋮ Menü</b> tippen', ''], ['<b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b>', ''], ['Kaizen über das neue Symbol öffnen', '']];
   let ov = document.getElementById('kzInst');
   if (!ov) { ov = document.createElement('div'); ov.id = 'kzInst'; ov.className = 'pb-ov kz-inst'; document.body.appendChild(ov); }
-  ov.innerHTML = `<div class="kz-inst-box"><img src="icon-180.png" alt="" class="kz-inst-ic"><h2>Kaizen installieren</h2>
-    <p>Kaizen ist eine Web-App: Einmal auf den Home-Bildschirm legen, dann startet sie wie eine normale App — ohne App Store, ohne Konto. Deine Daten bleiben nur auf deinem Handy.</p>
+  const head = mode === 'sleep' ? ['Schlaf-Modus braucht die App-Ansicht', 'Im Safari-Tab bleiben Adressleiste und Knöpfe unten hell und stören beim Schlafen. Als Web-App vom Home-Bildschirm läuft Kaizen im Vollbild, und der Bildschirm wird ganz schwarz.']
+    : mode === 'full' ? ['Kaizen als App öffnen', 'Du nutzt Kaizen gerade im Safari-Tab — deshalb siehst du unten die Adressleiste und die Leiste rutscht nach oben. Als Web-App vom Home-Bildschirm läuft Kaizen im Vollbild wie eine normale App.']
+    : ['Kaizen installieren', 'Kaizen ist eine Web-App: Einmal auf den Home-Bildschirm legen, dann startet sie wie eine normale App — ohne App Store, ohne Konto. Deine Daten bleiben nur auf deinem Handy.'];
+  ov.innerHTML = `<div class="kz-inst-box"><img src="icon-180.png" alt="" class="kz-inst-ic"><h2>${head[0]}</h2>
+    <p>${head[1]}</p>
     ${pf !== 'ios' && pf !== 'ios-other' ? `<button class="ck-go" id="kzInstBtn" style="${kzBIP ? '' : 'display:none'}">App installieren</button>` : ''}
     <ol class="kz-inst-st">${steps.map(([t, s], i) => `<li><span>${i + 1}</span><div>${t}${s ? `<small>${s}</small>` : ''}</div></li>`).join('')}</ol>
     ${pf === 'ios-other' ? '<p class="kz-inst-n">Tipp: Am zuverlässigsten klappt es in <b>Safari</b>.</p>' : ''}
-    <button class="kz-inst-skip" id="kzInstSkip">Erst mal im Browser ausprobieren</button></div>`;
+    ${synced ? '<button class="ck-go" id="kzInstLink">Verbindungslink kopieren</button><p class="kz-inst-n">Der Link enthält deinen Datenschlüssel — nur in deine eigene Kaizen-App einfügen.</p>' : ''}
+    <button class="kz-inst-skip" id="kzInstSkip">${mode === 'sleep' ? 'Trotzdem im Browser starten' : mode === 'full' ? 'Später' : 'Erst mal im Browser ausprobieren'}</button></div>`;
   ov.classList.add('open'); document.body.classList.add('as-lock');
   const ib = ov.querySelector('#kzInstBtn'); if (ib) ib.onclick = async () => { if (!kzBIP) return; kzBIP.prompt(); try { await kzBIP.userChoice; } catch(e) {} kzBIP = null; ib.style.display = 'none'; };
-  ov.querySelector('#kzInstSkip').onclick = () => { sessionStorage.setItem('kz_inst_skip', '1'); ov.classList.remove('open'); document.body.classList.remove('as-lock'); try { if (kzOnbNeeded()) openOnboarding(); } catch(e) {} };
+  const lk = ov.querySelector('#kzInstLink'); if (lk) lk.onclick = async () => { try { await navigator.clipboard.writeText(kzsLink()); lk.textContent = '✓ Kopiert — jetzt Schritte 1–3'; } catch(e) { lk.textContent = 'Kopieren nicht möglich'; } };
+  ov.querySelector('#kzInstSkip').onclick = () => { sessionStorage.setItem('kz_inst_skip', '1'); ov.classList.remove('open'); document.body.classList.remove('as-lock'); if (onGo) { try { onGo(); } catch(e) {} return; } try { if (mode === 'test' && kzOnbNeeded()) openOnboarding(); } catch(e) {} };
 }
 // Speicher dauerhaft anfordern (Browser löschen ihn dann nicht bei Platzmangel)
 window.addEventListener('load', () => { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e) {} });
@@ -4253,7 +4264,7 @@ function kzBindSettings(root){
   root.querySelectorAll('[data-simple]').forEach(b => b.onclick = () => { localStorage.setItem('cutplan_simple', b.dataset.simple); try { renderNav(); } catch(e) {} switchTab('mehr'); showView('einstellungen'); });
   const r = root.querySelector('#kzReOnb'); if (r) r.onclick = openOnboarding;
 }
-window.addEventListener('load', () => { try { if (kzInstallNeeded()) { setTimeout(openInstallHelp, 300); return; } if (kzOnbNeeded()) { setTimeout(openOnboarding, 300); if (window._kzsLinked) setTimeout(openSyncSheet, 700); } else if (window._kzsLinked) setTimeout(() => { switchTab('mehr'); showView('einstellungen'); }, 400); } catch(e) {} });
+window.addEventListener('load', () => { try { if (kzInstallNeeded()) { setTimeout(() => openInstallHelp('test'), 300); return; } if (!KZ_TEST && kzNeedsWebApp() && !kzOnbNeeded() && sessionStorage.getItem('kz_inst_skip') !== '1') setTimeout(() => openInstallHelp('full'), 900); if (kzOnbNeeded()) { setTimeout(openOnboarding, 300); if (window._kzsLinked) setTimeout(openSyncSheet, 700); } else if (window._kzsLinked) setTimeout(() => { switchTab('mehr'); showView('einstellungen'); }, 400); } catch(e) {} });
 
 // ================= TRAININGSPLAN-BAUER: Muskeln & Übungsdatenbank =================
 // Bilder: free-exercise-db (github.com/yuhonas/free-exercise-db, laut Projekt gemeinfrei/Unlicense) — nur auf Knopfdruck geladen.
@@ -10335,7 +10346,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v29.0${KZ_TEST ? ' · Test-Edition' : ''} · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
+    <div class="set-info">Kaizen Health v29.2${KZ_TEST ? ' · Test-Edition' : ''} · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -11388,7 +11399,7 @@ function openNightStart(){
   ov.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { cur.win = +b.dataset.w; save(); ov.querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x === b)); });
   ov.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { cur.sound = +b.dataset.s; save(); ov.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('on', x === b)); });
   const ckb = document.getElementById('nsCk'); if (ckb) ckb.onclick = () => { close(); openCheckout(today); };
-  document.getElementById('nsGo').onclick = async () => { const ok = await nmStart(); if (ok) close(); };
+  document.getElementById('nsGo').onclick = async () => { if (kzNeedsWebApp()) return openInstallHelp('sleep', async () => { const ok = await nmStart(); if (ok) close(); }); const ok = await nmStart(); if (ok) close(); };
 }
 // Nach Neustart der App: unterbrochene Nacht fortsetzen oder auswerten
 function nmLiveState(){ const L = _js(NM_LIVE_KEY); return L && L.S && L.S.start ? L : null; }
@@ -11664,7 +11675,7 @@ function renderSleepHome(){
   el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const cc = nmCfg(); cc.win = +b.dataset.w; save(cc); });
   el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const cc = nmCfg(); cc.sound = +b.dataset.s; save(cc); });
   el.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { slRange = +b.dataset.rg; renderSleepHome(); });
-  document.getElementById('slGo').onclick = async () => { await nmStart(); };
+  document.getElementById('slGo').onclick = async () => { if (kzNeedsWebApp()) return openInstallHelp('sleep', () => nmStart()); await nmStart(); };
   const ckb = document.getElementById('slCk'); if (ckb) ckb.onclick = () => openCheckout(today);
   const r = document.getElementById('nmRes'); if (r) r.onclick = nmResume;
   const f = document.getElementById('nmFin'); if (f) f.onclick = () => { nmFinishLive(); renderSleepHome(); };
@@ -12050,9 +12061,24 @@ function dxPath(vals, X, Y, connect, maxGap){
   vals.forEach((v, i) => { if (v === null || v === undefined) { if (!connect) pen = false; return; } if (pen && maxGap && i - li > maxGap) pen = false; d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; li = i; });
   return d;
 }
+// Leerer Vorlauf: Grafik beginnt kurz vor dem ersten Messwert, statt 90 % leere Fläche zu zeigen
+function dxTrim(o, arrays){
+  const n = o.x.length, has = new Uint8Array(n);
+  arrays.forEach(a => { if (!a) return; for (let i = 0; i < Math.min(n, a.length); i++) if (a[i] !== null && a[i] !== undefined) has[i] = 1; });
+  const idx = []; for (let i = 0; i < n; i++) if (has[i]) idx.push(i);
+  if (!idx.length) return 0;
+  // einzelne alte Ausreißer-Messungen nicht über Jahre strecken: Start dort, wo die dichten Daten beginnen (95 % der Punkte)
+  let fi = idx.length >= 20 ? idx[Math.floor(idx.length * 0.05)] : idx[0];
+  if (fi >= n || fi < n * 0.12 || o.noTrim) return 0;
+  const off = Math.max(0, fi - Math.max(1, Math.round((n - fi) * 0.04)));
+  if (n - off < 2) return 0;
+  return off;
+}
+function dxShift(fn, off){ return fn ? (i => fn(i + off)) : fn; }
 // Linien: mehrere Reihen auf EINER Achse, Fadenkreuz + Tooltip
 function dxLine(el, o){
-  if (!el) return; const W = Math.max(260, el.clientWidth || 600), H = o.h || 220, n = o.x.length;
+  if (!el) return;
+  { const off = dxTrim(o, o.series.flatMap(s => [s.v, s.raw])); if (off) { o = Object.assign({}, o, { x: o.x.slice(off), series: o.series.map(s => Object.assign({}, s, { v: s.v.slice(off), raw: s.raw ? s.raw.slice(off) : s.raw })), tip: dxShift(o.tip, off), xLbl: dxShift(o.xLbl, off) }); } } const W = Math.max(260, el.clientWidth || 600), H = o.h || 220, n = o.x.length;
   const endL = o.endLabels !== false && o.series.length > 1 && W > 420, L = o.noX ? 34 : 40, R = endL ? 104 : 14, T = 12, B = o.noX ? 6 : 24;
   const vals = o.series.flatMap(s => s.v.concat(s.raw || [])).filter(v => v !== null && v !== undefined).concat((o.refs || []).map(r => r.v));
   if (!vals.length) { el.innerHTML = `<div class="dx-empty">${o.empty || 'Noch keine Daten in diesem Zeitraum.'}</div>`; return; }
@@ -12093,7 +12119,8 @@ function dxBarPath(x, y, w, b){ const r = Math.min(4, w / 2, Math.abs(b - y)); i
   return `M${x} ${b}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${b}Z`; }
 // Säulen mit Hover; Farbe je Säule möglich (Status), Referenzlinien
 function dxBars(el, o){
-  if (!el) return; const W = Math.max(260, el.clientWidth || 600), H = o.h || 200, n = o.v.length, L = 40, R = 14, T = 14, B = 24;
+  if (!el) return;
+  if (o.xIsDate !== false && o.x) { const off = dxTrim(o, [o.v]); if (off) { const v0 = o.v, c0 = o.c; o = Object.assign({}, o, { x: o.x.slice(off), v: o.v.slice(off), tip: dxShift(o.tip, off), xLbl: dxShift(o.xLbl, off), c: typeof c0 === 'function' ? ((v, i) => c0(v, i + off)) : c0 }); } } const W = Math.max(260, el.clientWidth || 600), H = o.h || 200, n = o.v.length, L = 40, R = 14, T = 14, B = 24;
   const vs = o.v.filter(v => v !== null && v !== undefined);
   if (!vs.length) { el.innerHTML = `<div class="dx-empty">${o.empty || 'Noch keine Daten in diesem Zeitraum.'}</div>`; return; }
   const lo = Math.min(0, ...vs), nz = dxNice(lo, o.max || Math.max(...vs, ...(o.refs || []).map(r => r.v)) * 1.06, 4), hi = o.max || nz.hi;
@@ -12118,7 +12145,8 @@ function dxBars(el, o){
 }
 // Kalender-Heatmap (Wochen × Wochentage)
 function dxCal(el, o){
-  if (!el) return; const W = Math.max(260, el.clientWidth || 600), dates = o.dates, first = new Date(dates[0] + 'T12:00:00'), off = (first.getDay() + 6) % 7;
+  if (!el) return;
+  { const off = dxTrim({ x: o.dates }, [o.v]); if (off) { const w = Math.floor(off / 7) * 7; if (w) o = Object.assign({}, o, { dates: o.dates.slice(w), v: o.v.slice(w) }); } } const W = Math.max(260, el.clientWidth || 600), dates = o.dates, first = new Date(dates[0] + 'T12:00:00'), off = (first.getDay() + 6) % 7;
   const weeks = Math.ceil((dates.length + off) / 7), L = 24, T = 16, cs = Math.max(6, Math.min(18, Math.floor((W - L) / weeks) - 2)), g = cs >= 10 ? 3 : 2, H = T + 7 * (cs + g) + 4;
   let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="dx-svg" role="img" aria-label="${svgEsc(o.label || '')}">`;
   ['Mo', '', 'Mi', '', 'Fr', '', 'So'].forEach((l, i) => { if (l) s += `<text x="0" y="${T + i * (cs + g) + cs - 2}" class="dx-ax">${l}</text>`; });
@@ -12207,7 +12235,8 @@ function dxPrep(){
     const latest = (() => { for (let i = cur.length - 1; i >= 0; i--) if (cur[i] !== null) return cur[i]; return null; })();
     const val = o && o.latest ? latest : m, n = cur.filter(x => x !== null).length, pn = pv.filter(x => x !== null).length;
     const dl = val !== null && pm !== null && n >= 3 && pn >= 3 ? (o && o.abs ? val - pm : (val - pm) / Math.abs(pm || 1) * 100) : null;
-    return { k, l: (o && o.l) || meta.l, v: val, u: meta.u, dec: meta.dec, dl, up: meta.up, n, spark: dxMA(cur, Math.max(3, Math.round(span / 20)), 1).filter((_, i) => i % Math.max(1, Math.floor(span / 60)) === 0), abs: o && o.abs }; };
+    const off = dxTrim({ x: cur }, [cur]), cs = cur.slice(off), sp = cs.length;
+    return { k, l: (o && o.l) || meta.l, v: val, u: meta.u, dec: meta.dec, dl, up: meta.up, n, spark: dxMA(cs, Math.max(3, Math.round(sp / 20)), 1).filter((_, i) => i % Math.max(1, Math.floor(sp / 60)) === 0), abs: o && o.abs }; };
   return { C, D, g, span, today, from, kpi };
 }
 function dxView(){
@@ -12221,7 +12250,7 @@ function dxView(){
   const tiles = [P.kpi('rec', { l: 'Erholung Ø' }), P.kpi('slp', { l: 'Schlafleistung Ø' }), P.kpi('str', { l: 'Belastung Ø' }), P.kpi('hrv', { l: 'HRV Ø' }),
     P.kpi('rhr', { l: 'Ruhepuls Ø' }), P.kpi('wgt', { l: 'Gewicht', latest: true, abs: true }), P.kpi('stp', { l: 'Schritte Ø' }), P.kpi('vo2', { l: 'VO2max', latest: true, abs: true })];
   const tileHTML = t => { const good = t.dl === null || t.up === null ? 'neu' : (t.dl > 0) === t.up ? 'gut' : 'schl';
-    const dtxt = t.dl === null ? 'kein Vergleich' : (t.dl > 0 ? '▲ ' : t.dl < 0 ? '▼ ' : '') + (t.abs ? dxN(Math.abs(t.dl), t.dec || 1) + t.u.trim() : dxN(Math.abs(t.dl), 1) + ' %');
+    const dtxt = t.dl === null ? (DX.range ? 'kein Vergleich' : (t.n ? t.n + ' Messtage' : 'keine Daten')) : (t.dl > 0 ? '▲ ' : t.dl < 0 ? '▼ ' : '') + (t.abs ? dxN(Math.abs(t.dl), t.dec || 1) + t.u.trim() : dxN(Math.abs(t.dl), 1) + ' %');
     return `<div class="dx-tile" data-m="${t.k}"><span class="dx-tl">${t.l}</span><b class="dx-tv">${dxN(t.v, t.dec || 0)}<small>${t.u}</small></b>${dxSpark(t.spark, DX_COL[t.k] || 'var(--dx-1)')}<span class="dx-td ${t.dl === null ? '' : good}" title="Veränderung gegenüber den ${span} Tagen davor">${dtxt}</span></div>`; };
   const rangeBtns = DX_RANGES.map(([v, l]) => `<button class="${DX.range === v ? 'on' : ''}" data-r="${v}">${l}</button>`).join('');
   const nDays = ['rec', 'slh', 'hrv', 'stp', 'wgt'].reduce((m, k) => Math.max(m, g(k).filter(x => x !== null).length), 0);
@@ -12242,7 +12271,7 @@ function dxView(){
   tbl('dxST', ['Zeitraum', 'Belastung Ø'], () => DX._st.x.map((x, i) => [DX._st.lbl(i), dxN(DX._st.v[i], 1)]).reverse());
   tbl('dxHV', ['Tag', 'HRV', 'Ruhepuls'], () => D.map((d, i) => [dxDayLbl(d), dxN(g('hrv')[i]), dxN(g('rhr')[i])]).filter(r => r[1] !== '–' || r[2] !== '–').reverse());
   tbl('dxLF', ['Übung', 'Bestes 1RM (geschätzt)', 'am', 'Veränderung im Zeitraum'], () => (DX._lifts || []).map(l => [svgEsc(l.n), dxN(l.best, 1) + ' kg', fmtDate(l.bestD), l.chg === null ? '–' : (l.chg > 0 ? '+' : '') + dxN(l.chg, 1) + ' %']));
-  tbl('dxWV', ['Woche ab', 'Volumen'], () => (DX._wv || []).map(w => [fmtDate(w[0]), dxN(w[1] / 1000, 1) + ' t']).reverse());
+  tbl('dxWV', ['Woche ab', 'Volumen'], () => (DX._wv || []).filter(w => w[1]).map(w => [fmtDate(w[0]), dxN(w[1] / 1000, 1) + ' t']).reverse());
   tbl('dxPW', ['Tag', 'PWV', 'Puls beim Wiegen'], () => D.map((d, i) => [dxDayLbl(d), dxN(g('pwv')[i], 1) + ' m/s', dxN(g('hrw')[i])]).filter(r => r[1] !== '– m/s').reverse());
   tbl('dxWG', ['Tag', 'Gewicht', 'Trend (7 T)'], () => D.map((d, i) => [dxDayLbl(d), dxN(g('wgt')[i], 1), dxN(DX._wt ? DX._wt[i] : null, 1)]).filter(r => r[1] !== '–').reverse());
   tbl('dxSL', ['Nacht zum', 'Schlaf', 'Bedarf', 'Schlafleistung'], () => D.map((d, i) => { const s = sleepScore(d); return [dxDayLbl(d), dxN(g('slh')[i], 1) + ' h', s ? dxN(s.need, 1) + ' h' : '–', dxN(g('slp')[i])]; }).filter(r => r[1] !== '– h').reverse());
@@ -12302,17 +12331,19 @@ function dxDraw(){
     refs: top.length ? [{ v: 100, l: 'Start' }] : [], yFmt: v => dxN(v), tip: i => top.map(l => { const s = l.ss.find(x => x.date === D[i]); return s ? `<div class="dx-tip-n">${svgEsc(l.n.replace(/\s*\(.*\)$/, ''))}: ${dxN(s.e1rm, 1)} kg geschätztes 1RM</div>` : ''; }).join('') });
   $('dxPR-b').innerHTML = DX._lifts.length ? `<div class="dx-pr">${DX._lifts.slice(0, 6).map((l, j) => `<div class="dx-pr-r"><i style="background:${j < 4 ? DX_LIFT_COL[j] : 'var(--ink-dim)'}"></i><span>${svgEsc(l.n.replace(/\s*\(.*\)$/, ''))}<small>Bestwert am ${fmtDate(l.bestD)}</small></span><b>${dxN(l.best, 1)}<small> kg</small></b><em class="${l.chg === null ? '' : l.chg >= 0 ? 'gut' : 'schl'}">${l.chg === null ? '–' : (l.chg >= 0 ? '▲ ' : '▼ ') + dxN(Math.abs(l.chg), 1) + ' %'}</em></div>`).join('')}</div>` : '<div class="dx-empty">Noch keine Kraftübungen mit Gewicht in diesem Zeitraum.</div>';
   let wv = {}; try { wv = weeklyVolumes(); } catch(e) {}
-  const mons = [...new Set(D.map(mondayOf))]; DX._wv = mons.map(m => [m, wv[m] || 0]);
-  dxBars($('dxWV-b'), { x: mons, v: DX._wv.map(w => w[1] / 1000), c: 'var(--dx-1)', name: 'Volumen', dec: 1, yFmt: v => dxN(v, 1) + ' t', xLbl: i => 'Woche ab ' + fmtDate(mons[i]), label: 'Wochenvolumen' });
+  const mons = [...new Set(D.map(mondayOf))]; DX._wv = mons.map(m => [m, wv[m] || null]);
+  dxBars($('dxWV-b'), { x: mons, v: DX._wv.map(w => w[1] === null ? null : w[1] / 1000), c: 'var(--dx-1)', name: 'Volumen', dec: 1, yFmt: v => dxN(v, 1) + ' t', xLbl: i => 'Woche ab ' + fmtDate(mons[i]), label: 'Wochenvolumen' });
   let ms = { all: {} }; try { ms = muscleSetsDone(from, today); } catch(e) {}
-  const wks = Math.max(1, D.length / 7), mname = k => { const m = (typeof PB_MUSCLES !== 'undefined' ? PB_MUSCLES : []).find(x => x[0] === k); return m ? m[1] : k; };
+  // Wochen ab dem ersten Training im Zeitraum (sonst verwässert „Alles“ die Schnitte)
+  const tFirst = (() => { let m = today; Object.values(all).forEach(a => (a || []).forEach(e => { if (e.date >= from && e.date < m) m = e.date; })); return m; })();
+  const wks = Math.max(1, (new Date(today + 'T12:00:00') - new Date((tFirst > from ? tFirst : from) + 'T12:00:00')) / 864e5 / 7 + 1 / 7), mname = k => { const m = (typeof PB_MUSCLES !== 'undefined' ? PB_MUSCLES : []).find(x => x[0] === k); return m ? m[1] : k; };
   const mrows = Object.keys(ms.all || {}).map(k => { const v = ms.all[k] / wks; let t = null; try { t = muscleTargetLo(k); } catch(e) {} return { l: mname(k), v, t, f: dxN(v, 1), c: t && v < t ? 'var(--dx-2)' : 'var(--dx-1)', tip: `<div class="dx-tip-h">${svgEsc(mname(k))}</div><div>Ø Sätze pro Woche<b>${dxN(v, 1)}</b></div>${t ? `<div>Mindestziel<b>${t}</b></div><div class="dx-tip-n">${v < t ? 'unter deinem Ziel' : 'im Zielbereich'}</div>` : ''}` }; })
     .filter(r => r.v >= 0.3).sort((a, b) => b.v - a.v).slice(0, 14);
   dxHBars($('dxMU-b'), mrows, { empty: 'Noch keine Sätze mit bekannten Übungen in diesem Zeitraum.' });
   let ses = []; try { ses = loadSessions().filter(s => s.date >= from && s.date <= today); } catch(e) {}
   const tDays = new Set([...ses.map(s => s.date), ...Object.values(all).flatMap(a => a.filter(e => e.date >= from && e.date <= today).map(e => e.date))]);
-  const durs = ses.map(s => s.durationMin).filter(Boolean), totV = DX._wv.reduce((a, w) => a + w[1], 0);
-  $('dxTrK').innerHTML = [['Trainingstage', dxN(tDays.size), `in ${span} Tagen`], ['Pro Woche', dxN(tDays.size / wks, 1), 'Ø Trainingstage'], ['Ø Dauer', durs.length ? dxN(dxMean(durs)) + ' min' : '–', 'gemessene Einheiten'], ['Gesamtvolumen', dxN(totV / 1000, 1) + ' t', 'bewegte Last']]
+  const durs = ses.map(s => s.durationMin).filter(Boolean), totV = DX._wv.reduce((a, w) => a + (w[1] || 0), 0);
+  $('dxTrK').innerHTML = [['Trainingstage', dxN(tDays.size), tFirst > from ? 'seit ' + fmtDate(tFirst) + tFirst.slice(2, 4) : `in ${span} Tagen`], ['Pro Woche', dxN(tDays.size / wks, 1), 'Ø Trainingstage'], ['Ø Dauer', durs.length ? dxN(dxMean(durs)) + ' min' : '–', 'gemessene Einheiten'], ['Gesamtvolumen', dxN(totV / 1000, 1) + ' t', 'bewegte Last']]
     .map(([l, v, s]) => `<div class="dx-tile sm"><span class="dx-tl">${l}</span><b class="dx-tv">${v}</b><span class="dx-td">${s}</span></div>`).join('');
 
   // ---- Zusammenhänge
