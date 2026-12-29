@@ -1,5 +1,5 @@
 // Service Worker — Offline-Betrieb & Installation
-const CACHE = 'cutplan-v27-0';
+const CACHE = 'cutplan-v28-0';
 const IMG_CACHE = 'kaizen-uebungsbilder';   // bleibt über App-Versionen hinweg erhalten
 const D3_CACHE = 'kaizen-3d-uebungen';      // 3D-Daten: einmal angesehen, danach offline — auch über App-Versionen hinweg
 const ASSETS = [
@@ -31,6 +31,9 @@ self.addEventListener('fetch', e => {
 
   // Nur GET-Anfragen der App selbst cachen; KI-Erkennung und alle POST-Anfragen immer direkt
   if (e.request.method !== 'GET' || url.includes('api.anthropic.com')) return;
+
+  // Synchronisation (Supabase): immer live, nie aus dem Cache
+  if (url.includes('.supabase.co') || url.includes('/auth/v1/') || url.includes('/rest/v1/')) return;
 
   // Wetter: immer live, nie aus dem Cache (sonst rechnet die Prognose mit altem Wetter)
   if (url.includes('open-meteo.com')) { e.respondWith(fetch(e.request)); return; }
