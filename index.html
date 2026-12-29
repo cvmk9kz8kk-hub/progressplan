@@ -2496,6 +2496,38 @@
     html[data-glass] .nav-btn{ border-radius:14px !important; }
   }
   @media (prefers-reduced-transparency: reduce){ html[data-glass] *{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; } html[data-glass] :is(.card, .dx-card, .dx-tile){ background:var(--bg2) !important; } }
+
+  /* ================= v29.0: Test-Edition ================= */
+  [hidden]{ display:none !important; }
+  .dx-hero[hidden] + .dx-tiles{ grid-column:span 12 !important; }
+  html[data-edition="test"] :is(#navSync, .dx-sync, #kzSyncLnk){ display:none !important; }
+  html[data-edition="test"] header.top .eyebrow::after{ content:' · Test'; }
+  html[data-edition="test"] .nav-brand::after{ content:'Test'; font-size:10px; font-weight:700; padding:2px 6px; border-radius:6px; margin-left:4px; background:color-mix(in srgb, var(--lime) 22%, transparent); color:var(--ink); }
+  .kz-today-g{ margin-bottom:14px; }
+  .kz-today .kz-td-i{ display:grid; grid-template-columns:36px 1fr auto; align-items:center; gap:12px; padding:11px 0; border-top:1px solid var(--line); }
+  .kz-today .kz-td-i:first-of-type{ border-top:none; padding-top:2px; }
+  .kz-td-ic{ width:36px; height:36px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; background:color-mix(in srgb, var(--ink) 7%, transparent); }
+  .kz-td-i b{ display:block; font-size:14.5px; } .kz-td-i b i{ font-style:normal; color:var(--ink-dim); font-weight:600; font-size:12.5px; } .kz-td-i small{ display:block; color:var(--ink-dim); font-size:12px; margin-top:2px; line-height:1.4; }
+  .kz-td-b{ border:none; border-radius:999px; padding:9px 14px; font:700 13px inherit; font-family:inherit; background:var(--lime); color:var(--acc-ink); cursor:pointer; white-space:nowrap; }
+  .kz-td-w{ display:flex; gap:6px; align-items:center; } .kz-td-w input{ width:74px; padding:9px 10px; border-radius:12px; border:1px solid var(--line); background:var(--bg2); color:var(--ink); font-size:16px; }
+  .kz-td-more{ width:100%; margin-top:10px; border:1px dashed var(--line); background:transparent; color:var(--ink); border-radius:14px; padding:12px; font:700 13.5px inherit; font-family:inherit; cursor:pointer; text-align:left; }
+  .kz-td-more em{ display:block; font-style:normal; font-weight:500; color:var(--ink-dim); font-size:12px; margin-top:2px; }
+  .kz-mod{ display:grid; grid-template-columns:38px 1fr auto; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); cursor:pointer; }
+  .kz-mod-ic{ width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:19px; background:color-mix(in srgb, var(--ink) 7%, transparent); transition:background .2s; }
+  .kz-mod.on .kz-mod-ic{ background:color-mix(in srgb, var(--lime) 22%, transparent); }
+  .kz-mod-t b{ display:block; font-size:14.5px; } .kz-mod-t small{ display:block; color:var(--ink-dim); font-size:12px; line-height:1.4; margin-top:2px; }
+  .kz-mod.fix em{ font-style:normal; font-size:11.5px; font-weight:700; color:var(--ink-dim); }
+  .kz-inst{ z-index:400; display:none; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.5); } .kz-inst.open{ display:flex; }
+  .kz-inst-box{ width:100%; max-width:520px; max-height:94vh; overflow:auto; background:var(--bg); border-radius:26px 26px 0 0; padding:26px 22px calc(22px + env(safe-area-inset-bottom)); text-align:center; }
+  html[data-glass] .kz-inst-box{ background:color-mix(in srgb, var(--gl-base) 80%, transparent); -webkit-backdrop-filter:blur(30px) saturate(180%); backdrop-filter:blur(30px) saturate(180%); border:1px solid var(--gl-edge); }
+  .kz-inst-ic{ width:76px; height:76px; border-radius:18px; box-shadow:0 8px 24px rgba(0,0,0,.3); }
+  .kz-inst-box h2{ margin:14px 0 6px; font-size:23px; } .kz-inst-box > p{ color:var(--ink-dim); font-size:14px; line-height:1.5; margin:0 0 16px; }
+  .kz-inst-st{ list-style:none; margin:0 0 14px; padding:0; text-align:left; display:flex; flex-direction:column; gap:10px; }
+  .kz-inst-st li{ display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; font-size:14.5px; line-height:1.45; }
+  .kz-inst-st li > span{ flex:0 0 26px; height:26px; border-radius:50%; background:var(--lime); color:var(--acc-ink); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .kz-inst-st small{ display:block; color:var(--ink-dim); font-size:12.5px; margin-top:2px; }
+  .kz-inst-n{ font-size:13px; color:var(--ink-dim); } .kz-inst-box .ck-go{ width:100%; margin-bottom:14px; }
+  .kz-inst-skip{ border:none; background:none; color:var(--ink-dim); font:600 13.5px inherit; font-family:inherit; padding:10px; cursor:pointer; text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -3987,7 +4019,117 @@ function kzSimple(){ return localStorage.getItem('cutplan_simple') === '1'; }
 const KZ_PERSONAL_VIEWS = ['roadmap', 'supps', 'mahlzeiten', 'bewegung', 'woche'];
 const KZ_ADV_VIEWS = ['motivation', 'wbericht'];
 const KZ_ADV_MENU = ['qlab'];
-function kzHidden(v){ if (v === 'training' && !kzOwner()) { try { if (!pbActivePlan()) return true; } catch(e) {} } return (!kzOwner() && KZ_PERSONAL_VIEWS.includes(v)) || (kzSimple() && (KZ_ADV_VIEWS.includes(v) || KZ_ADV_MENU.includes(v))); }
+// ================= TEST-EDITION (v29.0) =================
+// Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
+// Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
+const KZ_TEST = (() => { try { return /^kaizen-test\./i.test(location.hostname) || localStorage.getItem('kz_edition') === 'test'; } catch(e) { return false; } })();
+if (KZ_TEST) { try { document.documentElement.dataset.edition = 'test'; } catch(e) {} }
+const KZ_MODS = [
+  ['food', '🥗', 'Ernährung', 'Tagebuch mit Kalorien und Eiweiß, Barcode-Scanner, eigene Lebensmittel'],
+  ['checkin', '🙂', 'Tagesform & Erkenntnisse', 'Kurzer Abend-Check-in (Energie, Stimmung, Stress) — daraus entstehen Erholungswert und deine persönlichen Zusammenhänge'],
+  ['body', '⚖️', 'Körper & Gesundheitsdaten', 'Gewicht, Körperzusammensetzung, Import aus Apple Health und von Withings-Waagen'],
+  ['sleep', '🌙', 'Schlaf & Wecker', 'Schlaf-Tracking mit dem Handy auf dem Nachttisch, smarter Wecker, Schlafanalyse'],
+  ['tests', '⚡', 'Leistungstests', 'Sprungkraft, Reaktion und mehr — deine Tagesform in einer Minute messen'],
+];
+const KZ_VIEW_MOD = { ernaehrung: 'food', schlafhome: 'sleep', schlafana: 'sleep', tests: 'tests', motivation: 'checkin', wbericht: 'checkin', qlab: 'checkin', koerper: 'body' };
+function kzMods(){ try { return JSON.parse(localStorage.getItem('cutplan_modules_v1') || '{}') || {}; } catch(e) { return {}; } }
+function kzMod(id){ return !KZ_TEST || !!kzMods()[id]; }
+function kzEdHidden(v){
+  if (v === 'dashboard') return true;                       // Cockpit = Dashboard in der Analyse
+  if (v === 'health') return !kzMod('sleep') && !kzMod('body');
+  const m = KZ_VIEW_MOD[v]; return !!m && !kzMod(m);
+}
+function kzGroupVisible(g){ return g.views.some(v => !kzHidden(v.v)); }
+function kzModsHTML(){
+  const M = kzMods();
+  return `<div class="card kz-mods" id="kzModCard"><div class="card-title">Funktionen</div>
+    <div class="ci-hint" style="margin-top:0">Training und Auswertung sind immer dabei. Schalte nach und nach frei, was du nutzen möchtest — Ausschalten löscht keine Daten.</div>
+    <div class="kz-mod on fix"><span class="kz-mod-ic">🏋️</span><span class="kz-mod-t"><b>Training</b><small>Trainingsplan, Sätze, Fortschritt und Kraftentwicklung</small></span><em>immer an</em></div>
+    ${KZ_MODS.map(([id, ic, t, s]) => `<label class="kz-mod${M[id] ? ' on' : ''}"><span class="kz-mod-ic">${ic}</span><span class="kz-mod-t"><b>${t}</b><small>${s}</small></span><span class="set-tog"><input type="checkbox" data-mod="${id}" ${M[id] ? 'checked' : ''}><i></i></span></label>`).join('')}
+  </div>`;
+}
+function kzModsBind(root){
+  root.querySelectorAll('[data-mod]').forEach(inp => inp.onchange = () => {
+    const M = kzMods(); M[inp.dataset.mod] = inp.checked; try { localStorage.setItem('cutplan_modules_v1', JSON.stringify(M)); } catch(e) {}
+    inp.closest('.kz-mod').classList.toggle('on', inp.checked);
+    try { renderNav(); document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.id === currentGroup)); } catch(e) {}
+    const name = (KZ_MODS.find(x => x[0] === inp.dataset.mod) || [])[2];
+    try { pbToast(inp.checked ? `${name} ist freigeschaltet` : `${name} ausgeblendet — deine Daten bleiben erhalten`); } catch(e) {}
+  });
+}
+// ---------- Installationshilfe ----------
+let kzBIP = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); kzBIP = e; const b = document.getElementById('kzInstBtn'); if (b) b.style.display = ''; });
+function kzStandalone(){ try { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch(e) { return false; } }
+function kzPlatform(){ const u = navigator.userAgent || '';
+  if (/iPhone|iPod/.test(u) || (/iPad|Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return /CriOS|FxiOS|EdgiOS/.test(u) ? 'ios-other' : 'ios';
+  if (/SamsungBrowser/.test(u)) return 'samsung'; if (/Android/.test(u)) return 'android'; return 'desktop'; }
+function kzInstallNeeded(){ return KZ_TEST && !kzStandalone() && kzPlatform() !== 'desktop' && sessionStorage.getItem('kz_inst_skip') !== '1'; }
+function openInstallHelp(){
+  const pf = kzPlatform(), share = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
+  const steps = pf === 'ios' ? [[`Unten in Safari auf ${share} <b>Teilen</b> tippen`, 'Das Quadrat mit dem Pfeil nach oben in der Leiste unten'], ['<b>„Zum Home-Bildschirm“</b> wählen', 'Eventuell etwas nach unten scrollen'], ['Oben rechts auf <b>„Hinzufügen“</b> tippen', ''], ['Kaizen ab jetzt über das neue Symbol auf dem Home-Bildschirm öffnen', 'Dort richtest du die App ein — deine Daten gehören zur installierten App']]
+    : pf === 'ios-other' ? [[`Oben rechts auf ${share} <b>Teilen</b> tippen`, 'In Chrome: neben der Adresszeile'], ['<b>„Zum Home-Bildschirm“</b> wählen', ''], ['<b>„Hinzufügen“</b> tippen und Kaizen über das neue Symbol öffnen', '']]
+    : pf === 'samsung' ? [['Unten rechts auf <b>☰ Menü</b> tippen', ''], ['<b>„Seite hinzufügen zu“</b> → <b>„Startbildschirm“</b>', ''], ['Kaizen über das neue Symbol öffnen', '']]
+    : [['Oben rechts auf <b>⋮ Menü</b> tippen', ''], ['<b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b>', ''], ['Kaizen über das neue Symbol öffnen', '']];
+  let ov = document.getElementById('kzInst');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'kzInst'; ov.className = 'pb-ov kz-inst'; document.body.appendChild(ov); }
+  ov.innerHTML = `<div class="kz-inst-box"><img src="icon-180.png" alt="" class="kz-inst-ic"><h2>Kaizen installieren</h2>
+    <p>Kaizen ist eine Web-App: Einmal auf den Home-Bildschirm legen, dann startet sie wie eine normale App — ohne App Store, ohne Konto. Deine Daten bleiben nur auf deinem Handy.</p>
+    ${pf !== 'ios' && pf !== 'ios-other' ? `<button class="ck-go" id="kzInstBtn" style="${kzBIP ? '' : 'display:none'}">App installieren</button>` : ''}
+    <ol class="kz-inst-st">${steps.map(([t, s], i) => `<li><span>${i + 1}</span><div>${t}${s ? `<small>${s}</small>` : ''}</div></li>`).join('')}</ol>
+    ${pf === 'ios-other' ? '<p class="kz-inst-n">Tipp: Am zuverlässigsten klappt es in <b>Safari</b>.</p>' : ''}
+    <button class="kz-inst-skip" id="kzInstSkip">Erst mal im Browser ausprobieren</button></div>`;
+  ov.classList.add('open'); document.body.classList.add('as-lock');
+  const ib = ov.querySelector('#kzInstBtn'); if (ib) ib.onclick = async () => { if (!kzBIP) return; kzBIP.prompt(); try { await kzBIP.userChoice; } catch(e) {} kzBIP = null; ib.style.display = 'none'; };
+  ov.querySelector('#kzInstSkip').onclick = () => { sessionStorage.setItem('kz_inst_skip', '1'); ov.classList.remove('open'); document.body.classList.remove('as-lock'); try { if (kzOnbNeeded()) openOnboarding(); } catch(e) {} };
+}
+// Speicher dauerhaft anfordern (Browser löschen ihn dann nicht bei Platzmangel)
+window.addEventListener('load', () => { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e) {} });
+// „Heute“-Karte für das Dashboard der Test-Edition (ersetzt das Cockpit)
+function kzTodayHTML(){
+  const today = localDateStr(Date.now()), k = todayDayKey(), td = (data.trainingDays || {})[k] || {}, parts = [];
+  const hasPlan = (() => { try { return !!pbActivePlan(); } catch(e) { return false; } })();
+  parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🏋️</span><div><b>${hasPlan ? svgEsc(td.label || 'Training') : 'Noch kein Trainingsplan'}</b><small>${hasPlan ? svgEsc(td.sub || '') : 'In zwei Minuten erstellt — Ziel, Tage und Ausstattung wählen'}</small></div><button class="kz-td-b" data-go="${hasPlan ? 'train' : 'tplan'}">${hasPlan ? (td.rest ? 'Ansehen' : 'Training öffnen') : 'Plan erstellen'}</button></div>`);
+  if (kzMod('food')) { let t = { kcal: 0, p: 0 }, gl = {}; try { t = dayTotals(today); gl = goalsForDate(today) || {}; } catch(e) {}
+    parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🥗</span><div><b>${t.kcal ? t.kcal + ' kcal' : 'Noch nichts eingetragen'}${gl.kcal ? ` <i>von ${gl.kcal}</i>` : ''}</b><small>${t.p ? 'Eiweiß ' + Math.round(t.p) + ' g' + (gl.p ? ' von ' + gl.p + ' g' : '') : 'Mahlzeiten, Snacks und Getränke'}</small></div><button class="kz-td-b" data-go="food">Eintragen</button></div>`); }
+  if (kzMod('checkin')) { const c = (loadCheckins()[today] || {}), done = !!c.checkout;
+    parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🙂</span><div><b>${done ? 'Check-in erledigt ✓' : 'Abend-Check-in'}</b><small>${done ? 'Danke — fließt in Erholung und Erkenntnisse ein' : '30 Sekunden: Energie, Stimmung, Stress'}</small></div><button class="kz-td-b" data-go="checkin">${done ? 'Ändern' : 'Starten'}</button></div>`); }
+  if (kzMod('body')) { const w = loadWeights()[today];
+    parts.push(`<div class="kz-td-i"><span class="kz-td-ic">⚖️</span><div><b>${w ? 'Gewicht heute: ' + String(w).replace('.', ',') + ' kg' : 'Gewicht eintragen'}</b><small>Morgens nach dem Aufstehen ist am genauesten</small></div><span class="kz-td-w"><input id="kzTdW" type="text" inputmode="decimal" autocomplete="off" placeholder="kg" value="${w ? String(w).replace('.', ',') : ''}"><button class="kz-td-b" data-go="weight">✓</button></span></div>`); }
+  if (kzMod('sleep')) parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🌙</span><div><b>Schlaf & Wecker</b><small>Abends „Schlafen gehen“ antippen, Handy mit dem Display nach unten ablegen</small></div><button class="kz-td-b" data-go="sleep">Öffnen</button></div>`);
+  const off = KZ_MODS.filter(m => !kzMods()[m[0]]).length;
+  return `<section class="dx-card dx-s12 kz-today"><header class="dx-ch"><div><h3>Heute</h3><p>${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</p></div></header>${parts.join('')}
+    ${off ? `<button class="kz-td-more" data-go="mods">＋ ${off} weitere Funktionen freischalten <em>Ernährung, Schlaf, Körper …</em></button>` : ''}</section>`;
+}
+function kzTodayBind(root){
+  root.querySelectorAll('.kz-today [data-go]').forEach(b => b.onclick = () => {
+    const g = b.dataset.go;
+    if (g === 'train') return switchTab('train');
+    if (g === 'tplan') { switchTab('train'); return showView('tplan'); }
+    if (g === 'food') return switchTab('food');
+    if (g === 'sleep') return switchTab('sleep');
+    if (g === 'checkin') return openCheckout(localDateStr(Date.now()));
+    if (g === 'mods') { switchTab('mehr'); showView('einstellungen'); setTimeout(() => { const c = document.getElementById('kzModCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); return; }
+    if (g === 'weight') { const v = parseFloat(String((root.querySelector('#kzTdW') || {}).value || '').replace(',', '.')); if (!(v > 25 && v < 350)) return; const w = loadWeights(); w[localDateStr(Date.now())] = Math.round(v * 10) / 10; saveWeights(w); try { pbToast('Gewicht gespeichert'); } catch(e) {} renderHealthDash(); }
+  });
+}
+// Dashboard: nicht freigeschaltete Bereiche ausblenden (nur Test-Edition)
+function kzDashApplyMods(box){
+  if (!KZ_TEST) return;
+  const rec = kzMod('checkin') || kzMod('sleep'), body = kzMod('body'), sl = kzMod('sleep'), zu = kzMod('checkin'), te = kzMod('tests'), food = kzMod('food');
+  const hide = (sel, on) => box.querySelectorAll(sel).forEach(e => { if (on) e.setAttribute('hidden', ''); });
+  hide('.dx-hero, #dxRS, #dxCal', !rec);
+  hide('#dxHV, #dxRH, #dxWG, #dxBC, #dxVO, #dxPW, #dxLG', !body);
+  hide('#dxLT', !te); hide('#dxs-zu', !zu); hide('#dxs-sl', !sl);
+  hide('#dxs-ov', !rec && !body); hide('#dxs-ko', !body && !te);
+  const TM = { rec, slp: sl, hrv: body, rhr: body, wgt: body || food, stp: body, vo2: body };
+  box.querySelectorAll('#dxs-ov .dx-tile[data-m]').forEach(t => { if (TM[t.dataset.m] === false) t.setAttribute('hidden', ''); });
+  box.querySelectorAll('.dx-secnav button[data-s]').forEach(b => { const s = box.querySelector('#' + b.dataset.s); if (s && s.hasAttribute('hidden')) b.setAttribute('hidden', ''); });
+  const ko = box.querySelector('#dxs-ko .dx-sh span'); if (ko && !body) ko.textContent = 'Leistungstests';
+  kzTodayBind(box);
+}
+
+function kzHidden(v){ if (KZ_TEST) { if (kzEdHidden(v)) return true; if (KZ_VIEW_MOD[v]) return false; if (v === 'legal' || v === 'einstellungen') return false; } if (v === 'training' && !kzOwner()) { try { if (!pbActivePlan()) return true; } catch(e) {} } return (!kzOwner() && KZ_PERSONAL_VIEWS.includes(v)) || (kzSimple() && (KZ_ADV_VIEWS.includes(v) || KZ_ADV_MENU.includes(v))); }
 
 // ---------- Ersteinrichtung ----------
 const KZ_ONB = { step: 0, d: { name: '', sex: 'm', age: '', height: '', weight: '', goal: 'cut', life: ['strength', 'fatloss'], act: 1.55, time: 'abends', simple: true, ok: false } };
@@ -4111,7 +4253,7 @@ function kzBindSettings(root){
   root.querySelectorAll('[data-simple]').forEach(b => b.onclick = () => { localStorage.setItem('cutplan_simple', b.dataset.simple); try { renderNav(); } catch(e) {} switchTab('mehr'); showView('einstellungen'); });
   const r = root.querySelector('#kzReOnb'); if (r) r.onclick = openOnboarding;
 }
-window.addEventListener('load', () => { try { if (kzOnbNeeded()) { setTimeout(openOnboarding, 300); if (window._kzsLinked) setTimeout(openSyncSheet, 700); } else if (window._kzsLinked) setTimeout(() => { switchTab('mehr'); showView('einstellungen'); }, 400); } catch(e) {} });
+window.addEventListener('load', () => { try { if (kzInstallNeeded()) { setTimeout(openInstallHelp, 300); return; } if (kzOnbNeeded()) { setTimeout(openOnboarding, 300); if (window._kzsLinked) setTimeout(openSyncSheet, 700); } else if (window._kzsLinked) setTimeout(() => { switchTab('mehr'); showView('einstellungen'); }, 400); } catch(e) {} });
 
 // ================= TRAININGSPLAN-BAUER: Muskeln & Übungsdatenbank =================
 // Bilder: free-exercise-db (github.com/yuhonas/free-exercise-db, laut Projekt gemeinfrei/Unlicense) — nur auf Knopfdruck geladen.
@@ -6757,7 +6899,7 @@ function showView(viewId){
   if (viewId==='progress') { try { currentProgTab = 'today'; switchProgView(); } catch(e) {} }
   if (viewId==='tplan') { try { renderPlanView(); } catch(e) { console.error(e); } }
   if (viewId==='mob') { try { renderMobView(); } catch(e) { console.error(e); } }
-  if (viewId==='einstellungen') { renderSettings(); try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzSettingsHTML()); kzBindSettings(as); } catch(e) { console.warn(e); } try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzsSettingsHTML()); kzsBind(as); } catch(e) { console.warn(e); } }
+  if (viewId==='einstellungen') { renderSettings(); try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzSettingsHTML()); kzBindSettings(as); } catch(e) { console.warn(e); } if (!KZ_TEST) { try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzsSettingsHTML()); kzsBind(as); } catch(e) { console.warn(e); } } else { try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzModsHTML()); kzModsBind(as); } catch(e) { console.warn(e); } } }
   if (viewId==='legal') renderLegal();
   if (viewId==='ernaehrung') { try { renderNutToday(); } catch(e) {} }
   if (viewId==='motivation') { try { renderMotivation(); } catch(e) {} }
@@ -6772,6 +6914,7 @@ function showView(viewId){
 }
 
 function switchTab(groupId){
+  if (KZ_TEST) { const gx = navGroups.find(x => x.id === groupId); if (!gx || !kzGroupVisible(gx)) groupId = 'analyse'; }
   currentGroup = groupId;
   const fab = document.getElementById('momFab'); if (fab) fab.style.display = groupId === 'dashboard' ? '' : 'none';   // im Training ausgeblendet (v24.2)
   const g0 = navGroups.find(x=>x.id===groupId), g = Object.assign({}, g0, { views: g0.views.filter(v => !kzHidden(v.v)) });
@@ -6792,7 +6935,7 @@ function switchTab(groupId){
 }
 
 function renderNav(){
-  document.getElementById('bottomNav').innerHTML = '<div class="nav-brand"><span>改</span>Kaizen Health</div>' + navGroups.map(g => `
+  document.getElementById('bottomNav').innerHTML = '<div class="nav-brand"><span>改</span>Kaizen Health</div>' + navGroups.filter(g => !KZ_TEST || kzGroupVisible(g)).map(g => `
     <button class="nav-btn ${g.id==='dashboard'?'active':''}" data-id="${g.id}">
       <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${g.icon}"/></svg></span>
       <span class="nav-lbl">${g.title}</span>
@@ -10158,7 +10301,7 @@ function kzApplyDesign(d, m, rerender){
 }
 if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const x = kzDesignMode(); if (x.m === 'system') kzApplyDesign(x.d, 'system', true); }); } catch(e) {} }
 function kzIsDesk(){ try { return matchMedia('(min-width:900px)').matches || (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)); } catch(e) { return false; } }
-function kzStartTab(){ const S = kzSettings(), desk = kzIsDesk(), v = desk ? (S.startDesk || 'analyse') : S.start; return ['dashboard', 'train', 'food', 'analyse'].includes(v) ? v : 'dashboard'; }
+function kzStartTab(){ const S = kzSettings(), desk = kzIsDesk(), v = KZ_TEST ? (S.start || 'analyse') : desk ? (S.startDesk || 'analyse') : S.start; if (KZ_TEST) { const gx = navGroups.find(x => x.id === v); if (!gx || !kzGroupVisible(gx)) return 'analyse'; } return ['dashboard', 'train', 'food', 'analyse'].includes(v) ? v : 'dashboard'; }
 function renderAppSettings(){
   const box = document.getElementById('appSettings'); if (!box) return;
   const { d, m } = kzDesignMode(), S = kzSettings(), cfg = loadGoalCfg() || Object.assign({}, GOAL_DEFAULTS), fold = !S.foldOff;
@@ -10175,7 +10318,7 @@ function renderAppSettings(){
       ${!D.light && m !== 'dark' ? `<p class="set-note">„${D.name}“ gibt es nur dunkel — für den hellen Modus „Kaizen“ oder „Sand &amp; Walnuss“ wählen.</p>` : ''}
     </div>
     <div class="card"><div class="card-title">Start &amp; Ansicht</div>
-      ${row('Beim Öffnen starten mit', kzIsDesk() ? 'Gilt für den Mac — das iPhone hat eine eigene Einstellung' : '', `<select class="set-sel" data-set="start">${[['dashboard', 'Cockpit'], ['train', 'Training'], ['food', 'Ernährung'], ['analyse', 'Analyse']].map(([v, l]) => `<option value="${v}" ${kzStartTab() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
+      ${row('Beim Öffnen starten mit', kzIsDesk() ? 'Gilt für den Mac — das iPhone hat eine eigene Einstellung' : '', `<select class="set-sel" data-set="start">${[['dashboard', 'Cockpit'], ['train', 'Training'], ['food', 'Ernährung'], ['analyse', 'Analyse']].filter(([v]) => !KZ_TEST || kzGroupVisible(navGroups.find(x => x.id === v))).map(([v, l]) => `<option value="${v}" ${kzStartTab() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
       ${row('Kompakte Ansicht', 'Vertiefende Karten zugeklappt, mit Kurzfassung', `<label class="set-tog"><input type="checkbox" data-set="fold" ${fold ? 'checked' : ''}><i></i></label>`)}
       <button class="set-link" data-set="foldreset">Alle Karten wieder auf Standard (zugeklappt) setzen</button>
     </div>
@@ -10192,7 +10335,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v28.2 · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
+    <div class="set-info">Kaizen Health v29.0${KZ_TEST ? ' · Test-Edition' : ''} · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -12084,8 +12227,8 @@ function dxView(){
   const nDays = ['rec', 'slh', 'hrv', 'stp', 'wgt'].reduce((m, k) => Math.max(m, g(k).filter(x => x !== null).length), 0);
   let h = `<div class="dx" id="dxRoot">
     <div class="dx-top"><div><div class="dx-eye">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div><h2>${greet}${name ? ', ' + svgEsc(name) : ''}</h2></div>
-      <div class="dx-tools"><div class="dx-seg" role="tablist" aria-label="Zeitraum">${rangeBtns}</div><button class="dx-sync" id="dxSync" data-kzs-status>${kzsStatusHTML()}</button></div></div>
-    <nav class="dx-secnav">${DX_SECS.map(([id, l]) => `<button data-s="${id}">${l}</button>`).join('')}<span class="dx-cov">${span} Tage · ${nDays} mit Messwerten</span></nav>
+      <div class="dx-tools"><div class="dx-seg" role="tablist" aria-label="Zeitraum">${rangeBtns}</div>${KZ_TEST ? '' : `<button class="dx-sync" id="dxSync" data-kzs-status>${kzsStatusHTML()}</button>`}</div></div>
+    <nav class="dx-secnav">${DX_SECS.map(([id, l]) => `<button data-s="${id}">${l}</button>`).join('')}<span class="dx-cov">${span} Tage · ${nDays} mit Messwerten</span></nav>${KZ_TEST ? `<div class="dx-grid kz-today-g">${kzTodayHTML()}</div>` : ''}
     <div class="dx-sec" id="dxs-ov"><div class="dx-grid">
       <section class="dx-card dx-s4 dx-hero"><header class="dx-ch"><div><h3>Erholung ${recD === today ? 'heute' : fmtDate(recD)}</h3><p>${rec ? (rec.zone === 'hi' ? 'Bereit für hohe Belastung' : rec.zone === 'mid' ? 'Normal trainieren' : 'Heute eher locker') : 'Noch keine Werte'}</p></div></header>
         <div class="dx-hero-b"><div class="dx-ring-w">${dxRing(rec ? rec.score : 0, zc)}<div class="dx-ring-v"><b>${rec ? rec.score : '–'}</b><span>%</span></div></div>
@@ -12323,7 +12466,7 @@ function renderHealthDash(){
   setTimeout(() => {
     const t0 = performance.now();
     try { dxMemoRun(() => { box.innerHTML = dxView(); dxDraw(); }); } catch(e) { console.error(e); box.innerHTML = `<div class="card"><div class="ana-empty">Das Dashboard konnte nicht geladen werden: ${svgEsc(e.message)}</div></div>`; return; }
-    dxBindUI(box); DX._t = performance.now() - t0;
+    dxBindUI(box); try { kzDashApplyMods(box); } catch(e) { console.warn(e); } DX._t = performance.now() - t0;
   }, 30);
 }
 function dxBindUI(box){
