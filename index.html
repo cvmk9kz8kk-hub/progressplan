@@ -2574,6 +2574,25 @@
   html[data-glass] .card.refeed{ border-color:var(--amber) !important; box-shadow:inset 0 0 0 1px var(--amber), inset 0 1px 0 var(--gl-hi), var(--gl-shadow) !important; }
   html[data-glass] .supp.hoch{ border-left:3px solid var(--lime) !important; } html[data-glass] .supp.moderat{ border-left:3px solid var(--amber) !important; }
   html[data-glass] .supp.nein{ border-left:3px solid #555 !important; } html[data-glass] .supp.optional{ border-left:3px solid #5CC8FF !important; }
+
+  /* v30.2: Ernährungsziele */
+  .nut-goal-btn{ margin:8px auto 0; display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:color-mix(in srgb, var(--card) 80%, transparent); color:var(--ink); border-radius:999px; padding:7px 13px; font:700 12.5px inherit; font-family:inherit; cursor:pointer; }
+  .gs-hero{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:6px; }
+  .gs-hero-k{ text-align:center; } .gs-hero-k span{ display:block; font-size:12px; color:var(--ink-dim); font-weight:650; } .gs-hero-k b{ display:block; font-size:44px; font-weight:800; letter-spacing:-.02em; line-height:1.1; font-family:var(--num-font); } .gs-hero-k small{ color:var(--ink-dim); font-size:12.5px; }
+  .gs-mbar{ display:flex; gap:2px; height:12px; border-radius:6px; overflow:hidden; margin:14px 0 8px; } .gs-mbar i{ display:block; min-width:3px; }
+  .gs-mleg{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; font-size:12px; color:var(--ink-dim); } .gs-mleg i{ display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:5px; } .gs-mleg b{ color:var(--ink); } .gs-mleg em{ font-style:normal; }
+  .gs-chip small{ display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-top:1px; }
+  .gs-row.gs-rates{ display:grid; grid-template-columns:repeat(auto-fit, minmax(92px, 1fr)); } .gs-rates .gs-chip{ min-width:0; text-align:center; padding:9px 6px; }
+  .gs-fields > label{ min-width:0; } .gs-fields input{ width:100%; }
+  .gs-fields{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; } .gs-fields.three{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .gs-fields label > span{ display:block; font-size:12px; color:var(--ink-dim); font-weight:650; margin-bottom:4px; }
+  .gs-fields label > div{ display:flex; align-items:center; gap:6px; background:var(--bg2); border:1.5px solid var(--line); border-radius:12px; padding:0 10px; }
+  .gs-fields input{ flex:1; min-width:0; border:none; background:transparent; color:var(--ink); font-size:17px; font-weight:700; padding:11px 0; outline:none; } .gs-fields em{ font-style:normal; color:var(--ink-dim); font-size:13px; }
+  .gs-fields small{ display:block; font-size:11px; color:var(--ink-dim); margin-top:4px; }
+  .gs-prog{ margin-top:12px; background:color-mix(in srgb, var(--lime) 12%, var(--card)); border:1px solid color-mix(in srgb, var(--lime) 40%, var(--line)); border-radius:14px; padding:12px 14px; }
+  .gs-prog span{ display:block; font-size:12px; color:var(--ink-dim); } .gs-prog b{ display:block; font-size:18px; margin:2px 0; } .gs-prog small{ font-size:12px; color:var(--ink-dim); }
+  .gs-sub{ font-size:12px; font-weight:700; color:var(--ink-dim); margin:12px 0 6px; }
+  .gs-link{ display:flex; align-items:center; gap:12px; cursor:pointer; } .gs-link > div{ flex:1; } .gs-link span{ display:block; font-size:12px; color:var(--ink-dim); font-weight:650; } .gs-link b{ display:block; font-size:17px; margin:2px 0; } .gs-link small{ color:var(--ink-dim); font-size:12px; } .gs-link i{ font-style:normal; font-size:22px; color:var(--ink-dim); }
 </style>
 </head>
 <body>
@@ -2945,6 +2964,7 @@
           <div class="ring-main">
             <div class="ring-num mono" id="nutKcalNum">0</div>
             <div class="ring-sub">von <span id="nutKcalGoal">2400</span> kcal</div>
+            <button class="nut-goal-btn" onclick="openGoalSheet()">🎯 Ziel & Berechnung</button>
             <div class="bar" style="margin-top:8px;"><span id="nutKcalBar" style="width:0%; background:var(--lime)"></span></div>
           </div>
         </div>
@@ -10408,7 +10428,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v30.1${KZ_TEST ? ' · Test-Edition' : ''} · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
+    <div class="set-info">Kaizen Health v30.2${KZ_TEST ? ' · Test-Edition' : ''} · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -12730,9 +12750,14 @@ function latestBodyStats(){
            weightDate: wd.length ? wd[wd.length - 1] : null, bfDate: bd.length ? bd[bd.length - 1] : null };
 }
 // Wissenschaftliche Berechnung — liefert Ziele plus Rechenweg
+function gsRateKg(cfg, w){ cfg = cfg || {}; if (cfg.goal === 'maintain') return 0; if (cfg.rateKg !== undefined && cfg.rateKg !== null && cfg.rateKg !== '') return +cfg.rateKg;
+  return cfg.goal === 'bulk' ? ((cfg.rate || 0.25) >= 0.5 ? 0.3 : 0.2) : Math.round((cfg.rate || 0.5) / 100 * (w || 85) * 100) / 100; }
+const gsKg = v => String(Math.round((+v || 0) * 100) / 100).replace('.', ',');
+function gsProtKg(cfg){ cfg = cfg || {}; return cfg.protKg ? +cfg.protKg : (cfg.goal === 'cut' ? 2.2 : 1.8); }
 function computeAutoGoals(cfg){
   cfg = Object.assign({}, GOAL_DEFAULTS, cfg || {});
-  const s = latestBodyStats();
+  const s0 = latestBodyStats(), ov = k => { const x = parseFloat(String(cfg[k] === undefined || cfg[k] === null ? '' : cfg[k]).replace(',', '.')); return isNaN(x) ? null : x; };
+  const s = Object.assign({}, s0, { weight: ov('_w') || s0.weight, bf: cfg._bf !== undefined ? ov('_bf') : s0.bf, height: ov('_h') || s0.height, age: ov('_age') || s0.age });
   const w = s.weight || 85;
   let bmr, method;
   if (s.bf && s.bf > 3 && s.bf < 60) {
@@ -12745,12 +12770,13 @@ function computeAutoGoals(cfg){
   let tdee = bmr * cfg.activity, measured = null;
   if (cfg.useMeasured) { try { const ad = adaptiveTDEE(); if (ad.ok) { tdee = ad.tdee; measured = ad; } } catch(e) {} }
   let delta = 0, deltaTxt = 'Erhaltung';
-  if (cfg.goal === 'cut') { delta = -(cfg.rate / 100) * w * 7700 / 7; deltaTxt = `−${String(cfg.rate).replace('.', ',')} % Körpergewicht pro Woche ≈ −${fmtNum(Math.round(cfg.rate / 100 * w * 100) / 100)} kg`; }
-  if (cfg.goal === 'bulk') { delta = cfg.rate >= 0.5 ? 350 : 200; deltaTxt = `+${delta} kcal · langsamer Muskelaufbau mit wenig Fettzunahme`; }
+  { const rk = gsRateKg(cfg, w);
+    if (cfg.goal === 'cut') { delta = -rk * 7700 / 7; deltaTxt = `−${gsKg(rk)} kg pro Woche · 1 kg Fett ≈ 7.700 kcal`; }
+    if (cfg.goal === 'bulk') { delta = rk * 7700 / 7; deltaTxt = `+${gsKg(rk)} kg pro Woche · langsamer Aufbau mit wenig Fett`; } }
   let kcal = Math.round((tdee + delta + (cfg.adjust || 0)) / 10) * 10;
   kcal = Math.max(kcal, Math.round(bmr / 10) * 10);          // nie unter den Grundumsatz
-  const p = Math.round(w * (cfg.goal === 'cut' ? 2.2 : 1.8));
-  const f = Math.round(Math.max(0.7 * w, kcal * 0.25 / 9));
+  const p = Math.round(w * gsProtKg(cfg));
+  const f = Math.round(Math.max(0.6 * w, kcal * (cfg.fatPct || 0.25) / 9));
   const c = Math.max(50, Math.round((kcal - p * 4 - f * 9) / 4));
   return { kcal: p * 4 + c * 4 + f * 9, p, c, f, bmr: Math.round(bmr), tdee: Math.round(tdee), delta: Math.round(delta), method, deltaTxt, weight: w, bf: s.bf, measured, adjust: cfg.adjust || 0 };
 }
@@ -12838,85 +12864,126 @@ function renderMealPlan(){
 // ---------- Ziele-Fenster ----------
 let GS = null;
 function openGoalSheet(){
-  GS = Object.assign({}, GOAL_DEFAULTS, loadGoalCfg() || {});
+  GS = Object.assign({}, GOAL_DEFAULTS, loadGoalCfg() || {}); delete GS._w;
   if (!GS.kcal) { const a = computeAutoGoals(GS); Object.assign(GS, { p: a.p, c: a.c, f: a.f, kcal: a.kcal }); }
   document.getElementById('goalSheet').classList.add('open'); document.body.classList.add('as-lock');
   renderGoalSheet();
 }
 function closeGoalSheet(){ document.getElementById('goalSheet').classList.remove('open'); document.body.classList.remove('as-lock'); }
 function renderGoalSheet(){
-  const a = computeAutoGoals(GS), s = latestBodyStats();
-  const chip = (grp, val, lbl, cur) => `<button class="gs-chip${cur === val ? ' on' : ''}" data-g="${grp}" data-v="${val}">${lbl}</button>`;
-  const rates = GS.goal === 'cut' ? [[0.5,'moderat · 0,5 %/Wo.'],[0.75,'zügig · 0,75 %/Wo.']] : GS.goal === 'bulk' ? [[0.25,'langsam · +200 kcal'],[0.5,'zügiger · +350 kcal']] : [];
-  const man = GS.mode === 'manual';
-  const mk = Math.round((+GS.p || 0) * 4 + (+GS.c || 0) * 4 + (+GS.f || 0) * 9);
+  // v30.2: Ziele wie bei Yazio — Ziel & Tempo, Körperdaten, Rechenweg, Makros, Prognose
+  const prof = loadProfile(), st = latestBodyStats();
+  if (GS._w === undefined) { GS._w = st.weight || ''; GS._gw = prof.goalWeight || ''; GS._age = prof.age || ''; GS._h = prof.height || ''; GS._bf = st.bf || ''; }
+  const a = computeAutoGoals(GS), w = a.weight;
+  const chip = (grp, val, lbl, cur, sub) => `<button class="gs-chip${String(cur) === String(val) ? ' on' : ''}" data-g="${grp}" data-v="${val}">${lbl}${sub ? `<small>${sub}</small>` : ''}</button>`;
+  const rk = gsRateKg(GS, w), man = GS.mode === 'manual';
+  const kc = man ? Math.round((+GS.p || 0) * 4 + (+GS.c || 0) * 4 + (+GS.f || 0) * 9) : a.kcal, P = man ? +GS.p || 0 : a.p, C = man ? +GS.c || 0 : a.c, F = man ? +GS.f || 0 : a.f;
+  const pk = P * 4, ck = C * 4, fk = F * 9, tk = Math.max(1, pk + ck + fk);
+  // Prognose
+  const gw = parseFloat(String(GS._gw).replace(',', '.')) || null; let prog = '';
+  if (gw && w && GS.goal !== 'maintain' && rk > 0) {
+    const diff = GS.goal === 'cut' ? w - gw : gw - w;
+    if (diff > 0.2) { const weeks = diff / rk, dt = addDays(localDateStr(Date.now()), Math.round(weeks * 7));
+      prog = `<div class="gs-prog"><div><span>Von ${fmtNum(Math.round(w * 10) / 10)} kg auf ${fmtNum(gw)} kg</span><b>${new Date(dt + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}</b><small>voraussichtlich · ${Math.round(weeks)} Wochen bei ${gsKg(rk)} kg pro Woche</small></div></div>`; }
+    else prog = `<div class="gs-hint">Dein Zielgewicht passt nicht zum gewählten Ziel — prüfe „${GS.goal === 'cut' ? 'Abnehmen' : 'Muskelaufbau'}“ oder das Zielgewicht.</div>`;
+  }
+  const ratePct = w ? rk / w * 100 : 0;
+  const rates = GS.goal === 'cut' ? [[0.25, '0,25 kg', 'sanft'], [0.5, '0,5 kg', 'empfohlen'], [0.75, '0,75 kg', 'zügig'], [1, '1 kg', 'sehr zügig']] : GS.goal === 'bulk' ? [[0.1, '0,1 kg', 'sehr sauber'], [0.2, '0,2 kg', 'empfohlen'], [0.3, '0,3 kg', 'zügig']] : [];
+  if (rates.length && !rates.some(r => Math.abs(r[0] - rk) < 0.01)) rates.unshift([rk, gsKg(rk) + ' kg', 'bisher']);
+  const rate0 = rk;
   document.getElementById('gsBody').innerHTML = `
-    <div class="gs-sec">Ziel</div>
-    <div class="gs-row">${chip('goal','cut','Abnehmen',GS.goal)}${chip('goal','maintain','Halten',GS.goal)}${chip('goal','bulk','Muskelaufbau',GS.goal)}</div>
-    ${rates.length ? `<div class="gs-row">${rates.map(([v, l]) => chip('rate', v, l, GS.rate)).join('')}</div>` : ''}
-    <div class="gs-sec">Aktivität im Alltag</div>
-    <div class="gs-row">${chip('activity',1.45,'wenig',GS.activity)}${chip('activity',1.6,'mittel',GS.activity)}${chip('activity',1.75,'hoch',GS.activity)}${chip('activity',1.9,'sehr hoch',GS.activity)}</div>
-    <div class="gs-hint">Mittel ≈ Bürojob + 3–4 Krafteinheiten + 8–10k Schritte. Hoch ≈ zusätzlich Läufe und 12k+ Schritte.</div>
-    <div class="gs-sec">Verbrauch</div>
-    ${(() => { const ad = adaptiveTDEE(); return `<div class="gs-row">${chip('useMeasured', '', 'Formel (Schätzung)', GS.useMeasured ? 'x' : '')}${ad.ok ? chip('useMeasured', '1', 'Aus deinen Daten', GS.useMeasured ? '1' : 'x') : ''}</div>
-      <div class="gs-hint">${ad.ok ? `<b>Gemessen: ${ad.tdee} kcal/Tag</b> — Ø ${ad.avgK} kcal gegessen, Gewicht ${ad.slopeWeek > 0 ? '+' : ''}${fmtNum(Math.round(ad.slopeWeek * 100) / 100)} kg/Woche (${ad.nN} Ernährungstage, ${ad.nW} Wiegungen über ${ad.span} Tage). Genauer als jede Formel, solange du vollständig einträgst.` : 'Dein echter Verbrauch lässt sich noch nicht berechnen: ' + ad.reason + '.'}</div>`; })()}
-    <div class="gs-sec">Geschlecht <span>(nur ohne Körperfettwert relevant)</span></div>
-    <div class="gs-row">${chip('sex','m','männlich',GS.sex)}${chip('sex','w','weiblich',GS.sex)}</div>
-
-    <div class="gs-calc">
-      <div><span>Grundumsatz</span><b>${a.bmr} kcal</b><small>${a.method}</small></div>
-      <div><span>Gesamtumsatz</span><b>${a.tdee} kcal</b><small>${a.measured ? 'gemessen aus deinen Daten der letzten ' + a.measured.days + ' Tage' : '× ' + String(GS.activity).replace('.', ',') + ' Aktivität (Schätzung)'}</small></div>
-      ${a.adjust ? `<div><span>Anpassung aus Verlauf</span><b>${a.adjust > 0 ? '+' : ''}${a.adjust} kcal</b><small>übernommene Empfehlungen · <a href="#" id="gsAdjReset">zurücksetzen</a></small></div>` : ''}
-      <div><span>${GS.goal === 'cut' ? 'Defizit' : GS.goal === 'bulk' ? 'Überschuss' : 'Anpassung'}</span><b>${a.delta > 0 ? '+' : ''}${a.delta} kcal</b><small>${a.deltaTxt}</small></div>
-      <div class="gs-res"><span>Berechnetes Tagesziel</span><b>${a.kcal} kcal</b><small>E ${a.p} g · K ${a.c} g · F ${a.f} g — Basis: ${fmtNum(a.weight)} kg${a.bf ? ', ' + fmtNum(a.bf) + ' % Körperfett' : ''}</small></div>
+    <div class="gs-hero">
+      <div class="gs-hero-k"><span>Dein Tagesziel</span><b>${kc}</b><small>kcal${man ? ' · selbst festgelegt' : ' · berechnet'}</small></div>
+      <div class="gs-mbar"><i style="flex:${pk}; background:var(--dx-1, #338ced)"></i><i style="flex:${ck}; background:var(--dx-4, #d28e05)"></i><i style="flex:${fk}; background:var(--dx-2, #e76624)"></i></div>
+      <div class="gs-mleg"><span><i style="background:var(--dx-1, #338ced)"></i>Eiweiß <b>${P} g</b> <em>${Math.round(pk / tk * 100)} %</em></span><span><i style="background:var(--dx-4, #d28e05)"></i>Kohlenhydrate <b>${C} g</b> <em>${Math.round(ck / tk * 100)} %</em></span><span><i style="background:var(--dx-2, #e76624)"></i>Fett <b>${F} g</b> <em>${Math.round(fk / tk * 100)} %</em></span></div>
     </div>
-
-    <div class="gs-sec">Dein Tagesziel</div>
-    <div class="gs-row">${chip('mode','auto','Berechnet übernehmen',GS.mode)}${chip('mode','manual','Selbst festlegen',GS.mode)}</div>
+    <div class="gs-sec">Dein Ziel</div>
+    <div class="gs-row">${chip('goal', 'cut', 'Abnehmen', GS.goal)}${chip('goal', 'maintain', 'Gewicht halten', GS.goal)}${chip('goal', 'bulk', 'Muskelaufbau', GS.goal)}</div>
+    <div class="gs-fields">
+      <label><span>Aktuelles Gewicht</span><div><input type="text" inputmode="decimal" id="gsW" value="${GS._w !== '' ? String(GS._w).replace('.', ',') : ''}" placeholder="kg"><em>kg</em></div><small>${st.weightDate ? 'zuletzt gewogen ' + fmtDate(st.weightDate) : 'noch nicht gewogen'}</small></label>
+      ${GS.goal !== 'maintain' ? `<label><span>Zielgewicht</span><div><input type="text" inputmode="decimal" id="gsGW" value="${GS._gw !== '' ? String(GS._gw).replace('.', ',') : ''}" placeholder="kg"><em>kg</em></div><small>optional — für die Prognose</small></label>` : ''}
+    </div>
+    ${rates.length ? `<div class="gs-sec">Tempo <span>pro Woche</span></div><div class="gs-row gs-rates">${rates.map(([v, l, s]) => chip('rateKg', v, l, Math.abs(v - rate0) < 0.01 ? v : rate0, s)).join('')}</div>
+      <div class="gs-hint">${GS.goal === 'cut' ? `≈ ${fmtNum(Math.round(ratePct * 100) / 100)} % deines Körpergewichts pro Woche. ${ratePct > 1 ? '<b>Mehr als 1 % pro Woche kostet eher Muskeln und Leistung.</b>' : 'Bis etwa 1 % pro Woche bleiben Muskeln und Trainingsleistung gut erhalten.'}` : 'Langsam aufbauen hält die Fettzunahme klein — mehr als 0,3 kg pro Woche ist meist Fett.'}</div>` : ''}
+    ${prog}
+    <div class="gs-sec">Über dich</div>
+    <div class="gs-row">${chip('sex', 'm', 'männlich', GS.sex)}${chip('sex', 'w', 'weiblich', GS.sex)}</div>
+    <div class="gs-fields three">
+      <label><span>Alter</span><div><input type="text" inputmode="numeric" id="gsAge" value="${GS._age}"><em>J.</em></div></label>
+      <label><span>Größe</span><div><input type="text" inputmode="numeric" id="gsH" value="${GS._h}"><em>cm</em></div></label>
+      <label><span>Körperfett</span><div><input type="text" inputmode="decimal" id="gsBf" value="${GS._bf ? String(Math.round(GS._bf * 10) / 10).replace('.', ',') : ''}" placeholder="opt."><em>%</em></div></label>
+    </div>
+    <div class="gs-sec">Aktivität im Alltag <span>ohne Training</span></div>
+    <div class="gs-row gs-rates">${[1.45, 1.6, 1.75, 1.9].includes(+GS.activity) ? '' : chip('activity', GS.activity, String(GS.activity).replace('.', ','), GS.activity, 'bisher')}${chip('activity', 1.45, 'wenig', GS.activity, 'Büro, < 6k Schritte')}${chip('activity', 1.6, 'mittel', GS.activity, '8–10k Schritte')}${chip('activity', 1.75, 'hoch', GS.activity, '12k+ Schritte')}${chip('activity', 1.9, 'sehr hoch', GS.activity, 'körperlicher Job')}</div>
+    ${(() => { let ad = { ok: false }; try { ad = adaptiveTDEE(); } catch(e) {} return ad.ok ? `<div class="gs-row">${chip('useMeasured', '', 'Verbrauch schätzen', GS.useMeasured ? 'x' : '')}${chip('useMeasured', '1', 'Aus deinen Daten', GS.useMeasured ? '1' : 'x')}</div>
+      <div class="gs-hint"><b>Gemessen: ${ad.tdee} kcal/Tag</b> — aus ${ad.nN} Ernährungstagen und ${ad.nW} Wiegungen. Genauer als jede Formel, sobald du regelmäßig einträgst.</div>` : ''; })()}
+    <div class="gs-sec">So entsteht dein Ziel</div>
+    <div class="gs-calc gs-flow">
+      <div><span>Grundumsatz</span><b>${a.bmr} kcal</b><small>${a.method}</small></div>
+      <div><span>Gesamtumsatz</span><b>${a.tdee} kcal</b><small>${a.measured ? 'gemessen aus deinen Daten' : 'Grundumsatz × ' + String(GS.activity).replace('.', ',') + ' (Aktivität)'}</small></div>
+      ${a.adjust ? `<div><span>Anpassung aus Verlauf</span><b>${a.adjust > 0 ? '+' : ''}${a.adjust} kcal</b><small>übernommene Empfehlungen · <a href="#" id="gsAdjReset">zurücksetzen</a></small></div>` : ''}
+      <div><span>${GS.goal === 'cut' ? 'Defizit' : GS.goal === 'bulk' ? 'Überschuss' : 'Ziel'}</span><b>${a.delta > 0 ? '+' : ''}${a.delta} kcal</b><small>${a.deltaTxt}</small></div>
+      <div class="gs-res"><span>Berechnetes Tagesziel</span><b>${a.kcal} kcal</b><small>nie unter dem Grundumsatz</small></div>
+    </div>
+    <div class="gs-sec">Makros</div>
+    <div class="gs-row">${chip('mode', 'auto', 'Automatisch', GS.mode)}${chip('mode', 'manual', 'Selbst festlegen', GS.mode)}</div>
     ${man ? `
       <div class="gs-macros">
         <label><span>Eiweiß g</span><input type="number" inputmode="numeric" id="gsP" value="${GS.p}"></label>
         <label><span>Kohlenh. g</span><input type="number" inputmode="numeric" id="gsC" value="${GS.c}"></label>
         <label><span>Fett g</span><input type="number" inputmode="numeric" id="gsF" value="${GS.f}"></label>
       </div>
-      <div class="gs-total">= <b id="gsK">${mk}</b> kcal <span id="gsDiff">${mk - a.kcal >= 0 ? '+' : ''}${mk - a.kcal} kcal zur Berechnung</span></div>
-      <div class="gs-hint">Kalorien ergeben sich aus den Makros (4 / 4 / 9 kcal je g). Senkst du die Kohlenhydrate, sinken die Kalorien mit — gleiche es bei Bedarf über Fett aus.</div>
+      <div class="gs-total">= <b id="gsK">${kc}</b> kcal <span id="gsDiff">${kc - a.kcal >= 0 ? '+' : ''}${kc - a.kcal} kcal zur Berechnung</span></div>
       <button class="gs-sec-btn" id="gsReset">Werte aus der Berechnung übernehmen</button>`
-      : `<div class="gs-hint">Das Ziel passt sich automatisch an, wenn sich dein Gewicht oder Körperfett ändert.</div>`}
-    <label class="gs-toggle"><input type="checkbox" id="gsCycle" ${GS.carbCycle ? 'checked' : ''}><span><b>Kohlenhydrat-Zyklus</b><br>Krafttage +15 % Kohlenhydrate, übrige Tage −15 %. Leistung dort, wo sie zählt.</span></label>
-    <div class="gs-sec">Übliche Trainingszeit <span>(für die Mahlzeiten-Verteilung)</span></div>
+      : `<div class="gs-sub">Eiweiß</div><div class="gs-row gs-rates">${[[1.6, '1,6 g/kg', 'Basis'], [1.8, '1,8 g/kg', 'Aufbau'], [2.0, '2,0 g/kg', 'Diät'], [2.2, '2,2 g/kg', 'harte Diät']].map(([v, l, s]) => chip('protKg', v, l, gsProtKg(GS), s)).join('')}</div>
+      <div class="gs-sub">Fett</div><div class="gs-row">${[[0.25, '25 %'], [0.3, '30 %'], [0.35, '35 %']].map(([v, l]) => chip('fatPct', v, l, GS.fatPct || 0.25)).join('')}</div>
+      <div class="gs-hint">Kohlenhydrate füllen den Rest. Eiweiß ${fmtNum(gsProtKg(GS))} g je kg Körpergewicht = ${a.p} g.</div>`}
+    <label class="gs-toggle"><input type="checkbox" id="gsCycle" ${GS.carbCycle ? 'checked' : ''}><span><b>Kohlenhydrat-Zyklus</b><br>Krafttage +15 % Kohlenhydrate, übrige Tage −15 %.</span></label>
+    <div class="gs-sec">Übliche Trainingszeit <span>(für die Verteilung über den Tag)</span></div>
     <div class="gs-row">${TRAIN_TIMES.filter(x => x[0] !== 'keins').map(([k, l]) => chip('trainTime', k, l, GS.trainTime)).join('')}</div>
-    <button class="as-go" id="gsSave">Speichern</button>
-    ${s.weight ? '' : '<div class="gs-hint">Tipp: Trag unter „Cockpit" dein Gewicht und Körperfett ein — dann rechnet die App mit deinen echten Werten.</div>'}`;
-
-  document.querySelectorAll('#gsBody .gs-chip').forEach(b => b.onclick = () => {
-    const g = b.dataset.g; let v = b.dataset.v; if (['rate','activity'].includes(g)) v = parseFloat(v);
+    <button class="as-go" id="gsSave">Speichern</button>`;
+  const body = document.getElementById('gsBody');
+  const num = id => { const el = document.getElementById(id); return el ? el.value.trim().replace(',', '.') : null; };
+  const grabFields = () => { [['gsW', '_w'], ['gsGW', '_gw'], ['gsAge', '_age'], ['gsH', '_h'], ['gsBf', '_bf']].forEach(([id, k]) => { const v = num(id); if (v !== null) GS[k] = v; }); };
+  body.querySelectorAll('.gs-chip').forEach(b => b.onclick = () => {
+    grabFields();
+    const g = b.dataset.g; let v = b.dataset.v; if (['rateKg', 'activity', 'protKg', 'fatPct'].includes(g)) v = parseFloat(v);
     if (g === 'useMeasured') v = v === '1';
     GS[g] = v;
-    if (g === 'goal') GS.rate = v === 'cut' ? 0.5 : 0.25;
+    if (g === 'goal') { GS.rateKg = v === 'cut' ? 0.5 : v === 'bulk' ? 0.2 : 0; delete GS.protKg; }
     if (g === 'mode' && v === 'manual' && !GS.p) { const x = computeAutoGoals(GS); Object.assign(GS, { p: x.p, c: x.c, f: x.f }); }
     renderGoalSheet();
   });
+  // Eingaben rechnen live mit (beim Verlassen des Feldes)
+  ['gsW', 'gsGW', 'gsAge', 'gsH', 'gsBf'].forEach(id => { const el = document.getElementById(id); if (el) el.onchange = () => { grabFields(); renderGoalSheet(); }; });
   const upd = () => {
-    ['P','C','F'].forEach(k => { const el = document.getElementById('gs' + k); if (el) GS[k.toLowerCase()] = Math.max(0, parseFloat(el.value) || 0); });
+    ['P', 'C', 'F'].forEach(k => { const el = document.getElementById('gs' + k); if (el) GS[k.toLowerCase()] = Math.max(0, parseFloat(el.value) || 0); });
     const k = Math.round(GS.p * 4 + GS.c * 4 + GS.f * 9);
     const e = document.getElementById('gsK'); if (e) e.textContent = k;
     const d = document.getElementById('gsDiff'); if (d) d.textContent = (k - a.kcal >= 0 ? '+' : '') + (k - a.kcal) + ' kcal zur Berechnung';
   };
-  ['gsP','gsC','gsF'].forEach(id => { const el = document.getElementById(id); if (el) el.oninput = upd; });
+  ['gsP', 'gsC', 'gsF'].forEach(id => { const el = document.getElementById(id); if (el) el.oninput = upd; });
   const rs = document.getElementById('gsReset'); if (rs) rs.onclick = () => { Object.assign(GS, { p: a.p, c: a.c, f: a.f }); renderGoalSheet(); };
   document.getElementById('gsCycle').onchange = e => { GS.carbCycle = e.target.checked; };
-  const ar = document.getElementById('gsAdjReset'); if (ar) ar.onclick = (ev) => { ev.preventDefault(); GS.adjust = 0; renderGoalSheet(); };
+  const ar = document.getElementById('gsAdjReset'); if (ar) ar.onclick = ev => { ev.preventDefault(); GS.adjust = 0; renderGoalSheet(); };
   document.getElementById('gsSave').onclick = () => {
-    upd();
+    upd(); grabFields();
+    // Körperdaten ins Profil, Gewicht als heutige Messung (nur wenn geändert)
+    const pr = loadProfile(); const n = v => { const x = parseFloat(String(v).replace(',', '.')); return isNaN(x) ? null : x; };
+    if (n(GS._age)) pr.age = String(Math.round(n(GS._age))); if (n(GS._h)) pr.height = String(Math.round(n(GS._h)));
+    pr.goalWeight = n(GS._gw) ? String(n(GS._gw)) : (GS.goal === 'maintain' ? pr.goalWeight : ''); saveProfile(pr);
+    const nw = n(GS._w); if (nw && nw > 25 && nw < 350 && Math.abs(nw - (st.weight || 0)) > 0.04) { const ws = loadWeights(); ws[localDateStr(Date.now())] = Math.round(nw * 10) / 10; saveWeights(ws); }
+    const nb = n(GS._bf); if (nb && nb > 3 && nb < 60 && Math.abs(nb - (st.bf || 0)) > 0.04) { const b = loadBody(), td = localDateStr(Date.now()); b[td] = Object.assign({}, b[td] || {}, { bf: Math.round(nb * 10) / 10 }); saveBody(b); }
     const prevCfg = loadGoalCfg() || {};
-    const cfg = { mode: GS.mode, goal: GS.goal, rate: GS.rate, activity: GS.activity, sex: GS.sex, carbCycle: GS.carbCycle, trainTime: GS.trainTime,
-                  useMeasured: !!GS.useMeasured, adjust: GS.adjust || 0, lastAdjust: prevCfg.lastAdjust };
+    const cfg = Object.assign({}, prevCfg, { mode: GS.mode, goal: GS.goal, rateKg: gsRateKg(GS, w), rate: w ? Math.round(gsRateKg(GS, w) / w * 10000) / 100 : GS.rate, activity: GS.activity, sex: GS.sex, carbCycle: GS.carbCycle, trainTime: GS.trainTime,
+                  useMeasured: !!GS.useMeasured, adjust: GS.adjust || 0, protKg: GS.protKg, fatPct: GS.fatPct, lastAdjust: prevCfg.lastAdjust });
     if (GS.mode === 'manual') Object.assign(cfg, { p: Math.round(GS.p), c: Math.round(GS.c), f: Math.round(GS.f), kcal: Math.round(GS.p * 4 + GS.c * 4 + GS.f * 9) });
     saveGoalCfg(cfg); closeGoalSheet();
-    try { renderNutToday(); } catch(e) {} try { renderHeute(); } catch(e) {}
+    try { pbToast('Ziele gespeichert'); } catch(e) {}
+    try { renderNutToday(); } catch(e) {} try { renderHeute(); } catch(e) {} try { if (currentViewId === 'hdash') renderHealthDash(); } catch(e) {}
   };
 }
+
 
 // ================= COCKPIT =================
 const CHECKIN_KEY = 'cutplan_checkin_v1';
@@ -16304,7 +16371,9 @@ function lifeGoals(){ const g = loadArr('cutplan_lifegoals_v1'); return g.length
 function renderGoalsView(){
   const el = document.getElementById('goalsBox'); if (!el) return;
   const sel = new Set(lifeGoals());
-  el.innerHTML = `<div class="card"><div class="ana-note" style="margin-top:0">Wähle, was dir gerade wichtig ist. Danach richtet die App ihre Warnungen und Hinweise aus — was zu deinen Zielen passt, steht zuerst.</div>
+  let ng = null; try { const cf = Object.assign({}, GOAL_DEFAULTS, loadGoalCfg() || {}), bg = baseGoals() || computeAutoGoals(cf); ng = { kcal: bg.kcal, goal: cf.goal }; } catch(e) {}
+  const nutCard = ng ? `<div class="card gs-link" onclick="openGoalSheet()"><div><span>Ernährungsziel</span><b>${ng.goal === 'cut' ? 'Abnehmen' : ng.goal === 'bulk' ? 'Muskelaufbau' : 'Gewicht halten'} · ${ng.kcal} kcal</b><small>Zielgewicht, Tempo und Kalorienberechnung</small></div><i>›</i></div>` : '';
+  el.innerHTML = nutCard + `<div class="card"><div class="ana-note" style="margin-top:0">Wähle, was dir gerade wichtig ist. Danach richtet die App ihre Warnungen und Hinweise aus — was zu deinen Zielen passt, steht zuerst.</div>
     <div class="lg-grid">${LIFE_GOALS.map(([k, ic, l]) => `<button class="lg${sel.has(k) ? ' on' : ''}" data-g="${k}"><span>${ic}</span><b>${l}</b><i>${sel.has(k) ? '✓' : ''}</i></button>`).join('')}</div></div>`;
   el.querySelectorAll('.lg').forEach(b => b.onclick = () => { const s = new Set(lifeGoals()); s.has(b.dataset.g) ? s.delete(b.dataset.g) : s.add(b.dataset.g); saveArr('cutplan_lifegoals_v1', [...s]); renderGoalsView(); });
 }
