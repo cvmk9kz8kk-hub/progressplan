@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<script>(function(){try{var t=localStorage.getItem('cutplan_theme_v1');if(!localStorage.getItem('cutplan_theme_mig14')){t='performance';localStorage.setItem('cutplan_theme_v1',t);localStorage.setItem('cutplan_theme_mig14','1');}t=(function(){var g=function(k){return localStorage.getItem(k)};var d=g('cutplan_design_v1'),m=g('cutplan_mode_v1'),t=g('cutplan_theme_v1');if(d&&m){var dk=m==='dark'||(m==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var M={kaizen:['kaizen-light','performance'],warm:['sand','walnuss'],graphit:['graphit','graphit'],original:['original','original']}[d]||['kaizen-light','performance'];t=M[dk?1:0];localStorage.setItem('cutplan_theme_v1',t);}return t;})()||t;document.documentElement.setAttribute('data-theme',t||'performance');}catch(e){document.documentElement.setAttribute('data-theme','performance');}})();</script>
+<script>(function(){try{var t=localStorage.getItem('cutplan_theme_v1');if(!localStorage.getItem('cutplan_theme_mig14')){t='performance';localStorage.setItem('cutplan_theme_v1',t);localStorage.setItem('cutplan_theme_mig14','1');}t=(function(){var g=function(k){return localStorage.getItem(k)};if(!g('cutplan_glass_mig')){var om=g('cutplan_mode_v1'),ot=g('cutplan_theme_v1');localStorage.setItem('cutplan_mode_v1',om||((ot==='sand'||ot==='kaizen-light')?'light':ot==='auto'?'system':'dark'));localStorage.setItem('cutplan_design_v1','glass');localStorage.setItem('cutplan_glass_mig','1');}var d=g('cutplan_design_v1'),m=g('cutplan_mode_v1'),t=g('cutplan_theme_v1');if(d&&m){var dk=m==='dark'||(m==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var M={glass:['kaizen-light','performance'],kaizen:['kaizen-light','performance'],warm:['sand','walnuss'],graphit:['graphit','graphit'],original:['original','original']}[d]||['kaizen-light','performance'];t=M[dk?1:0];localStorage.setItem('cutplan_theme_v1',t);if(d==='glass')document.documentElement.setAttribute('data-glass',dk?'dark':'light');}return t;})()||t;document.documentElement.setAttribute('data-theme',t||'performance');}catch(e){document.documentElement.setAttribute('data-theme','performance');}})();</script>
 
 <meta charset="UTF-8">
 <link rel="manifest" href="manifest.json">
@@ -2280,6 +2280,7 @@
   .dx-grid > *{ grid-column:span 12; min-width:0; }
   @media (min-width:760px){ .dx-grid > .dx-s6, .dx-grid > .dx-s4{ grid-column:span 6; } .dx-grid > .dx-s3{ grid-column:span 3; } }
   @media (min-width:1180px){ .dx-grid > .dx-s4{ grid-column:span 4; } .dx-grid > .dx-s8{ grid-column:span 8; } }
+  @media (min-width:760px) and (max-width:1179px){ .dx-grid > .dx-hero{ grid-column:span 12; } }
   .dx-card{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:16px 16px 14px; position:relative; transition:box-shadow .3s; }
   .dx-card.dx-flash{ box-shadow:0 0 0 2px var(--lime); }
   .dx-ch{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; }
@@ -2401,7 +2402,7 @@
   .kz-sync-lnk{ display:block; width:100%; margin-top:10px; border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:14px; padding:13px; font:600 14px inherit; font-family:inherit; cursor:pointer; }
   /* ================= v28.0: Mac / großer Bildschirm ================= */
   .nav-brand, .nav-foot{ display:none; }
-  @media (min-width:1024px){
+  @media (min-width:900px){
     body{ padding-bottom:24px !important; padding-left:236px; }
     footer.tabbar{ top:0 !important; bottom:0 !important; left:0 !important; right:auto !important; width:236px; flex-direction:column !important; justify-content:flex-start !important; align-items:stretch;
       gap:2px !important; padding:18px 12px 16px !important; border-top:none !important; border-right:1px solid var(--line); overflow-y:auto !important; overflow-x:hidden !important; }
@@ -2424,7 +2425,77 @@
     .dx-top h2{ font-size:34px; }
     .dx{ --dx-stick: 0px; }
   }
-  @media (min-width:1024px) and (hover:hover){ .dx-secnav button{ cursor:pointer; } }
+  @media (min-width:900px) and (hover:hover){ .dx-secnav button{ cursor:pointer; } }
+  /* ================= v28.2: Liquid Glass (Apple-Stil) ================= */
+  :root[data-glass="dark"]{
+    --bg:#04060A; --bg2:rgba(44,52,66,.62); --card:rgba(24,30,42,.38); --line:rgba(255,255,255,.10);
+    --gl-hi:rgba(255,255,255,.16); --gl-hi2:rgba(255,255,255,.05); --gl-edge:rgba(255,255,255,.13); --gl-shadow:0 14px 40px rgba(0,0,0,.42);
+    --gl-bar:rgba(22,27,37,.52); --gl-tint:rgba(255,255,255,.07); --ring-track:rgba(255,255,255,.09);
+    --gl-a:#1f63e6; --gl-b:#7a3cff; --gl-c:#00b393; --gl-d:#e0397a; --gl-base:#05070C;
+  }
+  :root[data-glass="light"]{
+    --bg:#E6ECF4; --bg2:rgba(255,255,255,.62); --card:rgba(255,255,255,.50); --line:rgba(255,255,255,.70);
+    --gl-hi:rgba(255,255,255,.95); --gl-hi2:rgba(255,255,255,.35); --gl-edge:rgba(255,255,255,.85); --gl-shadow:0 12px 36px rgba(31,45,70,.14);
+    --gl-bar:rgba(255,255,255,.58); --gl-tint:rgba(255,255,255,.55); --ring-track:rgba(20,30,50,.08);
+    --gl-a:#5fa2ff; --gl-b:#b48cff; --gl-c:#6fdcc2; --gl-d:#ff9cc2; --gl-base:#E9EEF6;
+  }
+  html[data-glass]{ background:var(--gl-base) !important; } html[data-glass] body{ background:transparent !important; }
+  /* Farbige Lichtflächen hinter dem Glas — sonst gäbe es nichts, was das Glas bricht */
+  html[data-glass] body::before{ content:''; position:fixed; inset:-20vmax; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(42vmax 42vmax at 10% 6%, color-mix(in srgb, var(--gl-a) 80%, transparent), transparent 68%),
+      radial-gradient(38vmax 38vmax at 95% 22%, color-mix(in srgb, var(--gl-b) 70%, transparent), transparent 68%),
+      radial-gradient(44vmax 44vmax at 72% 96%, color-mix(in srgb, var(--gl-c) 60%, transparent), transparent 68%),
+      radial-gradient(34vmax 34vmax at 4% 72%, color-mix(in srgb, var(--gl-d) 50%, transparent), transparent 68%),
+      radial-gradient(26vmax 26vmax at 48% 48%, color-mix(in srgb, var(--gl-a) 22%, transparent), transparent 70%), var(--gl-base);
+    filter:saturate(1.15); }
+  html[data-glass="dark"] body::before{ opacity:.95; }
+  /* Glasflächen: durchscheinend, unscharfer Hintergrund, Lichtkante oben, weicher Schatten */
+  html[data-glass] :is(.card, .dx-card, .dx-tile, .qcard, .meal-block, .avg-card, .daycard, .supp, .insight, .goal-hero, .dash-cell, .set-design, .kz-chip, .nf-box, .sl-card, .lt-card){
+    background:linear-gradient(180deg, var(--gl-tint), transparent 46%), var(--card) !important;
+    -webkit-backdrop-filter:blur(26px) saturate(185%); backdrop-filter:blur(26px) saturate(185%);
+    border:1px solid var(--gl-edge) !important; border-radius:24px;
+    box-shadow:inset 0 1px 0 var(--gl-hi), inset 0 -1px 0 var(--gl-hi2), var(--gl-shadow) !important; }
+  html[data-glass] :is(.dx-tile, .kz-chip, .set-design){ border-radius:20px; }
+  html[data-glass] .card .card, html[data-glass] .card .qcard, html[data-glass] .dx-card .dx-tile{ -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:inset 0 1px 0 var(--gl-hi2) !important; }
+  html[data-glass] .card.accent{ box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--lime) 55%, transparent), inset 0 1px 0 var(--gl-hi), var(--gl-shadow) !important; }
+  /* Kopfzeile */
+  html[data-glass] header.top{ background:linear-gradient(180deg, color-mix(in srgb, var(--gl-base) 55%, transparent), color-mix(in srgb, var(--gl-base) 20%, transparent)) !important;
+    -webkit-backdrop-filter:blur(24px) saturate(180%) !important; backdrop-filter:blur(24px) saturate(180%) !important; border-bottom:1px solid var(--line); }
+  /* Schwebende Tab-Leiste als Glaskapsel (iPhone) */
+  html[data-glass] footer.tabbar{ left:12px !important; right:12px !important; bottom:calc(10px + env(safe-area-inset-bottom)) !important; padding:6px !important;
+    border-radius:32px !important; border:1px solid var(--gl-edge) !important; background:linear-gradient(180deg, var(--gl-tint), transparent 60%), var(--gl-bar) !important;
+    -webkit-backdrop-filter:blur(30px) saturate(190%) !important; backdrop-filter:blur(30px) saturate(190%) !important;
+    box-shadow:inset 0 1px 0 var(--gl-hi), 0 16px 44px rgba(0,0,0,.30) !important; }
+  html[data-glass] body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+  html[data-glass] .nav-btn{ border-radius:24px !important; transition:background .25s, color .25s, transform .25s; }
+  html[data-glass] .nav-btn.active{ background:linear-gradient(180deg, var(--gl-hi), var(--gl-hi2)) !important; box-shadow:inset 0 0 0 1px var(--gl-edge), 0 4px 14px rgba(0,0,0,.16); }
+  html[data-glass] .nav-btn.active .nav-ico{ background:transparent !important; }
+  html[data-glass] .nav-btn:active{ transform:scale(.94); }
+  /* Segment-Schalter & Chips */
+  html[data-glass] :is(#subNav.seg, .subtabs, .dx-seg, .set-seg, .jr-sw){ background:color-mix(in srgb, var(--card) 85%, transparent) !important; border:1px solid var(--gl-edge);
+    -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); border-radius:999px !important; box-shadow:inset 0 1px 0 var(--gl-hi2); }
+  html[data-glass] :is(#subNav.seg .subnav-btn, .dx-seg button, .set-seg button){ border-radius:999px !important; }
+  html[data-glass] :is(#subNav .subnav-btn.active, .dx-seg button.on, .set-seg button.on){ background:linear-gradient(180deg, var(--gl-hi), var(--gl-hi2)) !important; box-shadow:inset 0 0 0 1px var(--gl-edge), 0 2px 10px rgba(0,0,0,.14) !important; color:var(--ink) !important; }
+  html[data-glass] :is(.dx-secnav button, .dx-sync, .kzs-sec, .hdr-gear, .dx-tbtn, .subnav-btn){ background:color-mix(in srgb, var(--card) 80%, transparent); border-color:var(--gl-edge) !important;
+    -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 var(--gl-hi2); }
+  html[data-glass] .dx-secnav{ background:transparent; }
+  /* Hauptknöpfe: Glanz statt flacher Farbe */
+  html[data-glass] :is(.hero-btn, .ck-go){ border-radius:18px !important; background:linear-gradient(180deg, color-mix(in srgb, #fff 26%, var(--lime)), var(--lime)) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 8px 22px color-mix(in srgb, var(--lime) 38%, transparent) !important; }
+  /* Tooltips, Blätter, Eingaben */
+  html[data-glass] .dx-tip{ background:color-mix(in srgb, var(--card) 70%, transparent); border-color:var(--gl-edge); -webkit-backdrop-filter:blur(26px) saturate(190%); backdrop-filter:blur(26px) saturate(190%); border-radius:16px; }
+  html[data-glass] :is(.kzs-sheet, .kz-wrap){ background:transparent; }
+  html[data-glass] .kzs-sheet{ background:color-mix(in srgb, var(--gl-base) 72%, transparent); -webkit-backdrop-filter:blur(30px) saturate(180%); backdrop-filter:blur(30px) saturate(180%); border:1px solid var(--gl-edge); }
+  html[data-glass] :is(input[type="text"], input[type="number"], input[type="email"], input[type="password"], input:not([type]), textarea, select){ background-color:color-mix(in srgb, var(--card) 85%, transparent); }
+  html[data-glass] .dx-ring circle:first-child{ stroke:var(--ring-track); }
+  @media (min-width:900px){
+    /* Seitenleiste am Mac: schwebende Glasfläche */
+    html[data-glass] footer.tabbar{ top:12px !important; bottom:12px !important; left:12px !important; right:auto !important; width:224px; border-radius:26px !important; padding:16px 10px 14px !important; }
+    html[data-glass] body{ padding-left:248px; padding-bottom:24px !important; }
+    html[data-glass] .nav-btn{ border-radius:14px !important; }
+  }
+  @media (prefers-reduced-transparency: reduce){ html[data-glass] *{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; } html[data-glass] :is(.card, .dx-card, .dx-tile){ background:var(--bg2) !important; } }
 </style>
 </head>
 <body>
@@ -4040,7 +4111,7 @@ function kzBindSettings(root){
   root.querySelectorAll('[data-simple]').forEach(b => b.onclick = () => { localStorage.setItem('cutplan_simple', b.dataset.simple); try { renderNav(); } catch(e) {} switchTab('mehr'); showView('einstellungen'); });
   const r = root.querySelector('#kzReOnb'); if (r) r.onclick = openOnboarding;
 }
-window.addEventListener('load', () => { try { if (kzOnbNeeded()) { setTimeout(openOnboarding, 300); if (window._kzsLinked) setTimeout(openSyncSheet, 700); } else if (window.matchMedia && matchMedia('(min-width:1024px)').matches) setTimeout(() => { try { switchTab('analyse'); } catch(e) {} }, 60); else if (window._kzsLinked) setTimeout(() => { switchTab('mehr'); showView('einstellungen'); }, 400); } catch(e) {} });
+window.addEventListener('load', () => { try { if (kzOnbNeeded()) { setTimeout(openOnboarding, 300); if (window._kzsLinked) setTimeout(openSyncSheet, 700); } else if (window._kzsLinked) setTimeout(() => { switchTab('mehr'); showView('einstellungen'); }, 400); } catch(e) {} });
 
 // ================= TRAININGSPLAN-BAUER: Muskeln & Übungsdatenbank =================
 // Bilder: free-exercise-db (github.com/yuhonas/free-exercise-db, laut Projekt gemeinfrei/Unlicense) — nur auf Knopfdruck geladen.
@@ -10061,6 +10132,7 @@ const KZ_SET_KEY = 'cutplan_settings_v1';
 function kzSettings(){ try { return JSON.parse(localStorage.getItem(KZ_SET_KEY) || '{}') || {}; } catch(e) { return {}; } }
 function kzSetSetting(k, v){ const o = kzSettings(); o[k] = v; try { localStorage.setItem(KZ_SET_KEY, JSON.stringify(o)); } catch(e) {} }
 const KZ_DESIGNS = [
+  { id: 'glass', name: 'Liquid Glass', sub: 'Durchscheinend · im Apple-Stil', light: 'kaizen-light', dark: 'performance', glass: true, sw: { light: ['#E6ECF4', '#7fb6ff', '#c9a7ff', '#1B74C5'], dark: ['#04060A', '#1d5fd8', '#6a3df0', '#3FA9F5'] } },
   { id: 'kaizen', name: 'Kaizen', sub: 'Standard · nach WHOOP-Vorbild', light: 'kaizen-light', dark: 'performance', sw: { light: ['#F1F3F6', '#FFFFFF', '#1B74C5', '#139A45'], dark: ['#07090B', '#12161B', '#3FA9F5', '#22E07A'] } },
   { id: 'warm', name: 'Sand & Walnuss', sub: 'Warm · natürlich', light: 'sand', dark: 'walnuss', sw: { light: ['#EEE8DD', '#FFFCF7', '#8B5E3C', '#5E7F52'], dark: ['#1A1714', '#2E2923', '#D4A979', '#9DBA8A'] } },
   { id: 'graphit', name: 'Graphit & Blau', sub: 'Sachlich · nur dunkel', light: null, dark: 'graphit', sw: { dark: ['#0E1014', '#171A21', '#4DA3FF', '#34D399'] } },
@@ -10079,12 +10151,14 @@ function kzApplyDesign(d, m, rerender){
   const t = dark || !D.light ? D.dark : D.light;
   try { localStorage.setItem('cutplan_design_v1', D.id); localStorage.setItem('cutplan_mode_v1', m); localStorage.setItem('cutplan_theme_v1', t); } catch(e) {}
   document.documentElement.setAttribute('data-theme', t);
+  if (D.glass) document.documentElement.setAttribute('data-glass', dark ? 'dark' : 'light'); else document.documentElement.removeAttribute('data-glass');
   try { syncThemeColors(); syncMetaTheme(); } catch(e) {}
   const sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]'); if (sb) sb.setAttribute('content', (dark || !D.light) ? 'black-translucent' : 'default');
   if (rerender) { try { showView(currentViewId); } catch(e) {} }
 }
 if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const x = kzDesignMode(); if (x.m === 'system') kzApplyDesign(x.d, 'system', true); }); } catch(e) {} }
-function kzStartTab(){ const v = kzSettings().start; return ['dashboard', 'train', 'food', 'analyse'].includes(v) ? v : 'dashboard'; }
+function kzIsDesk(){ try { return matchMedia('(min-width:900px)').matches || (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)); } catch(e) { return false; } }
+function kzStartTab(){ const S = kzSettings(), desk = kzIsDesk(), v = desk ? (S.startDesk || 'analyse') : S.start; return ['dashboard', 'train', 'food', 'analyse'].includes(v) ? v : 'dashboard'; }
 function renderAppSettings(){
   const box = document.getElementById('appSettings'); if (!box) return;
   const { d, m } = kzDesignMode(), S = kzSettings(), cfg = loadGoalCfg() || Object.assign({}, GOAL_DEFAULTS), fold = !S.foldOff;
@@ -10101,7 +10175,7 @@ function renderAppSettings(){
       ${!D.light && m !== 'dark' ? `<p class="set-note">„${D.name}“ gibt es nur dunkel — für den hellen Modus „Kaizen“ oder „Sand &amp; Walnuss“ wählen.</p>` : ''}
     </div>
     <div class="card"><div class="card-title">Start &amp; Ansicht</div>
-      ${row('Beim Öffnen starten mit', '', `<select class="set-sel" data-set="start">${[['dashboard', 'Cockpit'], ['train', 'Training'], ['food', 'Ernährung'], ['analyse', 'Analyse']].map(([v, l]) => `<option value="${v}" ${kzStartTab() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
+      ${row('Beim Öffnen starten mit', kzIsDesk() ? 'Gilt für den Mac — das iPhone hat eine eigene Einstellung' : '', `<select class="set-sel" data-set="start">${[['dashboard', 'Cockpit'], ['train', 'Training'], ['food', 'Ernährung'], ['analyse', 'Analyse']].map(([v, l]) => `<option value="${v}" ${kzStartTab() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
       ${row('Kompakte Ansicht', 'Vertiefende Karten zugeklappt, mit Kurzfassung', `<label class="set-tog"><input type="checkbox" data-set="fold" ${fold ? 'checked' : ''}><i></i></label>`)}
       <button class="set-link" data-set="foldreset">Alle Karten wieder auf Standard (zugeklappt) setzen</button>
     </div>
@@ -10118,13 +10192,13 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v28.1 · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
+    <div class="set-info">Kaizen Health v28.2 · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
       if (k === 'mode') kzApplyDesign(kzDesignMode().d, el.dataset.v, false);
       else if (k === 'design') { const x = KZ_DESIGNS.find(z => z.id === el.dataset.v); let mm = kzDesignMode().m; if (x && !x.light && mm === 'light') mm = 'dark'; kzApplyDesign(el.dataset.v, mm, false); }
-      else if (k === 'start') kzSetSetting('start', el.value);
+      else if (k === 'start') kzSetSetting(kzIsDesk() ? 'startDesk' : 'start', el.value);
       else if (k === 'fold') { kzSetSetting('foldOff', !el.checked); try { kzApplyFolds(); } catch(e) {} }
       else if (k === 'foldreset') { try { localStorage.removeItem(KZ_FOLD_KEY); } catch(e) {} kzSetSetting('foldOff', false); try { pbToast('Karten zurückgesetzt'); } catch(e) {} }
       else if (k === 'stepBar' || k === 'stepDb') kzSetSetting(k, +el.dataset.v);
