@@ -2593,12 +2593,25 @@
   .gs-prog span{ display:block; font-size:12px; color:var(--ink-dim); } .gs-prog b{ display:block; font-size:18px; margin:2px 0; } .gs-prog small{ font-size:12px; color:var(--ink-dim); }
   .gs-sub{ font-size:12px; font-weight:700; color:var(--ink-dim); margin:12px 0 6px; }
   .gs-link{ display:flex; align-items:center; gap:12px; cursor:pointer; } .gs-link > div{ flex:1; } .gs-link span{ display:block; font-size:12px; color:var(--ink-dim); font-weight:650; } .gs-link b{ display:block; font-size:17px; margin:2px 0; } .gs-link small{ color:var(--ink-dim); font-size:12px; } .gs-link i{ font-style:normal; font-size:22px; color:var(--ink-dim); }
+
+  /* v30.3: Kopfzeile ruhig + Version sichtbar */
+  header.top{ padding: calc(10px + env(safe-area-inset-top, 0px)) 18px 9px !important; }
+  header.top .eyebrow{ font-size:10.5px !important; letter-spacing:.12em; opacity:1 !important; margin-bottom:2px !important; }
+  header.top .hdr-ver{ letter-spacing:.04em; font-weight:600; opacity:.7; text-transform:none; margin-left:2px; }
+  header.top h1{ font-size:20px !important; }
+  header.top .hdr-gear{ top:calc(env(safe-area-inset-top, 0px) + 10px) !important; width:36px !important; height:36px !important; }
+  :root header.top, :root[data-theme][data-glass] header.top, :root[data-theme] header.top{ background:color-mix(in srgb, var(--gl-base, var(--bg)) 97%, transparent) !important;
+    -webkit-backdrop-filter:blur(20px) saturate(160%) !important; backdrop-filter:blur(20px) saturate(160%) !important; }
+  .kz-ng-h{ display:flex; align-items:flex-start; gap:12px; } .kz-ng-h > div{ flex:1; min-width:0; }
+  .kz-ng-h span{ display:block; font-size:12px; color:var(--ink-dim); font-weight:650; } .kz-ng-h b{ display:block; font-size:18px; margin:2px 0; } .kz-ng-h small{ color:var(--ink-dim); font-size:12.5px; }
+  .kz-ng-btn{ border:1px solid var(--line); background:var(--bg2); color:var(--ink); border-radius:999px; padding:8px 14px; font:700 13px inherit; font-family:inherit; cursor:pointer; }
+  .kz-ng .gs-calc{ margin-top:12px; }
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="eyebrow">Kaizen Health</div>
+  <div class="eyebrow">Kaizen Health <span class="hdr-ver" id="hdrVer"></span></div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
   <div class="sub" id="pageSub"></div>
@@ -4089,6 +4102,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
+const KZ_VERSION = '30.3';
 const KZ_TEST = (() => { try { return /^kaizen-(user)?test\./i.test(location.hostname) || /\/kaizen-(user)?test[^/]*\//i.test(location.pathname) || localStorage.getItem('kz_edition') === 'test'; } catch(e) { return false; } })();
 if (KZ_TEST) { try { document.documentElement.dataset.edition = 'test'; } catch(e) {} }
 const KZ_MODS = [
@@ -4219,6 +4233,7 @@ const KZ_EXTRAS = [['mob', '🧘', 'Mobility', 'Beweglichkeits-Routinen im Train
 function kzExtras(){ try { return JSON.parse(localStorage.getItem('cutplan_extras_v1') || '{}') || {}; } catch(e) { return {}; } }
 function kzExtra(id){ return !!kzExtras()[id]; }
 const KZ_ANA_DETAIL = ['trends', 'analyse', 'schlafana', 'wbericht', 'motivation', 'koerper'];
+try { document.addEventListener('DOMContentLoaded', () => { const v = document.getElementById('hdrVer'); if (v) v.textContent = 'v' + KZ_VERSION; }); const v0 = document.getElementById('hdrVer'); if (v0) v0.textContent = 'v' + KZ_VERSION; } catch(e) {}
 function kzHidden(v){ if (KZ_GONE.includes(v)) return true; if (v === 'mob' && !kzExtra('mob')) return true; if (KZ_TEST) { if (kzEdHidden(v)) return true; if (KZ_VIEW_MOD[v]) return false; if (v === 'legal' || v === 'einstellungen') return false; } if (v === 'training' && !kzOwner()) { try { if (!pbActivePlan()) return true; } catch(e) {} } return (!kzOwner() && KZ_PERSONAL_VIEWS.includes(v)) || (kzSimple() && (KZ_ADV_VIEWS.includes(v) || KZ_ADV_MENU.includes(v))); }
 
 // ---------- Ersteinrichtung ----------
@@ -10428,7 +10443,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v30.2${KZ_TEST ? ' · Test-Edition' : ''} · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
+    <div class="set-info">Kaizen Health v${KZ_VERSION}${KZ_TEST ? ' · Test-Edition' : ''} · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -12759,13 +12774,16 @@ function computeAutoGoals(cfg){
   const s0 = latestBodyStats(), ov = k => { const x = parseFloat(String(cfg[k] === undefined || cfg[k] === null ? '' : cfg[k]).replace(',', '.')); return isNaN(x) ? null : x; };
   const s = Object.assign({}, s0, { weight: ov('_w') || s0.weight, bf: cfg._bf !== undefined ? ov('_bf') : s0.bf, height: ov('_h') || s0.height, age: ov('_age') || s0.age });
   const w = s.weight || 85;
-  let bmr, method;
-  if (s.bf && s.bf > 3 && s.bf < 60) {
+  let bmr, method; const hasBf = s.bf && s.bf > 3 && s.bf < 60, bm = cfg.bmrMethod || 'auto';
+  if (bm === 'harris') {
+    const h = s.height || 178, a = s.age || 35;
+    bmr = cfg.sex === 'w' ? 447.593 + 9.247 * w + 3.098 * h - 4.330 * a : 88.362 + 13.397 * w + 4.799 * h - 5.677 * a; method = 'Harris-Benedict · Größe, Gewicht, Alter';
+  } else if (hasBf && bm !== 'mifflin') {
     const ffm = w * (1 - s.bf / 100);
     bmr = 370 + 21.6 * ffm; method = `Katch-McArdle · fettfreie Masse ${fmtNum(Math.round(ffm * 10) / 10)} kg`;
   } else {
     const h = s.height || 178, a = s.age || 35;
-    bmr = 10 * w + 6.25 * h - 5 * a + (cfg.sex === 'w' ? -161 : 5); method = 'Mifflin-St Jeor · Größe, Gewicht, Alter';
+    bmr = 10 * w + 6.25 * h - 5 * a + (cfg.sex === 'w' ? -161 : 5); method = 'Mifflin-St Jeor · Größe, Gewicht, Alter' + (bm === 'katch' ? ' (Katch-McArdle braucht deinen Körperfettwert)' : '');
   }
   let tdee = bmr * cfg.activity, measured = null;
   if (cfg.useMeasured) { try { const ad = adaptiveTDEE(); if (ad.ok) { tdee = ad.tdee; measured = ad; } } catch(e) {} }
@@ -12778,7 +12796,7 @@ function computeAutoGoals(cfg){
   const p = Math.round(w * gsProtKg(cfg));
   const f = Math.round(Math.max(0.6 * w, kcal * (cfg.fatPct || 0.25) / 9));
   const c = Math.max(50, Math.round((kcal - p * 4 - f * 9) / 4));
-  return { kcal: p * 4 + c * 4 + f * 9, p, c, f, bmr: Math.round(bmr), tdee: Math.round(tdee), delta: Math.round(delta), method, deltaTxt, weight: w, bf: s.bf, measured, adjust: cfg.adjust || 0 };
+  return { kcal: p * 4 + c * 4 + f * 9, p, c, f, bmr: Math.round(bmr), tdee: Math.round(tdee), delta: Math.round(delta), method, methodName: method.split(' · ')[0], deltaTxt, weight: w, bf: s.bf, measured, adjust: cfg.adjust || 0 };
 }
 function baseGoals(){
   const cfg = loadGoalCfg(); if (!cfg) return null;
@@ -12917,12 +12935,15 @@ function renderGoalSheet(){
     <div class="gs-row gs-rates">${[1.45, 1.6, 1.75, 1.9].includes(+GS.activity) ? '' : chip('activity', GS.activity, String(GS.activity).replace('.', ','), GS.activity, 'bisher')}${chip('activity', 1.45, 'wenig', GS.activity, 'Büro, < 6k Schritte')}${chip('activity', 1.6, 'mittel', GS.activity, '8–10k Schritte')}${chip('activity', 1.75, 'hoch', GS.activity, '12k+ Schritte')}${chip('activity', 1.9, 'sehr hoch', GS.activity, 'körperlicher Job')}</div>
     ${(() => { let ad = { ok: false }; try { ad = adaptiveTDEE(); } catch(e) {} return ad.ok ? `<div class="gs-row">${chip('useMeasured', '', 'Verbrauch schätzen', GS.useMeasured ? 'x' : '')}${chip('useMeasured', '1', 'Aus deinen Daten', GS.useMeasured ? '1' : 'x')}</div>
       <div class="gs-hint"><b>Gemessen: ${ad.tdee} kcal/Tag</b> — aus ${ad.nN} Ernährungstagen und ${ad.nW} Wiegungen. Genauer als jede Formel, sobald du regelmäßig einträgst.</div>` : ''; })()}
+    <div class="gs-sec">Berechnungsmethode <span>Grundumsatz</span></div>
+    <div class="gs-row gs-rates">${chip('bmrMethod', 'auto', 'Automatisch', GS.bmrMethod || 'auto', 'beste verfügbare')}${chip('bmrMethod', 'mifflin', 'Mifflin-St Jeor', GS.bmrMethod || 'auto', 'Standard')}${chip('bmrMethod', 'katch', 'Katch-McArdle', GS.bmrMethod || 'auto', 'mit Körperfett')}${chip('bmrMethod', 'harris', 'Harris-Benedict', GS.bmrMethod || 'auto', 'klassisch')}</div>
+    <div class="gs-hint">Automatisch nimmt Katch-McArdle, sobald ein Körperfettwert da ist (am genauesten, weil Muskeln mehr verbrauchen als Fett), sonst Mifflin-St Jeor. Diese Formel nutzt auch Yazio.</div>
     <div class="gs-sec">So entsteht dein Ziel</div>
     <div class="gs-calc gs-flow">
       <div><span>Grundumsatz</span><b>${a.bmr} kcal</b><small>${a.method}</small></div>
       <div><span>Gesamtumsatz</span><b>${a.tdee} kcal</b><small>${a.measured ? 'gemessen aus deinen Daten' : 'Grundumsatz × ' + String(GS.activity).replace('.', ',') + ' (Aktivität)'}</small></div>
       ${a.adjust ? `<div><span>Anpassung aus Verlauf</span><b>${a.adjust > 0 ? '+' : ''}${a.adjust} kcal</b><small>übernommene Empfehlungen · <a href="#" id="gsAdjReset">zurücksetzen</a></small></div>` : ''}
-      <div><span>${GS.goal === 'cut' ? 'Defizit' : GS.goal === 'bulk' ? 'Überschuss' : 'Ziel'}</span><b>${a.delta > 0 ? '+' : ''}${a.delta} kcal</b><small>${a.deltaTxt}</small></div>
+      <div><span>${GS.goal === 'cut' ? 'Defizit' : GS.goal === 'bulk' ? 'Überschuss' : 'Ziel'}</span><b>${a.delta > 0 ? '+' : ''}${String(a.delta).replace('-', '−')} kcal</b><small>${a.deltaTxt}</small></div>
       <div class="gs-res"><span>Berechnetes Tagesziel</span><b>${a.kcal} kcal</b><small>nie unter dem Grundumsatz</small></div>
     </div>
     <div class="gs-sec">Makros</div>
@@ -12975,12 +12996,12 @@ function renderGoalSheet(){
     const nw = n(GS._w); if (nw && nw > 25 && nw < 350 && Math.abs(nw - (st.weight || 0)) > 0.04) { const ws = loadWeights(); ws[localDateStr(Date.now())] = Math.round(nw * 10) / 10; saveWeights(ws); }
     const nb = n(GS._bf); if (nb && nb > 3 && nb < 60 && Math.abs(nb - (st.bf || 0)) > 0.04) { const b = loadBody(), td = localDateStr(Date.now()); b[td] = Object.assign({}, b[td] || {}, { bf: Math.round(nb * 10) / 10 }); saveBody(b); }
     const prevCfg = loadGoalCfg() || {};
-    const cfg = Object.assign({}, prevCfg, { mode: GS.mode, goal: GS.goal, rateKg: gsRateKg(GS, w), rate: w ? Math.round(gsRateKg(GS, w) / w * 10000) / 100 : GS.rate, activity: GS.activity, sex: GS.sex, carbCycle: GS.carbCycle, trainTime: GS.trainTime,
+    const cfg = Object.assign({}, prevCfg, { bmrMethod: GS.bmrMethod || 'auto', mode: GS.mode, goal: GS.goal, rateKg: gsRateKg(GS, w), rate: w ? Math.round(gsRateKg(GS, w) / w * 10000) / 100 : GS.rate, activity: GS.activity, sex: GS.sex, carbCycle: GS.carbCycle, trainTime: GS.trainTime,
                   useMeasured: !!GS.useMeasured, adjust: GS.adjust || 0, protKg: GS.protKg, fatPct: GS.fatPct, lastAdjust: prevCfg.lastAdjust });
     if (GS.mode === 'manual') Object.assign(cfg, { p: Math.round(GS.p), c: Math.round(GS.c), f: Math.round(GS.f), kcal: Math.round(GS.p * 4 + GS.c * 4 + GS.f * 9) });
     saveGoalCfg(cfg); closeGoalSheet();
     try { pbToast('Ziele gespeichert'); } catch(e) {}
-    try { renderNutToday(); } catch(e) {} try { renderHeute(); } catch(e) {} try { if (currentViewId === 'hdash') renderHealthDash(); } catch(e) {}
+    try { renderNutToday(); } catch(e) {} try { renderHeute(); } catch(e) {} try { if (currentViewId === 'hdash') renderHealthDash(); } catch(e) {} try { if (currentViewId === 'goals') renderGoalsView(); } catch(e) {}
   };
 }
 
@@ -16362,6 +16383,26 @@ function bindExperiments(root){
   const s = root.querySelector('#expStop'); if (s) s.onclick = () => { const E = loadArr(EXP_KEY); const c = E.find(e => !e.done); if (c) c.done = localDateStr(Date.now()); saveArr(EXP_KEY, E); renderMotivation(); };
 }
 
+// v30.3: Ernährungsziel mit Rechenweg (Deine Ziele)
+function kzNutGoalCard(){
+  const cf = Object.assign({}, GOAL_DEFAULTS, loadGoalCfg() || {}), a = computeAutoGoals(cf), bg = baseGoals() || a, prof = loadProfile();
+  const w = a.weight, gw = parseFloat(String(prof.goalWeight || '').replace(',', '.')) || null, rk = gsRateKg(cf, w);
+  let prog = '';
+  if (gw && w && cf.goal !== 'maintain' && rk > 0) { const diff = cf.goal === 'cut' ? w - gw : gw - w;
+    if (diff > 0.2) { const dt = addDays(localDateStr(Date.now()), Math.round(diff / rk * 7)); prog = `${fmtNum(Math.round(w * 10) / 10)} → ${fmtNum(gw)} kg · voraussichtlich ${new Date(dt + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' })}`; } }
+  const gl = cf.goal === 'cut' ? 'Abnehmen' : cf.goal === 'bulk' ? 'Muskelaufbau' : 'Gewicht halten';
+  const row = (l, v, sm, cls) => `<div class="${cls || ''}"><span>${l}</span><b>${v}</b>${sm ? `<small>${sm}</small>` : ''}</div>`;
+  return `<div class="card kz-ng">
+    <div class="kz-ng-h"><div><span>Ernährungsziel</span><b>${gl}${rk ? ' · ' + gsKg(rk) + ' kg/Woche' : ''}</b>${prog ? `<small>${prog}</small>` : ''}</div><button class="kz-ng-btn" onclick="openGoalSheet()">Anpassen</button></div>
+    <div class="gs-calc gs-flow">
+      ${row('Methode', a.measured ? 'Aus deinen Daten' : a.methodName, a.measured ? 'Verbrauch gemessen aus Gewicht und Essen' : (cf.bmrMethod && cf.bmrMethod !== 'auto' ? 'selbst gewählt' : 'automatisch gewählt'))}
+      ${row('Grundumsatz', a.bmr + ' kcal', a.method.split(' · ').slice(1).join(' · '))}
+      ${row('Gesamtumsatz', a.tdee + ' kcal', a.measured ? 'gemessen' : '× ' + String(cf.activity).replace('.', ',') + ' Aktivität')}
+      ${a.adjust ? row('Anpassung aus Verlauf', (a.adjust > 0 ? '+' : '') + a.adjust + ' kcal') : ''}
+      ${row(cf.goal === 'cut' ? 'Defizit' : cf.goal === 'bulk' ? 'Überschuss' : 'Ziel', (a.delta > 0 ? '+' : '') + String(a.delta).replace('-', '−') + ' kcal', a.deltaTxt)}
+      ${row('Tagesziel', bg.kcal + ' kcal', `Eiweiß ${bg.p} g · Kohlenhydrate ${bg.c} g · Fett ${bg.f} g${bg.manual ? ' · selbst festgelegt' : ''}`, 'gs-res')}
+    </div></div>`;
+}
 // ================= LEBENSZIELE =================
 const LIFE_GOALS = [
   ['strength', '💪', 'Kraft & Muskelaufbau'], ['fatloss', '🔥', 'Fett verlieren'], ['sleep', '😴', 'Besser schlafen'], ['energy', '⚡', 'Mehr Energie'],
@@ -16371,8 +16412,7 @@ function lifeGoals(){ const g = loadArr('cutplan_lifegoals_v1'); return g.length
 function renderGoalsView(){
   const el = document.getElementById('goalsBox'); if (!el) return;
   const sel = new Set(lifeGoals());
-  let ng = null; try { const cf = Object.assign({}, GOAL_DEFAULTS, loadGoalCfg() || {}), bg = baseGoals() || computeAutoGoals(cf); ng = { kcal: bg.kcal, goal: cf.goal }; } catch(e) {}
-  const nutCard = ng ? `<div class="card gs-link" onclick="openGoalSheet()"><div><span>Ernährungsziel</span><b>${ng.goal === 'cut' ? 'Abnehmen' : ng.goal === 'bulk' ? 'Muskelaufbau' : 'Gewicht halten'} · ${ng.kcal} kcal</b><small>Zielgewicht, Tempo und Kalorienberechnung</small></div><i>›</i></div>` : '';
+  let nutCard = ''; try { nutCard = kzNutGoalCard(); } catch(e) {}
   el.innerHTML = nutCard + `<div class="card"><div class="ana-note" style="margin-top:0">Wähle, was dir gerade wichtig ist. Danach richtet die App ihre Warnungen und Hinweise aus — was zu deinen Zielen passt, steht zuerst.</div>
     <div class="lg-grid">${LIFE_GOALS.map(([k, ic, l]) => `<button class="lg${sel.has(k) ? ' on' : ''}" data-g="${k}"><span>${ic}</span><b>${l}</b><i>${sel.has(k) ? '✓' : ''}</i></button>`).join('')}</div></div>`;
   el.querySelectorAll('.lg').forEach(b => b.onclick = () => { const s = new Set(lifeGoals()); s.has(b.dataset.g) ? s.delete(b.dataset.g) : s.add(b.dataset.g); saveArr('cutplan_lifegoals_v1', [...s]); renderGoalsView(); });
