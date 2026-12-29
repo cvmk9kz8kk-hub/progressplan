@@ -543,10 +543,11 @@
   .scan-btn svg{ width:22px; height:22px; }
   .scan-btn:active{ background:var(--lime); color:var(--acc-ink); }
 
-  .scan-overlay{ position:fixed; inset:0; z-index:200; background:#000; display:none; flex-direction:column; }
+  .scan-overlay{ position:fixed; inset:0; z-index:520; background:#000; display:none; flex-direction:column; }
   .scan-overlay.open{ display:flex; }
-  .scan-header{ display:flex; align-items:center; justify-content:space-between; padding:16px 16px calc(12px + env(safe-area-inset-top)); }
-  .scan-close{ width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.12); color:#fff; font-size:17.5px; }
+  .scan-header{ display:flex; align-items:center; justify-content:space-between; padding:calc(12px + env(safe-area-inset-top)) 16px 12px; }
+  .scan-close{ width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.16); color:#fff; font-size:18px; border:none; }
+  .scan-cancel{ background:transparent; border:none; color:rgba(255,255,255,.8); font-size:15px; font-weight:600; padding:10px; }
   .scan-title{ color:#fff; font-weight:700; font-size:15px; }
   .scan-video-wrap{ flex:1; position:relative; overflow:hidden; background:#000;
     -webkit-transform: translate3d(0,0,0); transform: translate3d(0,0,0); }
@@ -2528,6 +2529,51 @@
   .kz-inst-st small{ display:block; color:var(--ink-dim); font-size:12.5px; margin-top:2px; }
   .kz-inst-n{ font-size:13px; color:var(--ink-dim); } .kz-inst-box .ck-go{ width:100%; margin-bottom:14px; }
   .kz-inst-skip{ border:none; background:none; color:var(--ink-dim); font:600 13.5px inherit; font-family:inherit; padding:10px; cursor:pointer; text-decoration:underline; }
+
+  /* ================= v29.3: Vergrößern, Körper, Leiste ================= */
+  .dx-cbtns{ display:flex; gap:6px; flex:0 0 auto; }
+  .dx-zh{ cursor:pointer; } .dx-zh::after{ content:' ›'; color:var(--ink-dim); font-weight:600; }
+  .dxz-ov{ z-index:380; display:none; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.5); } .dxz-ov.open{ display:flex; }
+  .dxz-box{ width:100%; max-width:980px; height:min(96vh, 900px); overflow:auto; background:var(--bg); border-radius:26px 26px 0 0; padding:16px 16px calc(22px + env(safe-area-inset-bottom)); }
+  html[data-glass] .dxz-box{ background:color-mix(in srgb, var(--gl-base) 86%, transparent); -webkit-backdrop-filter:blur(30px) saturate(180%); backdrop-filter:blur(30px) saturate(180%); border:1px solid var(--gl-edge); }
+  .dxz-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; } .dxz-top h3{ margin:4px 0 2px; font-size:21px; } .dxz-top p{ margin:0; color:var(--ink-dim); font-size:12.5px; }
+  .dxz-x{ border:none; background:var(--card); color:var(--ink); width:36px; height:36px; border-radius:50%; font-size:15px; cursor:pointer; flex:0 0 auto; }
+  .dxz-seg{ margin-bottom:14px; } .dxz-it{ margin-bottom:18px; } .dxz-lbl{ margin-bottom:6px; } .dxz-lbl .dx-bc-h{ font-size:14px; }
+  .dxz-stats{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:12px; }
+  @media (min-width:700px){ .dxz-stats{ grid-template-columns:repeat(6, minmax(0, 1fr)); } }
+  .dxz-s{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:9px 11px; } .dxz-s span{ display:block; font-size:11px; color:var(--ink-dim); font-weight:600; } .dxz-s b{ font-size:15.5px; font-variant-numeric:tabular-nums; white-space:nowrap; } .dxz-s b small{ font-size:11px; color:var(--ink-dim); font-weight:600; }
+  .dxz-n{ font-size:12px; color:var(--ink-dim); line-height:1.5; }
+  @media (min-width:900px){ .dxz-ov{ align-items:center; } .dxz-box{ border-radius:26px; height:auto; max-height:92vh; } }
+  .dxb-split{ margin-bottom:12px; } .dxb-sh{ display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; margin-bottom:7px; } .dxb-sh span{ font-weight:650; } .dxb-sh small{ color:var(--ink-dim); font-size:11px; }
+  .dxb-bar{ display:flex; gap:2px; height:16px; border-radius:6px; overflow:hidden; } .dxb-bar i{ display:block; min-width:3px; }
+  .dxb-leg{ display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:7px; font-size:11.5px; color:var(--ink-dim); } .dxb-leg i{ display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:5px; } .dxb-leg b{ color:var(--ink); font-weight:650; } .dxb-leg em{ font-style:normal; }
+  .dxb-row{ display:block; width:100%; text-align:left; background:color-mix(in srgb, var(--ink) 4%, transparent); border:1px solid var(--line); border-radius:14px; padding:9px 11px 6px; margin-top:8px; color:var(--ink); font:inherit; cursor:pointer; }
+  .dxb-row:active{ transform:scale(.99); } .dxb-z{ font-style:normal; color:var(--ink-dim); margin-left:8px; font-size:13px; }
+  @media (max-width:899px){ .dx-secnav{ display:none !important; } }
+  /* Tab-Leiste am iPhone: fest unten, deckt den Rand komplett ab */
+  @media (max-width:899px){
+    html[data-glass] footer.tabbar{ left:0 !important; right:0 !important; bottom:0 !important; border-radius:22px 22px 0 0 !important; border-left:none !important; border-right:none !important; border-bottom:none !important;
+      padding:6px 8px calc(6px + env(safe-area-inset-bottom)) !important; background:linear-gradient(180deg, var(--gl-tint), transparent 70%), color-mix(in srgb, var(--gl-base) 82%, transparent) !important; box-shadow:inset 0 1px 0 var(--gl-hi), 0 -8px 30px rgba(0,0,0,.25) !important; }
+    html[data-glass] body{ padding-bottom:calc(92px + env(safe-area-inset-bottom)) !important; }
+    html[data-glass] #subNav{ padding-top:10px !important; } html[data-glass] #subNav.seg{ margin-top:10px !important; padding-top:3px !important; }
+  }
+
+  /* v29.4: Fenster als Web-App nie unter Statusleiste/Dynamic Island */
+  .dxz-box{ max-height:calc(100dvh - env(safe-area-inset-top) - 8px); }
+  .kzs-sheet, .kz-inst-box{ max-height:calc(100dvh - env(safe-area-inset-top) - 8px) !important; }
+
+  /* v30.0: Detail-Links in der Übersicht */
+  .dx-sh .dx-more{ flex:0 0 auto; order:3; border:1px solid var(--line); background:color-mix(in srgb, var(--card) 80%, transparent); color:var(--ink); border-radius:999px; padding:6px 11px; font:650 12px inherit; font-family:inherit; letter-spacing:0; text-transform:none; cursor:pointer; }
+  .dx-sh{ flex-wrap:wrap; } .dx-sh::after{ order:2; }
+  .kz-td-day{ border-style:solid; }
+
+  /* v30.1: Auswahl-Zustände im Glas-Design sichtbar halten */
+  html[data-glass] :is(.kz-chip.on, .set-design.on){ border-color:var(--lime) !important; background:linear-gradient(180deg, var(--gl-tint), transparent 46%), color-mix(in srgb, var(--lime) 20%, var(--card)) !important;
+    box-shadow:inset 0 0 0 1px var(--lime), inset 0 1px 0 var(--gl-hi), var(--gl-shadow) !important; }
+  html[data-glass] :is(.kz-chip.on, .set-design.on) b{ color:var(--ink); }
+  html[data-glass] .card.refeed{ border-color:var(--amber) !important; box-shadow:inset 0 0 0 1px var(--amber), inset 0 1px 0 var(--gl-hi), var(--gl-shadow) !important; }
+  html[data-glass] .supp.hoch{ border-left:3px solid var(--lime) !important; } html[data-glass] .supp.moderat{ border-left:3px solid var(--amber) !important; }
+  html[data-glass] .supp.nein{ border-left:3px solid #555 !important; } html[data-glass] .supp.optional{ border-left:3px solid #5CC8FF !important; }
 </style>
 </head>
 <body>
@@ -2536,7 +2582,7 @@
   <div class="eyebrow">Kaizen Health</div>
   <button class="hdr-gear" id="hdrGear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"></path></svg></button>
   <h1 id="pageTitle">Wochenplan</h1>
-  <div class="sub" id="pageSub">88 kg → 12% KFA · Push/Pull/Beine · Datenbasiert</div>
+  <div class="sub" id="pageSub"></div>
 </header>
 
 
@@ -3334,14 +3380,15 @@
     <div class="scan-frame" id="scanFrame"></div>
     <div id="scanPhotoHint" class="scan-photo-hint">
       <div class="sph-icon">📷</div>
-      <div class="sph-title">Barcode fotografieren</div>
-      <div class="sph-text">Tipp unten auf „Foto aufnehmen“, halte den Barcode formatfüllend ins Bild und löse aus.</div>
+      <div class="sph-title">Kamera wird gestartet …</div>
+      <div class="sph-text">Bitte den Kamera-Zugriff erlauben. Klappt das Live-Bild nicht, unten „Foto aufnehmen“ antippen.</div>
     </div>
   </div>
   <div id="scanStatus" class="scan-status">Bereit.</div>
   <div class="scan-actions">
     <button id="scanPhotoBtn" class="scan-primary">📷 Foto aufnehmen</button>
-    <button id="scanLiveBtn" class="scan-secondary">Live-Kamera versuchen</button>
+    <button id="scanLiveBtn" class="scan-secondary">Live-Kamera neu starten</button>
+    <button id="scanCancel" class="scan-cancel">Abbrechen</button>
   </div>
   <input type="file" id="scanFileInput" accept="image/*" capture="environment" style="display:none;">
 </div>
@@ -4094,12 +4141,16 @@ function openInstallHelp(mode, onGo){
   const lk = ov.querySelector('#kzInstLink'); if (lk) lk.onclick = async () => { try { await navigator.clipboard.writeText(kzsLink()); lk.textContent = '✓ Kopiert — jetzt Schritte 1–3'; } catch(e) { lk.textContent = 'Kopieren nicht möglich'; } };
   ov.querySelector('#kzInstSkip').onclick = () => { sessionStorage.setItem('kz_inst_skip', '1'); ov.classList.remove('open'); document.body.classList.remove('as-lock'); if (onGo) { try { onGo(); } catch(e) {} return; } try { if (mode === 'test' && kzOnbNeeded()) openOnboarding(); } catch(e) {} };
 }
+function kzExtrasHTML(){ const X = kzExtras();
+  return `<div class="card kz-mods" id="kzExtraCard"><div class="card-title">Zusatz-Bereiche</div><div class="ci-hint" style="margin-top:0">Selten genutzte Bereiche sind ausgeblendet, damit die App übersichtlich bleibt. Hier kannst du sie wieder einschalten.</div>
+    ${KZ_EXTRAS.map(([id, ic, t, d]) => `<label class="kz-mod${X[id] ? ' on' : ''}"><span class="kz-mod-ic">${ic}</span><span class="kz-mod-t"><b>${t}</b><small>${d}</small></span><span class="set-tog"><input type="checkbox" data-extra="${id}" ${X[id] ? 'checked' : ''}><i></i></span></label>`).join('')}</div>`; }
+function kzExtrasBind(root){ root.querySelectorAll('[data-extra]').forEach(inp => inp.onchange = () => { const X = kzExtras(); X[inp.dataset.extra] = inp.checked; try { localStorage.setItem('cutplan_extras_v1', JSON.stringify(X)); } catch(e) {} inp.closest('.kz-mod').classList.toggle('on', inp.checked); try { pbToast(inp.checked ? 'Eingeschaltet' : 'Ausgeblendet'); } catch(e) {} }); }
 // Speicher dauerhaft anfordern (Browser löschen ihn dann nicht bei Platzmangel)
 window.addEventListener('load', () => { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e) {} });
 // „Heute“-Karte für das Dashboard der Test-Edition (ersetzt das Cockpit)
 function kzTodayHTML(){
   const today = localDateStr(Date.now()), k = todayDayKey(), td = (data.trainingDays || {})[k] || {}, parts = [];
-  const hasPlan = (() => { try { return !!pbActivePlan(); } catch(e) { return false; } })();
+  const hasPlan = (() => { try { return !!pbActivePlan() || kzOwner(); } catch(e) { return false; } })();
   parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🏋️</span><div><b>${hasPlan ? svgEsc(td.label || 'Training') : 'Noch kein Trainingsplan'}</b><small>${hasPlan ? svgEsc(td.sub || '') : 'In zwei Minuten erstellt — Ziel, Tage und Ausstattung wählen'}</small></div><button class="kz-td-b" data-go="${hasPlan ? 'train' : 'tplan'}">${hasPlan ? (td.rest ? 'Ansehen' : 'Training öffnen') : 'Plan erstellen'}</button></div>`);
   if (kzMod('food')) { let t = { kcal: 0, p: 0 }, gl = {}; try { t = dayTotals(today); gl = goalsForDate(today) || {}; } catch(e) {}
     parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🥗</span><div><b>${t.kcal ? t.kcal + ' kcal' : 'Noch nichts eingetragen'}${gl.kcal ? ` <i>von ${gl.kcal}</i>` : ''}</b><small>${t.p ? 'Eiweiß ' + Math.round(t.p) + ' g' + (gl.p ? ' von ' + gl.p + ' g' : '') : 'Mahlzeiten, Snacks und Getränke'}</small></div><button class="kz-td-b" data-go="food">Eintragen</button></div>`); }
@@ -4108,9 +4159,10 @@ function kzTodayHTML(){
   if (kzMod('body')) { const w = loadWeights()[today];
     parts.push(`<div class="kz-td-i"><span class="kz-td-ic">⚖️</span><div><b>${w ? 'Gewicht heute: ' + String(w).replace('.', ',') + ' kg' : 'Gewicht eintragen'}</b><small>Morgens nach dem Aufstehen ist am genauesten</small></div><span class="kz-td-w"><input id="kzTdW" type="text" inputmode="decimal" autocomplete="off" placeholder="kg" value="${w ? String(w).replace('.', ',') : ''}"><button class="kz-td-b" data-go="weight">✓</button></span></div>`); }
   if (kzMod('sleep')) parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🌙</span><div><b>Schlaf & Wecker</b><small>Abends „Schlafen gehen“ antippen, Handy mit dem Display nach unten ablegen</small></div><button class="kz-td-b" data-go="sleep">Öffnen</button></div>`);
-  const off = KZ_MODS.filter(m => !kzMods()[m[0]]).length;
+  const off = KZ_TEST ? KZ_MODS.filter(m => !kzMods()[m[0]]).length : 0;
   return `<section class="dx-card dx-s12 kz-today"><header class="dx-ch"><div><h3>Heute</h3><p>${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</p></div></header>${parts.join('')}
-    ${off ? `<button class="kz-td-more" data-go="mods">＋ ${off} weitere Funktionen freischalten <em>Ernährung, Schlaf, Körper …</em></button>` : ''}</section>`;
+    ${off ? `<button class="kz-td-more" data-go="mods">＋ ${off} weitere Funktionen freischalten <em>Ernährung, Schlaf, Körper …</em></button>` : ''}
+    ${KZ_TEST ? '' : `<button class="kz-td-more kz-td-day" data-go="day">Tagesansicht öffnen ›<em>Prognose für heute, Tagesempfehlung, Wetter, Mein Tag und Wochenstreifen</em></button>`}</section>`;
 }
 function kzTodayBind(root){
   root.querySelectorAll('.kz-today [data-go]').forEach(b => b.onclick = () => {
@@ -4120,8 +4172,10 @@ function kzTodayBind(root){
     if (g === 'food') return switchTab('food');
     if (g === 'sleep') return switchTab('sleep');
     if (g === 'checkin') return openCheckout(localDateStr(Date.now()));
+    if (g === 'day') { showView('dashboard'); try { window.scrollTo({ top: 0 }); } catch(e) {} return; }
     if (g === 'mods') { switchTab('mehr'); showView('einstellungen'); setTimeout(() => { const c = document.getElementById('kzModCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); return; }
     if (g === 'weight') { const v = parseFloat(String((root.querySelector('#kzTdW') || {}).value || '').replace(',', '.')); if (!(v > 25 && v < 350)) return; const w = loadWeights(); w[localDateStr(Date.now())] = Math.round(v * 10) / 10; saveWeights(w); try { pbToast('Gewicht gespeichert'); } catch(e) {} renderHealthDash(); }
+    if (g && g.indexOf('v:') === 0) { showView(g.slice(2)); try { window.scrollTo({ top: 0 }); } catch(e) {} }
   });
 }
 // Dashboard: nicht freigeschaltete Bereiche ausblenden (nur Test-Edition)
@@ -4137,10 +4191,15 @@ function kzDashApplyMods(box){
   box.querySelectorAll('#dxs-ov .dx-tile[data-m]').forEach(t => { if (TM[t.dataset.m] === false) t.setAttribute('hidden', ''); });
   box.querySelectorAll('.dx-secnav button[data-s]').forEach(b => { const s = box.querySelector('#' + b.dataset.s); if (s && s.hasAttribute('hidden')) b.setAttribute('hidden', ''); });
   const ko = box.querySelector('#dxs-ko .dx-sh span'); if (ko && !body) ko.textContent = 'Leistungstests';
-  kzTodayBind(box);
 }
 
-function kzHidden(v){ if (KZ_TEST) { if (kzEdHidden(v)) return true; if (KZ_VIEW_MOD[v]) return false; if (v === 'legal' || v === 'einstellungen') return false; } if (v === 'training' && !kzOwner()) { try { if (!pbActivePlan()) return true; } catch(e) {} } return (!kzOwner() && KZ_PERSONAL_VIEWS.includes(v)) || (kzSimple() && (KZ_ADV_VIEWS.includes(v) || KZ_ADV_MENU.includes(v))); }
+// v30.0: verschlankt — alter Wochenplan und Roadmap raus, Cockpit geht im Dashboard auf, Extras schaltbar
+const KZ_GONE = ['woche', 'roadmap', 'dashboard'];
+const KZ_EXTRAS = [['mob', '🧘', 'Mobility', 'Beweglichkeits-Routinen im Training'], ['hyp', '✨', 'Monats-Hypothesen (KI)', 'Claude schlägt einmal im Monat neue Testfragen für den Abend-Check-in vor — braucht einen Claude-Schlüssel']];
+function kzExtras(){ try { return JSON.parse(localStorage.getItem('cutplan_extras_v1') || '{}') || {}; } catch(e) { return {}; } }
+function kzExtra(id){ return !!kzExtras()[id]; }
+const KZ_ANA_DETAIL = ['trends', 'analyse', 'schlafana', 'wbericht', 'motivation', 'koerper'];
+function kzHidden(v){ if (KZ_GONE.includes(v)) return true; if (v === 'mob' && !kzExtra('mob')) return true; if (KZ_TEST) { if (kzEdHidden(v)) return true; if (KZ_VIEW_MOD[v]) return false; if (v === 'legal' || v === 'einstellungen') return false; } if (v === 'training' && !kzOwner()) { try { if (!pbActivePlan()) return true; } catch(e) {} } return (!kzOwner() && KZ_PERSONAL_VIEWS.includes(v)) || (kzSimple() && (KZ_ADV_VIEWS.includes(v) || KZ_ADV_MENU.includes(v))); }
 
 // ---------- Ersteinrichtung ----------
 const KZ_ONB = { step: 0, d: { name: '', sex: 'm', age: '', height: '', weight: '', goal: 'cut', life: ['strength', 'fatloss'], act: 1.55, time: 'abends', simple: true, ok: false } };
@@ -4159,8 +4218,9 @@ function kzOnbRender(){
   if (s === 0) {
     can = d.ok;
     body = `<div class="kz-logo">改善</div><h1 class="kz-h1">Willkommen bei<br>Kaizen Health</h1>
-      <div class="kz-feat"><div><span>🏋️</span><b>Training</b><small>Plan, Fortschritt, Tagesform</small></div><div><span>🌙</span><b>Schlaf</b><small>Wecker, Nacht, Erholung</small></div><div><span>🥗</span><b>Ernährung</b><small>Einfach sprechen statt suchen</small></div></div>
-      <div class="kz-note"><b>Deine Daten bleiben auf deinem Gerät.</b> Optional kannst du sie Ende-zu-Ende-verschlüsselt mit deinen anderen Geräten abgleichen.</div>
+      ${KZ_TEST ? `<div class="kz-feat"><div><span>🏋️</span><b>Training</b><small>Trainingsplan, Sätze, Fortschritt</small></div><div><span>📊</span><b>Übersicht</b><small>Deine Entwicklung auf einen Blick</small></div><div><span>＋</span><b>Mehr freischalten</b><small>Ernährung, Schlaf, Körper — wann du willst</small></div></div>
+      <div class="kz-note"><b>Deine Daten bleiben nur auf deinem Handy.</b> Kein Konto, kein Server.</div>` : `<div class="kz-feat"><div><span>🏋️</span><b>Training</b><small>Plan, Fortschritt, Tagesform</small></div><div><span>🌙</span><b>Schlaf</b><small>Wecker, Nacht, Erholung</small></div><div><span>🥗</span><b>Ernährung</b><small>Einfach sprechen statt suchen</small></div></div>
+      <div class="kz-note"><b>Deine Daten bleiben auf deinem Gerät.</b> Optional kannst du sie Ende-zu-Ende-verschlüsselt mit deinen anderen Geräten abgleichen.</div>`}
       <label class="kz-ok"><input type="checkbox" id="kzOk" ${d.ok ? 'checked' : ''}><span><b>Gesundheitshinweis gelesen.</b> Kaizen Health ist eine Fitness- und Wellness-App. Sie stellt keine Diagnosen, ersetzt keine ärztliche Beratung und ist kein Medizinprodukt. Alle Werte sind Schätzungen. Bei Beschwerden, Vorerkrankungen oder vor größeren Veränderungen bei Training und Ernährung sprich mit einer Ärztin oder einem Arzt. <a href="#" id="kzLegalLnk">Datenschutz &amp; Hinweise</a></span></label>`;
     next = 'Los geht\'s';
   } else if (s === 1) {
@@ -6842,6 +6902,8 @@ function renderKpis(){
 }
 
 const navGroups = [
+  {id:'analyse', title:'Übersicht', icon:'M3 3v18h18M7 15l4-4 3 3 5-6',
+   views:[{v:'hdash', label:'Dashboard'},{v:'trends', label:'Trends'},{v:'analyse', label:'Leistung'},{v:'schlafana', label:'Schlaf'},{v:'wbericht', label:'Woche'},{v:'motivation', label:'Erkenntnisse'},{v:'koerper', label:'Körper'}]},
   {id:'dashboard', title:'Cockpit', icon:'M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5',
    views:[{v:'dashboard', label:'Cockpit'}]},
   {id:'train', title:'Training', icon:'M6.5 6.5l11 11M4 20l4-1 1-4-1-3-3 1-1 4-4 1zM20 4l-4 1-1 4 1 3 3-1 1-4 4-1z',
@@ -6850,16 +6912,14 @@ const navGroups = [
    views:[{v:'ernaehrung', label:'Tagebuch'}]},
   {id:'sleep', title:'Schlaf', icon:'M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z',
    views:[{v:'schlafhome', label:'Schlaf'}]},
-  {id:'analyse', title:'Analyse', icon:'M3 3v18h18M7 15l4-4 3 3 5-6',
-   views:[{v:'hdash', label:'Dashboard'},{v:'trends', label:'Trends'},{v:'analyse', label:'Leistung'},{v:'schlafana', label:'Schlaf'},{v:'wbericht', label:'Woche'},{v:'motivation', label:'Erkenntnisse'},{v:'koerper', label:'Körper'}]},
   {id:'mehr', title:'Mehr', icon:'M5 12h.01M12 12h.01M19 12h.01M5 12a1 1 0 100-.01M12 12a1 1 0 100-.01M19 12a1 1 0 100-.01',
    views:[{v:'mehrmenu', label:'Übersicht'},{v:'goals', label:'Deine Ziele'},{v:'mydb', label:'Meine Datenbank'},{v:'woche', label:'Wochenplan'},{v:'training', label:'Übungen'},{v:'roadmap', label:'Roadmap'},{v:'supps', label:'Supps'},
           {v:'mahlzeiten', label:'Ernährungsplan'},{v:'bewegung', label:'Prinzipien'},{v:'ziel', label:'Profil'},{v:'health', label:'Schlaf & Schritte'},{v:'einstellungen', label:'Design & Daten'},{v:'legal', label:'Rechtliches'}]},
 ];
 
 const viewMeta = {
-  dashboard:{title:'Cockpit', sub:'Tagesstand, Check-in & Körperwerte'},
-  hdash:{title:'Dashboard', sub:'Alle Gesundheitsdaten auf einen Blick'},
+  dashboard:{title:'Tagesansicht', sub:'Prognose, Empfehlung, Check-in & Mein Tag'},
+  hdash:{title:'Übersicht', sub:'Heute und alle Gesundheitsdaten auf einen Blick'},
   analyse:{title:'Analyse', sub:'Leistung, Hebel & Zusammenhänge'},
   schlafhome:{title:'Schlaf', sub:'Wecker, letzte Nacht & Verlauf'},
   tests:{title:'Leistungstest', sub:'Tagesform & Fitness-Marker'},
@@ -6904,13 +6964,15 @@ function showView(viewId){
   if (viewId === 'goals') { try { renderGoalsView(); } catch(e) {} }
   if (viewId === 'mydb') { try { renderMyDb(); } catch(e) {} }
   else if (currentGroup === 'mehr') { try { ensureMehrBack(viewId); } catch(e) {} }
+  if (currentGroup === 'analyse' && (KZ_ANA_DETAIL.includes(viewId) || viewId === 'dashboard')) { try { const sec = document.getElementById('view-' + viewId); if (sec && !sec.querySelector(':scope > .ana-back')) { const b = document.createElement('button'); b.className = 'mm-back ana-back'; b.textContent = '‹ Übersicht'; b.onclick = () => { showView('hdash'); try { window.scrollTo({ top: 0 }); } catch(e) {} }; sec.insertBefore(b, sec.firstChild); } } catch(e) {} }
+  { const fab = document.getElementById('momFab'); if (fab) fab.style.display = viewId === 'dashboard' ? '' : 'none'; }
   if (viewId==='dashboard') { renderDashboard(); try { renderHeute(); } catch(e) {} }
   if (viewId==='koerper') { renderDashboard(); try { renderBodyAnalysis(); } catch(e) {} }
   if (viewId==='analyse') { const ov = document.getElementById('progOverview'); if (ov) ov.style.display = 'block'; try { setupPerfSections(); showPerfSection(); } catch(e) {} try { renderOverview(); } catch(e) {} }
   if (viewId==='progress') { try { currentProgTab = 'today'; switchProgView(); } catch(e) {} }
   if (viewId==='tplan') { try { renderPlanView(); } catch(e) { console.error(e); } }
   if (viewId==='mob') { try { renderMobView(); } catch(e) { console.error(e); } }
-  if (viewId==='einstellungen') { renderSettings(); try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzSettingsHTML()); kzBindSettings(as); } catch(e) { console.warn(e); } if (!KZ_TEST) { try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzsSettingsHTML()); kzsBind(as); } catch(e) { console.warn(e); } } else { try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzModsHTML()); kzModsBind(as); } catch(e) { console.warn(e); } } }
+  if (viewId==='einstellungen') { renderSettings(); try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzSettingsHTML()); kzBindSettings(as); } catch(e) { console.warn(e); } if (!KZ_TEST) { try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzsSettingsHTML()); kzsBind(as); } catch(e) { console.warn(e); } } else { try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzModsHTML()); kzModsBind(as); } catch(e) { console.warn(e); } } try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('beforeend', kzExtrasHTML()); kzExtrasBind(as); } catch(e) { console.warn(e); } }
   if (viewId==='legal') renderLegal();
   if (viewId==='ernaehrung') { try { renderNutToday(); } catch(e) {} }
   if (viewId==='motivation') { try { renderMotivation(); } catch(e) {} }
@@ -6925,10 +6987,10 @@ function showView(viewId){
 }
 
 function switchTab(groupId){
-  if (KZ_TEST) { const gx = navGroups.find(x => x.id === groupId); if (!gx || !kzGroupVisible(gx)) groupId = 'analyse'; }
+  { const gx = navGroups.find(x => x.id === groupId); if (!gx || !kzGroupVisible(gx)) groupId = 'analyse'; }
   currentGroup = groupId;
-  const fab = document.getElementById('momFab'); if (fab) fab.style.display = groupId === 'dashboard' ? '' : 'none';   // im Training ausgeblendet (v24.2)
-  const g0 = navGroups.find(x=>x.id===groupId), g = Object.assign({}, g0, { views: g0.views.filter(v => !kzHidden(v.v)) });
+  const fab = document.getElementById('momFab'); if (fab) fab.style.display = 'none';   // im Training ausgeblendet (v24.2)
+  const g0 = navGroups.find(x=>x.id===groupId), g = Object.assign({}, g0, { views: g0.views.filter(v => !kzHidden(v.v) && !(groupId === 'analyse' && KZ_ANA_DETAIL.includes(v.v))) });
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.id===groupId));
   const sn = document.getElementById('subNav');
   if (g.views.length > 1 && groupId !== 'mehr') {
@@ -6946,7 +7008,7 @@ function switchTab(groupId){
 }
 
 function renderNav(){
-  document.getElementById('bottomNav').innerHTML = '<div class="nav-brand"><span>改</span>Kaizen Health</div>' + navGroups.filter(g => !KZ_TEST || kzGroupVisible(g)).map(g => `
+  document.getElementById('bottomNav').innerHTML = '<div class="nav-brand"><span>改</span>Kaizen Health</div>' + navGroups.filter(g => kzGroupVisible(g)).map(g => `
     <button class="nav-btn ${g.id==='dashboard'?'active':''}" data-id="${g.id}">
       <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${g.icon}"/></svg></span>
       <span class="nav-lbl">${g.title}</span>
@@ -10312,7 +10374,7 @@ function kzApplyDesign(d, m, rerender){
 }
 if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const x = kzDesignMode(); if (x.m === 'system') kzApplyDesign(x.d, 'system', true); }); } catch(e) {} }
 function kzIsDesk(){ try { return matchMedia('(min-width:900px)').matches || (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)); } catch(e) { return false; } }
-function kzStartTab(){ const S = kzSettings(), desk = kzIsDesk(), v = KZ_TEST ? (S.start || 'analyse') : desk ? (S.startDesk || 'analyse') : S.start; if (KZ_TEST) { const gx = navGroups.find(x => x.id === v); if (!gx || !kzGroupVisible(gx)) return 'analyse'; } return ['dashboard', 'train', 'food', 'analyse'].includes(v) ? v : 'dashboard'; }
+function kzStartTab(){ const S = kzSettings(), desk = kzIsDesk(), v = KZ_TEST ? (S.start || 'analyse') : desk ? (S.startDesk || 'analyse') : (S.start || 'analyse'); { const gx = navGroups.find(x => x.id === v); if (!gx || !kzGroupVisible(gx)) return 'analyse'; } return ['dashboard', 'train', 'food', 'analyse'].includes(v) ? v : 'dashboard'; }
 function renderAppSettings(){
   const box = document.getElementById('appSettings'); if (!box) return;
   const { d, m } = kzDesignMode(), S = kzSettings(), cfg = loadGoalCfg() || Object.assign({}, GOAL_DEFAULTS), fold = !S.foldOff;
@@ -10329,7 +10391,7 @@ function renderAppSettings(){
       ${!D.light && m !== 'dark' ? `<p class="set-note">„${D.name}“ gibt es nur dunkel — für den hellen Modus „Kaizen“ oder „Sand &amp; Walnuss“ wählen.</p>` : ''}
     </div>
     <div class="card"><div class="card-title">Start &amp; Ansicht</div>
-      ${row('Beim Öffnen starten mit', kzIsDesk() ? 'Gilt für den Mac — das iPhone hat eine eigene Einstellung' : '', `<select class="set-sel" data-set="start">${[['dashboard', 'Cockpit'], ['train', 'Training'], ['food', 'Ernährung'], ['analyse', 'Analyse']].filter(([v]) => !KZ_TEST || kzGroupVisible(navGroups.find(x => x.id === v))).map(([v, l]) => `<option value="${v}" ${kzStartTab() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
+      ${row('Beim Öffnen starten mit', kzIsDesk() ? 'Gilt für den Mac — das iPhone hat eine eigene Einstellung' : '', `<select class="set-sel" data-set="start">${[['analyse', 'Übersicht'], ['train', 'Training'], ['food', 'Ernährung']].filter(([v]) => kzGroupVisible(navGroups.find(x => x.id === v))).map(([v, l]) => `<option value="${v}" ${kzStartTab() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
       ${row('Kompakte Ansicht', 'Vertiefende Karten zugeklappt, mit Kurzfassung', `<label class="set-tog"><input type="checkbox" data-set="fold" ${fold ? 'checked' : ''}><i></i></label>`)}
       <button class="set-link" data-set="foldreset">Alle Karten wieder auf Standard (zugeklappt) setzen</button>
     </div>
@@ -10346,7 +10408,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v29.2${KZ_TEST ? ' · Test-Edition' : ''} · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
+    <div class="set-info">Kaizen Health v30.1${KZ_TEST ? ' · Test-Edition' : ''} · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -12078,6 +12140,7 @@ function dxShift(fn, off){ return fn ? (i => fn(i + off)) : fn; }
 // Linien: mehrere Reihen auf EINER Achse, Fadenkreuz + Tooltip
 function dxLine(el, o){
   if (!el) return;
+  el._dx = { fn: 'line', o };
   { const off = dxTrim(o, o.series.flatMap(s => [s.v, s.raw])); if (off) { o = Object.assign({}, o, { x: o.x.slice(off), series: o.series.map(s => Object.assign({}, s, { v: s.v.slice(off), raw: s.raw ? s.raw.slice(off) : s.raw })), tip: dxShift(o.tip, off), xLbl: dxShift(o.xLbl, off) }); } } const W = Math.max(260, el.clientWidth || 600), H = o.h || 220, n = o.x.length;
   const endL = o.endLabels !== false && o.series.length > 1 && W > 420, L = o.noX ? 34 : 40, R = endL ? 104 : 14, T = 12, B = o.noX ? 6 : 24;
   const vals = o.series.flatMap(s => s.v.concat(s.raw || [])).filter(v => v !== null && v !== undefined).concat((o.refs || []).map(r => r.v));
@@ -12120,6 +12183,7 @@ function dxBarPath(x, y, w, b){ const r = Math.min(4, w / 2, Math.abs(b - y)); i
 // Säulen mit Hover; Farbe je Säule möglich (Status), Referenzlinien
 function dxBars(el, o){
   if (!el) return;
+  el._dx = { fn: 'bars', o };
   if (o.xIsDate !== false && o.x) { const off = dxTrim(o, [o.v]); if (off) { const v0 = o.v, c0 = o.c; o = Object.assign({}, o, { x: o.x.slice(off), v: o.v.slice(off), tip: dxShift(o.tip, off), xLbl: dxShift(o.xLbl, off), c: typeof c0 === 'function' ? ((v, i) => c0(v, i + off)) : c0 }); } } const W = Math.max(260, el.clientWidth || 600), H = o.h || 200, n = o.v.length, L = 40, R = 14, T = 14, B = 24;
   const vs = o.v.filter(v => v !== null && v !== undefined);
   if (!vs.length) { el.innerHTML = `<div class="dx-empty">${o.empty || 'Noch keine Daten in diesem Zeitraum.'}</div>`; return; }
@@ -12146,6 +12210,7 @@ function dxBars(el, o){
 // Kalender-Heatmap (Wochen × Wochentage)
 function dxCal(el, o){
   if (!el) return;
+  el._dx = { fn: 'cal', o };
   { const off = dxTrim({ x: o.dates }, [o.v]); if (off) { const w = Math.floor(off / 7) * 7; if (w) o = Object.assign({}, o, { dates: o.dates.slice(w), v: o.v.slice(w) }); } } const W = Math.max(260, el.clientWidth || 600), dates = o.dates, first = new Date(dates[0] + 'T12:00:00'), off = (first.getDay() + 6) % 7;
   const weeks = Math.ceil((dates.length + off) / 7), L = 24, T = 16, cs = Math.max(6, Math.min(18, Math.floor((W - L) / weeks) - 2)), g = cs >= 10 ? 3 : 2, H = T + 7 * (cs + g) + 4;
   let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="dx-svg" role="img" aria-label="${svgEsc(o.label || '')}">`;
@@ -12154,6 +12219,8 @@ function dxCal(el, o){
   dates.forEach((d, k) => { const j = k + off, w = Math.floor(j / 7), r = j % 7, x = L + w * (cs + g), y = T + r * (cs + g), v = o.v[k];
     if ((r === 0 || k === 0) && d.slice(5, 7) !== lastM) { lastM = d.slice(5, 7); if (k === 0 || dates.length - k > 14) s += `<text x="${x}" y="10" class="dx-ax">${DX_MON[+lastM - 1]}</text>`; }
     s += `<rect x="${x}" y="${y}" width="${cs}" height="${cs}" rx="${Math.min(4, cs / 3)}" fill="${v === null || v === undefined ? 'var(--dx-empty)' : o.c(v)}" data-k="${k}" class="dx-cell"/>`; });
+  { const pad = (j, op) => { const w = Math.floor(j / 7), r = j % 7; return `<rect x="${L + w * (cs + g)}" y="${T + r * (cs + g)}" width="${cs}" height="${cs}" rx="${Math.min(4, cs / 3)}" fill="var(--dx-empty)" opacity="${op}"/>`; };
+    for (let j = 0; j < off; j++) s += pad(j, .5); for (let j = dates.length + off; j < weeks * 7; j++) s += pad(j, .5); }
   s += '</svg>'; el.innerHTML = s + (o.legend || ''); el.classList.add('dx-chart');
   el.querySelectorAll('.dx-cell').forEach(c => { const show = ev => { const k = +c.dataset.k, v = o.v[k], r = el.getBoundingClientRect();
     dxShowTip(el, `<div class="dx-tip-h">${dxDayLbl(dates[k])}</div><div>${svgEsc(o.name)}<b>${v === null || v === undefined ? 'keine Daten' : o.fmt(v)}</b></div>`, ev.clientX - r.left, ev.clientY - r.top); };
@@ -12161,7 +12228,7 @@ function dxCal(el, o){
 }
 // Streudiagramm mit Trendlinie
 function dxScatter(el, o){
-  if (!el) return; const W = Math.max(260, el.clientWidth || 600), H = o.h || 260, L = 44, R = 14, T = 12, B = 34, P = o.pts;
+  if (!el) return; el._dx = { fn: 'scatter', o }; const W = Math.max(260, el.clientWidth || 600), H = o.h || 260, L = 44, R = 14, T = 12, B = 34, P = o.pts;
   if (P.length < 3) { el.innerHTML = `<div class="dx-empty">Zu wenige gemeinsame Tage (${P.length}) für diese Kombination.</div>`; return; }
   const xs = P.map(p => p.x), ys = P.map(p => p.y), nx = dxNice(Math.min(...xs), Math.max(...xs), 5), ny = dxNice(Math.min(...ys), Math.max(...ys), 4);
   const X = v => L + (v - nx.lo) / (nx.hi - nx.lo || 1) * (W - L - R), Y = v => T + (1 - (v - ny.lo) / (ny.hi - ny.lo || 1)) * (H - T - B);
@@ -12179,7 +12246,7 @@ function dxScatter(el, o){
 }
 // Waagerechte Balken (Rangliste), optional mit Zielmarke
 function dxHBars(el, rows, o){
-  if (!el) return; o = o || {};
+  if (!el) return; o = o || {}; el._dx = { fn: 'hbars', rows, o };
   if (!rows.length) { el.innerHTML = `<div class="dx-empty">${o.empty || 'Noch keine Daten in diesem Zeitraum.'}</div>`; return; }
   const mx = Math.max(...rows.map(r => Math.max(r.v, r.t || 0))) || 1;
   el.innerHTML = `<div class="dx-hb">${rows.map((r, i) => `<div class="dx-hb-r" data-i="${i}"><span class="dx-hb-l">${svgEsc(r.l)}</span><span class="dx-hb-t"><i style="width:${Math.max(1, r.v / mx * 100)}%; background:${r.c || 'var(--dx-1)'}"></i>${r.t ? `<em style="left:${r.t / mx * 100}%"></em>` : ''}</span><b>${r.f || dxN(r.v, o.dec || 0)}</b></div>`).join('')}</div>`;
@@ -12222,8 +12289,10 @@ function dxRing(v, c){ const r = 54, C = 2 * Math.PI * r, f = Math.max(0, Math.m
   return `<svg viewBox="0 0 132 132" class="dx-ring"><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--ring-track, rgba(127,127,127,.18))" stroke-width="11"/>${f > 0 ? '' : '<!--'}<circle cx="66" cy="66" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 66 66)"/>${f > 0 ? '' : '-->'}</svg>`; }
 
 // ---------- Karten-Gerüst ----------
+const DX_NOZOOM = ['dxPR', 'dxLV', 'dxLG', 'dxBC'];
 function dxCard(id, title, sub, span, extra){
-  return `<section class="dx-card dx-s${span || 12}" id="${id}"><header class="dx-ch"><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}</div>${DX.tables[id] ? `<button class="dx-tbtn" data-t="${id}" title="Als Tabelle zeigen" aria-label="Tabelle">▦</button>` : ''}</header><div class="dx-body" id="${id}-b"></div>${extra || ''}</section>`;
+  const zb = DX_NOZOOM.includes(id) ? '' : `<button class="dx-tbtn dx-zbtn" data-z="${id}" title="Vergrößern" aria-label="Vergrößern">⤢</button>`;
+  return `<section class="dx-card dx-s${span || 12}" id="${id}"><header class="dx-ch"><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}</div><span class="dx-cbtns">${DX.tables[id] ? `<button class="dx-tbtn" data-t="${id}" title="Als Tabelle zeigen" aria-label="Tabelle">▦</button>` : ''}${zb}</span></header><div class="dx-body" id="${id}-b"></div>${extra || ''}</section>`;
 }
 function dxTableHTML(t){ return `<div class="dx-table"><table><thead><tr>${t.h.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${t.r.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
 const dxStatus = (k, l) => `<span class="dx-st ${k}">${{ good: '✓', ok: '●', warn: '!', bad: '▲' }[k] || ''} ${l}</span>`;
@@ -12257,7 +12326,7 @@ function dxView(){
   let h = `<div class="dx" id="dxRoot">
     <div class="dx-top"><div><div class="dx-eye">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div><h2>${greet}${name ? ', ' + svgEsc(name) : ''}</h2></div>
       <div class="dx-tools"><div class="dx-seg" role="tablist" aria-label="Zeitraum">${rangeBtns}</div>${KZ_TEST ? '' : `<button class="dx-sync" id="dxSync" data-kzs-status>${kzsStatusHTML()}</button>`}</div></div>
-    <nav class="dx-secnav">${DX_SECS.map(([id, l]) => `<button data-s="${id}">${l}</button>`).join('')}<span class="dx-cov">${span} Tage · ${nDays} mit Messwerten</span></nav>${KZ_TEST ? `<div class="dx-grid kz-today-g">${kzTodayHTML()}</div>` : ''}
+    <nav class="dx-secnav">${DX_SECS.map(([id, l]) => `<button data-s="${id}">${l}</button>`).join('')}<span class="dx-cov">${span} Tage · ${nDays} mit Messwerten</span></nav><div class="dx-grid kz-today-g">${kzTodayHTML()}</div>
     <div class="dx-sec" id="dxs-ov"><div class="dx-grid">
       <section class="dx-card dx-s4 dx-hero"><header class="dx-ch"><div><h3>Erholung ${recD === today ? 'heute' : fmtDate(recD)}</h3><p>${rec ? (rec.zone === 'hi' ? 'Bereit für hohe Belastung' : rec.zone === 'mid' ? 'Normal trainieren' : 'Heute eher locker') : 'Noch keine Werte'}</p></div></header>
         <div class="dx-hero-b"><div class="dx-ring-w">${dxRing(rec ? rec.score : 0, zc)}<div class="dx-ring-v"><b>${rec ? rec.score : '–'}</b><span>%</span></div></div>
@@ -12288,7 +12357,7 @@ function dxView(){
     ${dxCard('dxEX', 'Daten-Explorer', 'Zwei Werte gegeneinander — jeder Punkt ist ein Tag', 12)}</div></div>`;
   // --- Körper & Longevity
   h += `<div class="dx-sec" id="dxs-ko"><div class="dx-sh"><span>Körper & Longevity</span></div><div class="dx-grid">
-    ${dxCard('dxWG', 'Gewicht', 'Punkte = Messungen · Linie = 7-Tage-Trend', 8)}${dxCard('dxBC', 'Körperzusammensetzung', 'Waagen-Messungen im Zeitraum', 4)}
+    ${dxCard('dxWG', 'Gewicht', 'Punkte = Messungen · Linie = 7-Tage-Trend', 8)}${dxCard('dxBC', 'Körperzusammensetzung', 'Letzte Messung und Verlauf · antippen zum Vergrößern', 4)}
     ${dxCard('dxVO', 'VO2max', 'Ausdauer-Fitness · Bänder = Laborwerte deiner Alters- und Geschlechtsgruppe', 6)}${dxCard('dxPW', 'Gefäßsteifigkeit', 'Pulswellengeschwindigkeit (Withings) · niedriger = elastischere Gefäße', 6)}
     ${dxCard('dxLG', 'Longevity-Profil', 'Die stärksten Marker für ein langes, gesundes Leben', 6)}${dxCard('dxLT', 'Leistungstests', 'Deine Messungen aus dem Tagesform-Check und Fitness-Test', 6)}</div></div>`;
   // --- Schlaf
@@ -12354,13 +12423,7 @@ function dxDraw(){
   const wr = g('wgt'); DX._wt = dxMA(wr, 7, 2);
   let gw = null; try { gw = parseFloat(loadProfile().goalWeight) || null; } catch(e) {}
   dxLine($('dxWG-b'), { x: D, h: 240, series: [{ name: 'Gewicht', v: DX._wt, raw: wr, c: DX_COL.wgt }], refs: gw ? [{ v: gw, l: 'Ziel' }] : [], dec: 1, yFmt: v => dxN(v, 1) + ' kg', label: 'Gewicht', empty: 'Noch keine Gewichtsmessungen.' });
-  let bs = null; try { bs = bodySeries(); } catch(e) {}
-  const inR = a => (a || []).filter(p => p.d >= from && p.d <= today);
-  const bc = bs ? [['Fettmasse', inR(bs.fat), 'kg', DX_COL.fat], ['Muskelmasse', inR(bs.muscle), 'kg', DX_COL.mus], ['Körperfett', inR(bs.bf), '%', 'var(--dx-4)']].filter(x => x[1].length >= 2) : [];
-  $('dxBC-b').innerHTML = bc.length ? bc.map((x, j) => { const f = x[1][0].v, l = x[1][x[1].length - 1].v, dd = l - f; return `<div class="dx-bc"><div class="dx-bc-h"><span>${x[0]}</span><b>${dxN(l, 1)} ${x[2]}</b><em class="${(x[0] === 'Muskelmasse') === (dd >= 0) ? 'gut' : 'schl'}">${dd >= 0 ? '+' : '−'}${dxN(Math.abs(dd), 1)}</em></div><div id="dxBC${j}" class="dx-bc-c"></div></div>`; }).join('')
-    : '<div class="dx-empty">Für den Verlauf braucht es mindestens zwei Waagen-Messungen mit Körperfett — z. B. per Withings-Import.</div>';
-  bc.forEach((x, j) => { const v = D.map(() => null), ix = {}; D.forEach((d, i) => ix[d] = i); x[1].forEach(p => { if (ix[p.d] !== undefined) v[ix[p.d]] = p.v; });
-    dxLine($('dxBC' + j), { x: D, h: 64, noX: true, series: [{ name: x[0], v, c: x[3], connect: true }], dec: 1, yFmt: q => dxN(q, x[2] === '%' ? 0 : 0), ticks: 1, endLabels: false, label: x[0] }); });
+  dxDrawBody(P);
   dxDrawVO2(P); dxDrawPWV(P); dxDrawLongevity(P); dxDrawTests(P);
 
   // ---- Schlaf
@@ -12481,6 +12544,102 @@ function dxDrawTests(P){
     dxLine(document.getElementById('dxLT_' + t), { x: D, h: 80, noX: true, series: [{ name: LT[t].n, v, c: DX_LIFT_COL[j % 4], connect: true, dots: a.length <= 30 }], dec: LT[t].dec, yFmt: q => dxN(q, LT[t].dec), ticks: 1, endLabels: false, label: LT[t].n }); });
 }
 
+// ================= v29.3: Grafiken vergrößern (Tippen auf ⤢, Kachel oder Messwert) =================
+const DX_ZP = [[7, '1 W'], [30, '1 M'], [90, '3 M'], [180, '6 M'], [365, '1 J'], [0, 'Alles']];
+let DXZ = null;
+function dxZoomSlice(dx, P){
+  const o = dx.o;
+  if (dx.fn === 'scatter') { if (!P) return o; const cut = addDays(localDateStr(Date.now()), -P + 1); return Object.assign({}, o, { pts: o.pts.filter(p => p.d >= cut) }); }
+  if (dx.fn === 'cal') { const n = o.dates.length, k = P ? Math.min(n, P) : n; return Object.assign({}, o, { dates: o.dates.slice(n - k), v: o.v.slice(n - k) }); }
+  const xs = o.x || [], n = xs.length;
+  const weekly = n > 1 && o.xIsDate !== false && /^\d{4}-/.test(xs[0]) && (new Date(xs[1]) - new Date(xs[0])) / 864e5 >= 6;
+  let k = !P || o.xIsDate === false ? n : Math.min(n, weekly ? Math.ceil(P / 7) : P); const off = n - k;
+  if (!off) return o;
+  const sh = f => f ? (i => f(i + off)) : f;
+  if (dx.fn === 'line') return Object.assign({}, o, { x: xs.slice(off), series: o.series.map(s => Object.assign({}, s, { v: s.v.slice(off), raw: s.raw ? s.raw.slice(off) : s.raw })), tip: sh(o.tip), xLbl: sh(o.xLbl) });
+  if (dx.fn === 'bars') { const c0 = o.c; return Object.assign({}, o, { x: xs.slice(off), v: o.v.slice(off), tip: sh(o.tip), xLbl: sh(o.xLbl), c: typeof c0 === 'function' ? ((v, i) => c0(v, i + off)) : c0 }); }
+  return o;
+}
+function dxZoomStats(dx, o){
+  let vals = [], fmt = o.yFmt || (v => dxN(v, o.dec || 0)), name = '';
+  if (dx.fn === 'line') { const s = o.series[0]; name = s.name; vals = (s.raw || s.v); var trend = s.v; }
+  else if (dx.fn === 'bars') { vals = o.v; name = o.name || ''; }
+  else if (dx.fn === 'cal') { vals = o.v; fmt = o.fmt; }
+  else return '';
+  const nn = vals.map((v, i) => [i, v]).filter(p => p[1] !== null && p[1] !== undefined); if (nn.length < 2) return '';
+  const v = nn.map(p => p[1]), mean = dxMean(v), min = Math.min(...v), max = Math.max(...v), last = v[v.length - 1];
+  const tv = (trend || vals).filter(x => x !== null && x !== undefined), ch = tv.length >= 2 ? tv[tv.length - 1] - tv[0] : null;
+  const pct = ch !== null && tv[0] ? ch / Math.abs(tv[0]) * 100 : null;
+  const item = (l, x, cls) => `<div class="dxz-s"><span>${l}</span><b class="${cls || ''}">${x}</b></div>`;
+  return `<div class="dxz-stats">${item('Aktuell', fmt(last))}${item('Ø Zeitraum', fmt(mean))}${item('Tiefster', fmt(min))}${item('Höchster', fmt(max))}
+    ${ch !== null ? item('Veränderung' + (trend ? ' (Trend)' : ''), (ch >= 0 ? '+' : '−') + fmt(Math.abs(ch)).replace(/^[+−-]/, '') + (pct !== null && Math.abs(pct) < 1000 ? ` <small>${pct >= 0 ? '+' : '−'}${dxN(Math.abs(pct), 1)} %</small>` : '')) : ''}${item('Messungen', dxN(nn.length))}</div>`;
+}
+function dxZoomDraw(){
+  if (!DXZ) return; const box = document.getElementById('dxzBody'); if (!box) return;
+  const H = Math.max(260, Math.min(460, Math.round(window.innerHeight * (window.innerWidth > window.innerHeight ? 0.62 : 0.42))));
+  box.innerHTML = DXZ.items.map((it, j) => `<div class="dxz-it">${it.label ? `<div class="dxz-lbl">${it.label}</div>` : ''}<div class="dxz-c" id="dxzC${j}"></div><div id="dxzS${j}"></div></div>`).join('');
+  DXZ.items.forEach((it, j) => {
+    const o0 = dxZoomSlice(it.dx, DXZ.P), el = document.getElementById('dxzC' + j), big = Object.assign({}, o0, { h: DXZ.items.length > 1 ? Math.max(220, H * 0.7) : H, noX: false, ticks: 5, noTrim: false });
+    if (it.dx.fn === 'line') { big.endLabels = true; big.series = big.series.map(s => Object.assign({}, s, { dots: s.dots || (s.v.filter(x => x !== null).length <= 60 && s.connect) })); dxLine(el, big); }
+    else if (it.dx.fn === 'bars') dxBars(el, big);
+    else if (it.dx.fn === 'cal') dxCal(el, big);
+    else if (it.dx.fn === 'scatter') dxScatter(el, big);
+    else if (it.dx.fn === 'hbars') dxHBars(el, it.dx.rows, it.dx.o);
+    document.getElementById('dxzS' + j).innerHTML = dxZoomStats(it.dx, o0);
+  });
+}
+function dxZoom(id, only){
+  const card = document.getElementById(id); if (!card) return;
+  let charts = [...card.querySelectorAll('.dx-chart')].filter(e => e._dx && !e.closest('.dx-table'));
+  if (only !== undefined) charts = charts.filter((e, i) => i === only || e.id === only);
+  if (!charts.length) return;
+  const items = charts.map(e => { const hdr = e.closest('.dx-bc, .dx-mini-c, .dxb-row'); const l = hdr ? hdr.querySelector('.dx-bc-h') : null; return { dx: e._dx, label: l ? l.innerHTML.replace(/<i class="dxb-z"[^>]*>.*?<\/i>/, '') : '', name: l && l.querySelector('span') ? l.querySelector('span').textContent : '' }; });
+  const n = Math.max(...items.map(it => it.dx.o.x ? it.dx.o.x.length : it.dx.o.dates ? it.dx.o.dates.length : 9999));
+  DXZ = { id, items, P: 0 };
+  const per = DX_ZP.filter(([p]) => !p || p < n);
+  let ov = document.getElementById('dxZoom');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'dxZoom'; ov.className = 'pb-ov dxz-ov'; document.body.appendChild(ov); }
+  const title = (card.querySelector('.dx-ch h3') || {}).textContent || '', sub = (card.querySelector('.dx-ch p') || {}).textContent || '';
+  const single = only !== undefined && items[0].label;
+  let subTxt = sub; if (single) { const t = document.createElement('div'); t.innerHTML = items[0].label; const b = t.querySelector('b'), em = t.querySelector('em'); subTxt = (b ? 'Aktuell ' + b.textContent : '') + (em ? ' · ' + em.textContent + ' im Zeitraum' : ''); items[0].label = ''; }
+  ov.innerHTML = `<div class="dxz-box dx" role="dialog" aria-label="${svgEsc(title)}"><div class="dxz-top"><div><h3>${single ? svgEsc(items[0].name) : svgEsc(title)}</h3><p>${svgEsc(subTxt)}</p></div><button class="dxz-x" id="dxzX" aria-label="Schließen">✕</button></div>
+    ${per.length > 1 ? `<div class="dx-seg dxz-seg">${per.map(([p, l]) => `<button data-p="${p}" class="${p === 0 ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
+    <div id="dxzBody"></div>
+    ${DX.range ? `<p class="dxz-n">„Alles“ zeigt den im Dashboard gewählten Zeitraum (${DX_RANGES.find(r => r[0] === DX.range)[1]}). Für mehr Verlauf oben im Dashboard einen längeren Zeitraum wählen.</p>` : ''}</div>`;
+  ov.classList.add('open'); document.body.classList.add('as-lock');
+  dxMemoRun(dxZoomDraw);
+  ov.querySelectorAll('.dxz-seg button').forEach(b => b.onclick = () => { DXZ.P = +b.dataset.p; ov.querySelectorAll('.dxz-seg button').forEach(x => x.classList.toggle('on', x === b)); dxMemoRun(dxZoomDraw); });
+  const close = () => { ov.classList.remove('open'); document.body.classList.remove('as-lock'); DXZ = null; };
+  ov.querySelector('#dxzX').onclick = close; ov.onclick = e => { if (e.target === ov) close(); };
+}
+window.addEventListener('resize', () => { if (DXZ) { clearTimeout(window._dxzR); window._dxzR = setTimeout(() => dxMemoRun(dxZoomDraw), 150); } });
+// Körperzusammensetzung im Stil von Waagen-Apps: Aufteilung des Gewichts + je Wert ein eigener Verlauf
+function dxDrawBody(P){
+  const { D, from, today } = P, el = document.getElementById('dxBC-b'); if (!el) return;
+  let bs = null; try { bs = bodySeries(); } catch(e) {}
+  if (!bs) { el.innerHTML = '<div class="dx-empty">Noch keine Daten.</div>'; return; }
+  const inR = a => (a || []).filter(p => p.d >= from && p.d <= today);
+  const M = [['fat', 'Fettmasse', 'kg', DX_COL.fat, false, 1], ['muscle', 'Muskelmasse', 'kg', DX_COL.mus, true, 1], ['bf', 'Körperfett', '%', 'var(--dx-4)', false, 1], ['water', 'Wasser', 'kg', 'var(--dx-3)', null, 1], ['bone', 'Knochenmasse', 'kg', 'var(--dx-7)', null, 2]]
+    .map(m => Object.assign({ k: m[0], l: m[1], u: m[2], c: m[3], up: m[4], dec: m[5] }, { s: inR(bs[m[0]]) })).filter(m => m.s.length >= 2);
+  if (!M.length) { el.innerHTML = '<div class="dx-empty">Für den Verlauf braucht es mindestens zwei Waagen-Messungen mit Körperfett — z. B. per Withings-Import.</div>'; return; }
+  // Aufteilung der letzten Messung
+  const lastOf = k => { const a = bs[k] || []; return a.length ? a[a.length - 1] : null; };
+  const w = lastOf('w'), f = lastOf('fat'), mu = lastOf('muscle'), bo = lastOf('bone');
+  let split = '';
+  if (w && f && mu) { const W = w.v, parts = [['Fett', f.v, DX_COL.fat], ['Muskeln', mu.v, DX_COL.mus], ['Knochen', bo ? bo.v : 0, 'var(--dx-7)']].filter(p => p[1] > 0);
+    const rest = Math.max(0, W - parts.reduce((a, p) => a + p[1], 0)); if (rest > W * 0.02) parts.push(['Sonstiges', rest, 'var(--dx-mid)']);
+    split = `<div class="dxb-split"><div class="dxb-sh"><span>Aufteilung deiner ${dxN(W, 1)} kg</span><small>Messung vom ${fmtDate(f.d)}</small></div>
+      <div class="dxb-bar">${parts.map(p => `<i style="flex:${p[1]}; background:${p[2]}" title="${p[0]} ${dxN(p[1], 1)} kg"></i>`).join('')}</div>
+      <div class="dxb-leg">${parts.map(p => `<span><i style="background:${p[2]}"></i>${p[0]} <b>${dxN(p[1], 1)} kg</b> <em>${dxN(p[1] / W * 100)} %</em></span>`).join('')}</div></div>`; }
+  el.innerHTML = split + M.map((m, j) => { const a = m.s[0].v, b = m.s[m.s.length - 1].v, d = b - a, good = m.up === null ? '' : (d >= 0) === m.up ? 'gut' : 'schl';
+    return `<button class="dxb-row" data-z="${j}"><div class="dx-bc-h"><span>${m.l}</span><b>${dxN(b, m.dec)} ${m.u}</b><em class="${Math.abs(d) < 0.05 ? '' : good}">${d >= 0 ? '+' : '−'}${dxN(Math.abs(d), m.dec)}</em><i class="dxb-z" aria-hidden="true">⤢</i></div><div id="dxBC${j}" class="dx-bc-c"></div></button>`; }).join('');
+  const ix = {}; D.forEach((d, i) => ix[d] = i);
+  M.forEach((m, j) => { const v = D.map(() => null); m.s.forEach(p => { if (ix[p.d] !== undefined) v[ix[p.d]] = p.v; });
+    const tr = dxMA(v, 7, 1).map((x, i) => v[i] === null && x !== null ? null : x);
+    dxLine(document.getElementById('dxBC' + j), { x: D, h: 92, noX: true, series: [{ name: m.l, v, c: m.c, connect: true, gap: 90 }], dec: m.dec, yFmt: q => dxN(q, m.dec) + (m.u === '%' ? ' %' : ' kg'), ticks: 2, endLabels: false, label: m.l }); });
+  el.querySelectorAll('.dxb-row').forEach(b => b.onclick = () => dxZoom('dxBC', +b.dataset.z));
+}
+
 // ---------- Ansicht ----------
 // Während der Auswertung jede Datenquelle nur einmal lesen (sonst wird z. B. der Health-Speicher hunderte Male geparst)
 function dxMemoRun(fn){
@@ -12497,18 +12656,31 @@ function renderHealthDash(){
   setTimeout(() => {
     const t0 = performance.now();
     try { dxMemoRun(() => { box.innerHTML = dxView(); dxDraw(); }); } catch(e) { console.error(e); box.innerHTML = `<div class="card"><div class="ana-empty">Das Dashboard konnte nicht geladen werden: ${svgEsc(e.message)}</div></div>`; return; }
-    dxBindUI(box); try { kzDashApplyMods(box); } catch(e) { console.warn(e); } DX._t = performance.now() - t0;
+    dxBindUI(box); try { kzDashApplyMods(box); } catch(e) { console.warn(e); } try { kzTodayBind(box); dxDetailLinks(box); } catch(e) { console.warn(e); } DX._t = performance.now() - t0;
   }, 30);
+}
+// Detailseiten (frühere Unteransichten der Analyse) über die Abschnitte erreichbar
+const DX_DETAILS = { 'dxs-ov': [['trends', 'Trends & Prognose']], 'dxs-tr': [['analyse', 'Leistung im Detail']], 'dxs-zu': [['motivation', 'Alle Erkenntnisse'], ['wbericht', 'Wochenbericht']], 'dxs-ko': [['koerper', 'Körper im Detail']], 'dxs-sl': [['schlafana', 'Schlafanalyse']] };
+function dxDetailLinks(box){
+  Object.keys(DX_DETAILS).forEach(sid => { const sec = box.querySelector('#' + sid); if (!sec) return;
+    const links = DX_DETAILS[sid].filter(([v]) => !kzHidden(v)); if (!links.length) return;
+    let sh = sec.querySelector(':scope > .dx-sh'); if (!sh) { sh = document.createElement('div'); sh.className = 'dx-sh'; sh.innerHTML = '<span>Überblick</span>'; sec.insertBefore(sh, sec.firstChild); }
+    sh.insertAdjacentHTML('beforeend', links.map(([v, l]) => `<button class="dx-more" data-v="${v}">${l} ›</button>`).join(''));
+  });
+  box.querySelectorAll('.dx-more').forEach(b => b.onclick = () => { showView(b.dataset.v); try { window.scrollTo({ top: 0 }); } catch(e) {} });
 }
 function dxBindUI(box){
   try { const hd = document.querySelector('header.top'), rt = box.querySelector('.dx'); if (hd && rt && getComputedStyle(hd).position === 'sticky') rt.style.setProperty('--dx-stick', hd.offsetHeight + 'px'); } catch(e) {}
   box.querySelectorAll('.dx-seg button').forEach(b => b.onclick = () => { DX.range = +b.dataset.r; try { localStorage.setItem('cutplan_dxrange', String(DX.range)); } catch(e) {} renderHealthDash(); });
   box.querySelectorAll('.dx-secnav button').forEach(b => b.onclick = () => { const s = document.getElementById(b.dataset.s); if (s) window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); });
-  box.querySelectorAll('.dx-tbtn').forEach(b => b.onclick = () => { const id = b.dataset.t, body = document.getElementById(id + '-b'), card = document.getElementById(id);
+  box.querySelectorAll('.dx-zbtn').forEach(b => b.onclick = () => dxZoom(b.dataset.z));
+  box.querySelectorAll('.dx-card .dx-ch h3').forEach(h => { const c = h.closest('.dx-card'); if (c && !DX_NOZOOM.includes(c.id) && c.querySelector('.dx-zbtn')) { h.classList.add('dx-zh'); h.onclick = () => dxZoom(c.id); } });
+  box.querySelectorAll('.dx-tbtn[data-t]').forEach(b => b.onclick = () => { const id = b.dataset.t, body = document.getElementById(id + '-b'), card = document.getElementById(id);
     if (card.classList.toggle('dx-tab')) { body.dataset.keep = '1'; const t = DX.tables[id](); card.insertAdjacentHTML('beforeend', dxTableHTML(t)); body.style.display = 'none'; b.textContent = '◫'; b.title = 'Als Grafik zeigen'; }
     else { const t = card.querySelector('.dx-table'); if (t) t.remove(); body.style.display = ''; b.textContent = '▦'; b.title = 'Als Tabelle zeigen'; } });
   const sy = box.querySelector('#dxSync'); if (sy) sy.onclick = () => { if (_kzsOn) kzsSync('manual').then(r => { if (r && r.applied) renderHealthDash(); }).catch(() => {}); else openSyncSheet(); };
   box.querySelectorAll('.dx-tile[data-m]').forEach(t => t.onclick = () => { const m = t.dataset.m, map = { rec: 'dxRS', slp: 'dxRS', str: 'dxST', hrv: 'dxHV', rhr: 'dxRH', wgt: 'dxWG', stp: 'dxEX', vo2: 'dxVO' };
+    if (m !== 'stp') { const c = document.getElementById(map[m]); if (c && !c.hasAttribute('hidden') && c.querySelector('.dx-chart')) return dxZoom(map[m]); }
     if (m === 'stp') { dxEx.x = 'stp'; dxEx.y = 'slq'; dxEx.lag = false; try { dxMemoRun(() => dxDrawExplorer(dxPrep())); } catch(e) {} }
     const s = document.getElementById(map[m]); if (s) { window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); s.classList.add('dx-flash'); setTimeout(() => s.classList.remove('dx-flash'), 1200); } });
 }
@@ -15800,8 +15972,8 @@ function qlLabRender(){
   b.innerHTML = `<h2 class="pb-h">Was deine Antworten zeigen</h2>
     <p class="pb-p">Jede Testfrage wird an deinem nächsten Tag gemessen: Energie, Stimmung, Schlaf, Trainingslust und Trainingsleistung — und mit Nachtmodus auch an Schnarchen und Unruhe. Gezeigt wird die stärkste Wirkung.</p>
     ${qlLabHTML()}
-    <div class="pb-sec">Neue Ideen von Claude</div>
-    <div class="ql-hyp" id="qhBox">${qhBoxHTML()}</div>
+    ${kzExtra('hyp') ? `<div class="pb-sec">Neue Ideen von Claude</div>
+    <div class="ql-hyp" id="qhBox">${qhBoxHTML()}</div>` : ''}
     <div class="pb-sec">Blitzfragen tagsüber</div><div class="ql-s" style="margin-bottom:10px">Ab und zu beim Öffnen der App (8–20 Uhr, höchstens 2× am Tag) eine einzige Frage zu deinem Zustand gerade — z. B. vor dem Training. So lernt die App, wie sich Tagesform und Leistung zusammen verhalten.</div>
     <button class="pb-chip sm${localStorage.getItem('cutplan_blitz_off') === '1' ? '' : ' on'}" id="bzTg" onclick="localStorage.setItem('cutplan_blitz_off', localStorage.getItem('cutplan_blitz_off') === '1' ? '0' : '1'); qlLabRender()">${localStorage.getItem('cutplan_blitz_off') === '1' ? 'Aus — einschalten' : 'An'}</button>
     ${bl.length ? `<div class="ql-s" style="margin:10px 0 24px">${bl.length} Momentaufnahmen gesammelt · Ø „fit fürs Training“: ${(() => { const f = bl.filter(x => x.q === 'preFit'); return f.length ? fmtNum(Math.round(_mean(f.map(x => x.v)) * 10) / 10) : '–'; })()}</div>` : ''}`;
@@ -15809,7 +15981,7 @@ function qlLabRender(){
 
 function qlFinishHTML(){
   try { const f = qlMemo(() => { const today = localDateStr(Date.now()); return qlAll().filter(x => (CK && CK.plan || []).includes(x.id) && !QL_CORE.includes(x.id)).map(x => [x, qlStats(x, today)]).filter(([x, s]) => s.status === 'effekt'); });
-    const hyp = qhDue() && localStorage.getItem(KZ_KEY) && Object.keys(loadCheckins()).length >= 21;
+    const hyp = kzExtra('hyp') && qhDue() && localStorage.getItem(KZ_KEY) && Object.keys(loadCheckins()).length >= 21;
     return `<button class="ql-link" onclick="closeCheckout();openQlLab()"><span>🧪</span><span><b>Fragen-Labor</b><small>${f.length ? `${f.length} deiner heutigen Fragen zeigen schon einen Effekt` : 'Was deine Antworten bisher zeigen'}${hyp ? ' · neue Testfragen von Claude verfügbar' : ''}</small></span><em>›</em></button>`;
   } catch(e) { return ''; }
 }
@@ -18874,7 +19046,7 @@ function renderDashboard(){
     goalEl.innerHTML = `
       <div class="goal-line"><span style="color:var(--ink-dim)">Start</span><b>${start} kg</b></div>
       <div class="goal-line"><span style="color:var(--ink-dim)">Aktuell</span><b>${cur} kg</b></div>
-      <div class="goal-line"><span style="color:var(--ink-dim)">Ziel (12% KFA)</span><b>${target} kg</b></div>
+      <div class="goal-line"><span style="color:var(--ink-dim)">Zielgewicht</span><b>${target} kg</b></div>
       <div class="bar" style="height:10px; margin:10px 0 6px;"><span style="width:${pct}%; background:var(--lime)"></span></div>
       <div style="text-align:center; font-size:12px; color:var(--ink-dim);">${Math.round(pct)}% geschafft · noch ${Math.max(0, Math.round((cur-target)*10)/10)} kg</div>`;
   } else {
@@ -19165,8 +19337,8 @@ async function startLiveCamera(){
 
     await new Promise(r => setTimeout(r, 1200));
     if (!video.videoWidth) {
-      statusEl.textContent = 'Live-Bild bleibt schwarz (bekannte iOS-Einschränkung). Nutze bitte „Foto aufnehmen“ — das funktioniert zuverlässig.';
-      hint.style.display = 'flex';
+      statusEl.textContent = 'Live-Bild bleibt schwarz. Nutze bitte „Foto aufnehmen“ — das funktioniert immer.';
+      hint.style.display = 'flex'; const ht = hint.querySelector('.sph-title'); if (ht) ht.textContent = 'Barcode fotografieren';
       if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
       return;
     }
@@ -19177,8 +19349,8 @@ async function startLiveCamera(){
     });
     statusEl.textContent = 'Bild läuft (' + video.videoWidth + '×' + video.videoHeight + ') — Barcode in den Rahmen halten…';
   } catch(e) {
-    statusEl.textContent = 'Live-Kamera nicht möglich (' + e.message + '). Nutze „Foto aufnehmen“.';
-    hint.style.display = 'flex';
+    statusEl.textContent = (e && e.name === 'NotAllowedError' ? 'Kamera-Zugriff nicht erlaubt (Einstellungen → Kaizen bzw. Safari → Kamera).' : 'Live-Kamera nicht möglich.') + ' Nutze „Foto aufnehmen“.';
+    hint.style.display = 'flex'; { const ht = hint.querySelector('.sph-title'); if (ht) ht.textContent = 'Barcode fotografieren'; }
   }
 }
 
@@ -19188,8 +19360,9 @@ function startScanner(){
   const hint = document.getElementById('scanPhotoHint');
   overlay.classList.add('open');
   hint.style.display = 'flex';
-  statusEl.textContent = 'Bereit — „Foto aufnehmen“ antippen.';
+  statusEl.textContent = 'Kamera wird gestartet …';
   initPhotoScan();
+  startLiveCamera();
 }
 
 function initScanner(){
@@ -19206,12 +19379,14 @@ function initScanner(){
   const photoBtn = document.getElementById('scanPhotoBtn');
   if (photoBtn && !photoBtn.dataset.bound) {
     photoBtn.dataset.bound = '1';
-    photoBtn.onclick = () => { initPhotoScan(); document.getElementById('scanFileInput').click(); };
+    photoBtn.onclick = () => { initPhotoScan(); if (zxingReader) { try { zxingReader.reset(); } catch(e) {} zxingReader = null; } if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; } document.getElementById('scanFileInput').click(); };
   }
+  const cancel = document.getElementById('scanCancel');
+  if (cancel && !cancel.dataset.bound) { cancel.dataset.bound = '1'; cancel.onclick = stopScanner; }
   const liveBtn = document.getElementById('scanLiveBtn');
   if (liveBtn && !liveBtn.dataset.bound) {
     liveBtn.dataset.bound = '1';
-    liveBtn.onclick = startLiveCamera;
+    liveBtn.onclick = () => { if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; } if (zxingReader) { try { zxingReader.reset(); } catch(e) {} zxingReader = null; } startLiveCamera(); };
   }
 }
 
