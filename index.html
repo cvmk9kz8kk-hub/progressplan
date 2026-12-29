@@ -10118,7 +10118,7 @@ function renderAppSettings(){
       <button class="set-nav" data-go="goals"><span><b>Deine Ziele</b><small>Worauf die App besonders achten soll</small></span><em>›</em></button>
       <button class="set-nav" data-go="tplan"><span><b>Trainingsplan</b><small>Aktiven Plan wählen oder bauen</small></span><em>›</em></button>
     </div>
-    <div class="set-info">Kaizen Health v28.0 · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
+    <div class="set-info">Kaizen Health v28.1 · ${Math.round(used / 1024)} KB Daten auf diesem Gerät · ${_kzsOn ? 'verschlüsselt synchronisiert' : 'alles bleibt lokal'}</div>`;
   box.querySelectorAll('[data-set]').forEach(el => {
     const k = el.dataset.set;
     const handler = () => {
@@ -11766,12 +11766,12 @@ function dxSpanDays(){
   ['cutplan_sleep_v1', 'cutplan_checkin_v1', 'cutplan_vitals_v1', 'cutplan_weight_v1', 'cutplan_hkdaily_v1', 'cutplan_steps_v1'].forEach(k => { const ks = Object.keys(_js(k)).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).sort(); if (ks[0] && ks[0] < min) min = ks[0]; });
   try { Object.values(loadProgress()).forEach(a => (a || []).forEach(e => { if (e.date && e.date < min) min = e.date; })); } catch(e) {}
   const n = Math.round((new Date(localDateStr(Date.now()) + 'T12:00:00') - new Date(min + 'T12:00:00')) / 864e5) + 1;
-  return Math.max(30, Math.min(1100, n));
+  return Math.max(30, Math.min(4000, n));
 }
 
 // ---------- Kennzahlen (je Tag) ----------
 function dxMetrics(){
-  const SL = _js('cutplan_sleep_v1'), V = _js('cutplan_vitals_v1'), ST = _js('cutplan_steps_v1'), W = _js('cutplan_weight_v1'), CI = loadCheckins();
+  const SL = _js('cutplan_sleep_v1'), V = _js('cutplan_vitals_v1'), ST = _js('cutplan_steps_v1'), W = _js('cutplan_weight_v1'), CI = loadCheckins(), BO = _js('cutplan_body_v1');
   let PB = {}; try { PB = performanceByDate(); } catch(e) {}
   const ci = k => d => { const v = (CI[d] || {})[k]; return v ? +v : null; };
   return {
@@ -11794,6 +11794,10 @@ function dxMetrics(){
     sts: { l: 'Stress', u: ' / 5', dec: 1, f: ci('stress'), up: false },
     slq: { l: 'Schlafqualität', u: ' / 5', dec: 1, f: ci('sleepQ'), up: true },
     bed: { l: 'Einschlafzeit', u: '', f: d => { try { return slBedOf(d); } catch(e) { return null; } }, up: null, fmt: dxHM },
+    pwv: { l: 'Gefäßsteifigkeit (PWV)', u: ' m/s', dec: 1, f: d => BO[d] && BO[d].pwv ? +BO[d].pwv : null, up: false },
+    hrw: { l: 'Puls beim Wiegen', u: ' bpm', f: d => BO[d] && BO[d].hr ? +BO[d].hr : null, up: false },
+    sys: { l: 'Blutdruck systolisch', u: ' mmHg', f: d => BO[d] && BO[d].sys ? +BO[d].sys : null, up: false },
+    dia: { l: 'Blutdruck diastolisch', u: ' mmHg', f: d => BO[d] && BO[d].dia ? +BO[d].dia : null, up: false },
   };
 }
 // Alles, was die Grafiken brauchen — einmal je Zeitraum und Datenstand berechnet
@@ -11802,10 +11806,10 @@ function dxData(){
   const ver = ['cutplan_sleep_v1', 'cutplan_checkin_v1', 'cutplan_vitals_v1', 'cutplan_progress_v1', 'cutplan_weight_v1', 'cutplan_hkdaily_v1', 'cutplan_body_v1', 'cutplan_tests_v1', 'cutplan_steps_v1', 'cutplan_nights_v1'].map(k => (localStorage.getItem(k) || '').length).join('|');
   const key = today + '|' + span + '|' + ver;
   if (DX.cache && DX.cache.key === key) return DX.cache;
-  const all = []; for (let i = span * 2 - 1; i >= 0; i--) all.push(addDays(today, -i));   // doppelter Zeitraum: für den Vergleich mit der Vorperiode
+  const back = DX.range ? span * 2 : span, all = []; for (let i = back - 1; i >= 0; i--) all.push(addDays(today, -i));   // doppelter Zeitraum: für den Vergleich mit der Vorperiode (nicht bei „Alles“)
   const M = dxMetrics(), V = {}, prev = {};
-  const get = k => { if (!V[k]) { const a = all.map(d => { try { const v = M[k].f(d); return v === undefined || v === null || isNaN(v) ? null : v; } catch(e) { return null; } }); prev[k] = a.slice(0, span); V[k] = a.slice(span); } return V[k]; };
-  DX.cache = { key, span, today, dates: all.slice(span), M, get, prev: k => { get(k); return prev[k]; } };
+  const get = k => { if (!V[k]) { const a = all.map(d => { try { const v = M[k].f(d); return v === undefined || v === null || isNaN(v) ? null : v; } catch(e) { return null; } }); prev[k] = a.slice(0, back - span); V[k] = a.slice(back - span); } return V[k]; };
+  DX.cache = { key, span, today, dates: all.slice(back - span), M, get, prev: k => { get(k); return prev[k]; } };
   return DX.cache;
 }
 
@@ -11817,15 +11821,16 @@ function dxHideTip(el){ const t = el.querySelector('.dx-tip'); if (t) t.style.di
 function dxXTicks(dates, X, H){
   const n = dates.length; if (!n) return '';
   const long = n > 120, out = []; let last = '';
-  if (long) dates.forEach((d, i) => { const m = d.slice(0, 7); if (m !== last && d.slice(8) <= '07') { last = m; out.push([i, DX_MON[+d.slice(5, 7) - 1] + (d.slice(5, 7) === '01' ? ' ' + d.slice(2, 4) : '')]); } });
+  if (n > 760) dates.forEach((d, i) => { const y = d.slice(0, 4); if (y !== last && (d.slice(5) <= '01-07' || i === 0)) { last = y; if (i === 0 && d.slice(5) > '03-01') return; out.push([i, y]); } });
+  else if (long) dates.forEach((d, i) => { const m = d.slice(0, 7); if (m !== last && d.slice(8) <= '07') { last = m; out.push([i, DX_MON[+d.slice(5, 7) - 1] + (d.slice(5, 7) === '01' ? ' ' + d.slice(2, 4) : '')]); } });
   else { const k = Math.max(1, Math.round(n / 6)); for (let i = 0; i < n; i += k) out.push([i, fmtDate(dates[i])]); }
   // nur so viele Beschriftungen, wie nebeneinander passen
   const thin = []; let lx = -1e9; out.forEach(([i, l]) => { const x = X(i); if (x - lx >= (long ? 40 : 46)) { thin.push([i, l]); lx = x; } });
   return thin.map(([i, l]) => `<text x="${X(i)}" y="${H - 4}" class="dx-ax" text-anchor="middle">${l}</text>`).join('');
 }
-function dxPath(vals, X, Y, connect){
-  let d = '', pen = false;
-  vals.forEach((v, i) => { if (v === null || v === undefined) { if (!connect) pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; });
+function dxPath(vals, X, Y, connect, maxGap){
+  let d = '', pen = false, li = -1;
+  vals.forEach((v, i) => { if (v === null || v === undefined) { if (!connect) pen = false; return; } if (pen && maxGap && i - li > maxGap) pen = false; d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; li = i; });
   return d;
 }
 // Linien: mehrere Reihen auf EINER Achse, Fadenkreuz + Tooltip
@@ -11844,7 +11849,7 @@ function dxLine(el, o){
   nz.ticks.filter(t => t >= lo - 1e-9 && t <= hi + 1e-9).forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="dx-grid"/><text x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end" class="dx-ax">${yf(t)}</text>`);
   if (!o.noX) s += dxXTicks(o.x, X, H);
   o.series.forEach(se => { if (se.raw) se.raw.forEach((v, i) => { if (v !== null && v !== undefined) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${n > 200 ? 1.4 : 2}" fill="${se.c}" opacity=".32"/>`; }); });
-  o.series.forEach(se => { const p = dxPath(se.v, X, Y, se.connect);
+  o.series.forEach(se => { const p = dxPath(se.v, X, Y, se.connect, se.connect ? (se.gap || 60) : 0);
     if (se.area && p) { const idx = se.v.map((v, i) => v === null || v === undefined ? null : i).filter(i => i !== null); s += `<path d="${p} L${X(idx[idx.length - 1])} ${H - B} L${X(idx[0])} ${H - B}Z" fill="${se.c}" opacity=".1"/>`; }
     s += `<path d="${p}" fill="none" stroke="${se.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${se.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
     if (se.dots) se.v.forEach((v, i) => { if (v !== null && v !== undefined) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="${se.c}" stroke="var(--card)" stroke-width="1.5"/>`; }); });
@@ -12021,6 +12026,7 @@ function dxView(){
   tbl('dxHV', ['Tag', 'HRV', 'Ruhepuls'], () => D.map((d, i) => [dxDayLbl(d), dxN(g('hrv')[i]), dxN(g('rhr')[i])]).filter(r => r[1] !== '–' || r[2] !== '–').reverse());
   tbl('dxLF', ['Übung', 'Bestes 1RM (geschätzt)', 'am', 'Veränderung im Zeitraum'], () => (DX._lifts || []).map(l => [svgEsc(l.n), dxN(l.best, 1) + ' kg', fmtDate(l.bestD), l.chg === null ? '–' : (l.chg > 0 ? '+' : '') + dxN(l.chg, 1) + ' %']));
   tbl('dxWV', ['Woche ab', 'Volumen'], () => (DX._wv || []).map(w => [fmtDate(w[0]), dxN(w[1] / 1000, 1) + ' t']).reverse());
+  tbl('dxPW', ['Tag', 'PWV', 'Puls beim Wiegen'], () => D.map((d, i) => [dxDayLbl(d), dxN(g('pwv')[i], 1) + ' m/s', dxN(g('hrw')[i])]).filter(r => r[1] !== '– m/s').reverse());
   tbl('dxWG', ['Tag', 'Gewicht', 'Trend (7 T)'], () => D.map((d, i) => [dxDayLbl(d), dxN(g('wgt')[i], 1), dxN(DX._wt ? DX._wt[i] : null, 1)]).filter(r => r[1] !== '–').reverse());
   tbl('dxSL', ['Nacht zum', 'Schlaf', 'Bedarf', 'Schlafleistung'], () => D.map((d, i) => { const s = sleepScore(d); return [dxDayLbl(d), dxN(g('slh')[i], 1) + ' h', s ? dxN(s.need, 1) + ' h' : '–', dxN(g('slp')[i])]; }).filter(r => r[1] !== '– h').reverse());
   h += dxCard('dxRS', 'Erholung & Schlafleistung', `Gleitender 7-Tage-Schnitt · beide in %`, 8) + dxCard('dxCal', 'Erholungs-Kalender', 'Jeder Tag ein Feld', 4)
@@ -12037,8 +12043,8 @@ function dxView(){
   // --- Körper & Longevity
   h += `<div class="dx-sec" id="dxs-ko"><div class="dx-sh"><span>Körper & Longevity</span></div><div class="dx-grid">
     ${dxCard('dxWG', 'Gewicht', 'Punkte = Messungen · Linie = 7-Tage-Trend', 8)}${dxCard('dxBC', 'Körperzusammensetzung', 'Waagen-Messungen im Zeitraum', 4)}
-    ${dxCard('dxVO', 'VO2max', 'Ausdauer-Fitness · Bänder = Laborwerte deiner Alters- und Geschlechtsgruppe', 6)}${dxCard('dxLG', 'Longevity-Profil', 'Die stärksten Marker für ein langes, gesundes Leben', 6)}
-    ${dxCard('dxLT', 'Leistungstests', 'Deine Messungen aus dem Tagesform-Check und Fitness-Test', 12)}</div></div>`;
+    ${dxCard('dxVO', 'VO2max', 'Ausdauer-Fitness · Bänder = Laborwerte deiner Alters- und Geschlechtsgruppe', 6)}${dxCard('dxPW', 'Gefäßsteifigkeit', 'Pulswellengeschwindigkeit (Withings) · niedriger = elastischere Gefäße', 6)}
+    ${dxCard('dxLG', 'Longevity-Profil', 'Die stärksten Marker für ein langes, gesundes Leben', 6)}${dxCard('dxLT', 'Leistungstests', 'Deine Messungen aus dem Tagesform-Check und Fitness-Test', 6)}</div></div>`;
   // --- Schlaf
   h += `<div class="dx-sec" id="dxs-sl"><div class="dx-sh"><span>Schlaf</span></div><div class="dx-grid">
     <div class="dx-tiles dx-s12 dx-tiles4" id="dxSlK"></div>
@@ -12106,8 +12112,8 @@ function dxDraw(){
   $('dxBC-b').innerHTML = bc.length ? bc.map((x, j) => { const f = x[1][0].v, l = x[1][x[1].length - 1].v, dd = l - f; return `<div class="dx-bc"><div class="dx-bc-h"><span>${x[0]}</span><b>${dxN(l, 1)} ${x[2]}</b><em class="${(x[0] === 'Muskelmasse') === (dd >= 0) ? 'gut' : 'schl'}">${dd >= 0 ? '+' : '−'}${dxN(Math.abs(dd), 1)}</em></div><div id="dxBC${j}" class="dx-bc-c"></div></div>`; }).join('')
     : '<div class="dx-empty">Für den Verlauf braucht es mindestens zwei Waagen-Messungen mit Körperfett — z. B. per Withings-Import.</div>';
   bc.forEach((x, j) => { const v = D.map(() => null), ix = {}; D.forEach((d, i) => ix[d] = i); x[1].forEach(p => { if (ix[p.d] !== undefined) v[ix[p.d]] = p.v; });
-    dxLine($('dxBC' + j), { x: D, h: 64, noX: true, series: [{ name: x[0], v, c: x[3], connect: true }], dec: 1, yFmt: q => dxN(q, 1), ticks: 2, endLabels: false, label: x[0] }); });
-  dxDrawVO2(P); dxDrawLongevity(P); dxDrawTests(P);
+    dxLine($('dxBC' + j), { x: D, h: 64, noX: true, series: [{ name: x[0], v, c: x[3], connect: true }], dec: 1, yFmt: q => dxN(q, x[2] === '%' ? 0 : 0), ticks: 1, endLabels: false, label: x[0] }); });
+  dxDrawVO2(P); dxDrawPWV(P); dxDrawLongevity(P); dxDrawTests(P);
 
   // ---- Schlaf
   const sh = g('slh'), needs = D.map(d => { const s = sleepScore(d); return s ? s.need : null; }), nd = dxMean(needs), shm = dxMean(sh);
@@ -12153,7 +12159,7 @@ function dxDrawMatrix(P){
 let dxEx = { x: 'slh', y: 'rec', lag: false };
 function dxDrawExplorer(P){
   const el = document.getElementById('dxEX-b'); if (!el) return; const { C, D } = P, M = C.M;
-  const keys = ['slh', 'slp', 'rec', 'hrv', 'rhr', 'str', 'stp', 'day', 'act', 'kcal', 'prot', 'wgt', 'perf', 'ene', 'moo', 'sts', 'slq', 'bed'];
+  const keys = ['slh', 'slp', 'rec', 'hrv', 'rhr', 'str', 'stp', 'day', 'act', 'kcal', 'prot', 'wgt', 'perf', 'ene', 'moo', 'sts', 'slq', 'bed', 'pwv', 'hrw'];
   const opt = sel => keys.map(k => `<option value="${k}" ${k === sel ? 'selected' : ''}>${M[k].l}</option>`).join('');
   const xv = C.get(dxEx.x), yv = C.get(dxEx.y), pts = [];
   D.forEach((d, i) => { const j = dxEx.lag ? i + 1 : i; if (j >= D.length) return; const x = xv[i], y = yv[j]; if (x !== null && y !== null) pts.push({ x, y, d: D[j] }); });
@@ -12180,6 +12186,19 @@ function dxDrawVO2(P){
     tip: i => { const p = dxVO2Pct(v[i]); return p !== null && v[i] !== null ? `<div class="dx-tip-n">besser als ca. ${Math.round(p)} % deiner Altersgruppe</div>` : ''; },
     empty: 'Noch keine VO2max-Werte. Die Apple Watch schätzt sie bei Outdoor-Gehen, -Laufen oder -Wandern — per Apple-Health-Import übernehmen.' });
 }
+// Normalwerte der Pulswellengeschwindigkeit (Reference Values for Arterial Stiffness' Collaboration, Eur Heart J 2010): Median und 10.–90. Perzentil
+const DX_PWV = [[0, 6.1, 5.3, 7.1], [30, 6.4, 5.2, 8.0], [40, 6.9, 5.9, 8.6], [50, 8.1, 6.3, 10.0], [60, 9.7, 7.9, 13.1]];
+function dxPwvRef(){ const { age } = dxAgeSex(); if (!age) return null; let r = DX_PWV[0]; DX_PWV.forEach(x => { if (age >= x[0]) r = x; }); return { med: r[1], p10: r[2], p90: r[3], grp: r[0] ? (r[0] >= 60 ? '60+' : r[0] + '–' + (r[0] + 9)) : 'unter 30' }; }
+function dxDrawPWV(P){
+  const { D, g } = P, el = document.getElementById('dxPW-b'); if (!el) return;
+  const v = g('pwv'), n = v.filter(x => x !== null).length, ref = dxPwvRef();
+  if (!n) { el.innerHTML = '<div class="dx-empty">Noch keine Messwerte. Withings-Waagen mit Gefäß-Messung (z. B. Body Cardio, Body Scan) liefern sie — im Withings-Export steckt die Datei <b>pwv.csv</b>.</div>'; return; }
+  dxLine(el, { x: D, h: 300, series: [{ name: 'PWV', v: dxMA(v, n > 60 ? 15 : 5, 1), raw: v, c: 'var(--dx-5)', connect: true }], dec: 1, yFmt: q => dxN(q, 1) + ' m/s', label: 'Pulswellengeschwindigkeit',
+    bands: ref ? [{ from: ref.p10, to: ref.p90, c: 'var(--dx-5)', o: .08, l: 'Normalbereich ' + ref.grp + ' J.' }] : [], refs: ref ? [{ v: ref.med, l: 'Median ' + ref.grp }] : [],
+    min: Math.floor(Math.min(...v.filter(x => x !== null), ref ? ref.p10 : 99) - 0.5), max: Math.ceil(Math.max(...v.filter(x => x !== null), ref ? ref.p90 : 0) + 0.5),
+    tip: i => { const h = g('hrw')[i]; return h ? `<div class="dx-tip-n">Puls beim Wiegen: ${h} bpm</div>` : ''; } });
+  el.insertAdjacentHTML('beforeend', `<div class="dx-mleg"><span class="dx-mleg-n">Vergleichswerte stammen aus klinischen Messungen (Halsschlagader–Leiste). Die Waage misst anders — nutze vor allem deinen eigenen Verlauf.</span></div>`);
+}
 function dxDrawLongevity(P){
   const { D, g, span, today } = P, el = document.getElementById('dxLG-b'); if (!el) return;
   const last = (k, n) => dxMean(g(k).slice(-(n || 30))), { sex } = dxAgeSex(), rows = [];
@@ -12192,6 +12211,11 @@ function dxDrawLongevity(P){
   rows.push(['Krafttraining', dxN(tdays, 1) + ' × / Woche', tdays >= 2 ? dxStatus('good', 'erfüllt') : tdays >= 1 ? dxStatus('warn', 'knapp') : dxStatus('bad', 'zu wenig'), 'Ø letzte 4 Wochen', 'WHO: mindestens 2 Tage pro Woche']);
   const sh = last('slh'); if (sh !== null) rows.push(['Schlafdauer', dxN(sh, 1) + ' h', sh >= 7 && sh <= 9 ? dxStatus('good', 'im Ziel') : sh >= 6.5 ? dxStatus('warn', 'knapp') : sh > 9 ? dxStatus('ok', 'lang') : dxStatus('bad', 'zu kurz'), 'Ø letzte 30 Nächte', 'Empfohlen: 7–9 Stunden']);
   const bsd = dxSD(g('bed').slice(-30)); if (bsd) rows.push(['Schlafrhythmus', '± ' + dxN(bsd * 60) + ' min', bsd * 60 <= 30 ? dxStatus('good', 'regelmäßig') : bsd * 60 <= 60 ? dxStatus('warn', 'schwankt') : dxStatus('bad', 'unregelmäßig'), 'Streuung der Einschlafzeit', 'Regelmäßiger Schlaf hängt stärker mit Gesundheit zusammen als die Dauer allein']);
+  { const a = g('pwv').filter(x => x !== null), ref = dxPwvRef(); if (a.length) { const pv = dxMean(a.slice(-7));
+    rows.push(['Gefäßsteifigkeit', dxN(pv, 1) + ' m/s', pv > 10 ? dxStatus('bad', 'erhöht') : !ref ? dxStatus('ok', 'Alter fehlt') : pv <= ref.med ? dxStatus('good', 'elastisch') : pv <= ref.p90 ? dxStatus('ok', 'im Normalbereich') : dxStatus('warn', 'eher steif'),
+      ref ? `Ø letzte 7 Messungen · Median ${ref.grp} J.: ${dxN(ref.med, 1)}` : 'Ø letzte 7 Messungen', 'Steife Gefäße gehen mit höherem Herz-Kreislauf-Risiko einher; über 10 m/s gilt klinisch als auffällig']); } }
+  { const sy = g('sys').filter(x => x !== null), di = g('dia').filter(x => x !== null); if (sy.length >= 3 && di.length >= 3) { const s = dxMean(sy.slice(-7)), d = dxMean(di.slice(-7));
+    rows.push(['Blutdruck', dxN(s) + '/' + dxN(d), s < 120 && d < 80 ? dxStatus('good', 'optimal') : s < 130 && d < 85 ? dxStatus('ok', 'normal') : s < 140 && d < 90 ? dxStatus('warn', 'hoch-normal') : dxStatus('bad', 'erhöht'), 'Ø letzte 7 Messungen', 'Einteilung nach europäischen Leitlinien (ESC/ESH)']); } }
   let bf = null; try { const b = bodySeries().bf; if (b.length) bf = b[b.length - 1].v; } catch(e) {}
   if (bf !== null) { const [g1, g2] = sex === 'w' ? [30, 35] : [20, 25]; rows.push(['Körperfett', dxN(bf, 1) + ' %', bf <= g1 ? dxStatus('good', 'gesund') : bf <= g2 ? dxStatus('warn', 'leicht erhöht') : dxStatus('bad', 'erhöht'), 'letzte Messung', 'Orientierung, Waagen messen ungenau']); }
   const gr = (() => { try { const a = ltOf('grip'); return a.length ? a[a.length - 1].v : null; } catch(e) { return null; } })();
@@ -12206,7 +12230,7 @@ function dxDrawTests(P){
     return `<div class="dx-mini-c"><div class="dx-bc-h"><span>${L.n}</span><b>${ltFmt(t, l)}</b><em class="${Math.abs(ch) < 1 ? '' : good ? 'gut' : 'schl'}">${ch >= 0 ? '+' : '−'}${dxN(Math.abs(ch), 1)} %</em></div><div id="dxLT_${t}" class="dx-bc-c"></div></div>`; }).join('')}</div>`;
   const ix = {}; D.forEach((d, i) => ix[d] = i);
   T.forEach(([t, a], j) => { const v = D.map(() => null); a.forEach(x => { if (ix[x.d] !== undefined) v[ix[x.d]] = x.v; });
-    dxLine(document.getElementById('dxLT_' + t), { x: D, h: 80, noX: true, series: [{ name: LT[t].n, v, c: DX_LIFT_COL[j % 4], connect: true, dots: a.length <= 30 }], dec: LT[t].dec, yFmt: q => dxN(q, LT[t].dec), ticks: 2, endLabels: false, label: LT[t].n }); });
+    dxLine(document.getElementById('dxLT_' + t), { x: D, h: 80, noX: true, series: [{ name: LT[t].n, v, c: DX_LIFT_COL[j % 4], connect: true, dots: a.length <= 30 }], dec: LT[t].dec, yFmt: q => dxN(q, LT[t].dec), ticks: 1, endLabels: false, label: LT[t].n }); });
 }
 
 // ---------- Ansicht ----------
@@ -16579,7 +16603,7 @@ async function withingsCsvFiles(file){
   if (!(head[0] === 0x50 && head[1] === 0x4b)) return [{ name: file.name, text: await file.text() }];
   const files = [];
   for (const ent of await zipAllEntries(file)) {
-    if (/\.csv$/i.test(ent.name)) files.push({ name: ent.name, text: await zipReadText(file, ent) });
+    if (/\.csv$/i.test(ent.name) && !/(^|\/)raw_/i.test(ent.name) && ent.csize < 8e6) files.push({ name: ent.name, text: await zipReadText(file, ent) });
   }
   for (const ent of (await zipAllEntries(file)).filter(e => /\.zip$/i.test(e.name))) {
     const lh = new DataView(await file.slice(ent.lho, ent.lho + 30).arrayBuffer()), off = ent.lho + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
@@ -16606,7 +16630,7 @@ const WI_COLS = [   // [Schlüssel in der App, Erkennung der Spalte, Art]
   ['lean', /(fat free|fettfrei|magermasse|lean)/, 'kg'], ['muscle', /(muscle|muskel)/, 'kg'], ['bone', /(bone|knochen)/, 'kg'],
   ['waterKg', /(hydration|wasser|water)/, 'kg'], ['visceral', /(visceral|viszeral)/, 'num'],
   ['bmr', /(basal|grundumsatz|bmr)/, 'num'], ['pwv', /(pulse wave|pulswelle)/, 'num'], ['vasc', /(vascular age|gef(ä|a)ssalter|gef(ä|a)ßalter)/, 'num'],
-  ['nerve', /(nerve|nerven)/, 'num'], ['hr', /(heart rate|herzfrequenz|puls\b)/, 'num'],
+  ['nerve', /(nerve|nerven)/, 'num'], ['hr', /(heart rate|herzfrequenz|puls\b)/, 'num'], ['sys', /(systol)/, 'num'], ['dia', /(diastol)/, 'num'],
   ['w', /^(weight|gewicht|poids)/, 'kg'],
 ];
 function wiNum(s, delim){ s = String(s || '').trim(); if (!s) return null; if (delim === ';' || /^\d+,\d+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); const v = parseFloat(s); return isNaN(v) ? null : v; }
@@ -16622,6 +16646,7 @@ function parseWithingsFiles(files){
     const { rows, delim } = csvRows(f.text); if (rows.length < 2) return;
     const hdr = rows[0].map(h => h.toLowerCase().trim()), map = {};
     hdr.forEach((h, i) => { const c = WI_COLS.find(([k, re]) => re.test(h) && !(k in map) && !(k === 'w' && /fat|fett|lean|mager/.test(h))); if (c) map[c[0]] = { i, kind: c[2], lb: /\(lb|lbs|pound/.test(h), pct: /%/.test(h) }; });
+    { const vi = hdr.indexOf('value'), fn = f.name.split('/').pop().toLowerCase(); if (vi >= 0 && !Object.keys(map).some(k => k !== 'date')) { const k = /pwv|pulse_wave/.test(fn) ? 'pwv' : null; if (k) map[k] = { i: vi, kind: 'num' }; } }
     seen.push({ name: f.name.split('/').pop(), cols: rows[0].length, mapped: Object.keys(map).filter(k => k !== 'date') });
     if (!('date' in map) || Object.keys(map).length < 2) return;
     rows.slice(1).forEach(r => {
@@ -16663,7 +16688,7 @@ function applyWithings(days){
   return { nDays, nVals, kept, ok };
 }
 const WI_LABEL = { w: 'Gewicht', fatKg: 'Fettmasse', bf: 'Körperfett %', lean: 'Magermasse', muscle: 'Muskelmasse', bone: 'Knochenmasse', waterKg: 'Wasser',
-  visceral: 'Viszeralfett', bmr: 'Grundumsatz', pwv: 'Pulswellengeschw.', vasc: 'Gefäßalter', nerve: 'Nervengesundheit', hr: 'Puls' };
+  visceral: 'Viszeralfett', bmr: 'Grundumsatz', pwv: 'Gefäßsteifigkeit (PWV)', vasc: 'Gefäßalter', nerve: 'Nervengesundheit', hr: 'Puls beim Wiegen', sys: 'Blutdruck systolisch', dia: 'Blutdruck diastolisch' };
 function renderWithingsImporter(){
   const el = document.getElementById('wiImporter'); if (!el || el.dataset.done) return; el.dataset.done = '1';
   el.innerHTML = `<div class="card-title">Withings-Export importieren</div>
@@ -16671,18 +16696,18 @@ function renderWithingsImporter(){
     <ol class="sc-steps">
       <li><b>Withings-App</b> öffnen → <b>Profil</b> → <b>Einstellungen</b> → <b>„Meine Daten herunterladen"</b>. Alternativ im Browser auf withings.com anmelden → Einstellungen → Datenexport.</li>
       <li>Withings schickt dir eine <b>E-Mail mit einem Link</b>. Die ZIP-Datei über den Link herunterladen und in <b>Dateien</b> sichern — nicht entpacken.</li>
-      <li>Hier auf <b>„Withings-Export wählen"</b> tippen. Die App liest die Datei direkt auf dem iPhone.</li>
+      <li>Hier auf <b>„Withings-Export wählen"</b> tippen und die ZIP wählen — oder aus dem entpackten Ordner <b>weight.csv, pwv.csv und bp.csv</b> zusammen markieren (am Mac mit ⌘). Die App liest die Dateien direkt auf dem Gerät.</li>
     </ol>
-    <label class="hk-pick"><input type="file" id="wiFile" accept=".zip,.csv,application/zip,text/csv" hidden>⤓ Withings-Export wählen</label>
+    <label class="hk-pick"><input type="file" id="wiFile" accept=".zip,.csv,application/zip,text/csv" multiple hidden>⤓ Withings-Export wählen</label>
     <div id="wiStatus" class="hk-status"></div>`;
   document.getElementById('wiFile').onchange = async (ev) => {
-    const f = ev.target.files && ev.target.files[0]; if (!f) return; const st = document.getElementById('wiStatus');
+    const fl = ev.target.files ? [...ev.target.files] : []; if (!fl.length) return; const st = document.getElementById('wiStatus');
     st.innerHTML = '<div class="ci-hint">Lese Withings-Export …</div>';
     try {
-      const files = await withingsCsvFiles(f), P = parseWithingsFiles(files), ds = Object.keys(P.days).sort();
+      const files = []; for (const f of fl) (await withingsCsvFiles(f)).forEach(x => files.push(x)); const P = parseWithingsFiles(files), ds = Object.keys(P.days).sort();
       if (!ds.length) { st.innerHTML = `<div class="quick-msg c-down">Keine Waagen-Messungen gefunden. Gelesene Dateien: ${P.seen.map(s => svgEsc(s.name)).join(', ') || 'keine'}. Schick mir gern die Spaltennamen, dann passe ich den Import an.</div>`; return; }
       const cnt = k => ds.filter(d => P.days[d][k] !== undefined).length;
-      st.innerHTML = `<div class="hk-sum">${['w', 'muscle', 'fatKg', 'bone', 'waterKg', 'visceral'].filter(k => cnt(k)).map(k => `<div><span>${WI_LABEL[k]}</span><b>${cnt(k)} Tage</b><small>bis ${fmtDate(ds.filter(d => P.days[d][k] !== undefined).pop())}</small></div>`).join('')}</div>
+      st.innerHTML = `<div class="hk-sum">${['w', 'muscle', 'fatKg', 'bone', 'waterKg', 'visceral', 'pwv', 'hr', 'sys', 'dia'].filter(k => cnt(k)).map(k => `<div><span>${WI_LABEL[k]}</span><b>${cnt(k)} Tage</b><small>bis ${fmtDate(ds.filter(d => P.days[d][k] !== undefined).pop())}</small></div>`).join('')}</div>
         <div class="ci-hint">${ds.length} Messtage von ${fmtDate(ds[0])}${ds[0].slice(2, 4)} bis ${fmtDate(ds[ds.length - 1])}${ds[ds.length - 1].slice(2, 4)}. Erkannt: ${P.found.map(k => WI_LABEL[k] || k).join(', ')}.
           ${P.seen.filter(s => !s.mapped.length).length ? `<br>Nicht genutzt: ${P.seen.filter(s => !s.mapped.length).map(s => svgEsc(s.name)).join(', ')}.` : ''} Pro Tag zählt die Morgenmessung.</div>
         <button class="hero-btn" id="wiApply">Übernehmen</button>`;
