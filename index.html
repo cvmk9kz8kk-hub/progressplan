@@ -4221,7 +4221,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '31.3';
+const KZ_VERSION = '31.4';
 var __kzRev = 0;
 try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights|^cutplan_settings_v1$/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
@@ -7173,6 +7173,7 @@ function kzFastTap(el, fn){
 }
 let _kzNavT = null;
 function kzNavGo(id){
+  if (id === 'analyse' && KC_FULL) { KC_FULL = false; try { sessionStorage.removeItem('kc_full'); } catch(e) {} try { const b = document.getElementById('hdashBox'); if (b) b.dataset.sig = ''; } catch(e) {} }
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));   // sofort sichtbar
   if (_kzNavT) cancelAnimationFrame(_kzNavT);
   _kzNavT = requestAnimationFrame(() => { _kzNavT = null; setTimeout(() => switchTab(id), 0); });
@@ -12946,8 +12947,10 @@ const KC_P = { w: ['Woche', 7], m: ['Monat', 30], y: ['Jahr', 365] };
 const KC_WD = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 const KC_MON = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 const KC_MONL = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-function kcMode(){ const S = kzSettings(); return S.dashMode || (kzIsDesk() ? 'full' : 'compact'); }
-function kcSetMode(m){ kzSetSetting('dashMode', m); try { renderHealthDash(true); window.scrollTo({ top: 0 }); } catch(e) {} }
+// v31.4: iPhone startet immer kompakt; „Alle Grafiken“ gilt nur bis zum nächsten Tipp auf „Übersicht“. Am Mac merkt sich die App die Wahl — nur für den Mac.
+let KC_FULL = (() => { try { return sessionStorage.getItem('kc_full') === '1'; } catch(e) { return false; } })();
+function kcMode(){ if (kzIsDesk()) return kzSettings().dashModeDesk || 'full'; return KC_FULL ? 'full' : 'compact'; }
+function kcSetMode(m){ if (kzIsDesk()) kzSetSetting('dashModeDesk', m); else { KC_FULL = m === 'full'; try { sessionStorage.setItem('kc_full', KC_FULL ? '1' : ''); } catch(e) {} } try { renderHealthDash(true); window.scrollTo({ top: 0 }); } catch(e) {} }
 function kcPeriod(){ return KC_P[kzSettings().kcPeriod] ? kzSettings().kcPeriod : 'm'; }
 const kcHM = h => { if (h === null || h === undefined || isNaN(h)) return '–'; const m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
 const kcHMd = h => { const m = Math.round(Math.abs(h) * 60); return m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min'; };
