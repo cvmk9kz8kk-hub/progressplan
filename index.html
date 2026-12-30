@@ -2723,6 +2723,7 @@
   .sx-s.ok{ background:color-mix(in srgb, var(--rec-hi) 18%, transparent); color:var(--rec-hi); } .sx-s.tend{ background:color-mix(in srgb, var(--amber, #FF9F43) 16%, transparent); color:var(--amber, #FF9F43); }
   .sx-hint{ font-size:12.5px; color:var(--ink-dim); margin:6px 0; line-height:1.45; }
   .sx-card .in-ev p{ margin:6px 0; }
+  .kc-leg{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-size:11px; color:var(--ink-dim); margin-top:6px; } .kc-leg i{ width:9px; height:9px; border-radius:3px; display:inline-block; margin-right:-6px; }
 </style>
 </head>
 <body>
@@ -4221,7 +4222,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '31.4';
+const KZ_VERSION = '31.6';
 var __kzRev = 0;
 try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights|^cutplan_settings_v1$/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
@@ -12984,6 +12985,13 @@ function kcDaily(k, M, dates){
   return dates.map(d => { if (d in C) return C[d]; let v = null; try { v = M[k].f(d); v = v === null || v === undefined || isNaN(v) ? null : +v; } catch(e) { v = null; } return (C[d] = v); });
 }
 const kcMean = a => { const v = a.filter(x => x !== null && x !== undefined); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+// v31.5: Trendgewicht (wie Libra/Happy Scale/MacroFactor): jede Messung zieht den Trend nur 10 % pro Tag zu sich, Lücken werden berücksichtigt
+function kcTrend(c, M, dates){
+  const today = localDateStr(Date.now()), start = addDays(dates[0], -120), hist = []; for (let d = start; d <= today; d = addDays(d, 1)) hist.push(d);
+  const v = kcDaily(c.k, M, hist); let T = null, lastI = null; const out = {};
+  hist.forEach((d, i) => { if (v[i] !== null) { if (T === null) T = v[i]; else { const a = 1 - Math.pow(0.9, i - lastI); T = T + a * (v[i] - T); } lastI = i; } if (T !== null) out[d] = T; });
+  return dates.map(d => out[d] !== undefined ? out[d] : null);
+}
 function kcBuild(c, M, p){
   const today = localDateStr(Date.now()), N = KC_P[p][1];
   const dates = []; for (let i = N - 1; i >= 0; i--) dates.push(addDays(today, -i));
@@ -12998,20 +13006,21 @@ function kcBuild(c, M, p){
   } else bars = dates.map((d, i) => { const t = new Date(d + 'T12:00:00'); return { v: vals[i], d, l: p === 'w' ? KC_WD[(t.getDay() + 6) % 7].slice(0, 2) : (i % 7 === (N - 1) % 7 ? t.getDate() + '.' + (t.getMonth() + 1) + '.' : ''), L: t.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }), today: d === today }; });
   const mean = c.sum ? agg(vals) : kcMean(vals), pm = c.sum ? (p === 'y' ? (agg(prev) || 0) * 3 : agg(prev)) : kcMean(prev), pn = prev.filter(v => v !== null).length * (p === 'y' ? 3 : 1);
   let tg = null; if (c.tgt) { const t = dates.filter((d, i) => p !== 'y' || i % 7 === 0).map(d => { try { return c.tgt(d); } catch(e) { return null; } }).filter(x => x); tg = t.length ? kcMean(t) : null; }
-  return { c, p, dates, vals, bars, mean, prevMean: pn >= Math.max(2, n / 3) ? pm : null, n, tg, latest: (() => { for (let i = vals.length - 1; i >= 0; i--) if (vals[i] !== null) return { v: vals[i], d: dates[i] }; return null; })() };
+  const trend = c.line ? kcTrend(c, M, dates) : null, trend28 = c.line && p === 'w' ? (() => { const d28 = []; for (let i = 27; i >= 0; i--) d28.push(addDays(localDateStr(Date.now()), -i)); return kcTrend(c, M, d28); })() : null;
+  return { c, p, dates, vals, bars, mean, trend, trend28, prevMean: pn >= Math.max(2, n / 3) ? pm : null, n, tg, latest: (() => { for (let i = vals.length - 1; i >= 0; i--) if (vals[i] !== null) return { v: vals[i], d: dates[i] }; return null; })() };
 }
 // 1–2 Sätze: was sagen die Daten?
 function kcInsights(R){
   const { c, vals, dates, p } = R, out = [], good = x => c.up === false ? -x : x;
   if (c.line) {
-    const pts = vals.map((v, i) => [i, v]).filter(q => q[1] !== null); if (pts.length >= 4) {
-      const n = pts.length, mx = pts.reduce((s, q) => s + q[0], 0) / n, my = pts.reduce((s, q) => s + q[1], 0) / n; let sxy = 0, sxx = 0; pts.forEach(q => { sxy += (q[0] - mx) * (q[1] - my); sxx += (q[0] - mx) ** 2; });
-      const perWeek = sxx ? sxy / sxx * 7 : 0;
-      if (Math.abs(perWeek) >= (c.k === 'wgt' ? 0.05 : 0.05)) {
-        let t = `Trend: ${perWeek > 0 ? '+' : '−'}${dxN(Math.abs(perWeek), 2)}${c.u} pro Woche`;
-        if (c.k === 'wgt') { try { const g = loadGoalCfg() || {}, rk = gsRateKg(Object.assign({}, GOAL_DEFAULTS, g), R.latest.v); if (g.goal === 'cut' && rk) t += perWeek < 0 ? ` · Ziel ${dxN(rk, 2)} kg — ${Math.abs(perWeek) >= rk * 0.7 && Math.abs(perWeek) <= rk * 1.4 ? 'passt' : Math.abs(perWeek) > rk * 1.4 ? 'schneller als geplant' : 'langsamer als geplant'}` : ' · Ziel ist Abnehmen'; if (g.goal === 'bulk' && rk) t += ` · Ziel +${dxN(rk, 2)} kg`; } catch(e) {} }
+    const tr = (R.trend28 || R.trend || []).filter(v => v !== null), days = (R.trend28 || R.trend || []).length - 1;
+    if (tr.length >= 5 && days > 0) { const tf = (R.trend28 || R.trend).findIndex(v => v !== null), perWeek = (tr[tr.length - 1] - tr[0]) / Math.max(1, days - tf) * 7;
+      if (Math.abs(perWeek) >= 0.05) {
+        let t = `Tempo: ${perWeek > 0 ? '+' : '−'}${dxN(Math.abs(perWeek), 2)}${c.u} pro Woche${R.trend28 ? ' (letzte 4 Wochen)' : ''}`;
+        if (c.k === 'wgt') { try { const g = loadGoalCfg() || {}, rk = gsRateKg(Object.assign({}, GOAL_DEFAULTS, g), tr[tr.length - 1]); if (g.goal === 'cut' && rk) t += perWeek < 0 ? ` · Ziel ${dxN(rk, 2)} kg — ${Math.abs(perWeek) >= rk * 0.7 && Math.abs(perWeek) <= rk * 1.4 ? 'passt' : Math.abs(perWeek) > rk * 1.4 ? 'schneller als geplant' : 'langsamer als geplant'}` : ' · Ziel ist Abnehmen'; if (g.goal === 'bulk' && rk) t += ` · Ziel +${dxN(rk, 2)} kg`; } catch(e) {} }
         out.push(t);
-      } else out.push('Stabil im Zeitraum');
+      } else out.push('Stabil — kaum Veränderung im Trend');
+      if (c.k === 'wgt') { const raw = vals.filter(v => v !== null); if (raw.length >= 4 && R.trend) { const res = vals.map((v, i) => v !== null && R.trend[i] !== null ? v - R.trend[i] : null).filter(x => x !== null); const sd = Math.sqrt(res.reduce((a, x) => a + x * x, 0) / Math.max(1, res.length)); if (sd >= 0.3) out.push(`Tagesschwankung ± ${dxN(sd, 1)} kg (Wasser, Salz, Essen) — darum zählt die Linie, nicht der einzelne Punkt`); } }
     }
     return out;
   }
@@ -13033,16 +13042,17 @@ function kcInsights(R){
 }
 function kcCardHTML(R, i){
   const { c } = R, pl = { w: 'Vorwoche', m: 'Vormonat', y: 'Vorjahr' }[R.p];
-  const hero = c.line ? R.latest.v : R.mean, heroL = c.line ? 'aktuell · ' + fmtDate(R.latest.d) : c.sum ? 'gesamt' : 'Ø pro ' + (c.k === 'slh' || c.k === 'lat' || c.k === 'scq' ? 'Nacht' : 'Tag');
+  const tl = c.line && R.trend ? R.trend.filter(v => v !== null) : null;
+  const hero = c.line ? (tl && tl.length ? tl[tl.length - 1] : R.latest.v) : R.mean, heroL = c.line ? `Trend · zuletzt gemessen ${kcFmt(c, R.latest.v)} am ${fmtDate(R.latest.d)}` : c.sum ? 'gesamt' : 'Ø pro ' + (['slh', 'lat', 'scq'].includes(c.k) ? 'Nacht' : c.k === 'cafBed' ? 'Abend' : c.k === 'rpe' ? 'Training' : 'Tag');
   let dl = '';
-  if (c.line) { const f = R.vals.find(v => v !== null); const ch = R.latest.v - f; if (R.n >= 2) dl = `<span class="kc-dl ${c.up === undefined || c.up === null ? 'neu' : (ch > 0) === c.up ? 'gut' : Math.abs(ch) < 1e-9 ? 'neu' : 'schl'}">${ch > 0 ? '▲' : ch < 0 ? '▼' : '='} ${kcFmtD(c, ch)} im Zeitraum</span>`; }
+  if (c.line) { const ch = tl && tl.length >= 2 ? tl[tl.length - 1] - tl[0] : 0; if (R.n >= 2) dl = `<span class="kc-dl ${c.up === undefined || c.up === null ? 'neu' : (ch > 0) === c.up ? 'gut' : Math.abs(ch) < 1e-9 ? 'neu' : 'schl'}">${ch > 0 ? '▲' : ch < 0 ? '▼' : '='} ${kcFmtD(c, ch)} im Zeitraum</span>`; }
   else if (R.prevMean !== null && R.mean !== null) { const ch = R.mean - R.prevMean, rel = R.prevMean ? ch / Math.abs(R.prevMean) : 0;
     const cls = c.up === null || Math.abs(rel) < 0.02 ? 'neu' : (ch > 0) === c.up ? 'gut' : 'schl';
     dl = `<span class="kc-dl ${cls}">${Math.abs(rel) < 0.005 ? '= wie' : (ch > 0 ? '▲ ' : '▼ ') + kcFmtD(c, ch) + ' vs.'} ${pl}</span>`; }
   const ins = kcInsights(R);
   return `<section class="kc-card" data-i="${i}" style="--kc:${c.c}"><div class="kc-h"><span class="kc-t"><i></i>${c.t}${c.src ? `<small>${c.src}</small>` : ''}</span>${dl}</div>
     <div class="kc-hero"><b data-def="${svgEsc(kcFmt(c, hero))}">${kcFmt(c, hero)}</b><span data-def="${svgEsc(heroL)}">${heroL}</span></div>
-    <div class="kc-ch" id="kc-ch-${i}"></div>
+    <div class="kc-ch" id="kc-ch-${i}"></div>${c.tgt && !c.line && R.p !== 'y' ? `<div class="kc-leg"><i style="background:${c.tgtMax ? 'var(--dx-3)' : c.c}"></i>${c.tgtMax ? 'unter der Grenze' : 'Ziel erreicht'}<i style="background:color-mix(in srgb, ${c.c} ${c.tgtMax ? 60 : 72}%, var(--dx-mid))"></i>${c.tgtMax ? 'knapp drüber' : 'knapp daneben'}<i style="background:${c.tgtMax ? c.c : `color-mix(in srgb, ${c.c} 42%, var(--dx-mid))`}"></i>${c.tgtMax ? 'deutlich drüber' : 'deutlich daneben'}</div>` : ''}
     ${ins.length ? `<div class="kc-ins">${ins.map(t => `<p>${t}</p>`).join('')}</div>` : ''}</section>`;
 }
 function kcRecHero(){
@@ -13076,12 +13086,16 @@ function kcBars(el, R){
   const { c, bars, mean, tg } = R, W = Math.max(260, el.clientWidth || 340), H = 150, padR = 40, T = 14, B = 22, n = bars.length;
   const vs = bars.map(b => b.v).filter(v => v !== null);
   let hi = Math.max(...vs, tg || 0, c.sum ? 0 : (mean || 0)) * 1.1, lo = 0;
-  if (c.noZero) { const mn = Math.min(...vs); lo = Math.max(0, mn - (hi / 1.1 - mn) * 0.6 - mn * 0.05); }
-  if (c.min0 && c.k === 'scq') hi = Math.max(hi, 100);
-  const nz = dxNice(lo, hi, 3); lo = c.noZero ? nz.lo : 0; hi = nz.hi;
+  if (c.noZero) { const mn = Math.min(...vs), mx = Math.max(...vs); lo = Math.max(0, mn - Math.max((mx - mn) * 1.2, mn * 0.06)); hi = mx + Math.max((mx - mn) * 0.25, mx * 0.03); }
+  if (c.u === ' %') hi = Math.min(Math.max(hi, 60), 100);   // Prozentwerte enden bei 100
+  const nz = dxNice(lo, hi, 3); lo = c.noZero ? Math.max(nz.lo, lo - (hi - lo) * 0.15) : 0; hi = c.noZero ? Math.min(nz.hi, hi + (hi - lo) * 0.1) : c.u === ' %' ? Math.min(nz.hi, 100) : nz.hi;
   const slot = (W - padR) / n, bw = Math.min(n <= 7 ? 26 : n <= 12 ? 18 : 14, slot * (n <= 12 ? 0.56 : 0.64)), X = i => i * slot + (slot - bw) / 2, Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B), b0 = H - B;
   const col = (b, i) => { if (c.zone) return b.v >= 67 ? 'var(--rec-hi)' : b.v >= 34 ? 'var(--rec-mid)' : 'var(--rec-lo)';
-    if (c.tgt && b.d) { let t = null; try { t = c.tgt(b.d); } catch(e) {} if (t) { const ok = c.tgtMax ? b.v <= t : c.band ? Math.abs(b.v - t) <= t * c.band : b.v >= t * 0.98; return ok ? (c.tgtMax ? 'var(--dx-3)' : c.c) : (c.tgtMax ? c.c : `color-mix(in srgb, ${c.c} 38%, var(--dx-mid))`); } }
+    if (c.tgt && b.d) { let t = null; try { t = c.tgt(b.d); } catch(e) {} if (t) {   // 3 Stufen: erreicht · knapp daneben · deutlich daneben
+      const gap = c.tgtMax ? (b.v - t) / t : c.band ? Math.max(0, Math.abs(b.v - t) / t - c.band) : (t - b.v) / t;
+      const lvl = gap <= 0.02 ? 1 : gap <= 0.1 ? 0.72 : 0.42;
+      if (c.tgtMax) return lvl === 1 ? 'var(--dx-3)' : lvl > 0.5 ? `color-mix(in srgb, ${c.c} 60%, var(--dx-mid))` : c.c;   // über der Grenze: je mehr, desto kräftiger
+      return lvl === 1 ? c.c : `color-mix(in srgb, ${c.c} ${Math.round(lvl * 100)}%, var(--dx-mid))`; } }
     return c.c; };
   let lastI = -1; bars.forEach((b, i) => { if (b.v !== null) lastI = i; });
   let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="kc-svg" role="img" aria-label="${svgEsc(c.t)}">`;
@@ -13099,10 +13113,11 @@ function kcBars(el, R){
 }
 function kcLine(el, R){
   const { c, vals, dates } = R, W = Math.max(260, el.clientWidth || 340), H = 150, padR = 44, T = 16, B = 22, n = vals.length;
-  // geglättet (7 Tage), Rohwerte als zarte Punkte
-  const sm = vals.map((v, i) => { const w = vals.slice(Math.max(0, i - 3), i + 4).filter(x => x !== null); return v === null && !w.length ? null : w.length ? kcMean(w) : null; });
-  const idx = vals.map((v, i) => v === null ? null : i).filter(i => i !== null), first = idx[0], last = idx[idx.length - 1];
-  const sv = sm.map((v, i) => i < first || i > last ? null : v);
+  // Linie = Trend (über die ganze Historie geglättet), Messungen als zarte Punkte
+  const sm = R.trend || vals, idx = sm.map((v, i) => v === null ? null : i).filter(i => i !== null), first = idx[0], last = idx[idx.length - 1];
+  // Stützpunkte: Monat/Woche an Messtagen, Jahr wöchentlich — die Kurve verläuft dazwischen weich statt in Stufen
+  const smY = R.p === 'y' ? sm.map((v, i) => { if (v === null) return null; const w = sm.slice(Math.max(first, i - 10), Math.min(last, i + 10) + 1).filter(x => x !== null); return kcMean(w); }) : sm;
+  const sv = smY.map((v, i) => v === null ? null : (i === first || i === last || (R.p === 'y' ? (last - i) % 14 === 0 : vals[i] !== null)) ? (i === last ? sm[i] : v) : null);
   const all = vals.filter(v => v !== null).concat(sv.filter(v => v !== null)); let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.25 || 1; lo -= pad; hi += pad;
   const nz = dxNice(lo, hi, 3); lo = nz.lo; hi = nz.hi;
   const X = i => 4 + i * (W - padR - 8) / Math.max(1, n - 1), Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B), gid = 'kcg' + Math.random().toString(36).slice(2, 7);
@@ -13110,7 +13125,7 @@ function kcLine(el, R){
   let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="kc-svg"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.c}" stop-opacity=".32"/><stop offset="1" stop-color="${c.c}" stop-opacity="0"/></linearGradient></defs>`;
   nz.ticks.filter(t => t > lo && t < hi).forEach(t => s += `<line x1="0" x2="${W - padR + 4}" y1="${Y(t)}" y2="${Y(t)}" class="kc-grid"/><text x="${W}" y="${Y(t) + 3.5}" text-anchor="end" class="kc-ax">${dxN(t, (hi - lo) < 5 ? 1 : 0)}</text>`);
   sg.forEach(g => { if (g.x1 > g.x0) s += `<path d="${g.d} L${g.x1.toFixed(1)} ${H - B} L${g.x0.toFixed(1)} ${H - B}Z" fill="url(#${gid})"/>`; });
-  vals.forEach((v, i) => { if (v !== null) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="1.8" fill="${c.c}" opacity=".3"/>`; });
+  vals.forEach((v, i) => { if (v !== null) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${R.p === 'w' ? 3 : R.p === 'm' ? 2.2 : 1.4}" fill="${c.c}" opacity="${R.p === 'y' ? .18 : .35}"/>`; });
   s += `<path d="${p}" fill="none" stroke="${c.c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
   // Tiefst- und Höchstwert markieren
   const svIdx = sv.map((v, i) => [i, v]).filter(q => q[1] !== null);
