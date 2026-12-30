@@ -2725,6 +2725,9 @@
   .sx-card .in-ev p{ margin:6px 0; }
   .kc-leg{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-size:11px; color:var(--ink-dim); margin-top:6px; } .kc-leg i{ width:9px; height:9px; border-radius:3px; display:inline-block; margin-right:-6px; }
 .kc-leg i.ln{width:16px !important;height:2px !important;border-radius:2px !important}.kc-leg i.ln.thick{height:4px !important}
+.dx-bk{font-size:11.5px;color:var(--ink-dim);text-align:right;margin-top:4px}
+.dx-refl{stroke:var(--card-solid, var(--bg)) !important}
+#dxWG{align-self:start}
 </style>
 </head>
 <body>
@@ -4223,7 +4226,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '31.7';
+const KZ_VERSION = '31.8';
 var __kzRev = 0;
 try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights|^cutplan_settings_v1$/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
@@ -12358,14 +12361,33 @@ function dxShowTip(el, html, x, y){ const t = dxTip(el); t.innerHTML = html; t.s
 function dxHideTip(el){ const t = el.querySelector('.dx-tip'); if (t) t.style.display = 'none'; }
 function dxXTicks(dates, X, H){
   const n = dates.length; if (!n) return '';
-  const long = n > 120, out = []; let last = '';
-  if (n > 760) dates.forEach((d, i) => { const y = d.slice(0, 4); if (y !== last && (d.slice(5) <= '01-07' || i === 0)) { last = y; if (i === 0 && d.slice(5) > '03-01') return; out.push([i, y]); } });
-  else if (long) dates.forEach((d, i) => { const m = d.slice(0, 7); if (m !== last && d.slice(8) <= '07') { last = m; out.push([i, DX_MON[+d.slice(5, 7) - 1] + (d.slice(5, 7) === '01' ? ' ' + d.slice(2, 4) : '')]); } });
-  else { const k = Math.max(1, Math.round(n / 6)); for (let i = 0; i < n; i += k) out.push([i, fmtDate(dates[i])]); }
+  const span = n > 1 ? kzDay(dates[n - 1]) - kzDay(dates[0]) : 0, out = []; let last = '';
+  if (span > 800) dates.forEach((d, i) => { const y = d.slice(0, 4); if (y !== last) { if (i > 0 || d.slice(5, 7) <= '03') out.push([i, y]); last = y; } });
+  else if (span > 100) dates.forEach((d, i) => { const m = d.slice(0, 7); if (m !== last) { if (i > 0 || d.slice(8) <= '07') out.push([i, DX_MON[+d.slice(5, 7) - 1] + (d.slice(5, 7) === '01' ? ' ' + d.slice(2, 4) : '')]); last = m; } });
+  else { const k = Math.max(1, Math.round(n / 5)); for (let i = 0; i < n; i += k) out.push([i, fmtDate(dates[i])]); }
   // nur so viele Beschriftungen, wie nebeneinander passen
-  const thin = []; let lx = -1e9; out.forEach(([i, l]) => { const x = X(i); if (x - lx >= (long ? 40 : 46)) { thin.push([i, l]); lx = x; } });
-  return thin.map(([i, l]) => `<text x="${X(i)}" y="${H - 4}" class="dx-ax" text-anchor="middle">${l}</text>`).join('');
+  const thin = []; let lx = -1e9; out.forEach(([i, l]) => { const x = X(i); if (x - lx >= 44) { thin.push([i, l]); lx = x; } });
+  return thin.map(([i, l]) => `<text x="${X(i)}" y="${H - 4}" class="dx-ax" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${l}</text>`).join('');
 }
+// v31.8: lange Zeiträume werden verdichtet (Woche / Monat / Quartal) statt tausende Tageswerte zu quetschen
+const DX_BK = { w: ['Wochenmittel', 'letzte Woche'], m: ['Monatsmittel', 'letzter Monat'], q: ['Quartalsmittel', 'letztes Quartal'] };
+function dxBucket(x, arrays, bars, busy){   // → null (tageweise lassen) oder { mode, x, agg(arr), lbl(i) }
+  if (!x || x.length < 2 || !/^\d{4}-\d\d-\d\d$/.test(x[0])) return null;
+  let first = -1, last = -1; for (let i = 0; i < x.length; i++) if (arrays.some(a => a && a[i] !== null && a[i] !== undefined)) { if (first < 0) first = i; last = i; }
+  if (first < 0) return null;
+  const span = kzDay(x[last]) - kzDay(x[first]);
+  const mode = bars ? (span > 1100 ? 'q' : span > 200 ? 'm' : span > 45 ? 'w' : null) : (span > (busy ? 120 : 500) ? 'm' : span > 62 ? 'w' : null);   // mehrere Reihen: früher verdichten
+  if (!mode) return null;
+  const key = d => mode === 'w' ? mondayOf(d) : mode === 'm' ? d.slice(0, 7) + '-01' : d.slice(0, 4) + '-' + String(Math.floor((+d.slice(5, 7) - 1) / 3) * 3 + 1).padStart(2, '0') + '-01';
+  const next = k => { if (mode === 'w') return addDays(k, 7); let y = +k.slice(0, 4), m = +k.slice(5, 7) + (mode === 'm' ? 1 : 3); if (m > 12) { m -= 12; y++; } return y + '-' + String(m).padStart(2, '0') + '-01'; };
+  const keys = []; for (let k = key(x[first]), end = key(x[last]); k <= end; k = next(k)) keys.push(k);
+  const pos = {}; keys.forEach((k, i) => pos[k] = i);
+  const agg = a => { const sum = new Array(keys.length).fill(0), cnt = new Array(keys.length).fill(0); for (let i = first; i <= last; i++) { const v = a[i]; if (v === null || v === undefined) continue; const j = pos[key(x[i])]; if (j === undefined) continue; sum[j] += v; cnt[j]++; } return sum.map((v, j) => cnt[j] ? v / cnt[j] : null); };
+  const lbl = i => mode === 'w' ? 'Woche ab ' + fmtDate(keys[i]) + keys[i].slice(2, 4) : mode === 'm' ? DX_MON[+keys[i].slice(5, 7) - 1] + ' ' + keys[i].slice(0, 4) : 'Q' + (Math.floor((+keys[i].slice(5, 7) - 1) / 3) + 1) + ' ' + keys[i].slice(0, 4);
+  return { mode, x: keys, agg, lbl };
+}
+// Ende abschneiden: keine leere Fläche nach dem letzten Messwert
+function dxLastIdx(n, arrays){ for (let i = n - 1; i >= 0; i--) if (arrays.some(a => a && a[i] !== null && a[i] !== undefined)) return i; return n - 1; }
 function dxPath(vals, X, Y, connect, maxGap){
   let d = '', pen = false, li = -1;
   vals.forEach((v, i) => { if (v === null || v === undefined) { if (!connect) pen = false; return; } if (pen && maxGap && i - li > maxGap) pen = false; d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; li = i; });
@@ -12415,7 +12437,17 @@ function dxShift(fn, off){ return fn ? (i => fn(i + off)) : fn; }
 function dxLine(el, o){
   if (!el) return;
   el._dx = { fn: 'line', o };
-  { const off = dxTrim(o, o.series.flatMap(s => [s.v, s.raw])); if (off) { o = Object.assign({}, o, { x: o.x.slice(off), series: o.series.map(s => Object.assign({}, s, { v: s.v.slice(off), raw: s.raw ? s.raw.slice(off) : s.raw })), tip: dxShift(o.tip, off), xLbl: dxShift(o.xLbl, off) }); } } const W = Math.max(260, el.clientWidth || 600), H = o.h || 220, n = o.x.length;
+  { const off = dxTrim(o, o.series.flatMap(s => [s.v, s.raw])); if (off) { o = Object.assign({}, o, { x: o.x.slice(off), series: o.series.map(s => Object.assign({}, s, { v: s.v.slice(off), raw: s.raw ? s.raw.slice(off) : s.raw })), tip: dxShift(o.tip, off), xLbl: dxShift(o.xLbl, off) }); } }
+  const bk = dxBucket(o.x, o.series.map(s => s.raw || s.v), false, o.series.length > 2); let bkNote = '';
+  if (bk) { const series = o.series.map(se => { const v = bk.agg(se.raw || se.v); return Object.assign({}, se, { v, raw: null, connect: true, gap: 3, dots: v.filter(q => q !== null).length <= 40 }); });
+    bkNote = `<div class="dx-bk">Jeder Punkt = ${DX_BK[bk.mode][0]}</div>`;
+    o = Object.assign({}, o, { x: bk.x, series, tip: null, xLbl: bk.lbl, smooth: true, heroLbl: DX_BK[bk.mode][1] + ' · Ø' }); }
+  else { const e = dxLastIdx(o.x.length, o.series.map(s => s.raw || s.v)) + 1; if (e < o.x.length && e >= 2) o = Object.assign({}, o, { x: o.x.slice(0, e), series: o.series.map(s => Object.assign({}, s, { v: s.v.slice(0, e), raw: s.raw ? s.raw.slice(0, e) : s.raw })) });
+    // wenige Messungen: die Messungen selbst sind die Linie (kein Trend, der erst später beginnt oder weiterläuft)
+    const s0 = o.series[0] || {}, cnt = s0.raw ? s0.raw.filter(q => q !== null && q !== undefined).length : 99;
+    if (o.series.length === 1 && cnt <= 20) o = Object.assign({}, o, { series: [Object.assign({}, s0, { v: s0.raw, raw: null, connect: true, gap: 400, dots: true })], heroLbl: 'zuletzt gemessen', smooth: false });
+    else if (o.series.length > 2) o = Object.assign({}, o, { series: o.series.map(s => Object.assign({}, s, { raw: null })) }); }
+  const W = Math.max(260, el.clientWidth || 600), H = o.h || 220, n = o.x.length;
   const endL = o.endLabels !== false && o.series.length > 1 && W > 420, L = o.noX ? 34 : 40, R = endL ? 104 : 14, T = 12, B = o.noX ? 6 : 24;
   const vals = o.series.flatMap(s => s.v.concat(s.raw || [])).filter(v => v !== null && v !== undefined).concat((o.refs || []).map(r => r.v));
   if (!vals.length) { el.innerHTML = `<div class="dx-empty">${o.empty || 'Noch keine Daten in diesem Zeitraum.'}</div>`; return; }
@@ -12440,6 +12472,7 @@ function dxLine(el, o){
     s += `<path d="${p}" fill="none" stroke="${se.c}" stroke-width="${single ? 2.8 : 2.4}" stroke-linejoin="round" stroke-linecap="round"${se.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
     if (se.dots) se.v.forEach((v, i) => { if (v !== null && v !== undefined) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="${se.c}" stroke="var(--card)" stroke-width="1.5"/>`; }); });
   (o.refs || []).forEach(r => { if (r.v < lo || r.v > hi) return; s += `<line x1="${L}" x2="${W - R}" y1="${Y(r.v)}" y2="${Y(r.v)}" class="dx-ref"/><text x="${W - R - 4}" y="${Y(r.v) - 5}" text-anchor="end" class="dx-ax dx-refl">${r.l} ${yf(r.v)}</text>`; });
+  if (single && !o.noX && !(o.refs || []).length && !(o.bands || []).length) { const av = o.series[0].v.filter(q => q !== null && q !== undefined); if (av.length > 3) { const m = av.reduce((a, b) => a + b, 0) / av.length; s += `<line x1="${L}" x2="${W - R}" y1="${Y(m)}" y2="${Y(m)}" class="dx-ref" opacity=".7"/><text x="${L + 3}" y="${Y(m) - 4}" class="dx-ax dx-refl">Ø ${yf(m)}</text>`; } }
   // Endpunkte + direkte Beschriftung
   const ends = [];
   o.series.forEach(se => { let i = se.v.length - 1; while (i >= 0 && (se.v[i] === null || se.v[i] === undefined)) i--; if (i < 0) return;
@@ -12449,7 +12482,7 @@ function dxLine(el, o){
   if (endL) { ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) { const prev = ends[i - 1].ly !== undefined ? ends[i - 1].ly : ends[i - 1].y; if (ends[i].y - prev < 26) ends[i].ly = prev + 26; }
     ends.forEach(e => { const ly = e.ly !== undefined ? e.ly : e.y; if (ly !== e.y) s += `<line x1="${e.x + 5}" x2="${W - R + 6}" y1="${e.y}" y2="${ly}" class="dx-lead"/>`; s += `<text x="${W - R + 8}" y="${ly - 1}" class="dx-el">${svgEsc(e.t)}</text><text x="${W - R + 8}" y="${ly + 11}" class="dx-ev">${e.v}</text>`; }); }
   s += `<line class="dx-cross" x1="0" x2="0" y1="${T}" y2="${H - B}" style="display:none"/><g class="dx-hdots"></g><rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" class="dx-hit"/></svg>`;
-  el.innerHTML = s + (!endL && o.series.length > 1 ? `<div class="dx-leg">${o.series.map(se => `<span><i style="background:${se.c}"></i>${svgEsc(se.name)}</span>`).join('')}</div>` : ''); el.classList.add('dx-chart');
+  el.innerHTML = s + (!endL && o.series.length > 1 ? `<div class="dx-leg">${o.series.map(se => `<span><i style="background:${se.c}"></i>${svgEsc(se.name)}</span>`).join('')}</div>` : '') + bkNote; el.classList.add('dx-chart');
   const svg = el.querySelector('svg'), cross = svg.querySelector('.dx-cross'), hd = svg.querySelector('.dx-hdots'), hit = svg.querySelector('.dx-hit');
   const move = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
     const rows = o.series.map(se => { const v = se.v[i], rw = se.raw ? se.raw[i] : null; return (v === null || v === undefined) && (rw === null || rw === undefined) ? '' : `<div><i style="background:${se.c}"></i>${svgEsc(se.name)}<b>${v !== null && v !== undefined ? yf(v) : yf(rw)}</b>${se.raw && rw !== null && rw !== undefined && v !== null && v !== undefined ? `<small>Tag ${yf(rw)}</small>` : ''}</div>`; }).join('');
@@ -12466,10 +12499,16 @@ function dxBarPath(x, y, w, b){ const r = Math.min(w > 10 ? 7 : w / 2, w / 2, Ma
 function dxBars(el, o){
   if (!el) return;
   el._dx = { fn: 'bars', o };
-  if (o.xIsDate !== false && o.x) { const off = dxTrim(o, [o.v]); if (off) { const v0 = o.v, c0 = o.c; o = Object.assign({}, o, { x: o.x.slice(off), v: o.v.slice(off), tip: dxShift(o.tip, off), xLbl: dxShift(o.xLbl, off), c: typeof c0 === 'function' ? ((v, i) => c0(v, i + off)) : c0 }); } } const W = Math.max(260, el.clientWidth || 600), H = o.h || 200, n = o.v.length, L = 40, R = 14, T = 14, B = 24;
+  if (o.xIsDate !== false && o.x) { const off = dxTrim(o, [o.v]); if (off) { const v0 = o.v, c0 = o.c; o = Object.assign({}, o, { x: o.x.slice(off), v: o.v.slice(off), tip: dxShift(o.tip, off), xLbl: dxShift(o.xLbl, off), c: typeof c0 === 'function' ? ((v, i) => c0(v, i + off)) : c0 }); } }
+  let bkNote = '';
+  if (o.xIsDate !== false && o.x) { const bk = dxBucket(o.x, [o.v], true);
+    if (bk) { const v = bk.agg(o.v), c0 = o.c; bkNote = `<div class="dx-bk">Jede Säule = ${DX_BK[bk.mode][0]}</div>`;
+      o = Object.assign({}, o, { x: bk.x, v, tip: null, xLbl: bk.lbl, c: typeof c0 === 'function' ? (q => c0(q, -1)) : c0 }); }
+    else { const e = dxLastIdx(o.x.length, [o.v]) + 1; if (e < o.x.length && e >= 7) o = Object.assign({}, o, { x: o.x.slice(0, e), v: o.v.slice(0, e) }); } }
+  const W = Math.max(260, el.clientWidth || 600), H = o.h || 200, n = o.v.length, L = 40, R = 14, T = 14, B = 24;
   const vs = o.v.filter(v => v !== null && v !== undefined);
   if (!vs.length) { el.innerHTML = `<div class="dx-empty">${o.empty || 'Noch keine Daten in diesem Zeitraum.'}</div>`; return; }
-  const lo = Math.min(0, ...vs), nz = dxNice(lo, o.max || Math.max(...vs, ...(o.refs || []).map(r => r.v)) * 1.06, o.ticks || ((el.clientWidth || 600) < 520 ? 3 : 4)), hi = o.max || nz.hi;
+  const lo = Math.min(0, ...vs), top = Math.max(...vs, ...(o.refs || []).map(r => r.v)) * 1.08, nz = dxNice(lo, o.max ? Math.min(o.max, top) : top, o.ticks || ((el.clientWidth || 600) < 520 ? 3 : 4)), hi = o.max ? Math.min(o.max, nz.hi) : nz.hi;   // Skala folgt den Werten, o.max ist nur Obergrenze
   const slot = (W - L - R) / n, bw = Math.max(1.5, Math.min(24, slot * (slot > 8 ? 0.62 : 0.8))), X = i => L + i * slot + (slot - bw) / 2, Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B), b0 = Y(0);
   const yf = o.yFmt || (v => dxN(v, o.dec || 0));
   let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="dx-svg" role="img" aria-label="${svgEsc(o.label || '')}">`;
@@ -12481,9 +12520,10 @@ function dxBars(el, o){
   o.v.forEach((v, i) => { if (v === null || v === undefined || v === 0) return; const c = typeof o.c === 'function' ? o.c(v, i) : o.c; s += `<path d="${dxBarPath(X(i), Y(v), bw, b0)}" fill="${c}" class="dx-bar${mono && i !== lastI ? ' soft' : ''}" data-i="${i}"/>`; });
   if (o.hero !== false && o.xIsDate !== false && vs.length) dxHero(el, yf(vs.reduce((a, b) => a + b, 0) / vs.length), o.heroLbl || 'Ø im Zeitraum');
   (o.refs || []).forEach(r => s += `<line x1="${L}" x2="${W - R}" y1="${Y(r.v)}" y2="${Y(r.v)}" class="dx-ref"/><text x="${W - R - 4}" y="${Y(r.v) - 5}" text-anchor="end" class="dx-ax dx-refl">${r.l} ${yf(r.v)}</text>`);
+  if (o.xIsDate !== false && vs.length > 3) { const nzv = vs.filter(q => q !== 0); if (nzv.length > 3) { const m = nzv.reduce((a, b) => a + b, 0) / nzv.length; s += `<line x1="${L}" x2="${W - R}" y1="${Y(m)}" y2="${Y(m)}" class="dx-ref" opacity=".7"/><text x="${L + 3}" y="${Y(m) - 4}" class="dx-ax dx-refl">Ø ${yf(m)}</text>`; } }
   if (o.labels && n <= 14) o.v.forEach((v, i) => { if (v) s += `<text x="${X(i) + bw / 2}" y="${Y(v) - 5}" text-anchor="middle" class="dx-ev">${yf(v)}</text>`; });
   s += `<line x1="${L}" x2="${W - R}" y1="${b0}" y2="${b0}" class="dx-base"/><rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" class="dx-hit"/></svg>`;
-  el.innerHTML = s; el.classList.add('dx-chart');
+  el.innerHTML = s + bkNote; el.classList.add('dx-chart');
   const svg = el.querySelector('svg'), hit = svg.querySelector('.dx-hit');
   const move = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(n - 1, Math.floor((px - L) / slot)));
     svg.querySelectorAll('.dx-bar').forEach(p => p.classList.toggle('dim', +p.dataset.i !== i));
@@ -12632,8 +12672,8 @@ function dxView(){
   tbl('dxPW', ['Tag', 'PWV', 'Puls beim Wiegen'], () => D.map((d, i) => [dxDayLbl(d), dxN(g('pwv')[i], 1) + ' m/s', dxN(g('hrw')[i])]).filter(r => r[1] !== '– m/s').reverse());
   tbl('dxWG', ['Tag', 'Gewicht', 'Trend (7 T)'], () => D.map((d, i) => [dxDayLbl(d), dxN(g('wgt')[i], 1), dxN(DX._wt ? DX._wt[i] : null, 1)]).filter(r => r[1] !== '–').reverse());
   tbl('dxSL', ['Nacht zum', 'Schlaf', 'Bedarf', 'Schlafleistung'], () => D.map((d, i) => { const s = sleepScore(d); return [dxDayLbl(d), dxN(g('slh')[i], 1) + ' h', s ? dxN(s.need, 1) + ' h' : '–', dxN(g('slp')[i])]; }).filter(r => r[1] !== '– h').reverse());
-  h += dxCard('dxRS', 'Erholung & Schlafleistung', `Gleitender 7-Tage-Schnitt · beide in %`, 8) + dxCard('dxCal', 'Erholungs-Kalender', 'Jeder Tag ein Feld', 4)
-    + dxCard('dxST', 'Belastung', span > 120 ? 'Wochenschnitt, Skala 0–21' : 'pro Tag, Skala 0–21', 4) + dxCard('dxHV', 'HRV', 'Herzfrequenzvariabilität · 7-Tage-Schnitt', 4) + dxCard('dxRH', 'Ruhepuls', '7-Tage-Schnitt', 4) + `</div></div>`;
+  h += dxCard('dxRS', 'Erholung & Schlafleistung', 'Verlauf · beide in %', 8) + dxCard('dxCal', 'Erholungs-Kalender', 'Jeder Tag ein Feld', 4)
+    + dxCard('dxST', 'Belastung', 'Skala 0–21', 4) + dxCard('dxHV', 'HRV', 'Herzfrequenzvariabilität', 4) + dxCard('dxRH', 'Ruhepuls', 'Schläge pro Minute', 4) + `</div></div>`;
   // --- Training
   h += `<div class="dx-sec" id="dxs-tr"><div class="dx-sh"><span>Training & Kraftentwicklung</span></div><div class="dx-grid">
     <div class="dx-tiles dx-s12 dx-tiles4" id="dxTrK"></div>
@@ -12646,15 +12686,15 @@ function dxView(){
     ${dxCard('dxEX', 'Daten-Explorer', 'Zwei Werte gegeneinander — jeder Punkt ist ein Tag', 12)}</div></div>`;
   // --- Körper & Longevity
   h += `<div class="dx-sec" id="dxs-ko"><div class="dx-sh"><span>Körper & Longevity</span></div><div class="dx-grid">
-    ${dxCard('dxWG', 'Gewicht', 'Punkte = Messungen · Linie = 7-Tage-Trend', 8)}${dxCard('dxBC', 'Körperzusammensetzung', 'Letzte Messung und Verlauf · antippen zum Vergrößern', 4)}
+    ${dxCard('dxWG', 'Gewicht', 'Deine Messungen im Zeitverlauf', 8)}${dxCard('dxBC', 'Körperzusammensetzung', 'Letzte Messung und Verlauf · antippen zum Vergrößern', 4)}
     ${dxCard('dxVO', 'VO2max', 'Ausdauer-Fitness · Bänder = Laborwerte deiner Alters- und Geschlechtsgruppe', 6)}${dxCard('dxPW', 'Gefäßsteifigkeit', 'Pulswellengeschwindigkeit (Withings) · niedriger = elastischere Gefäße', 6)}
     ${dxCard('dxLG', 'Longevity-Profil', 'Die stärksten Marker für ein langes, gesundes Leben', 6)}${dxCard('dxLT', 'Leistungstests', 'Deine Messungen aus dem Tagesform-Check und Fitness-Test', 6)}</div></div>`;
   // --- Schlaf
   h += `<div class="dx-sec" id="dxs-sl"><div class="dx-sh"><span>Schlaf</span></div><div class="dx-grid">
     <div class="dx-tiles dx-s12 dx-tiles4" id="dxSlK"></div>
-    ${dxCard('dxSL', 'Schlafdauer & Bedarf', span > 120 ? 'Wochenschnitt · gestrichelt = Ø Bedarf' : 'pro Nacht · gestrichelt = Ø Bedarf', 8)}${dxCard('dxWD', 'Schlaf nach Wochentag', 'Ø Stunden', 4)}
+    ${dxCard('dxSL', 'Schlafdauer & Bedarf', 'Stunden je Nacht · gestrichelt = Ø Bedarf', 8)}${dxCard('dxWD', 'Schlaf nach Wochentag', 'Ø Stunden', 4)}
     ${dxCard('dxBD', 'Schlafrhythmus', 'Einschlafzeit je Nacht · Band = deine übliche Spanne (± 1 SD)', 12)}
-    ${dxCard('dxSQ', 'Schlafqualität', 'Sleep Cycle · 7-Tage-Schnitt', 6)}${dxCard('dxDP', 'Tiefschlaf & REM', 'Minuten pro Nacht · 7-Tage-Schnitt', 6)}</div></div>`;
+    ${dxCard('dxSQ', 'Schlafqualität', 'Sleep Cycle', 6)}${dxCard('dxDP', 'Tiefschlaf & REM', 'Minuten pro Nacht', 6)}</div></div>`;
   h += `<p class="dx-foot">Alle Werte bleiben auf deinen Geräten${_kzsOn ? ' und werden verschlüsselt synchronisiert' : ''}. Zusammenhänge sind Korrelationen aus deinen eigenen Daten — sie zeigen Muster, keine bewiesenen Ursachen. Kein Medizinprodukt.</p></div>`;
   return h;
 }
@@ -13134,7 +13174,7 @@ const KC_MINR = { wgt: 1.2, bfp: 1.2, hrv: 10, rhr: 6, kcal: 300, slh: 1.5, scq:
 function kzAxis(min, max, minRange, floor, ceil, n){
   let r = Math.max(max - min, minRange || 1), mid = (min + max) / 2, lo = mid - r / 2 - r * 0.1, hi = mid + r / 2 + r * 0.1;
   if (floor !== undefined && lo < floor) { hi += floor - lo; lo = floor; } if (ceil !== undefined && hi > ceil) { lo -= hi - ceil; hi = ceil; if (floor !== undefined && lo < floor) lo = floor; }
-  const raw = (hi - lo) / (n || 4), p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p, st = (f <= 1.2 ? 1 : f <= 2.2 ? 2 : f <= 3 ? 2.5 : f <= 6.5 ? 5 : 10) * p, ticks = [];
+  const raw = (hi - lo) / (n || 4), p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p, st = (f <= 1.2 ? 1 : f <= 2.5 ? 2 : f <= 6.5 ? 5 : 10) * p, ticks = [];
   for (let v = Math.ceil(lo / st - 1e-9) * st; v <= hi + 1e-9; v += st) ticks.push(Math.round(v * 1e6) / 1e6);
   return { lo, hi, ticks, dec: st >= 1 ? (Number.isInteger(st) ? 0 : 1) : st >= 0.1 ? 1 : 2 };
 }
@@ -14559,6 +14599,7 @@ function bodySeries(){
   });
   out.w = kzNoOutliers(out.w, () => 3.5); out.bf = kzNoOutliers(out.bf, () => 3.5);
   const okBf = new Set(out.bf.map(p => p.d));
+  out.bone = kzNoOutliers(out.bone, () => 0.4);
   ['fat', 'lean', 'muscle', 'water'].forEach(k => { out[k] = kzNoOutliers(out[k].filter(p => !out.bf.length || okBf.has(p.d) || !e0(p.d)), m => Math.max(3.5, m * 0.07)); });
   function e0(d){ const x = b[d] || {}; return x.fatKg !== undefined || x.bf !== undefined; }
   return out;

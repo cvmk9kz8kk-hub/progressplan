@@ -1,5 +1,5 @@
 // Service Worker — Offline-Betrieb & Installation
-const CACHE = 'cutplan-v31-7';
+const CACHE = 'cutplan-v31-8';
 const IMG_CACHE = 'kaizen-uebungsbilder';   // bleibt über App-Versionen hinweg erhalten
 const D3_CACHE = 'kaizen-3d-uebungen';      // 3D-Daten: einmal angesehen, danach offline — auch über App-Versionen hinweg
 const ASSETS = [
