@@ -860,9 +860,9 @@
   #nightScreen{ position:fixed; inset:0; z-index:9999; background:#000; color:#8a8f98; display:flex; align-items:center; justify-content:center; touch-action:none; user-select:none; -webkit-user-select:none; }
   body.nm-lock{ overflow:hidden; }
   .nm-c{ text-align:center; transition:opacity 1.2s, transform 2s; padding:24px; max-width:380px; }
-  .nm-clock{ font-family:var(--num-font); font-size:84px; font-weight:300; color:#6b7079; letter-spacing:-.02em; line-height:1; }
-  .nm-sub{ font-size:13px; color:#5b616b; margin:14px 0 26px; line-height:1.5; }
-  .nm-tip{ font-size:12.5px; color:#474c55; line-height:1.5; margin-bottom:30px; }
+  .nm-clock{ font-family:var(--num-font); font-size:84px; font-weight:300; color:#4a4f57; letter-spacing:-.02em; line-height:1; }
+  .nm-sub{ font-size:13px; color:#454a52; margin:14px 0 26px; line-height:1.5; }
+  .nm-tip{ font-size:12.5px; color:#383c43; line-height:1.5; margin-bottom:30px; }
   .nm-btns{ display:flex; flex-direction:column; gap:10px; align-items:center; }
   .nm-btns button{ background:transparent; border:1px solid #2a2e35; color:#6b7079; border-radius:999px; padding:12px 22px; font-size:14px; font-weight:700; }
   .nm-stop{ position:relative; overflow:hidden; } .nm-stop span{ position:absolute; left:0; top:0; bottom:0; width:0; background:#1c2330; z-index:-1; }
@@ -2606,6 +2606,24 @@
   .kz-ng-h span{ display:block; font-size:12px; color:var(--ink-dim); font-weight:650; } .kz-ng-h b{ display:block; font-size:18px; margin:2px 0; } .kz-ng-h small{ color:var(--ink-dim); font-size:12.5px; }
   .kz-ng-btn{ border:1px solid var(--line); background:var(--bg2); color:var(--ink); border-radius:999px; padding:8px 14px; font:700 13px inherit; font-family:inherit; cursor:pointer; }
   .kz-ng .gs-calc{ margin-top:12px; }
+  .ns-dark{ margin:14px 0 4px; border:1px solid var(--line); border-radius:14px; padding:10px 14px; background:var(--bg2); font-size:13px; line-height:1.5; }
+  .ns-dark summary{ font-weight:750; cursor:pointer; } .ns-dark p{ margin:8px 0; color:var(--ink-dim); } .ns-dark ol{ margin:0; padding-left:18px; } .ns-dark li{ margin:4px 0; }
+
+  /* v30.6: Erkenntnisse */
+  .in-e{ font-size:12.5px; margin-top:4px; padding:6px 9px; border-radius:9px; background:var(--bg2); }
+  .in-ev{ margin-top:6px; font-size:12px; } .in-ev summary{ cursor:pointer; color:var(--ink-dim); font-weight:650; } .in-ev.warn summary{ color:var(--amber, #d28e05); } .in-ev div{ margin-top:5px; color:var(--ink-dim); line-height:1.5; }
+  .kz-ins .dx-ch{ align-items:flex-start; } .kz-ins-all{ white-space:nowrap; flex:none; border:1px solid var(--line); background:var(--bg2); color:var(--ink); border-radius:999px; padding:6px 12px; font:700 12.5px inherit; font-family:inherit; cursor:pointer; }
+  .kz-ins-empty{ font-size:13px; color:var(--ink-dim); line-height:1.5; }
+  .kz-pend-h{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-dim); margin:14px 0 6px; }
+  .kz-pend{ display:grid; grid-template-columns:minmax(0, 1fr) 70px 38px; gap:8px; align-items:center; font-size:12.5px; padding:4px 0; } .kz-pend span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .kz-pend-b{ height:6px; border-radius:3px; background:var(--line); overflow:hidden; } .kz-pend-b i{ display:block; height:100%; background:var(--lime); border-radius:3px; } .kz-pend em{ font-style:normal; color:var(--ink-dim); font-size:11.5px; text-align:right; }
+
+  /* v30.7: Uhrzeit-Chips */
+  .ft-chip{ position:relative; display:inline-flex; align-items:center; gap:2px; margin-right:7px; padding:1px 7px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); color:var(--ink); font-size:11.5px; font-weight:650; cursor:pointer; vertical-align:1px; white-space:nowrap; }
+  .ft-chip.none{ color:var(--amber, #d28e05); border-style:dashed; } .ft-chip.all{ margin-left:8px; font-size:11px; }
+  .ft-chip input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px; border:0; padding:0; margin:0; cursor:pointer; -webkit-appearance:none; appearance:none; }
+  .imp-file{ position:relative; display:block; text-align:center; padding:11px; margin-bottom:8px; border:1.5px dashed var(--line); border-radius:12px; font-weight:700; font-size:14px; cursor:pointer; }
+  .imp-file input{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -3245,6 +3263,7 @@
           <option value="nutrition">Ernährung (Datum + kcal + Makros)</option>
         </select>
         <label class="prog-label">Daten einfügen</label>
+        <label class="imp-file">📄 CSV-Datei auswählen<input type="file" id="impFile" accept=".csv,.txt,text/csv,text/plain"></label>
         <textarea id="impText" class="prog-input" rows="7" placeholder="Sleep-Cycle-CSV komplett hier einfügen&#10;— oder —&#10;2026-08-01, 7.5&#10;2026-08-02, 6.75"></textarea>
         <div class="hl-cap" style="margin:8px 0 12px; line-height:1.5;">
           Der komplette CSV-Inhalt aus <b>Sleep Cycle</b> oder <b>Apple Health</b> kann direkt eingefügt werden — Kopfzeilen und Zusatzspalten werden automatisch erkannt. Alternativ eine Zeile je Eintrag: <b>Datum, Wert</b>.
@@ -3260,7 +3279,8 @@
           Sichert alle Daten der App (Training, Ernährung, Schlaf, Schritte, Gewicht) als Text. Kopieren und irgendwo speichern — damit nichts verloren geht.
         </div>
         <label class="bk-priv"><input type="checkbox" id="bkPriv"> Private Angaben (🔒) mit sichern</label>
-        <button id="bkExport" class="prog-btn" style="width:100%; margin-bottom:8px;">Backup erzeugen</button>
+        <button id="bkFile" class="prog-btn" style="width:100%; margin-bottom:8px;">Backup als Datei sichern</button>
+        <button id="bkExport" class="prog-btn" style="width:100%; margin-bottom:8px; background:var(--bg2); color:var(--ink); border:1px solid var(--line);">Backup als Text anzeigen</button>
         <textarea id="bkText" class="prog-input" rows="4" placeholder="Backup erscheint hier — oder hier einfügen und wiederherstellen"></textarea>
         <button id="bkImport" class="prog-btn" style="width:100%; margin-top:8px; background:var(--bg2); color:var(--lime); border:1px solid var(--lime);">Backup wiederherstellen</button>
         <div id="bkResult" class="nut-status"></div>
@@ -4102,7 +4122,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '30.3';
+const KZ_VERSION = '30.8';
 const KZ_TEST = (() => { try { return /^kaizen-(user)?test\./i.test(location.hostname) || /\/kaizen-(user)?test[^/]*\//i.test(location.pathname) || localStorage.getItem('kz_edition') === 'test'; } catch(e) { return false; } })();
 if (KZ_TEST) { try { document.documentElement.dataset.edition = 'test'; } catch(e) {} }
 const KZ_MODS = [
@@ -10939,7 +10959,7 @@ function rtAdd(m, slot, factor){
   factor = factor || 1;
   const s = loadNutrition(), d = currentNutDate; s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
   const start = s[d][slot].length;
-  (m.items || []).forEach(it => s[d][slot].push(Object.assign({}, it, { amount: Math.round((it.amount || 0) * factor * 10) / 10, rt: m.name })));
+  (m.items || []).forEach(it => s[d][slot].push(Object.assign({}, it, { amount: Math.round((it.amount || 0) * factor * 10) / 10, rt: m.name, ts: undefined })));
   saveNutrition(s);
   const all = loadMyMeals(), i = all.findIndex(x => x.name === m.name); if (i >= 0) { all[i].uses = (all[i].uses || 0) + 1; all[i].last = Date.now(); saveMyMeals(all); }
   return { d, slot, start, n: (m.items || []).length };
@@ -11131,7 +11151,7 @@ function vcRender(state, msg){
 function vcCommit(slot, entries, miss, note){
   const s = loadNutrition(), d = currentNutDate; s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
   const start = s[d][slot].length;
-  entries.forEach(e => { const o = Object.assign({}, e); delete o.unit; s[d][slot].push(o); });
+  entries.forEach(e => { const o = Object.assign({}, e); delete o.unit; delete o.ts; s[d][slot].push(o); });
   if (entries.length) { saveNutrition(s); entries.forEach(e => { if (!e.rt) addRecent({ n: e.name, kcal: e.kcal, p: e.p, c: e.c, f: e.f, por: e.por }); }); }
   VC.res = { slot, items: entries, miss: miss || [], note, undo: { d, slot, start, n: entries.length } };
   try { renderNutToday(); } catch(e) {}
@@ -11462,7 +11482,7 @@ function nmClock(){
     const c = document.getElementById('nmContent'); if (c) { c.style.transform = `translateY(${(now.getMinutes() % 6) * 8 - 20}px)`; }   // gegen Einbrennen leicht wandern
   }
 }
-function nmReveal(){ const c = document.getElementById('nmContent'); if (!c) return; if (NM.faceDown) return nmHide(); c.style.opacity = '1'; clearTimeout(NM.revealT); NM.revealT = setTimeout(nmHide, 12000); nmClock(); }
+function nmReveal(){ const c = document.getElementById('nmContent'); if (!c) return; if (NM.faceDown) return nmHide(); c.style.opacity = '1'; clearTimeout(NM.revealT); NM.revealT = setTimeout(nmHide, 6000); nmClock(); }
 function nmHide(){ const c = document.getElementById('nmContent'); if (c) c.style.opacity = '0'; }
 // ---------- Start-Fenster ----------
 function openNightStart(){
@@ -11476,6 +11496,12 @@ function openNightStart(){
       <h2 class="pb-h">Schlaf aufzeichnen</h2>
       <div class="ns-steps"><div><b>1</b><span>iPhone ans Ladekabel</span></div><div><b>2</b><span>Neben das Bett legen, Display nach unten, Mikrofon frei</span></div><div><b>3</b><span>Morgens gedrückt halten zum Beenden — oder der Wecker beendet</span></div></div>
       ${wl ? '' : '<div class="vc-msg">Dein iPhone kann die Sperre aus der App heraus nicht verhindern. Stell für die Nacht Einstellungen → Anzeige &amp; Helligkeit → Automatische Sperre auf „Nie“.</div>'}
+      <details class="ns-dark"><summary>Bildschirm ganz dunkel machen</summary>
+        <p>Die App selbst wird nach wenigen Sekunden komplett schwarz. Die Statusleiste oben (Uhrzeit, Akku, Mikrofon-Punkt) blendet iOS bei Web-Apps immer ein — die kann keine Web-App ausschalten. So wird auch sie fast unsichtbar:</p>
+        <ol><li><b>Einmalig:</b> Einstellungen → Bedienungshilfen → Anzeige &amp; Textgröße → <b>Weißpunkt reduzieren</b> auf 100 % stellen und wieder ausschalten.</li>
+        <li>Einstellungen → Bedienungshilfen → <b>Kurzbefehl</b> → „Weißpunkt reduzieren“ anhaken.</li>
+        <li><b>Abends:</b> Helligkeit im Kontrollzentrum ganz runter, Seitentaste <b>3× drücken</b>, Nachtmodus starten, iPhone mit dem Display nach unten legen. Morgens wieder 3× drücken.</li></ol>
+      </details>
       <div class="pb-sec">Smart-Wecker</div>
       <label class="ns-row"><span><b>Im leichten Schlaf wecken</b><small>Weckt im Fenster vor der Weckzeit, sobald du dich bewegst</small></span><input type="checkbox" id="nsAl" ${c.alarm ? 'checked' : ''}></label>
       <div class="ns-al" id="nsAlBox" style="${c.alarm ? '' : 'display:none'}"><input type="time" id="nsT" value="${c.alarmT}"><div class="ns-chips">${[0, 15, 30, 45].map(w => `<button class="pb-chip sm${c.win === w ? ' on' : ''}" data-w="${w}">${w ? w + ' min vorher' : 'genau'}</button>`).join('')}</div>
@@ -11642,7 +11668,8 @@ function sleepNightScore(d){
 // Bettzeit als Stunde (über Mitternacht fortlaufend: 23 → 23, 0:30 → 24,5)
 function slBedOf(d){
   const n = nmNights()[addDays(d, -1)]; let ts = n ? n.start + (n.onset || 0) * 60000 : null;
-  if (ts === null) { const hx = _js('cutplan_hkdaily_v1')[d]; if (hx && hx.bed !== undefined) { const b = +hx.bed; return b < 12 ? b + 24 : b; } return null; }
+  if (ts === null) { const hx = _js('cutplan_hkdaily_v1')[d]; if (hx && hx.bed !== undefined) { const b = +hx.bed; return b < 12 ? b + 24 : b; }
+    const sx = loadSleep()[d]; if (sx && sx.sc && sx.sc.bed !== undefined) return +sx.sc.bed; return null; }
   const t = new Date(ts), h = t.getHours() + t.getMinutes() / 60; return h < 12 ? h + 24 : h;
 }
 const SL_COL = s => s >= 80 ? 'var(--up, #3DDC97)' : s >= 65 ? 'var(--lime)' : s >= 50 ? 'var(--amber, #F2C14E)' : 'var(--down, #FF6B6B)';
@@ -12103,6 +12130,10 @@ function dxMetrics(){
     rec: { l: 'Erholung', u: ' %', f: d => { const r = recoveryScore(d); return r ? r.score : null; }, up: true },
     slp: { l: 'Schlafleistung', u: ' %', f: d => { const r = sleepScore(d); return r ? r.score : null; }, up: true },
     slh: { l: 'Schlafdauer', u: ' h', dec: 1, f: d => SL[d] && SL[d].h ? +SL[d].h : null, up: true },
+    scq: { l: 'Schlafqualität (Sleep Cycle)', u: ' %', f: d => SL[d] && SL[d].sc && SL[d].sc.q ? +SL[d].sc.q : null, up: true },
+    deep: { l: 'Tiefschlaf', u: ' min', f: d => SL[d] && SL[d].sc && SL[d].sc.deep !== undefined ? +SL[d].sc.deep : null, up: true },
+    rem: { l: 'REM-Schlaf', u: ' min', f: d => SL[d] && SL[d].sc && SL[d].sc.rem !== undefined ? +SL[d].sc.rem : null, up: true },
+    lat: { l: 'Einschlafdauer', u: ' min', f: d => slLat(SL[d]), up: false },
     str: { l: 'Belastung', u: '', dec: 1, f: d => { const s = strainScore(d); return s ? s.score : null; }, up: null },
     hrv: { l: 'HRV', u: ' ms', f: d => V[d] && V[d].hrv ? +V[d].hrv : null, up: true },
     rhr: { l: 'Ruhepuls', u: ' bpm', f: d => V[d] && V[d].rhr ? +V[d].rhr : null, up: false },
@@ -12361,7 +12392,7 @@ function dxView(){
   let h = `<div class="dx" id="dxRoot">
     <div class="dx-top"><div><div class="dx-eye">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div><h2>${greet}${name ? ', ' + svgEsc(name) : ''}</h2></div>
       <div class="dx-tools"><div class="dx-seg" role="tablist" aria-label="Zeitraum">${rangeBtns}</div>${KZ_TEST ? '' : `<button class="dx-sync" id="dxSync" data-kzs-status>${kzsStatusHTML()}</button>`}</div></div>
-    <nav class="dx-secnav">${DX_SECS.map(([id, l]) => `<button data-s="${id}">${l}</button>`).join('')}<span class="dx-cov">${span} Tage · ${nDays} mit Messwerten</span></nav><div class="dx-grid kz-today-g">${kzTodayHTML()}</div>
+    <nav class="dx-secnav">${DX_SECS.map(([id, l]) => `<button data-s="${id}">${l}</button>`).join('')}<span class="dx-cov">${span} Tage · ${nDays} mit Messwerten</span></nav><div class="dx-grid kz-today-g">${kzTodayHTML()}${(() => { try { return kzInsCardHTML(); } catch(e) { return ''; } })()}</div>
     <div class="dx-sec" id="dxs-ov"><div class="dx-grid">
       <section class="dx-card dx-s4 dx-hero"><header class="dx-ch"><div><h3>Erholung ${recD === today ? 'heute' : fmtDate(recD)}</h3><p>${rec ? (rec.zone === 'hi' ? 'Bereit für hohe Belastung' : rec.zone === 'mid' ? 'Normal trainieren' : 'Heute eher locker') : 'Noch keine Werte'}</p></div></header>
         <div class="dx-hero-b"><div class="dx-ring-w">${dxRing(rec ? rec.score : 0, zc)}<div class="dx-ring-v"><b>${rec ? rec.score : '–'}</b><span>%</span></div></div>
@@ -12399,7 +12430,8 @@ function dxView(){
   h += `<div class="dx-sec" id="dxs-sl"><div class="dx-sh"><span>Schlaf</span></div><div class="dx-grid">
     <div class="dx-tiles dx-s12 dx-tiles4" id="dxSlK"></div>
     ${dxCard('dxSL', 'Schlafdauer & Bedarf', span > 120 ? 'Wochenschnitt · gestrichelt = Ø Bedarf' : 'pro Nacht · gestrichelt = Ø Bedarf', 8)}${dxCard('dxWD', 'Schlaf nach Wochentag', 'Ø Stunden', 4)}
-    ${dxCard('dxBD', 'Schlafrhythmus', 'Einschlafzeit je Nacht · Band = deine übliche Spanne (± 1 SD)', 12)}</div></div>`;
+    ${dxCard('dxBD', 'Schlafrhythmus', 'Einschlafzeit je Nacht · Band = deine übliche Spanne (± 1 SD)', 12)}
+    ${dxCard('dxSQ', 'Schlafqualität', 'Sleep Cycle · 7-Tage-Schnitt', 6)}${dxCard('dxDP', 'Tiefschlaf & REM', 'Minuten pro Nacht · 7-Tage-Schnitt', 6)}</div></div>`;
   h += `<p class="dx-foot">Alle Werte bleiben auf deinen Geräten${_kzsOn ? ' und werden verschlüsselt synchronisiert' : ''}. Zusammenhänge sind Korrelationen aus deinen eigenen Daten — sie zeigen Muster, keine bewiesenen Ursachen. Kein Medizinprodukt.</p></div>`;
   return h;
 }
@@ -12471,6 +12503,9 @@ function dxDraw(){
   const bed = g('bed'), bm = dxMean(bed), bsd = dxSD(bed);
   dxLine($('dxBD-b'), { x: D, h: 220, series: [{ name: 'Einschlafen', v: dxMA(bed, 7, 2), raw: bed, c: 'var(--dx-7)' }], bands: bm !== null && bsd ? [{ from: bm - bsd, to: bm + bsd, c: 'var(--dx-7)', o: 0.1 }] : [],
     yFmt: dxHM, refs: bm !== null ? [{ v: bm, l: 'Ø' }] : [], label: 'Einschlafzeit', empty: 'Noch keine Einschlafzeiten — die kommen aus dem Schlaf-Tracking der App oder aus Apple Health.' });
+  const scq = g('scq'), dp = g('deep'), rm = g('rem');
+  dxLine($('dxSQ-b'), { x: D, h: 200, min: 0, max: 100, series: [{ name: 'Qualität', v: dxMA(scq, 7, 2), raw: scq, c: 'var(--dx-7)' }], yFmt: v => dxN(v, 0) + ' %', label: 'Schlafqualität', empty: 'Noch keine Sleep-Cycle-Daten — importieren unter Mehr → Schlaf & Schritte → Import & Backup.' });
+  dxLine($('dxDP-b'), { x: D, h: 200, series: [{ name: 'Tiefschlaf', v: dxMA(dp, 7, 2), raw: dp, c: 'var(--dx-1)' }, { name: 'REM', v: dxMA(rm, 7, 2), raw: rm, c: 'var(--dx-6)' }], yFmt: v => dxN(v, 0) + ' min', label: 'Schlafphasen', empty: 'Noch keine Schlafphasen — kommen aus Sleep Cycle (neuere Versionen).' });
   const debt = D.slice(-14).reduce((a, d, k) => { const i = D.length - 14 + k, s = sleepScore(d); return s && sh[i] !== null ? a + (s.need - sh[i]) : a; }, 0);
   $('dxSlK').innerHTML = [['Ø Schlaf', shm !== null ? dxN(shm, 1) + ' h' : '–', nd ? 'Bedarf Ø ' + dxN(nd, 1) + ' h' : ''], ['Ø Schlafleistung', dxN(dxMean(g('slp'))) + ' %', 'Stunden gegen Bedarf'],
     ['Regelmäßigkeit', bsd ? '± ' + dxN(bsd * 60) + ' min' : '–', bsd ? (bsd * 60 <= 30 ? 'sehr regelmäßig' : bsd * 60 <= 60 ? 'okay' : 'unregelmäßig') : 'Streuung der Einschlafzeit'], ['Schlafschuld', dxN(Math.max(0, debt), 1) + ' h', 'letzte 14 Nächte']]
@@ -12485,9 +12520,9 @@ function dxDrawMatrix(P){
     if (dates.length < 10) return;
     let F = []; try { F = journalFactors(T[0]); } catch(e) {}
     F.forEach(([name, fx, bin, dir]) => {
-      const pairs = []; dates.forEach(d => { const ck = name + '|' + d; let x = FX.get(ck); if (x === undefined) { x = null; try { x = fx(d); } catch(e) {} FX.set(ck, x === undefined ? null : x); } if (x !== null && x !== undefined && !isNaN(x)) pairs.push([x, +T[2](d)]); });
+      const pairs = []; dates.forEach(d => { const ck = name + '|' + d; let x = FX.get(ck); if (x === undefined) { x = null; try { x = fx(d); } catch(e) {} FX.set(ck, x === undefined ? null : x); } if (x !== null && x !== undefined && !isNaN(x)) pairs.push([x, +T[2](d), d]); });
       if (pairs.length < 10) return; if (bin && (pairs.filter(p => p[0] === 1).length < 3 || pairs.filter(p => p[0] === 0).length < 3)) return;
-      const r = pearson(pairs.map(p => p[0]), pairs.map(p => p[1])); if (r === null) return;
+      const _st = kzStat(pairs.map(p => ({ d: p[2], x: p[0], y: p[1] })), bin); if (!_st) return; const r = _st.r;
       const sig = isSignificant(r, pairs.length), key = name.replace(/ \(Vortag\)$/, '');
       const inv = bin ? 'ohne ' + dir : dir.replace(/^mehr /, 'weniger ').replace(/^höhere /, 'niedrigere ').replace(/^höherer /, 'niedrigerer ');
       const txt = `${r > 0 ? dir : inv} → ${T[1]} ↑`;
@@ -15299,6 +15334,130 @@ function protocolsWeekHTML(ref){
 }
 
 // ---------- Journal: Ziel wählen, Einflüsse entdecken ----------
+// ================= v30.6: ERKENNTNIS-ENGINE 2.0 — Ernährung, Timing, Schlaf, Training =================
+// Alles läuft auf dem Gerät. Statistik: Spearman-Rang auf trendbereinigten Werten, p-Wert, Benjamini-Hochberg (FDR 5 %)
+// über alle gleichzeitig geprüften Zusammenhänge, Mindestzahl Tage, Effekt in echten Einheiten (oberes vs. unteres Drittel).
+const KZ_INS_MIN_N = 14, KZ_INS_MIN_R = 0.25, KZ_INS_FDR = 0.05;
+function kzRanks(a){ const idx = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = new Array(a.length);
+  for (let i = 0; i < idx.length;) { let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++; const m = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k][1]] = m; i = j + 1; } return r; }
+function kzDetrend(v, t){ const n = v.length, mt = t.reduce((s, x) => s + x, 0) / n, mv = v.reduce((s, x) => s + x, 0) / n;
+  let sxy = 0, sxx = 0; for (let i = 0; i < n; i++) { sxy += (t[i] - mt) * (v[i] - mv); sxx += (t[i] - mt) ** 2; }
+  const b = sxx ? sxy / sxx : 0; return v.map((x, i) => x - mv - b * (t[i] - mt)); }
+function kzPhi(z){ const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
+function kzPval(r, n){ if (n < 4 || r === null) return 1; if (Math.abs(r) >= 0.9999) return 0; const df = n - 2, t = Math.abs(r) * Math.sqrt(df / (1 - r * r));
+  const z = t * (1 - 1 / (4 * df)) / Math.sqrt(1 + t * t / (2 * df)); return Math.max(0, Math.min(1, 2 * (1 - kzPhi(z)))); }
+// pairs: [{d, x, y}] → { r, p, n, hi, lo, a, b } (r: trendbereinigter Rang-Zusammenhang)
+function kzStat(pairs, bin){
+  const n = pairs.length; if (n < 4) return null;
+  const t = pairs.map(p => (new Date(p.d + 'T12:00:00') - 0) / 864e5);
+  const xs = pairs.map(p => +p.x), ys = pairs.map(p => +p.y);
+  if (new Set(xs).size < 2 || new Set(ys).size < 2) return null;
+  const rx = kzRanks(kzDetrend(xs, t)), ry = kzRanks(kzDetrend(ys, t));
+  const r = pearson(rx, ry); if (r === null || isNaN(r)) return null;
+  const mean = v => v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;
+  let hi, lo, a = null, b = null, nh, nl;
+  if (bin) { const H = pairs.filter(p => +p.x === 1).map(p => +p.y), L = pairs.filter(p => +p.x === 0).map(p => +p.y); hi = mean(H); lo = mean(L); nh = H.length; nl = L.length; }
+  else { const S = [...pairs].sort((p, q) => p.x - q.x), k = Math.max(2, Math.floor(n / 3)), L = S.slice(0, k), H = S.slice(-k);
+    hi = mean(H.map(p => +p.y)); lo = mean(L.map(p => +p.y)); a = H[0].x; b = L[L.length - 1].x; nh = H.length; nl = L.length; }
+  return { r, p: kzPval(r, n), n, hi, lo, a, b, nh, nl };
+}
+function kzBH(list, q){   // markiert x.fdr = true für Entdeckungen
+  const L = list.filter(x => x.p !== undefined).sort((a, b) => a.p - b.p), m = L.length; let k = -1;
+  L.forEach((x, i) => { if (x.p <= (i + 1) / m * q) k = i; }); L.forEach((x, i) => { x.fdr = i <= k; }); return list;
+}
+// ---------- Ernährung je Tag inkl. Uhrzeiten ----------
+const _ntC = { k: null, m: {}, tr: null };
+function ntKey(){ return (localStorage.getItem(NUT_KEY) || '').length + '|' + (localStorage.getItem(PROG_KEY) || '').length + '|' + localDateStr(Date.now()); }
+function ntTrain(d){   // Trainingsfenster aus den Zeitstempeln der Sätze
+  if (_ntC.k !== ntKey()) { _ntC.k = ntKey(); _ntC.m = {}; _ntC.tr = null; }
+  if (!_ntC.tr) { _ntC.tr = {}; try { const st = loadProgress(); Object.values(st).forEach(arr => (arr || []).forEach(e => { const ts = +e.ts || +e.tsDone; if (!e.date || !ts) return;
+    const w = _ntC.tr[e.date] || (_ntC.tr[e.date] = { s: Infinity, e: 0 }); w.s = Math.min(w.s, +e.ts || ts); w.e = Math.max(w.e, +e.tsDone || ts); })); } catch(e) {} }
+  const w = _ntC.tr[d]; return w && w.e > 0 && localDateStr(w.s) === d ? w : null;
+}
+function ntDay(d){
+  if (_ntC.k !== ntKey()) { _ntC.k = ntKey(); _ntC.m = {}; _ntC.tr = null; }
+  if (d in _ntC.m) return _ntC.m[d];
+  let res = null;
+  try { const info = nutDayInfo(d);
+    if (info.st === 'full') {
+      const day = loadNutrition()[d] || {}, items = [];
+      Object.keys(day).forEach(slot => { const arr = day[slot]; if (!Array.isArray(arr)) return; arr.forEach(it => { if (!it || typeof it !== 'object') return; const m = (+it.amount || 0) / 100;
+        items.push({ slot, ts: +it.ts || null, k: (+it.kcal || 0) * m, p: (+it.p || 0) * m, c: (+it.c || 0) * m }); }); });
+      const sum = L => L.reduce((s, x) => ({ k: s.k + x.k, p: s.p + x.p, c: s.c + x.c }), { k: 0, p: 0, c: 0 }), T = sum(items);
+      const hr = x => { if (!x.ts) return null; const t = new Date(x.ts); let h = t.getHours() + t.getMinutes() / 60; return h < 4 ? h + 24 : h; };
+      const timedK = items.filter(x => x.ts && localDateStr(x.ts - 4 * 3600e3) === d).reduce((s, x) => s + x.k, 0), timed = T.k > 0 && timedK / T.k >= 0.7;
+      const isEve = x => { const h = hr(x); return timed && h !== null ? h >= 18 : x.slot === 'Abendessen'; };
+      const eve = sum(items.filter(isEve));
+      let last = null; if (timed) items.forEach(x => { const h = hr(x); if (h !== null && x.k >= 60 && (last === null || h > last)) last = h; });
+      const tw = ntTrain(d); let pre = null, post = null;
+      if (tw && timed) { pre = items.filter(x => x.ts && x.ts < tw.s && x.ts >= tw.s - 4 * 3600e3).reduce((s, x) => s + x.c, 0);
+        post = items.filter(x => x.ts && x.ts >= tw.e - 10 * 60e3 && x.ts <= tw.e + 3 * 3600e3).reduce((s, x) => s + x.p, 0); }
+      let goal = null; try { goal = (goalsForDate(d) || {}).kcal || null; } catch(e) {}
+      res = { k: T.k, p: T.p, c: T.c, eveK: eve.k, eveC: eve.c, eveP: eve.p, eveShare: T.k ? eve.k / T.k * 100 : null, last, timed, pre, post, bal: goal ? T.k - goal : null };
+    } } catch(e) {}
+  return (_ntC.m[d] = res);
+}
+function ntCafAfter(d, h){ try { const S = loadArr(SUPP_KEY); return loadArr(INTAKE_KEY).filter(x => localDateStr(x.ts) === d && new Date(x.ts).getHours() >= h).reduce((s, x) => {
+  if (x.k.startsWith('supp:')) { const sp = S.find(y => 'supp:' + y.id === x.k); return s + (sp && sp.caf ? sp.caf * (x.n || 1) : 0); } const I = INTAKES.find(y => y[0] === x.k); return s + (I && I[4] === 'caf' ? I[3] : 0); }, 0); } catch(e) { return 0; } }
+function ntCafLogged(d){ try { return loadArr(INTAKE_KEY).some(x => localDateStr(x.ts) === d) || Object.keys(loadCheckins()[d] || {}).length > 0; } catch(e) { return false; } }
+// ---------- Wissen: was sagt die Studienlage? s = erwartete Richtung von „mehr X“ auf das Ziel (+1 gut, −1 schlecht, 0 unklar) ----------
+const KZ_EVID = {
+  eveK: { s: -1, ev: 'mittel', n: 'Große Mahlzeiten spät am Abend verschlechtern in Studien häufig Einschlafen und Schlaftiefe — der Körper verdaut noch, Körpertemperatur und Puls bleiben höher.' },
+  eveShare: { s: -1, ev: 'mittel', n: 'Wer einen großen Teil der Tageskalorien abends isst, schläft in Beobachtungsstudien im Mittel etwas schlechter. Ursache und Wirkung sind aber nicht sauber getrennt.' },
+  eveC: { s: 0, ev: 'begrenzt', n: 'Die Studienlage ist gemischt: Eine kohlenhydratreiche Abendmahlzeit etwa 4 h vor dem Schlafen verkürzte in einzelnen Studien die Einschlafzeit; sehr zuckerreiche Ernährung ging eher mit unruhigerem Schlaf einher. Deine eigenen Daten sind hier besonders aufschlussreich.' },
+  eveP: { s: 0, ev: 'begrenzt', n: 'Eiweiß am Abend (z. B. Quark, Casein) unterstützt über Nacht den Muskelaufbau; auf den Schlaf selbst ist der Effekt in Studien klein.' },
+  gap: { s: 1, ev: 'mittel', n: 'Empfohlen werden meist 2–3 Stunden zwischen der letzten größeren Mahlzeit und dem Schlafengehen, vor allem bei Sodbrennen oder unruhigem Schlaf.' },
+  late: { s: -1, ev: 'mittel', n: 'Essen in den letzten 2 Stunden vor dem Schlafen verschlechtert in Studien häufig Einschlafen und Schlafqualität.' },
+  cafPM: { s: -1, ev: 'stark', n: 'Koffein hat eine Halbwertszeit von etwa 5 Stunden. Selbst 6 Stunden vor dem Schlafen verkürzte es in Studien den Schlaf messbar — oft ohne dass man es merkt.' },
+  pre: { s: 1, ev: 'mittel', n: 'Kohlenhydrate 1–4 Stunden vor dem Training füllen die Glykogenspeicher. Bei langen Einheiten mit vielen Sätzen ist der Nutzen belegt, bei kurzen eher klein.' },
+  post: { s: 1, ev: 'mittel', n: 'Für den Muskelaufbau zählt vor allem die Eiweißmenge über den Tag (ca. 1,6–2,2 g je kg). 20–40 g nach dem Training sind sinnvoll — das genaue Zeitfenster ist weniger wichtig als früher gedacht.' },
+  bal: { s: 1, ev: 'mittel', n: 'Ein großes Kaloriendefizit senkt in Studien Trainingsleistung, Erholung und Stimmung. Moderate Defizite (≈ 0,5–0,7 % Körpergewicht pro Woche) halten die Kraft besser.' },
+  kcal: { s: 1, ev: 'mittel', n: 'Mehr Energie am Vortag bedeutet meist vollere Speicher — Leistung und Erholung profitieren, vor allem in einer Diätphase.' },
+  carb: { s: 1, ev: 'mittel', n: 'Kohlenhydrate sind der Hauptbrennstoff für intensives Krafttraining; in Studien hilft eine ausreichende Zufuhr vor allem bei hohem Trainingsvolumen.' },
+  prot: { s: 1, ev: 'stark', n: 'Ausreichend Eiweiß (ca. 1,6–2,2 g je kg Körpergewicht) ist der am besten belegte Ernährungsfaktor für Muskelaufbau und -erhalt.' },
+};
+const KZ_SLEEP_T = ['slScore', 'slH', 'slFast', 'slCalm', 'scQ', 'slDeep'];
+// Zusätzliche Faktoren je Ziel (Name, Wert(d), binär, Formulierung, Meta)
+function kzNutFactors(tgt){
+  const F = [], sleepT = KZ_SLEEP_T.includes(tgt) || tgt === 'sleepQ', nightT = sleepT || tgt === 'rec' || tgt === 'hrv';
+  const V = (d, k) => { const x = ntDay(d); return x && x[k] !== null && x[k] !== undefined ? Math.round(x[k]) : null; };
+  if (nightT) {
+    F.push(['Kalorien am Abend (Vortag)', d => V(addDays(d, -1), 'eveK'), false, 'mehr Kalorien am Abend', { k: 'eveK', u: ' kcal' }]);
+    F.push(['Abend-Anteil der Kalorien (Vortag)', d => V(addDays(d, -1), 'eveShare'), false, 'ein größerer Teil der Kalorien am Abend', { k: 'eveShare', u: ' %' }]);
+    F.push(['Kohlenhydrate am Abend (Vortag)', d => V(addDays(d, -1), 'eveC'), false, 'mehr Kohlenhydrate am Abend', { k: 'eveC', u: ' g' }]);
+    F.push(['Eiweiß am Abend (Vortag)', d => V(addDays(d, -1), 'eveP'), false, 'mehr Eiweiß am Abend', { k: 'eveP', u: ' g' }]);
+    const gap = d => { const x = ntDay(addDays(d, -1)); if (!x || x.last === null) return null; let bed = null; try { bed = slBedOf(d); } catch(e) {} if (bed === null) return null; const g = bed - x.last; return g >= -1 && g <= 12 ? Math.round(g * 10) / 10 : null; };
+    F.push(['Abstand letzte Mahlzeit → Schlafen', gap, false, 'mehr Abstand zwischen letzter Mahlzeit und Schlafen', { k: 'gap', u: ' h', dec: 1 }]);
+    F.push(['Mahlzeit < 2 h vor dem Schlafen', d => { const g = gap(d); return g === null ? null : (g < 2 ? 1 : 0); }, true, 'eine Mahlzeit kurz vor dem Schlafen', { k: 'late' }]);
+    if (sleepT) F.push(['Koffein ab 14 Uhr (Vortag)', d => { const dd = addDays(d, -1); return ntCafLogged(dd) ? ntCafAfter(dd, 14) : null; }, false, 'mehr Koffein ab 14 Uhr', { k: 'cafPM', u: ' mg' }]);
+  }
+  if (tgt === 'perf') F.push(['Kohlenhydrate 4 h vor dem Training', d => V(d, 'pre'), false, 'mehr Kohlenhydrate vor dem Training', { k: 'pre', u: ' g' }]);
+  if (tgt === 'rec' || tgt === 'perf') F.push(['Eiweiß 3 h nach dem Training (Vortag)', d => V(addDays(d, -1), 'post'), false, 'mehr Eiweiß nach dem Training', { k: 'post', u: ' g' }]);
+  if (['rec', 'perf', 'energy', 'mood', 'lust', 'focus'].includes(tgt)) F.push(['Kalorien zum Ziel (Vortag)', d => V(addDays(d, -1), 'bal'), false, 'mehr Kalorien im Verhältnis zu deinem Ziel', { k: 'bal', u: ' kcal', sgn: 1 }]);
+  return F;
+}
+const KZ_EVID_BY_NAME = { 'Kalorien (Vortag)': 'kcal', 'Kohlenhydrate (Vortag)': 'carb', 'Eiweiß (Vortag)': 'prot', 'Koffein (mg)': 'cafPM' };
+const KZ_UNIT_BY_NAME = { 'Kalorien (Vortag)': ' kcal', 'Kohlenhydrate (Vortag)': ' g', 'Eiweiß (Vortag)': ' g', 'Koffein (mg)': ' mg', 'Schlafdauer': ' h', 'HRV': ' ms', 'Ruhepuls': ' bpm', 'Schritte (Vortag)': ' Schritte', 'Einschlafdauer': ' min', 'Schnarchen (min)': ' min', 'Stress': ' / 5', 'Muskelkater': ' / 5', 'Tiefschlaf (min)': ' min', 'REM-Schlaf (min)': ' min', 'Schlafqualität (Sleep Cycle)': ' %', 'Schlafeffizienz': ' %', 'Regelmäßigkeit (Sleep Cycle)': ' %' };
+const KZ_FMT_BY_NAME = { 'Bettzeit': v => dxHM(v) + ' Uhr' };
+// Familien: eng verwandte Faktoren zeigen sich meist gemeinsam — pro Ziel(gruppe) nur den stärksten zeigen
+const KZ_FAM = { kcal: 'en', eveK: 'en', eveShare: 'en', bal: 'en', carb: 'cb', eveC: 'cb', pre: 'cb', prot: 'pr', eveP: 'pr', post: 'pr', gap: 'tm', late: 'tm', cafPM: 'cf' };
+function kzEvidFor(name, meta, tgt){
+  const k = (meta && meta.k) || KZ_EVID_BY_NAME[name]; if (!k || !KZ_EVID[k]) return null;
+  if (k === 'cafPM' && !(KZ_SLEEP_T.includes(tgt) || tgt === 'sleepQ')) return null;
+  if (['kcal', 'carb', 'prot'].includes(k) && !['perf', 'rec'].includes(tgt)) return null;
+  return Object.assign({ k }, KZ_EVID[k]);
+}
+// Effekt in Worten: „Tage mit ≥ 600 kcal am Abend: Schlaf-Score Ø 71 · ≤ 300 kcal: Ø 79“
+function kzEffTxt(st, T, bin, meta){
+  if (!st || st.hi === null || st.lo === null) return '';
+  const disp = T[4] || (v => v), u = T[3] || '', dec = T[5] !== undefined ? T[5] : 1;
+  const f = v => fmtNum(Math.round(disp(v) * 10 ** dec) / 10 ** dec);
+  const fx = v => { const m = meta || {}; if (m.fmt) return m.fmt(v); const dd = m.dec || 0; return (v > 0 && m.sgn ? '+' : '') + fmtNum(Math.round(v * 10 ** dd) / 10 ** dd) + (m.u || ''); };
+  if (bin) return `mit: Ø ${f(st.hi)}${u} · ohne: Ø ${f(st.lo)}${u} (${st.nh} / ${st.nl} Tage)`;
+  return `bei ≥ ${fx(st.a)}: Ø ${f(st.hi)}${u} · bei ${st.b === 0 ? fx(0) : '≤ ' + fx(st.b)}: Ø ${f(st.lo)}${u}`;
+}
+
 const JOURNAL_TARGETS = [
   ['lust', 'Lust auf Training', d => (loadCheckins()[d] || {}).lust || null, ' / 5'],
   ['rec', 'Erholung', d => (recoveryScore(d) || {}).score || null, ' %'],
@@ -15310,9 +15469,15 @@ const JOURNAL_TARGETS = [
   ['sleepQ', 'Schlafqualität', d => (loadCheckins()[d] || {}).sleepQ || null, ' / 5'],
   ['hrv', 'HRV', d => ((_js('cutplan_vitals_v1')[d]) || {}).hrv || null, ' ms'],
   ['nerv', 'Unruhe', d => { const v = nervOfDay(d); return v === null ? null : Math.round(v * 10) / 10; }, ' / 5'],
+  ['slScore', 'Schlaf-Score', d => { const x = sleepScore(d); return x ? x.score : null; }, ' %', v => v, 0],
+  ['slH', 'Schlafdauer', d => { const x = loadSleep()[d]; return x && x.h ? +x.h : null; }, ' h', v => v, 1],
+  ['slFast', 'Schnell einschlafen', d => { const v = slLat(loadSleep()[d]); return v === null ? null : -v; }, ' min Einschlafdauer', v => -v, 0],
+  ['scQ', 'Schlafqualität (Sleep Cycle)', d => { const x = loadSleep()[d]; return x && x.sc && x.sc.q ? +x.sc.q : null; }, ' %', v => v, 0],
+  ['slDeep', 'Tiefschlaf', d => { const x = loadSleep()[d]; return x && x.sc && x.sc.deep !== undefined ? +x.sc.deep : null; }, ' min', v => v, 0],
+  ['slCalm', 'Ruhige Nacht', d => { const x = loadSleep()[d]; const c = x ? nmCalm(x) : null; return c === null ? null : Math.round(c * 100); }, ' %', v => v, 0],
   ['perf', 'Trainingsleistung', d => { const p = (window._perfCache = window._perfCache && window._perfCache.t > Date.now() - 2000 ? window._perfCache : { t: Date.now(), v: performanceByDate() }).v[d]; return p ? Math.round(p.pi * 10) / 10 : null; }, ' %'],
 ];
-const NIGHT_TARGETS = ['rec', 'sleepQ', 'hrv', 'perf'];   // hier wirkt vor allem der Vortag
+const NIGHT_TARGETS = ['rec', 'sleepQ', 'hrv', 'perf', 'slScore', 'slH', 'slFast', 'slCalm', 'scQ', 'slDeep'];   // hier wirkt vor allem der Vortag
 function journalFactors(tgt){
   const ci = loadCheckins(), C = d => ci[d] || {}, P = d => (ci[d] || {}).p, sl = _js('cutplan_sleep_v1'), st = _js('cutplan_steps_v1');
   const lag = NIGHT_TARGETS.includes(tgt), L = d => lag ? addDays(d, -1) : d, sfx = lag ? ' (Vortag)' : '';
@@ -15328,12 +15493,19 @@ function journalFactors(tgt){
   F.push(['Kalorien (Vortag)', d => { const t = intakeOf(addDays(d, -1)); return t ? t.kcal : null; }, false, 'mehr Kalorien am Vortag']);
   F.push(['Kohlenhydrate (Vortag)', d => { const t = intakeOf(addDays(d, -1)); return t ? t.c : null; }, false, 'mehr Kohlenhydrate am Vortag']);
   F.push(['Eiweiß (Vortag)', d => { const t = intakeOf(addDays(d, -1)); return t ? t.p : null; }, false, 'mehr Eiweiß am Vortag']);
-  if (tgt !== 'rec') {
+  if (tgt !== 'rec' && !KZ_SLEEP_T.includes(tgt)) {
     F.push(['Schlafdauer', d => sl[d] && sl[d].h ? +sl[d].h : null, false, 'mehr Schlaf']);
     F.push(['Unruhe nachts', d => sl[d] && sl[d].nRest !== undefined ? +sl[d].nRest : null, false, 'unruhigere Nacht']);
     F.push(['Wachphasen nachts', d => sl[d] && sl[d].nAwk !== undefined ? +sl[d].nAwk : null, false, 'mehr Wachphasen']);
-    F.push(['Schnarchen (min)', d => sl[d] && sl[d].nSnore !== undefined ? +sl[d].nSnore : null, false, 'mehr Schnarchen']);
-    F.push(['Einschlafdauer', d => sl[d] && sl[d].nLat !== undefined ? +sl[d].nLat : null, false, 'längeres Einschlafen']);
+    F.push(['Schnarchen (min)', d => slSnore(sl[d]), false, 'mehr Schnarchen']);
+    F.push(['Einschlafdauer', d => slLat(sl[d]), false, 'längeres Einschlafen']);
+    const SC = (d, k) => sl[d] && sl[d].sc && sl[d].sc[k] !== undefined && sl[d].sc[k] !== null ? +sl[d].sc[k] : null;
+    F.push(['Tiefschlaf (min)', d => SC(d, 'deep'), false, 'mehr Tiefschlaf']);
+    F.push(['REM-Schlaf (min)', d => SC(d, 'rem'), false, 'mehr REM-Schlaf']);
+    F.push(['Schlafqualität (Sleep Cycle)', d => SC(d, 'q'), false, 'bessere Schlafqualität (Sleep Cycle)']);
+    F.push(['Schlafeffizienz', d => SC(d, 'eff'), false, 'höhere Schlafeffizienz']);
+    F.push(['Regelmäßigkeit (Sleep Cycle)', d => SC(d, 'reg'), false, 'regelmäßigerer Schlafrhythmus']);
+    F.push(['Bettzeit', d => { try { return slBedOf(d); } catch(e) { return null; } }, false, 'spätere Bettzeit']);
     if (tgt !== 'hrv') F.push(['HRV', d => ((_js('cutplan_vitals_v1')[d]) || {}).hrv || null, false, 'höhere HRV']);
     F.push(['Ruhepuls', d => ((_js('cutplan_vitals_v1')[d]) || {}).rhr || null, false, 'höherer Ruhepuls']);
     F.push(['Stress', d => C(d).stress || null, false, 'mehr Stress']);
@@ -15352,6 +15524,7 @@ function journalFactors(tgt){
   F.push(['Koffein vor dem Training', d => Object.keys(C(d)).length ? (C(d).coffee ? 1 : 0) : null, true, 'Koffein']);
   F.push(['Sexuelle Aktivität (24 h) 🔒', d => Object.keys(C(d)).length ? ((C(d).sexA || C(d).sexM) ? 1 : 0) : null, true, 'sexuelle Aktivität']);
   F.push(['Freier Tag', d => Object.keys(C(d)).length ? (C(d).off ? 1 : 0) : null, true, 'freier Tag']);
+  try { F.push(...kzNutFactors(tgt)); } catch(e) {}
   return F;
 }
 function renderMotivation(){
@@ -15372,12 +15545,12 @@ function renderMotivation(){
     bind(); return;
   }
   const res = [];
-  journalFactors(tgt).forEach(([name, fx, bin, dir]) => {
-    const pairs = dates.map(d => ({ x: fx(d), y: +Y(d) })).filter(p => p.x !== null && p.x !== undefined && !isNaN(p.x));
+  journalFactors(tgt).forEach(([name, fx, bin, dir, meta]) => {
+    const pairs = dates.map(d => ({ d, x: fx(d), y: +Y(d) })).filter(p => p.x !== null && p.x !== undefined && !isNaN(p.x));
     if (pairs.length < 6) return;
     if (bin) { const a = pairs.filter(p => p.x === 1), b = pairs.filter(p => p.x === 0); if (a.length < 2 || b.length < 2) return; }
-    const r = pearson(pairs.map(p => p.x), pairs.map(p => p.y)); if (r === null) return;
-    let extra = '';
+    const _st = kzStat(pairs, bin); if (!_st) return; const r = _st.r;
+    let extra = bin ? '' : kzEffTxt(_st, T, false, meta || { u: KZ_UNIT_BY_NAME[name], fmt: KZ_FMT_BY_NAME[name] });
     if (bin) { const a = pairs.filter(p => p.x === 1).map(p => p.y), b = pairs.filter(p => p.x === 0).map(p => p.y), m = v => v.reduce((s, x) => s + x, 0) / v.length;
       extra = `Ø ${fmtNum(Math.round(m(a) * 10) / 10)}${unit} mit · ${fmtNum(Math.round(m(b) * 10) / 10)}${unit} ohne (${a.length} / ${b.length} Tage)`; }
     // immer als "Ursache → Ziel ↑" formulieren: bei negativem Zusammenhang die Ursache umkehren
@@ -16760,35 +16933,44 @@ function suppDayHTML(d){
 const INS_KEY = 'cutplan_insights_v1';
 function journalCompute(tgt){
   const T = JOURNAL_TARGETS.find(t => t[0] === tgt); if (!T) return [];
-  const Y = T[2], ci = loadCheckins(), vit = _js('cutplan_vitals_v1'), today = localDateStr(Date.now()), from = addDays(today, -180);
-  const pool = [...new Set([...Object.keys(ci), ...Object.keys(_js('cutplan_sleep_v1')), ...Object.keys(vit), ...(tgt === 'perf' ? Object.keys(performanceByDate()) : []), ...(tgt === 'nerv' ? loadArr(MOM_KEY).map(m => localDateStr(m.ts)) : [])])];
-  const dates = pool.filter(d => d >= from && d <= today && Y(d) !== null && Y(d) !== undefined).sort();
-  if (dates.length < 8) return [];
-  const out = [];
-  journalFactors(tgt).forEach(([name, fx, bin, dir]) => {
-    const pairs = dates.map(d => ({ x: fx(d), y: +Y(d) })).filter(p => p.x !== null && p.x !== undefined && !isNaN(p.x));
-    if (pairs.length < 8) return;
-    if (bin) { const a = pairs.filter(p => p.x === 1).length; if (a < 3 || pairs.length - a < 3) return; }
-    const r = pearson(pairs.map(p => p.x), pairs.map(p => p.y)); if (r === null) return;
-    const inv = bin ? 'ohne ' + dir : dir.replace(/^mehr /, 'weniger ').replace(/^höhere /, 'niedrigere ').replace(/^höherer /, 'niedrigerer ');
-    out.push({ id: tgt + '|' + name, tgt, tl: T[1], name, r, n: pairs.length, sig: isSignificant(r, pairs.length), dir: r > 0 ? dir : inv });
+  const Y = T[2], ci = loadCheckins(), vit = _js('cutplan_vitals_v1'), today = localDateStr(Date.now()), from = addDays(today, -365);
+  const pool = [...new Set([...Object.keys(ci), ...Object.keys(loadSleep()), ...Object.keys(vit), ...(tgt === 'perf' ? Object.keys(performanceByDate()) : []), ...(tgt === 'nerv' ? loadArr(MOM_KEY).map(m => localDateStr(m.ts)) : [])])];
+  const yv = {}; pool.forEach(d => { if (d < from || d > today) return; let y = null; try { y = Y(d); } catch(e) {} if (y !== null && y !== undefined && !isNaN(+y)) yv[d] = +y; });
+  const dates = Object.keys(yv).sort(), out = [];
+  journalFactors(tgt).forEach(([name, fx, bin, dir, meta]) => {
+    const pairs = []; dates.forEach(d => { let x = null; try { x = fx(d); } catch(e) {} if (x !== null && x !== undefined && !isNaN(x)) pairs.push({ d, x: +x, y: yv[d] }); });
+    const nut = !!(meta || KZ_EVID_BY_NAME[name]);
+    const few = pairs.length < 8 || (bin && (pairs.filter(p => p.x === 1).length < 3 || pairs.filter(p => p.x === 0).length < 3));
+    if (few) { if (nut) out.push({ id: tgt + '|' + name, tgt, tl: T[1], name, n: pairs.length, few: true, nut }); return; }
+    const st = kzStat(pairs, bin); if (!st) return;
+    const r = st.r, inv = bin ? 'ohne ' + dir : dir.replace(/^spätere /, 'frühere ').replace(/^bessere /, 'schlechtere ').replace(/^regelmäßigerer /, 'unregelmäßigerer ').replace(/^mehr /, 'weniger ').replace(/^höhere /, 'niedrigere ').replace(/^höherer /, 'niedrigerer ').replace(/^ein größerer /, 'ein kleinerer ');
+    const dirB = bin && dir.startsWith('eine Mahlzeit') ? (r > 0 ? dir : 'keine Mahlzeit kurz vor dem Schlafen') : (r > 0 ? dir : inv);
+    out.push({ id: tgt + '|' + name, tgt, tl: T[1], name, r, n: st.n, p: st.p, sig: isSignificant(r, st.n), dir: dirB, eff: kzEffTxt(st, T, bin, meta || { u: KZ_UNIT_BY_NAME[name], fmt: KZ_FMT_BY_NAME[name] }), ev: kzEvidFor(name, meta, tgt), nut, fk: (meta && meta.k) || KZ_EVID_BY_NAME[name] || null });
   });
   return out;
 }
 function updateInsights(force){
   const meta = _js('cutplan_insights_meta_v1'), today = localDateStr(Date.now());
-  if (!force && meta.d === today) return loadInsightsStore();
-  const H = loadInsightsStore();
-  JOURNAL_TARGETS.forEach(([tgt]) => { let res = []; try { res = journalCompute(tgt); } catch(e) {}
-    res.forEach(x => { const q = x.sig && Math.abs(x.r) >= 0.25;
-      if (!H[x.id] && !q) return;
-      const h = H[x.id] || (H[x.id] = { first: today, tl: x.tl, name: x.name, rs: [] });
-      h.dir = q ? x.dir : (h.dir || x.dir); h.tl = x.tl; h.name = x.name;
-      if (q && !h.firstSig) h.firstSig = today;
-      const last = h.rs[h.rs.length - 1]; const rec = [today, Math.round(x.r * 100) / 100, x.n, q ? 1 : 0];
-      if (last && last[0] === today) h.rs[h.rs.length - 1] = rec; else h.rs.push(rec);
-      if (h.rs.length > 90) h.rs = h.rs.slice(-90); }); });
-  localStorage.setItem(INS_KEY, JSON.stringify(H)); localStorage.setItem('cutplan_insights_meta_v1', JSON.stringify({ d: today }));
+  if (!force && meta.d === today && meta.v === 2) return loadInsightsStore();
+  const H = meta.v === 2 ? loadInsightsStore() : {}, all = [];   // v2: strengere Statistik → Liste einmalig neu aufbauen
+  const run = () => { try { window._perfCache = { t: Date.now() + 120000, v: performanceByDate() }; } catch(e) {}
+    JOURNAL_TARGETS.forEach(([tgt]) => { try { all.push(...journalCompute(tgt)); } catch(e) {} }); try { window._perfCache = null; } catch(e) {} };
+  if (typeof dxMemoRun === 'function') dxMemoRun(run); else run();
+  const tested = all.filter(x => !x.few && x.n >= KZ_INS_MIN_N); kzBH(tested, KZ_INS_FDR);
+  all.filter(x => !x.few).forEach(x => { const q = !!x.fdr && Math.abs(x.r) >= KZ_INS_MIN_R && x.n >= KZ_INS_MIN_N;
+    if (!H[x.id] && !q) return;
+    const h = H[x.id] || (H[x.id] = { first: today, tl: x.tl, name: x.name, rs: [] });
+    h.dir = q ? x.dir : (h.dir || x.dir); h.tl = x.tl; h.name = x.name; h.nut = x.nut; h.fk = x.fk; h.eff = x.eff; h.p = Math.round(x.p * 10000) / 10000; h.ev = x.ev ? { k: x.ev.k, s: x.ev.s, ev: x.ev.ev } : null;
+    if (q && !h.firstSig) h.firstSig = today;
+    const last = h.rs[h.rs.length - 1]; const rec = [today, Math.round(x.r * 100) / 100, x.n, q ? 1 : 0];
+    if (last && last[0] === today) h.rs[h.rs.length - 1] = rec; else h.rs.push(rec);
+    if (h.rs.length > 90) h.rs = h.rs.slice(-90); });
+  // Prüfliste Ernährung: was noch zu wenige Tage hat (je Faktor das Ziel mit den meisten Daten)
+  const pri = t => KZ_SLEEP_T.includes(t) || t === 'sleepQ' ? 0 : ['perf', 'rec', 'hrv'].includes(t) ? 1 : 2;
+  const seen = new Set(), pend = all.filter(x => x.nut && x.n < KZ_INS_MIN_N && x.n > 0).sort((a, b) => (pri(a.tgt) - pri(b.tgt)) || b.n - a.n)
+    .filter(x => { const k = x.name.replace(/ \(Vortag\)$/, ''); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6).map(x => [x.name.replace(/ \(Vortag\)$/, ''), x.tl, x.n]);
+  localStorage.setItem(INS_KEY, JSON.stringify(H));
+  localStorage.setItem('cutplan_insights_meta_v1', JSON.stringify({ d: today, v: 2, tests: tested.length, nutTests: tested.filter(x => x.nut).length, pend }));
   return H;
 }
 function loadInsightsStore(){ return _js(INS_KEY); }
@@ -16804,24 +16986,52 @@ function insightStatus(h){
   return h.firstSig >= addDays(today, -7) ? 'neu' : 'bestätigt';
 }
 const INS_ORDER = { neu: 0, bestätigt: 1, abgeschwächt: 2, widerlegt: 3 };
-function insightsList(){
-  const H = updateInsights(false), goals = lifeGoals(), today = localDateStr(Date.now());
-  const goalOf = { lust: 'strength', perf: 'strength', rec: 'energy', energy: 'energy', mood: 'mood', joy: 'mood', calm: 'calm', nerv: 'calm', focus: 'focus', sleepQ: 'sleep', hrv: 'endurance' };
+function insightsList(noUpdate){
+  const H = noUpdate ? loadInsightsStore() : updateInsights(false), goals = lifeGoals(), today = localDateStr(Date.now());
+  const goalOf = { lust: 'strength', perf: 'strength', rec: 'energy', energy: 'energy', mood: 'mood', joy: 'mood', calm: 'calm', nerv: 'calm', focus: 'focus', sleepQ: 'sleep', slScore: 'sleep', slH: 'sleep', slFast: 'sleep', slCalm: 'sleep', scQ: 'sleep', slDeep: 'sleep', hrv: 'endurance' };
   return Object.keys(H).map(id => { const h = H[id], st = insightStatus(h); if (!st) return null; const cur = h.rs[h.rs.length - 1], tgt = id.split('|')[0];
     const weeks = Math.max(0, Math.round((new Date(today) - new Date(h.firstSig)) / (7 * 864e5)));
     return { id, h, st, r: cur[1], n: cur[2], tgt, weeks, mine: goals.includes(goalOf[tgt]) }; }).filter(Boolean)
-    .sort((a, b) => (INS_ORDER[a.st] - INS_ORDER[b.st]) || (b.mine - a.mine) || Math.abs(b.r) - Math.abs(a.r));
+    .sort((a, b) => (INS_ORDER[a.st] - INS_ORDER[b.st]) || ((b.h.nut ? 1 : 0) - (a.h.nut ? 1 : 0)) || (b.mine - a.mine) || Math.abs(b.r) - Math.abs(a.r))
+    .reduce((acc, x) => { const f = x.h.fk && KZ_FAM[x.h.fk];
+      if (f) { const g = (KZ_SLEEP_T.includes(x.tgt) || x.tgt === 'sleepQ' ? 'sleep' : x.tgt) + '|' + f + '|' + (x.st === 'widerlegt' ? 'w' : 'a'), k = acc.m[g];
+        if (k) { if (x.h.ev && !k.h.ev && Math.abs(x.r) >= Math.abs(k.r) - 0.05 && x.st === k.st) { x.also = k.also; acc.l[acc.l.indexOf(k)] = x; acc.m[g] = x; return acc; }
+          if (k.h.tl !== x.h.tl && !k.also.includes(x.h.tl)) k.also.push(x.h.tl); return acc; } x.also = []; acc.m[g] = x; }
+      acc.l.push(x); return acc; }, { l: [], m: {} }).l;
 }
+function kzEvChip(x){ const e = x.h.ev; if (!e || x.st === 'widerlegt') return ''; const N = (KZ_EVID[e.k] || {}).n || '';
+  const ok = e.s === 0 ? null : Math.sign(x.r) === e.s;
+  const lbl = ok === null ? '📚 Studienlage gemischt — deine Daten entscheiden' : ok ? '📚 Passt zur Studienlage (Evidenz ' + e.ev + ')' : '⚠️ Anders als die Studienlage — bei dir ist es so';
+  return `<details class="in-ev ${ok === false ? 'warn' : ''}"><summary>${lbl}</summary><div>${N}</div></details>`; }
+function kzInsRowHTML(x){
+  const lab = { neu: 'Neu', bestätigt: 'Bestätigt', abgeschwächt: 'Abgeschwächt', widerlegt: 'Widerlegt' };
+  const a = Math.abs(x.r), str = a >= 0.5 ? 'starker' : a >= 0.3 ? 'mittlerer' : 'schwacher';
+  return `<div class="in-row ${x.st}"><div class="in-top"><span class="in-st ${x.st}">${lab[x.st]}</span>${x.h.nut ? '<span class="in-goal">Ernährung</span>' : ''}${x.mine ? '<span class="in-goal">dein Ziel</span>' : ''}</div>
+    <div class="in-t">${x.st === 'widerlegt' ? `<s>${x.h.dir} → ${x.h.tl} ↑</s>` : `<b>${x.h.dir}</b> → ${x.h.tl} ↑`}</div>
+    ${x.h.eff && x.st !== 'widerlegt' ? `<div class="in-e">${x.h.eff}</div>` : ''}
+    <div class="in-s">${x.st === 'widerlegt' ? 'Hat sich mit mehr Daten nicht gehalten' : x.st === 'neu' ? 'Neu entdeckt' : x.st === 'abgeschwächt' ? 'Wird schwächer' : 'Bestätigt seit ' + x.weeks + (x.weeks === 1 ? ' Woche' : ' Wochen')} · ${str} Zusammenhang · ${x.n} Tage${x.also && x.also.length ? ' · zeigt sich auch bei: ' + x.also.join(', ') : ''}</div>
+    ${kzEvChip(x)}</div>`;
+}
+function kzInsRefresh(){ try { updateInsights(false); const el = document.querySelector('.kz-ins'); if (el) { const t = document.createElement('div'); t.innerHTML = kzInsCardHTML(); if (t.firstElementChild) el.replaceWith(t.firstElementChild); } } catch(e) { console.warn('Erkenntnisse', e); } }
+function kzInsGo(){ try { switchTab('analyse'); showView('motivation'); window.scrollTo({ top: 0 }); } catch(e) {} }
+function kzInsCardHTML(){
+  if (KZ_TEST && !(kzMod('food') || kzMod('checkin') || kzMod('sleep'))) return '';
+  const M = _js('cutplan_insights_meta_v1'), pend = M.pend || [], stale = M.d !== localDateStr(Date.now()) || M.v !== 2;
+  let L = []; try { L = insightsList(true).filter(x => x.st !== 'widerlegt'); } catch(e) {}
+  if (stale) setTimeout(kzInsRefresh, 1200);   // Rechnen im Hintergrund, damit die Übersicht sofort da ist
+  const rows = L.slice(0, 3).map(kzInsRowHTML).join('');
+  const pendH = pend.length ? `<div class="kz-pend-h">In Prüfung · braucht ${KZ_INS_MIN_N} Tage mit Daten</div>${pend.slice(0, 4).map(([f, t, n]) => `<div class="kz-pend"><span>${svgEsc(f)} → ${svgEsc(t)}</span><div class="kz-pend-b"><i style="width:${Math.min(100, n / KZ_INS_MIN_N * 100)}%"></i></div><em>${n}/${KZ_INS_MIN_N}</em></div>`).join('')}` : '';
+  return `<section class="dx-card dx-s12 kz-ins"><header class="dx-ch"><div><h3>Deine Erkenntnisse</h3><p>${stale && !M.d ? 'Wird berechnet …' : (L.length ? L.length + ' belastbar' : 'Noch nichts belastbar') + ' · ' + (M.tests || 0) + ' Zusammenhänge geprüft · täglich neu'}</p></div><button class="kz-ins-all" onclick="kzInsGo()">Alle ›</button></header>
+    ${rows || `<div class="kz-ins-empty">Die App rechnet jeden Tag auf deinem Gerät nach, wie Essen, Timing, Schlaf und Training bei dir zusammenhängen. Eine Erkenntnis erscheint erst, wenn sie statistisch belastbar ist — Zufallstreffer werden herausgefiltert.</div>`}
+    ${pendH}</section>`;
+}
+
 function insightsHTML(){
   let L; try { L = insightsList(); } catch(e) { L = []; }
-  if (!L.length) return `<div class="card accent"><div class="card-title">Deine Erkenntnisse</div><div class="ana-note" style="margin-top:0">Noch keine belastbaren Erkenntnisse. Die App prüft täglich alle Zusammenhänge zwischen deinem Verhalten und deinem Befinden — erste Erkenntnisse meist nach 2–3 Wochen mit Checkouts.</div></div>`;
-  const lab = { neu: 'Neu', bestätigt: 'Bestätigt', abgeschwächt: 'Abgeschwächt', widerlegt: 'Widerlegt' };
-  return `<div class="card accent"><div class="card-title">Deine Erkenntnisse · ${L.filter(x => x.st !== 'widerlegt').length} aktiv</div>
-    ${L.slice(0, 12).map(x => `<div class="in-row ${x.st}"><div class="in-top"><span class="in-st ${x.st}">${lab[x.st]}</span>${x.mine ? '<span class="in-goal">dein Ziel</span>' : ''}</div>
-      <div class="in-t">${x.st === 'widerlegt' ? `<s>${x.h.dir} → ${x.h.tl} ↑</s>` : `<b>${x.h.dir}</b> → ${x.h.tl} ↑`}</div>
-      <div class="in-s">${(() => { const a = Math.abs(x.r), st = a >= 0.5 ? 'starker' : a >= 0.3 ? 'mittlerer' : a >= 0.1 ? 'schwacher' : 'kein';
-        return x.st === 'widerlegt' ? `Hat sich mit mehr Daten nicht gehalten · jetzt ${st} Zusammenhang · ${x.n} Tage` : x.st === 'abgeschwächt' ? `Wird schwächer · nur noch ${st} Zusammenhang · ${x.n} Tage` : x.st === 'neu' ? `Neu entdeckt · ${st} Zusammenhang · ${x.n} Tage` : `Bestätigt seit ${x.weeks} ${x.weeks === 1 ? 'Woche' : 'Wochen'} · ${st} Zusammenhang · ${x.n} Tage`; })()}</div></div>`).join('')}
-    <details class="ex"><summary>Wie entstehen Erkenntnisse?</summary><div>Die App prüft jeden Tag alle Zusammenhänge zwischen deinen Gewohnheiten, Messwerten und deinem Befinden. Belastbar und groß genug wird eine Erkenntnis zuerst <b>neu</b>, hält sie über eine Woche, gilt sie als <b>bestätigt</b>. Wird sie mit mehr Daten schwächer, steht sie auf <b>abgeschwächt</b> — kippt sie oder verschwindet, auf <b>widerlegt</b>. So korrigiert sich die App selbst. Zusammenhänge zeigen, was du gezielt ausprobieren solltest; Gewissheit bringt ein Selbst-Experiment.</div></details></div>`;
+  const M = _js('cutplan_insights_meta_v1');
+  const how = `<details class="ex"><summary>Wie entstehen Erkenntnisse?</summary><div>Die App prüft jeden Tag auf deinem Gerät alle Kombinationen aus Gewohnheiten (Essen, Essens-Timing, Koffein, Training, Licht …) und Zielen (Schlaf, Erholung, HRV, Leistung, Stimmung …) — zurzeit ${M.tests || 0}. Damit bei so vielen Prüfungen kein Zufall als Erkenntnis durchrutscht, gilt eine Fehlerkontrolle über alle Prüfungen zusammen (False-Discovery-Rate 5 %). Außerdem braucht es mindestens ${KZ_INS_MIN_N} Tage und einen spürbaren Zusammenhang; langfristige Trends (z. B. eine Diätphase) werden herausgerechnet. Hält eine Erkenntnis über eine Woche, gilt sie als <b>bestätigt</b>; wird sie mit mehr Daten schwächer, sagt die App das. Es sind Zusammenhänge, keine Beweise — sicher wird es mit einem Experiment.</div></details>`;
+  if (!L.length) return `<div class="card accent"><div class="card-title">Deine Erkenntnisse</div><div class="ana-note" style="margin-top:0">Noch keine belastbaren Erkenntnisse. Erste Ergebnisse meist nach 2–4 Wochen mit Ernährungstagebuch, Nachtmodus und Check-ins.</div>${how}</div>`;
+  return `<div class="card accent"><div class="card-title">Deine Erkenntnisse · ${L.filter(x => x.st !== 'widerlegt').length} aktiv</div>${L.slice(0, 14).map(kzInsRowHTML).join('')}${how}</div>`;
 }
 function insightTeaserHTML(){
   let L; try { L = insightsList(); } catch(e) { return ''; }
@@ -17616,8 +17826,23 @@ const MEAL_SLOTS = ["Frühstück", "Mittagessen", "Abendessen", "Snack", "Import
 
 function loadNutrition(){ try { const r = localStorage.getItem(NUT_KEY); return r ? JSON.parse(r) : {}; } catch(e){ return {}; } }
 function nutPrune(d){ let n = 0; Object.keys(d || {}).forEach(k => { const day = d[k]; if (!day || typeof day !== 'object' || !Object.values(day).some(a => Array.isArray(a) && a.length)) { delete d[k]; n++; } }); return n; }
-function saveNutrition(d){ try { nutPrune(d); localStorage.setItem(NUT_KEY, JSON.stringify(d)); } catch(e){} }
-try { const _n = loadNutrition(); if (nutPrune(_n)) localStorage.setItem(NUT_KEY, JSON.stringify(_n)); } catch(e) {}
+// v30.5: Uhrzeit je Eintrag (ts) — neue Einträge von heute bekommen den Zeitpunkt des Eintragens, alles andere null
+function nutStamp(d){ const today = localDateStr(Date.now()), now = Date.now();
+  Object.keys(d || {}).forEach(day => { const o = d[day]; if (!o || typeof o !== 'object') return;
+    Object.values(o).forEach(arr => { if (Array.isArray(arr)) arr.forEach(it => { if (it && typeof it === 'object' && it.ts === undefined) it.ts = day === today ? now : null; }); }); }); }
+// v30.7: Uhrzeit je Eintrag anzeigen und ändern (auch nachträglich)
+function ntHM(ts){ const t = new Date(ts); return String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); }
+function ntTsFor(day, hm){ const [h, m] = hm.split(':').map(Number); const base = h < 4 ? addDays(day, 1) : day;   // nach Mitternacht = noch derselbe Ess-Tag
+  return new Date(base + 'T' + String(h).padStart(2, '0') + ':' + String(m || 0).padStart(2, '0') + ':00').getTime(); }
+function ntSlotTs(items){ const t = items.map(x => +x.ts).filter(Boolean).sort((a, b) => a - b); return t.length ? t[Math.floor(t.length / 2)] : null; }
+function ntTimeChip(ts, slot, idx){
+  const has = !!ts, v = has ? ntHM(ts) : (SLOT_TIME[slot] || '12:00');
+  return `<label class="ft-chip${has ? '' : ' none'}${idx < 0 ? ' all' : ''}" title="${idx < 0 ? 'Uhrzeit für die ganze Mahlzeit' : 'Uhrzeit ändern'}">🕐 ${has ? v : 'Uhrzeit?'}${idx < 0 ? ' · alle' : ''}<input type="time" class="ft-in" data-slot="${svgEsc(slot)}" data-idx="${idx}" value="${v}" aria-label="Uhrzeit"></label>`;
+}
+function saveNutrition(d){ try { nutPrune(d); nutStamp(d); localStorage.setItem(NUT_KEY, JSON.stringify(d)); } catch(e){} }
+try { const _n = loadNutrition(); let ch = nutPrune(_n);
+  if (!localStorage.getItem('cutplan_nut_ts_mig')) { Object.values(_n).forEach(o => o && typeof o === 'object' && Object.values(o).forEach(arr => Array.isArray(arr) && arr.forEach(it => { if (it && typeof it === 'object' && it.ts === undefined) it.ts = null; }))); ch = true; localStorage.setItem('cutplan_nut_ts_mig', '1'); }
+  if (ch) localStorage.setItem(NUT_KEY, JSON.stringify(_n)); } catch(e) {}
 function loadCustomFoods(){ try { const r = localStorage.getItem(CUSTOM_FOOD_KEY); return r ? JSON.parse(r) : []; } catch(e){ return []; } }
 function saveCustomFoods(d){ try { localStorage.setItem(CUSTOM_FOOD_KEY, JSON.stringify(d)); return true; } catch(e){ return false; } }
 
@@ -17723,7 +17948,7 @@ function renderMyMeals(){
     const s = loadNutrition();
     if (!s[currentNutDate]) s[currentNutDate] = {};
     if (!s[currentNutDate][m.slot]) s[currentNutDate][m.slot] = [];
-    m.items.forEach(it => s[currentNutDate][m.slot].push({...it}));
+    m.items.forEach(it => s[currentNutDate][m.slot].push({...it, ts: undefined}));
     saveNutrition(s); renderNutToday();
   });
   el.querySelectorAll('.mmd').forEach(b => b.onclick = () => {
@@ -18042,7 +18267,7 @@ function renderNutToday(){
       return `<div class="food-row">
         <div class="food-info">
           <div class="food-name">${it.name}${it.brand ? ' <span class="food-brand">' + it.brand + '</span>' : ''}</div>
-          <div class="food-macros">${Math.round(it.kcal*m)} kcal · P${Math.round(it.p*m)} C${Math.round(it.c*m)} F${Math.round(it.f*m)}</div>
+          <div class="food-macros">${slot !== 'Importiert' ? ntTimeChip(it.ts, slot, idx) : ''}${Math.round(it.kcal*m)} kcal · P${Math.round(it.p*m)} C${Math.round(it.c*m)} F${Math.round(it.f*m)}</div>
         </div>
         <input type="number" inputmode="decimal" class="food-amt fa" data-slot="${slot}" data-idx="${idx}" value="${it.amount}">
         <span style="font-size:11px; color:var(--ink-dim);">g</span>
@@ -18053,7 +18278,7 @@ function renderNutToday(){
     if (slot === 'Importiert' && !items.length) return '';
     return `<div class="meal-block">
       <div class="meal-block-head">
-        <span class="meal-block-name">${slot}</span>
+        <span class="meal-block-name">${slot}</span>${slot !== 'Importiert' && items.length > 1 ? ntTimeChip(ntSlotTs(items), slot, -1) : ''}
         <span class="meal-block-kcal">${Math.round(sk)}${(() => { try { const mt = mealTargets(currentNutDate).slots[slot]; return mt ? ' / ' + mt.kcal : ''; } catch(e) { return ''; } })()} kcal</span>
         ${slot !== 'Importiert' ? `<button class="meal-add" data-slot="${slot}" aria-label="${slot} hinzufügen">+</button>` : ''}
       </div>
@@ -18078,6 +18303,13 @@ function renderNutToday(){
     };
   });
 
+  mealsEl.querySelectorAll('.ft-in').forEach(inp => {
+    inp.onclick = ev => ev.stopPropagation();
+    inp.onchange = () => { if (!inp.value) return; const s = loadNutrition(), arr = (s[currentNutDate] || {})[inp.dataset.slot]; if (!arr) return;
+      const ts = ntTsFor(currentNutDate, inp.value), i = parseInt(inp.dataset.idx, 10);
+      (i < 0 ? arr : [arr[i]]).forEach(it => { if (it) it.ts = ts; }); saveNutrition(s); renderNutToday();
+      try { nutToast('🕐 Uhrzeit ' + inp.value + ' gespeichert'); } catch(e) {} };
+  });
   mealsEl.querySelectorAll('.meal-add').forEach(b => b.onclick = () => openAddSheet(b.dataset.slot));
   try { renderMealPlan(); } catch(e) {}
   mealsEl.querySelectorAll('.meal-copy').forEach(b => b.onclick = () => copyMeal(b.dataset.slot));
@@ -18881,6 +19113,64 @@ function toDateStr(p){
   return null;
 }
 
+// ================= v30.8: Sleep-Cycle-Import (alle Spalten) =================
+const slLat = x => x ? (x.nLat !== undefined && x.nLat !== null ? +x.nLat : (x.sc && x.sc.lat !== undefined ? x.sc.lat : null)) : null;
+const slSnore = x => x ? (x.nSnore !== undefined && x.nSnore !== null ? +x.nSnore : (x.sc && x.sc.snore !== undefined ? x.sc.snore : null)) : null;
+function scIsSleepCycle(text){ const l = (String(text || '').split(/\r\n|\r|\n/)[0] || '').toLowerCase(); return /sleep quality/.test(l) && /time in bed/.test(l) && /start/.test(l); }
+function parseSleepCycle(text){
+  const lines = String(text || '').split(/\r\n|\r|\n/).filter(l => l.trim()); if (lines.length < 2) return null;
+  const sep = lines[0].includes(';') ? ';' : lines[0].includes('\t') ? '\t' : ',';
+  const split = l => l.split(sep).map(x => x.trim().replace(/^"|"$/g, ''));
+  const H = split(lines[0]).map(x => x.toLowerCase()), col = re => H.findIndex(x => re.test(x));
+  const C = { start: col(/^start/), end: col(/^end/), q: col(/sleep quality/), reg: col(/regularity/), awake: col(/^awake/), dream: col(/^dream|^rem/), light: col(/^light/), deep: col(/^deep/),
+    hr: col(/heart rate/), inbed: col(/time in bed/), asleep: col(/time asleep/), before: col(/time before sleep/), snore: col(/snore time/), mph: col(/movements per hour/) };
+  if (C.start < 0 || C.inbed < 0) return null;
+  const dt = s => { const m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) : null; };
+  const sec = s => { if (s === undefined || s === null || s === '') return null; s = String(s).trim(); const hm = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/); if (hm) return (+hm[1]) * 3600 + (+hm[2]) * 60 + (+(hm[3] || 0));
+    const v = parseFloat(s.replace(',', '.')); return isNaN(v) ? null : v; };
+  const pct = s => { const v = parseFloat(String(s || '').replace('%', '').replace(',', '.')); return isNaN(v) ? null : v; };
+  const at = (p, k) => C[k] >= 0 ? p[C[k]] : undefined;
+  const out = {};
+  for (let i = 1; i < lines.length; i++) {
+    const p = split(lines[i]), st = dt(at(p, 'start')); if (!st) continue;
+    let en = dt(at(p, 'end')); const inBed = sec(at(p, 'inbed')); if (!inBed || inBed < 3600 || inBed > 16 * 3600) continue;
+    if (!en) en = new Date(st.getTime() + inBed * 1000);
+    const awake = sec(at(p, 'awake')), before = sec(at(p, 'before')), dream = sec(at(p, 'dream')) || 0, light = sec(at(p, 'light')) || 0, deep = sec(at(p, 'deep')) || 0;
+    let asleep = sec(at(p, 'asleep')); if (!asleep) asleep = Math.max(0, inBed - (awake || 0) - (awake ? 0 : (before || 0)));
+    const phases = dream + light + deep > 0 && (deep > 0 || dream > 0);
+    const hh = t => { let h = t.getHours() + t.getMinutes() / 60; return h; };
+    let bed = hh(st); if (bed < 12) bed += 24;
+    const r = { h: Math.round(asleep / 36) / 100, inBed: Math.round(inBed / 36) / 100, q: pct(at(p, 'q')), reg: pct(at(p, 'reg')),
+      lat: before !== null ? Math.round(before / 60) : null, snore: sec(at(p, 'snore')) !== null ? Math.round(sec(at(p, 'snore')) / 60) : null,
+      eff: Math.round(asleep / inBed * 100), bed: Math.round(bed * 100) / 100, wake: Math.round(hh(en) * 100) / 100 };
+    if (phases) { r.deep = Math.round(deep / 60); r.rem = Math.round(dream / 60); r.light = Math.round(light / 60); r.awake = awake !== null ? Math.round(awake / 60) : null; }
+    const hr = sec(at(p, 'hr')); if (hr && hr > 25 && hr < 150) r.hr = Math.round(hr);
+    const mph = sec(at(p, 'mph')); if (mph !== null && mph >= 0) r.mph = Math.round(mph);
+    if (r.reg === 0) r.reg = null;
+    const d = localDateStr(en.getTime());     // Schlaf gehört zum Aufwach-Tag (wie in der ganzen App)
+    if (!out[d] || out[d].inBed < r.inBed) out[d] = r;   // bei mehreren Einträgen (Nickerchen, doppelt) die längste Nacht
+  }
+  const days = Object.keys(out).sort(); if (!days.length) return null;
+  return { nights: out, days, from: days[0], to: days[days.length - 1], phases: days.filter(d => out[d].deep !== undefined).length };
+}
+function scImport(res){
+  const s = loadSleep(); let added = 0, merged = 0;
+  res.days.forEach(d => { const r = res.nights[d], e = s[d] || {}, own = e.nEff !== undefined;   // eigene Nachtmodus-Nächte bleiben führend
+    if (s[d]) merged++; else added++;
+    e.sc = r; if (!own) { e.h = r.h; e.src = 'sc'; }
+    if (e.q === undefined && r.q !== null) e.q = Math.max(1, Math.min(5, Math.round(r.q / 20)));
+    s[d] = e; });
+  saveSleep(s); return { added, merged };
+}
+const scD = d => new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+function scPreviewHTML(res){
+  const last = res.nights[res.to], f = v => v === null || v === undefined ? '–' : v;
+  return `<div class="imp-ok" style="text-align:left"><b>Sleep Cycle erkannt:</b> ${res.days.length} Nächte · ${scD(res.from)} bis ${scD(res.to)}<br>
+    <span style="font-weight:400">Übernommen werden: Schlafdauer, Zeit im Bett, Schlafqualität, Regelmäßigkeit, Einschlafdauer, Schnarchen, Bett- und Aufstehzeit${res.phases ? `, Schlafphasen (Tief/REM/Leicht) für ${res.phases} Nächte` : ''}.<br>
+    Letzte Nacht (${fmtDate(res.to)}): ${fmtNum(last.h)} h · Qualität ${f(last.q)} % · Einschlafen ${f(last.lat)} min${last.deep !== undefined ? ' · Tiefschlaf ' + last.deep + ' min' : ''}<br>
+    Nächte, die du mit dem Nachtmodus der App aufgezeichnet hast, bleiben erhalten — Sleep Cycle ergänzt sie nur.</span></div>`;
+}
+
 // Liefert {rows:[[datum,wert]], quality:{datum:1-5}, steps:{datum:zahl}}
 function parseImport(text, type){
   const lines = splitIntoLines(text);
@@ -19012,6 +19302,7 @@ function initImport(){
     pv.onclick=()=>{
       const type=document.getElementById('impType').value;
       const raw=document.getElementById('impText').value;
+      if (scIsSleepCycle(raw)) { const r = parseSleepCycle(raw); document.getElementById('impResult').innerHTML = r ? scPreviewHTML(r) : '<div class="imp-err">Sleep-Cycle-Datei erkannt, aber keine Nächte lesbar.</div>'; return; }
       if (type === 'nutrition') {
         const nrows = parseNutritionImport(raw);
         const res3 = document.getElementById('impResult');
@@ -19033,11 +19324,20 @@ function initImport(){
       res.innerHTML='<div class="imp-ok" style="text-align:left">'+rows.length+' Einträge erkannt<br><span style="font-weight:400; font-family:ui-monospace,monospace; font-size:11.5px">'+preview+(rows.length>5?'<br>…':'')+'</span></div>';
     };
   }
+  const fi = document.getElementById('impFile');
+  if (fi && !fi.dataset.bound) { fi.dataset.bound = '1'; fi.onchange = () => { const f = fi.files && fi.files[0]; if (!f) return; const rd = new FileReader();
+    rd.onload = () => { document.getElementById('impText').value = String(rd.result || ''); fi.value = ''; const pb = document.getElementById('impPreview'); if (pb) pb.click(); }; rd.readAsText(f); }; }
   const btn=document.getElementById('impRun');
   if(!btn.dataset.bound){
     btn.dataset.bound='1';
     btn.onclick=()=>{
       const type=document.getElementById('impType').value;
+      const rawSc = document.getElementById('impText').value;
+      if (scIsSleepCycle(rawSc)) { const r = parseSleepCycle(rawSc), out = document.getElementById('impResult');
+        if (!r) { out.innerHTML = '<div class="imp-err">Sleep-Cycle-Datei erkannt, aber keine Nächte lesbar.</div>'; return; }
+        const m = scImport(r); try { localStorage.removeItem('cutplan_insights_meta_v1'); } catch(e) {}
+        out.innerHTML = `<div class="imp-ok">✓ ${r.days.length} Nächte aus Sleep Cycle übernommen<br><span style="font-weight:400">${scD(r.from)} bis ${scD(r.to)} · ${m.added} neu, ${m.merged} ergänzt${r.phases ? ' · ' + r.phases + ' mit Schlafphasen' : ''}. Die Erkenntnisse werden jetzt neu berechnet.</span></div>`;
+        document.getElementById('impText').value = ''; return; }
       if (type === 'nutrition') {
         const nrows = parseNutritionImport(document.getElementById('impText').value);
         const res2 = document.getElementById('impResult');
@@ -19066,7 +19366,7 @@ function initImport(){
       let extraMsg='';
       if(type==='sleep'){
         const s=loadSleep();
-        rows.forEach(([d,v])=>{ s[d]={h:Math.round(v*100)/100, q: parsed.quality[d] || (s[d]&&s[d].q) || 3}; });
+        rows.forEach(([d,v])=>{ const e = s[d] || {}; if (e.nEff === undefined) e.h = Math.round(v*100)/100; e.q = parsed.quality[d] || e.q || 3; s[d] = e; });
         saveSleep(s);
         const stepDates=Object.keys(parsed.steps);
         if(stepDates.length){
@@ -19097,6 +19397,17 @@ function initImport(){
       const dump = buildBackup(inclPriv);
       document.getElementById('bkText').value=JSON.stringify(dump);
       document.getElementById('bkResult').innerHTML='<span style="color:var(--steps)">✓ Backup erzeugt — Text markieren und kopieren.</span>';
+    };
+    document.getElementById('bkFile').onclick=async ()=>{
+      const inclPriv = !!(document.getElementById('bkPriv') || {}).checked, res = document.getElementById('bkResult');
+      const txt = JSON.stringify(buildBackup(inclPriv)), name = 'Kaizen-Backup-' + localDateStr(Date.now()) + '.json';
+      const blob = new Blob([txt], { type: 'application/json' });
+      try {
+        const file = new File([blob], name, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); res.innerHTML = '<span style="color:var(--steps)">✓ Datei weitergegeben: ' + name + '</span>'; return; }
+      } catch(e) { if (e && e.name === 'AbortError') return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      res.innerHTML = '<span style="color:var(--steps)">✓ ' + name + ' gespeichert (' + Math.round(txt.length / 1024) + ' KB)</span>';
     };
     document.getElementById('bkImport').onclick=()=>{
       try{
