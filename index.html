@@ -2724,6 +2724,7 @@
   .sx-hint{ font-size:12.5px; color:var(--ink-dim); margin:6px 0; line-height:1.45; }
   .sx-card .in-ev p{ margin:6px 0; }
   .kc-leg{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-size:11px; color:var(--ink-dim); margin-top:6px; } .kc-leg i{ width:9px; height:9px; border-radius:3px; display:inline-block; margin-right:-6px; }
+.kc-leg i.ln{width:16px !important;height:2px !important;border-radius:2px !important}.kc-leg i.ln.thick{height:4px !important}
 </style>
 </head>
 <body>
@@ -4222,7 +4223,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '31.6';
+const KZ_VERSION = '31.7';
 var __kzRev = 0;
 try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights|^cutplan_settings_v1$/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
@@ -12420,7 +12421,9 @@ function dxLine(el, o){
   if (!vals.length) { el.innerHTML = `<div class="dx-empty">${o.empty || 'Noch keine Daten in diesem Zeitraum.'}</div>`; return; }
   let lo = o.min !== undefined ? o.min : Math.min(...vals), hi = o.max !== undefined ? o.max : Math.max(...vals);
   if (o.min === undefined) { const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += o.max === undefined ? pad : 0; }
-  const nz = dxNice(lo, hi, o.ticks || (W < 520 ? 3 : 4)); if (o.min === undefined) lo = nz.lo; if (o.max === undefined) hi = nz.hi;
+  let nz;
+  if (o.min === undefined && o.max === undefined) { const dv = o.series.flatMap(s => s.v.concat(s.raw || [])).filter(v => v !== null && v !== undefined).concat((o.refs || []).map(r => r.v)); nz = kzAxis(Math.min(...dv), Math.max(...dv), 0, Math.min(...dv) >= 0 ? 0 : undefined, undefined, Math.max(3, o.ticks || 4)); lo = nz.lo; hi = nz.hi; }
+  else { nz = dxNice(lo, hi, o.ticks || (W < 520 ? 3 : 4)); if (o.min === undefined) lo = nz.lo; if (o.max === undefined) hi = nz.hi; }
   const X = i => L + (n <= 1 ? 0 : i * (W - L - R) / (n - 1)), Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
   const yf = o.yFmt || (v => dxN(v, o.dec || 0));
   const gid = 'dxg' + Math.random().toString(36).slice(2, 8), single = o.series.length === 1;
@@ -12429,7 +12432,8 @@ function dxLine(el, o){
   nz.ticks.filter(t => t >= lo - 1e-9 && t <= hi + 1e-9).forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="dx-grid"/><text x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end" class="dx-ax">${yf(t)}</text>`);
   if (!o.noX) s += dxXTicks(o.x, X, H);
   const rawR = n > 200 ? 1.2 : W < 520 && n > 45 ? 1.4 : 2;
-  o.series.forEach(se => { if (se.raw) se.raw.forEach((v, i) => { if (v !== null && v !== undefined) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${rawR}" fill="${se.c}" opacity=".2"/>`; }); });
+  o.series.forEach(se => { if (!se.raw) return; if (o.series.length === 1 && se.raw.length <= 130) s += `<path d="${dxPath(se.raw, X, Y, true, 14)}" fill="none" stroke="${se.c}" stroke-width="1.3" stroke-opacity=".42" stroke-linejoin="round"/>`;
+    se.raw.forEach((v, i) => { if (v !== null && v !== undefined) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${rawR}" fill="${se.c}" opacity="${se.raw.length <= 130 ? .65 : .3}"/>`; }); });
   o.series.forEach((se, k) => { const sg = [], straight = o.smooth === false || se.dash, p = straight ? dxPath(se.v, X, Y, se.connect, se.connect ? (se.gap || 60) : 0) : dxPathS(se.v, X, Y, se.connect, se.connect ? (se.gap || 60) : 0, sg);
     if ((se.area || (single && o.area !== false)) && p) { if (sg.length) sg.forEach(g => { if (g.x1 > g.x0) s += `<path d="${g.d} L${g.x1.toFixed(1)} ${H - B} L${g.x0.toFixed(1)} ${H - B}Z" fill="url(#${gid}${k})"/>`; });
       else { const idx = se.v.map((v, i) => v === null || v === undefined ? null : i).filter(i => i !== null); s += `<path d="${p} L${X(idx[idx.length - 1])} ${H - B} L${X(idx[0])} ${H - B}Z" fill="url(#${gid}${k})"/>`; } }
@@ -12660,13 +12664,13 @@ function dxDraw(){
   const P = dxPrep(), { C, D, g, span, today, from } = P, $ = id => document.getElementById(id), wk = span > 120;
   const weekly = (vals) => { const W = {}, ord = []; D.forEach((d, i) => { const m = mondayOf(d); if (!W[m]) { W[m] = []; ord.push(m); } if (vals[i] !== null && vals[i] !== undefined) W[m].push(vals[i]); }); return { x: ord, v: ord.map(m => dxMean(W[m])) }; };
   // Erholung & Schlaf
-  dxLine($('dxRS-b'), { x: D, h: 240, min: 0, max: 100, label: 'Erholung und Schlafleistung', series: [{ name: 'Erholung', v: dxMA(g('rec')), c: DX_COL.rec, area: true }, { name: 'Schlafleistung', v: dxMA(g('slp')), c: DX_COL.slp }],
+  dxLine($('dxRS-b'), { x: D, h: 240, label: 'Erholung und Schlafleistung', series: [{ name: 'Erholung', v: dxMA(g('rec')), c: DX_COL.rec, area: true }, { name: 'Schlafleistung', v: dxMA(g('slp')), c: DX_COL.slp }],
     yFmt: v => dxN(v) + ' %', tip: i => { const r = g('rec')[i], s = g('slp')[i]; return r !== null || s !== null ? `<div class="dx-tip-n">Tag: Erholung ${dxN(r)} % · Schlaf ${dxN(s)} %</div>` : ''; } });
   const rc = v => v >= 67 ? 'var(--rec-hi)' : v >= 34 ? 'var(--rec-mid)' : 'var(--rec-lo)';
   const calN = Math.min(D.length, 182);
   dxCal($('dxCal-b'), { dates: D.slice(-calN), v: g('rec').slice(-calN), c: v => `color-mix(in srgb, ${rc(v)} ${Math.round(45 + (v >= 67 ? (v - 67) / 33 : v >= 34 ? (v - 34) / 33 : v / 34) * 55)}%, transparent)`, name: 'Erholung', fmt: v => v + ' %', label: 'Erholung pro Tag',
     legend: dxZoneBar(g('rec')) + `<div class="dx-leg"><span><i style="background:var(--rec-lo)"></i>≤ 33 %</span><span><i style="background:var(--rec-mid)"></i>34–66 %</span><span><i style="background:var(--rec-hi)"></i>≥ 67 %</span>${calN < D.length ? '<span class="dx-mleg-n">letzte 26 Wochen</span>' : ''}</div>` });
-  const st = wk ? weekly(g('str')) : { x: D, v: g('str') }; DX._st = Object.assign(st, { lbl: i => wk ? 'Woche ab ' + fmtDate(st.x[i]) : dxDayLbl(st.x[i]) });
+  const wkS = wk || D.length > 45, st = wkS ? weekly(g('str')) : { x: D, v: g('str') }; DX._st = Object.assign(st, { lbl: i => wkS ? 'Woche ab ' + fmtDate(st.x[i]) : dxDayLbl(st.x[i]) });
   dxBars($('dxST-b'), { x: st.x, v: st.v, c: DX_COL.str, name: 'Belastung', dec: 1, max: 21, refs: [{ v: 14, l: 'hoch' }], xLbl: DX._st.lbl, label: 'Belastung' });
   dxLine($('dxHV-b'), { x: D, h: 200, series: [{ name: 'HRV', v: dxMA(g('hrv')), raw: g('hrv'), c: DX_COL.hrv }], yFmt: v => dxN(v) + ' ms', label: 'HRV', empty: 'Noch keine HRV-Werte — Apple-Health-Export importieren oder Kurzbefehl nutzen.' });
   dxLine($('dxRH-b'), { x: D, h: 200, series: [{ name: 'Ruhepuls', v: dxMA(g('rhr')), raw: g('rhr'), c: DX_COL.rhr }], yFmt: v => dxN(v), label: 'Ruhepuls', empty: 'Noch keine Ruhepuls-Werte.' });
@@ -12708,7 +12712,7 @@ function dxDraw(){
   // ---- Körper
   const wr = g('wgt'); DX._wt = dxMA(wr, 7, 2);
   let gw = null; try { gw = parseFloat(loadProfile().goalWeight) || null; } catch(e) {}
-  dxLine($('dxWG-b'), { x: D, h: 240, series: [{ name: 'Gewicht', v: DX._wt, raw: wr, c: DX_COL.wgt }], refs: gw ? [{ v: gw, l: 'Ziel' }] : [], dec: 1, yFmt: v => dxN(v, 1) + ' kg', label: 'Gewicht', empty: 'Noch keine Gewichtsmessungen.' });
+  dxLine($('dxWG-b'), { x: D, h: 240, series: [{ name: 'Gewicht', v: DX._wt, raw: wr, c: DX_COL.wgt, connect: true, gap: 400 }], refs: gw ? [{ v: gw, l: 'Ziel' }] : [], dec: 1, yFmt: v => dxN(v, 1) + ' kg', label: 'Gewicht', empty: 'Noch keine Gewichtsmessungen.' });
   dxDrawBody(P);
   dxDrawVO2(P); dxDrawPWV(P); dxDrawLongevity(P); dxDrawTests(P);
 
@@ -12785,7 +12789,7 @@ function dxDrawVO2(P){
   const bands = row ? [{ from: 0, to: row[2], c: 'var(--dx-mid)', o: .3, l: 'unteres Viertel' }, { from: row[2], to: row[4], c: 'var(--dx-6)', o: .05, l: 'Mittelfeld' }, { from: row[4], to: row[5], c: 'var(--dx-6)', o: .11, l: 'obere 25 %' }, { from: row[5], to: 90, c: 'var(--dx-6)', o: .18, l: 'Top 10 %' }] : [];
   const vals = v.filter(x => x !== null);
   dxLine(el, { x: D, h: 330, series: [{ name: 'VO2max', v, c: DX_COL.vo2, connect: true, dots: vals.length <= 40 }], bands, dec: 1, yFmt: q => dxN(q, 1), label: 'VO2max',
-    min: vals.length ? Math.floor(Math.min(...vals, row ? row[2] : 99) - 2) : undefined, max: vals.length ? Math.ceil(Math.max(...vals, row ? row[5] : 0) + 2) : undefined,
+    min: vals.length ? Math.floor(Math.min(...vals) - 3) : undefined, max: vals.length ? Math.ceil(Math.max(...vals) + 3) : undefined,
     tip: i => { const p = dxVO2Pct(v[i]); return p !== null && v[i] !== null ? `<div class="dx-tip-n">besser als ca. ${Math.round(p)} % deiner Altersgruppe</div>` : ''; },
     empty: 'Noch keine VO2max-Werte. Die Apple Watch schätzt sie bei Outdoor-Gehen, -Laufen oder -Wandern — per Apple-Health-Import übernehmen.' });
 }
@@ -12928,7 +12932,7 @@ function dxDrawBody(P){
   const ix = {}; D.forEach((d, i) => ix[d] = i);
   M.forEach((m, j) => { const v = D.map(() => null); m.s.forEach(p => { if (ix[p.d] !== undefined) v[ix[p.d]] = p.v; });
     const tr = dxMA(v, 7, 1).map((x, i) => v[i] === null && x !== null ? null : x);
-    dxLine(document.getElementById('dxBC' + j), { x: D, h: 92, noX: true, series: [{ name: m.l, v, c: m.c, connect: true, gap: 90 }], dec: m.dec, yFmt: q => dxN(q, m.dec) + (m.u === '%' ? ' %' : ' kg'), ticks: 2, endLabels: false, label: m.l }); });
+    dxLine(document.getElementById('dxBC' + j), { x: D, h: 130, noX: true, smooth: false, series: [{ name: m.l, v, c: m.c, connect: true, gap: 90, dots: m.s.length <= 60 }], dec: m.dec, yFmt: q => dxN(q, m.dec) + (m.u === '%' ? ' %' : ' kg'), ticks: 3, endLabels: false, label: m.l }); });
   el.querySelectorAll('.dxb-row').forEach(b => b.onclick = () => dxZoom('dxBC', +b.dataset.z));
 }
 
@@ -12981,6 +12985,8 @@ function kcDaily(k, M, dates){
   if (k === 'vol' && !C._built) { C._built = 1; try { loadSessionsLive().forEach(s => { if (s.volume) C[s.date] = (C[s.date] || 0) + s.volume / 1000; }); } catch(e) {} }
   if (k === 'bfp' && !C._built) { C._built = 1; try { ((bodySeries() || {}).bf || []).forEach(p => { C[p.d] = p.v; }); } catch(e) {} }
   if (k === 'vol' || k === 'bfp') return dates.map(d => C[d] !== undefined ? C[d] : null);
+  if (k === 'wgt' && M[k]) { if (!C._built) { C._built = 1; let w = {}; try { w = JSON.parse(localStorage.getItem('cutplan_weight_v1') || '{}') || {}; } catch(e) {} const ok = new Set(kzNoOutliers(Object.keys(w).sort().map(d => ({ d, v: +w[d] })), () => 3.5).map(p => p.d)); C._bad = new Set(Object.keys(w).filter(d => !ok.has(d))); }
+    return dates.map(d => { if (C._bad.has(d)) return null; if (d in C) return C[d]; let v = null; try { v = M[k].f(d); v = v === null || v === undefined || isNaN(v) ? null : +v; } catch(e) {} return (C[d] = v); }); }
   if (!M[k]) return dates.map(() => null);
   return dates.map(d => { if (d in C) return C[d]; let v = null; try { v = M[k].f(d); v = v === null || v === undefined || isNaN(v) ? null : +v; } catch(e) { v = null; } return (C[d] = v); });
 }
@@ -12989,7 +12995,7 @@ const kcMean = a => { const v = a.filter(x => x !== null && x !== undefined); re
 function kcTrend(c, M, dates){
   const today = localDateStr(Date.now()), start = addDays(dates[0], -120), hist = []; for (let d = start; d <= today; d = addDays(d, 1)) hist.push(d);
   const v = kcDaily(c.k, M, hist); let T = null, lastI = null; const out = {};
-  hist.forEach((d, i) => { if (v[i] !== null) { if (T === null) T = v[i]; else { const a = 1 - Math.pow(0.9, i - lastI); T = T + a * (v[i] - T); } lastI = i; } if (T !== null) out[d] = T; });
+  hist.forEach((d, i) => { if (v[i] !== null) { if (T === null) T = v[i]; else { const a = 1 - Math.pow(0.8, i - lastI); T = T + a * (v[i] - T); } lastI = i; } if (T !== null) out[d] = T; });
   return dates.map(d => out[d] !== undefined ? out[d] : null);
 }
 function kcBuild(c, M, p){
@@ -13007,14 +13013,17 @@ function kcBuild(c, M, p){
   const mean = c.sum ? agg(vals) : kcMean(vals), pm = c.sum ? (p === 'y' ? (agg(prev) || 0) * 3 : agg(prev)) : kcMean(prev), pn = prev.filter(v => v !== null).length * (p === 'y' ? 3 : 1);
   let tg = null; if (c.tgt) { const t = dates.filter((d, i) => p !== 'y' || i % 7 === 0).map(d => { try { return c.tgt(d); } catch(e) { return null; } }).filter(x => x); tg = t.length ? kcMean(t) : null; }
   const trend = c.line ? kcTrend(c, M, dates) : null, trend28 = c.line && p === 'w' ? (() => { const d28 = []; for (let i = 27; i >= 0; i--) d28.push(addDays(localDateStr(Date.now()), -i)); return kcTrend(c, M, d28); })() : null;
-  return { c, p, dates, vals, bars, mean, trend, trend28, prevMean: pn >= Math.max(2, n / 3) ? pm : null, n, tg, latest: (() => { for (let i = vals.length - 1; i >= 0; i--) if (vals[i] !== null) return { v: vals[i], d: dates[i] }; return null; })() };
+  const meas28 = trend28 ? kcDaily(c.k, M, Array.from({ length: 28 }, (_, i) => addDays(today, i - 27))) : null;
+  return { c, p, dates, vals, bars, mean, meas28, trend, trend28, prevMean: pn >= Math.max(2, n / 3) ? pm : null, n, tg, latest: (() => { for (let i = vals.length - 1; i >= 0; i--) if (vals[i] !== null) return { v: vals[i], d: dates[i] }; return null; })() };
 }
 // 1–2 Sätze: was sagen die Daten?
 function kcInsights(R){
   const { c, vals, dates, p } = R, out = [], good = x => c.up === false ? -x : x;
   if (c.line) {
-    const tr = (R.trend28 || R.trend || []).filter(v => v !== null), days = (R.trend28 || R.trend || []).length - 1;
-    if (tr.length >= 5 && days > 0) { const tf = (R.trend28 || R.trend).findIndex(v => v !== null), perWeek = (tr[tr.length - 1] - tr[0]) / Math.max(1, days - tf) * 7;
+    // Tempo zwischen erstem und letztem Messtag (Woche: letzte 4 Wochen)
+    const src = R.trend28 || R.trend || [], meas = R.trend28 ? R.meas28 : vals;
+    const ix = src.map((v, i) => v !== null && meas[i] !== null && meas[i] !== undefined ? i : -1).filter(i => i >= 0), tr = ix.map(i => src[i]), days = ix.length ? ix[ix.length - 1] - ix[0] : 0;
+    if (tr.length >= 3 && days >= 14) { const perWeek = (tr[tr.length - 1] - tr[0]) / days * 7;
       if (Math.abs(perWeek) >= 0.05) {
         let t = `Tempo: ${perWeek > 0 ? '+' : '−'}${dxN(Math.abs(perWeek), 2)}${c.u} pro Woche${R.trend28 ? ' (letzte 4 Wochen)' : ''}`;
         if (c.k === 'wgt') { try { const g = loadGoalCfg() || {}, rk = gsRateKg(Object.assign({}, GOAL_DEFAULTS, g), tr[tr.length - 1]); if (g.goal === 'cut' && rk) t += perWeek < 0 ? ` · Ziel ${dxN(rk, 2)} kg — ${Math.abs(perWeek) >= rk * 0.7 && Math.abs(perWeek) <= rk * 1.4 ? 'passt' : Math.abs(perWeek) > rk * 1.4 ? 'schneller als geplant' : 'langsamer als geplant'}` : ' · Ziel ist Abnehmen'; if (g.goal === 'bulk' && rk) t += ` · Ziel +${dxN(rk, 2)} kg`; } catch(e) {} }
@@ -13042,7 +13051,7 @@ function kcInsights(R){
 }
 function kcCardHTML(R, i){
   const { c } = R, pl = { w: 'Vorwoche', m: 'Vormonat', y: 'Vorjahr' }[R.p];
-  const tl = c.line && R.trend ? R.trend.filter(v => v !== null) : null;
+  const tl = c.line && R.trend ? R.trend.filter((v, i) => v !== null && R.vals[i] !== null) : null;   // nur Messtage: keine alten Werte aus der Zeit vor dem Fenster
   const hero = c.line ? (tl && tl.length ? tl[tl.length - 1] : R.latest.v) : R.mean, heroL = c.line ? `Trend · zuletzt gemessen ${kcFmt(c, R.latest.v)} am ${fmtDate(R.latest.d)}` : c.sum ? 'gesamt' : 'Ø pro ' + (['slh', 'lat', 'scq'].includes(c.k) ? 'Nacht' : c.k === 'cafBed' ? 'Abend' : c.k === 'rpe' ? 'Training' : 'Tag');
   let dl = '';
   if (c.line) { const ch = tl && tl.length >= 2 ? tl[tl.length - 1] - tl[0] : 0; if (R.n >= 2) dl = `<span class="kc-dl ${c.up === undefined || c.up === null ? 'neu' : (ch > 0) === c.up ? 'gut' : Math.abs(ch) < 1e-9 ? 'neu' : 'schl'}">${ch > 0 ? '▲' : ch < 0 ? '▼' : '='} ${kcFmtD(c, ch)} im Zeitraum</span>`; }
@@ -13052,7 +13061,7 @@ function kcCardHTML(R, i){
   const ins = kcInsights(R);
   return `<section class="kc-card" data-i="${i}" style="--kc:${c.c}"><div class="kc-h"><span class="kc-t"><i></i>${c.t}${c.src ? `<small>${c.src}</small>` : ''}</span>${dl}</div>
     <div class="kc-hero"><b data-def="${svgEsc(kcFmt(c, hero))}">${kcFmt(c, hero)}</b><span data-def="${svgEsc(heroL)}">${heroL}</span></div>
-    <div class="kc-ch" id="kc-ch-${i}"></div>${c.tgt && !c.line && R.p !== 'y' ? `<div class="kc-leg"><i style="background:${c.tgtMax ? 'var(--dx-3)' : c.c}"></i>${c.tgtMax ? 'unter der Grenze' : 'Ziel erreicht'}<i style="background:color-mix(in srgb, ${c.c} ${c.tgtMax ? 60 : 72}%, var(--dx-mid))"></i>${c.tgtMax ? 'knapp drüber' : 'knapp daneben'}<i style="background:${c.tgtMax ? c.c : `color-mix(in srgb, ${c.c} 42%, var(--dx-mid))`}"></i>${c.tgtMax ? 'deutlich drüber' : 'deutlich daneben'}</div>` : ''}
+    <div class="kc-ch" id="kc-ch-${i}"></div>${c.tgt && !kcAsLine(c, R.p) ? `<div class="kc-leg"><i style="background:${c.tgtMax ? 'var(--dx-3)' : c.c}"></i>${c.tgtMax ? 'unter der Grenze' : 'Ziel erreicht'}<i style="background:color-mix(in srgb, ${c.c} ${c.tgtMax ? 60 : 72}%, var(--dx-mid))"></i>${c.tgtMax ? 'knapp drüber' : 'knapp daneben'}<i style="background:${c.tgtMax ? c.c : `color-mix(in srgb, ${c.c} 42%, var(--dx-mid))`}"></i>${c.tgtMax ? 'deutlich drüber' : 'deutlich daneben'}</div>` : ''}
     ${ins.length ? `<div class="kc-ins">${ins.map(t => `<p>${t}</p>`).join('')}</div>` : ''}</section>`;
 }
 function kcRecHero(){
@@ -13111,33 +13120,74 @@ function kcBars(el, R){
   s += `<rect x="0" y="0" width="${W - padR}" height="${H}" fill="transparent" class="kc-hit"/></svg>`;
   el.innerHTML = s; kcScrub(el, R, i => bars[i] && bars[i].v !== null ? [kcFmt(c, bars[i].v), bars[i].L] : null, px => Math.max(0, Math.min(n - 1, Math.floor(px / slot))), W);
 }
+// v31.7: Ausreißer (Fehlmessungen der Körperwaage) nur für die Darstellung ausblenden — Daten bleiben gespeichert
+const kzDay = d => Math.round(new Date(d + 'T12:00:00').getTime() / 864e5);
+function kzNoOutliers(list, thr){   // list: [{d, v}] nach Datum sortiert
+  const t = list.map(p => kzDay(p.d));
+  return list.filter((p, i) => { const nb = []; for (let j = i - 1; j >= 0 && t[i] - t[j] <= 30 && nb.length < 6; j--) nb.push(list[j].v); const k = nb.length; for (let j = i + 1; j < list.length && t[j] - t[i] <= 30 && nb.length < k + 6; j++) nb.push(list[j].v);
+    if (nb.length < 3) return true; nb.sort((a, b) => a - b); const m = (nb[Math.floor((nb.length - 1) / 2)] + nb[Math.ceil((nb.length - 1) / 2)]) / 2; return Math.abs(p.v - m) <= thr(m); });
+}
+// Welche Kennzahl wird als Linie gezeigt? Verläufe als Linie, Mengen als Säulen
+const kcAsLine = (c, p) => c.line || (!c.sum && (p === 'y' || c.k === 'hrv' || c.k === 'rhr' || (p === 'm' && (c.k === 'slh' || c.k === 'scq' || c.k === 'kcal'))));
+const KC_MINR = { wgt: 1.2, bfp: 1.2, hrv: 10, rhr: 6, kcal: 300, slh: 1.5, scq: 15, rec: 25, stp: 3000, prot: 40, lat: 10, cafBed: 40, rpe: 3 };
+// Achse: eng an den Daten (10 % Luft), runde Hilfslinien nur innerhalb des Bereichs
+function kzAxis(min, max, minRange, floor, ceil, n){
+  let r = Math.max(max - min, minRange || 1), mid = (min + max) / 2, lo = mid - r / 2 - r * 0.1, hi = mid + r / 2 + r * 0.1;
+  if (floor !== undefined && lo < floor) { hi += floor - lo; lo = floor; } if (ceil !== undefined && hi > ceil) { lo -= hi - ceil; hi = ceil; if (floor !== undefined && lo < floor) lo = floor; }
+  const raw = (hi - lo) / (n || 4), p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p, st = (f <= 1.2 ? 1 : f <= 2.2 ? 2 : f <= 3 ? 2.5 : f <= 6.5 ? 5 : 10) * p, ticks = [];
+  for (let v = Math.ceil(lo / st - 1e-9) * st; v <= hi + 1e-9; v += st) ticks.push(Math.round(v * 1e6) / 1e6);
+  return { lo, hi, ticks, dec: st >= 1 ? (Number.isInteger(st) ? 0 : 1) : st >= 0.1 ? 1 : 2 };
+}
 function kcLine(el, R){
-  const { c, vals, dates } = R, W = Math.max(260, el.clientWidth || 340), H = 150, padR = 44, T = 16, B = 22, n = vals.length;
-  // Linie = Trend (über die ganze Historie geglättet), Messungen als zarte Punkte
-  const sm = R.trend || vals, idx = sm.map((v, i) => v === null ? null : i).filter(i => i !== null), first = idx[0], last = idx[idx.length - 1];
-  // Stützpunkte: Monat/Woche an Messtagen, Jahr wöchentlich — die Kurve verläuft dazwischen weich statt in Stufen
-  const smY = R.p === 'y' ? sm.map((v, i) => { if (v === null) return null; const w = sm.slice(Math.max(first, i - 10), Math.min(last, i + 10) + 1).filter(x => x !== null); return kcMean(w); }) : sm;
-  const sv = smY.map((v, i) => v === null ? null : (i === first || i === last || (R.p === 'y' ? (last - i) % 14 === 0 : vals[i] !== null)) ? (i === last ? sm[i] : v) : null);
-  const all = vals.filter(v => v !== null).concat(sv.filter(v => v !== null)); let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.25 || 1; lo -= pad; hi += pad;
-  const nz = dxNice(lo, hi, 3); lo = nz.lo; hi = nz.hi;
-  const X = i => 4 + i * (W - padR - 8) / Math.max(1, n - 1), Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B), gid = 'kcg' + Math.random().toString(36).slice(2, 7);
-  const sg = [], p = dxPathS(sv, X, Y, true, 0, sg);
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="kc-svg"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.c}" stop-opacity=".32"/><stop offset="1" stop-color="${c.c}" stop-opacity="0"/></linearGradient></defs>`;
-  nz.ticks.filter(t => t > lo && t < hi).forEach(t => s += `<line x1="0" x2="${W - padR + 4}" y1="${Y(t)}" y2="${Y(t)}" class="kc-grid"/><text x="${W}" y="${Y(t) + 3.5}" text-anchor="end" class="kc-ax">${dxN(t, (hi - lo) < 5 ? 1 : 0)}</text>`);
+  const { c, vals, dates, p } = R, W = Math.max(260, el.clientWidth || 340), H = 180, padR = 40, T = 20, B = 22, n = vals.length;
+  // Punkte: Woche/Monat je Messtag, Jahr als Wochenmittel
+  const pts = [];
+  if (p === 'y') { for (let end = n - 1; end >= 0; end -= 7) { const ix = []; for (let j = Math.max(0, end - 6); j <= end; j++) if (vals[j] !== null) ix.push(j); if (ix.length) pts.unshift({ i: ix.reduce((a, b) => a + b, 0) / ix.length, v: kcMean(ix.map(j => vals[j])), from: ix[0], to: ix[ix.length - 1], k: ix.length }); } }
+  else vals.forEach((v, i) => { if (v !== null) pts.push({ i, v, from: i, to: i, k: 1 }); });
+  if (!pts.length) { el.innerHTML = '<div class="dx-empty">Keine Werte in diesem Zeitraum.</div>'; return; }
+  // Trendlinie: Körperwerte = geglätteter Trend, sonst gleitender Mittelwert
+  let tr = [];
+  if (c.line && R.trend) tr = pts.map(q => { const w = []; for (let j = q.from; j <= q.to; j++) if (vals[j] !== null && R.trend[j] !== null) w.push(R.trend[j]); return w.length ? { i: q.i, v: kcMean(w) } : null; }).filter(Boolean);
+  else if (pts.length >= (p === 'y' ? 6 : 8)) { const span = p === 'y' ? 24 : 4; tr = pts.map(q => ({ i: q.i, v: kcMean(pts.filter(o => Math.abs(o.i - q.i) <= span).map(o => o.v)) })); }
+  // Zeitachse: vom ersten bis zum letzten Messwert — kein leerer Rand, keine waagerechte Verlängerung
+  let x0 = pts[0].i, x1 = pts[pts.length - 1].i; if (x1 - x0 < 6) x0 = Math.max(0, x1 - 6); if (x1 - x0 < 6) x1 = Math.min(n - 1, x0 + 6);
+  const tg = R.tg && !c.zone && !c.line ? R.tg : null;
+  let mn = Math.min(...pts.map(q => q.v), ...tr.map(q => q.v)), mx = Math.max(...pts.map(q => q.v), ...tr.map(q => q.v));
+  const span0 = Math.max(mx - mn, KC_MINR[c.k] || 1), tgIn = tg !== null && tg >= mn - span0 * 0.6 && tg <= mx + span0 * 0.6;
+  if (tgIn) { mn = Math.min(mn, tg); mx = Math.max(mx, tg); }
+  const ax = kzAxis(mn, mx, KC_MINR[c.k], 0, c.u === ' %' && c.k !== 'bfp' ? 100 : undefined, 4), lo = ax.lo, hi = ax.hi;
+  const X = i => 7 + (i - x0) * (W - padR - 16) / Math.max(1, x1 - x0), Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B), gid = 'kcg' + Math.random().toString(36).slice(2, 7);
+  const axf = t => c.hm ? dxN(t, ax.dec) + ' h' : t >= 10000 ? dxN(t / 1000, 0) + 'k' : dxN(t, ax.dec);
+  const vf = v => c.hm ? Math.floor(Math.round(v * 60) / 60) + ':' + String(Math.round(v * 60) % 60).padStart(2, '0') : dxN(v, c.dec || 0);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="kc-svg" role="img" aria-label="${svgEsc(c.t)}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.c}" stop-opacity=".22"/><stop offset="1" stop-color="${c.c}" stop-opacity="0"/></linearGradient></defs>`;
+  ax.ticks.forEach(t => s += `<line x1="0" x2="${W - padR + 2}" y1="${Y(t)}" y2="${Y(t)}" class="kc-grid"/><text x="${W}" y="${Y(t) + 3.5}" text-anchor="end" class="kc-ax">${axf(t)}</text>`);
+  // Messlinie (mit Lücken bei längeren Pausen)
+  const gapMax = p === 'y' ? 22 : 10, seg = arr => arr.map((q, k) => `${k && q.i - arr[k - 1].i <= gapMax ? 'L' : 'M'}${X(q.i).toFixed(1)} ${Y(q.v).toFixed(1)}`).join(' ');
+  const main = tr.length ? tr : pts, sg = [], sv = new Array(n).fill(null); main.forEach(q => sv[Math.round(q.i)] = q.v);
+  const mp = dxPathS(sv, X, Y, true, gapMax, sg);
   sg.forEach(g => { if (g.x1 > g.x0) s += `<path d="${g.d} L${g.x1.toFixed(1)} ${H - B} L${g.x0.toFixed(1)} ${H - B}Z" fill="url(#${gid})"/>`; });
-  vals.forEach((v, i) => { if (v !== null) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${R.p === 'w' ? 3 : R.p === 'm' ? 2.2 : 1.4}" fill="${c.c}" opacity="${R.p === 'y' ? .18 : .35}"/>`; });
-  s += `<path d="${p}" fill="none" stroke="${c.c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // Tiefst- und Höchstwert markieren
-  const svIdx = sv.map((v, i) => [i, v]).filter(q => q[1] !== null);
-  if (svIdx.length > 3) { const mn = svIdx.reduce((a, b) => b[1] < a[1] ? b : a), mx = svIdx.reduce((a, b) => b[1] > a[1] ? b : a);
-    [[mx, -9], [mn, 16]].forEach(([q, dy]) => { if (q[0] === last) return; s += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.4" fill="var(--card-solid, var(--bg))" stroke="${c.c}" stroke-width="2"/><text x="${Math.min(W - padR - 20, Math.max(18, X(q[0])))}" y="${Y(q[1]) + dy}" text-anchor="middle" class="kc-mm">${dxN(q[1], c.dec || 0)}</text>`; }); }
-  if (last !== undefined) s += `<circle cx="${X(last)}" cy="${Y(sv[last])}" r="9" fill="${c.c}" opacity=".2"/><circle cx="${X(last)}" cy="${Y(sv[last])}" r="5" fill="${c.c}" stroke="var(--dx-dotring, #fff)" stroke-width="2"/>`;
-  const lab = R.p === 'y' ? [0, 91, 182, 273, 364] : R.p === 'm' ? [0, 7, 14, 21, 29] : [0, 1, 2, 3, 4, 5, 6];
-  lab.forEach(i => { if (i < n) { const t = new Date(dates[i] + 'T12:00:00'); s += `<text x="${Math.max(10, Math.min(W - padR - 10, X(i)))}" y="${H - 5}" text-anchor="middle" class="kc-xl">${R.p === 'w' ? KC_WD[(t.getDay() + 6) % 7].slice(0, 2) : R.p === 'y' ? KC_MONL[t.getMonth()].slice(0, 3) : t.getDate() + '.' + (t.getMonth() + 1) + '.'}</text>`; } });
+  if (tg !== null && tgIn) s += `<line x1="0" x2="${W - padR + 2}" y1="${Y(tg)}" y2="${Y(tg)}" class="kc-tg"/><text x="3" y="${Y(tg) - 5}" class="kc-tgl kc-lbl">${c.tgtL || 'Ziel'} ${vf(tg)}</text>`;
+  if (tr.length) s += `<path d="${seg(pts)}" fill="none" stroke="${c.c}" stroke-width="1.6" stroke-opacity=".55" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += `<path d="${mp}" fill="none" stroke="${c.c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const rad = pts.length <= 10 ? 4 : pts.length <= 35 ? 2.8 : pts.length <= 60 ? 2 : 0;
+  if (rad) pts.forEach(q => s += `<circle cx="${X(q.i)}" cy="${Y(q.v)}" r="${rad}" fill="var(--card-solid, var(--bg))" stroke="${c.c}" stroke-width="${rad > 2.5 ? 1.8 : 1.4}"/>`);
+  // Höchst-, Tiefst- und letzter Messwert beschriften
+  const lastP = pts[pts.length - 1], hiP = pts.reduce((a, b) => b.v > a.v ? b : a), loP = pts.reduce((a, b) => b.v < a.v ? b : a), cx = v => Math.min(W - padR - 14, Math.max(16, v));
+  const lab1 = (q, dy) => s += `<text x="${cx(X(q.i))}" y="${Math.max(10, Math.min(H - B - 3, Y(q.v) + dy))}" text-anchor="middle" class="kc-mm">${vf(q.v)}</text>`;
+  if (pts.length > 2 && hiP.v !== loP.v) { lab1(hiP, -8); lab1(loP, 15); }
+  s += `<circle cx="${X(lastP.i)}" cy="${Y(lastP.v)}" r="8" fill="${c.c}" opacity=".22"/><circle cx="${X(lastP.i)}" cy="${Y(lastP.v)}" r="4.5" fill="${c.c}" stroke="var(--dx-dotring, #fff)" stroke-width="2"/>`;
+  // Datumsachse
+  const dAt = i => new Date(dates[Math.max(0, Math.min(n - 1, Math.round(i)))] + 'T12:00:00');
+  const xl = i => { const t = dAt(i); return p === 'w' ? KC_WD[(t.getDay() + 6) % 7].slice(0, 2) : p === 'y' && x1 - x0 > 70 ? KC_MONL[t.getMonth()].slice(0, 3) : t.getDate() + '.' + (t.getMonth() + 1) + '.'; };
+  const nl = p === 'w' ? Math.round(x1 - x0) + 1 : Math.min(5, Math.round(x1 - x0) + 1);
+  for (let k = 0; k < nl; k++) { const i = x0 + (x1 - x0) * k / Math.max(1, nl - 1); s += `<text x="${X(i)}" y="${H - 5}" text-anchor="${k === 0 ? 'start' : k === nl - 1 ? 'end' : 'middle'}" class="kc-xl">${xl(i)}</text>`; }
   s += `<line class="kc-cross" x1="0" x2="0" y1="${T}" y2="${H - B}" style="display:none"/><rect x="0" y="0" width="${W - padR}" height="${H}" fill="transparent" class="kc-hit"/></svg>`;
-  el.innerHTML = s;
-  kcScrub(el, R, i => { let j = i; while (j > 0 && vals[j] === null) j--; return vals[j] !== null ? [kcFmt(c, vals[j]), new Date(dates[j] + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })] : null; },
-    px => Math.max(0, Math.min(n - 1, Math.round((px - 4) / ((W - padR - 8) / Math.max(1, n - 1))))), W, X);
+  const leg = tr.length ? `<div class="kc-leg"><i class="ln" style="background:${c.c};opacity:.55"></i>${p === 'y' ? 'Wochenmittel' : 'Messwerte'}<i class="ln thick" style="background:${c.c}"></i>Trend</div>` : '';
+  el.innerHTML = s + leg;
+  const day = i => dAt(i).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+  const near = i => pts.reduce((a, b) => Math.abs(b.i - i) < Math.abs(a.i - i) ? b : a);
+  kcScrub(el, R, i => { const q = near(i); return [kcFmt(c, q.v), p === 'y' ? `Ø Woche ${fmtDate(dates[q.from])} – ${fmtDate(dates[q.to])}` : day(q.i)]; },
+    px => Math.max(0, Math.min(n - 1, x0 + (px - 7) * Math.max(1, x1 - x0) / (W - padR - 16))), W, i => X(near(i).i));
 }
 // Antippen/Wischen: Wert des Tages oben anzeigen (wie in Sleep Cycle)
 function kcScrub(el, R, valAt, idxAt, W, Xc){
@@ -13152,7 +13202,7 @@ function kcScrub(el, R, valAt, idxAt, W, Xc){
   hit.addEventListener('pointerup', reset); hit.addEventListener('pointerleave', reset); hit.addEventListener('pointercancel', reset);
 }
 function kcDraw(box){
-  _kcR.forEach((R, i) => { const el = box.querySelector('#kc-ch-' + i); if (!el) return; try { R.c.line ? kcLine(el, R) : kcBars(el, R); } catch(e) { console.warn('kc', R.c.k, e); } });
+  _kcR.forEach((R, i) => { const el = box.querySelector('#kc-ch-' + i); if (!el) return; try { kcAsLine(R.c, R.p) ? kcLine(el, R) : kcBars(el, R); } catch(e) { console.warn('kc', R.c.k, e); } });
   box.querySelectorAll('.kc-seg button').forEach(b => b.onclick = () => { kzSetSetting('kcPeriod', b.dataset.p); renderHealthDash(true); });
 }
 
@@ -14507,6 +14557,10 @@ function bodySeries(){
     if (e.waterKg !== undefined) out.water.push({ d, v: +e.waterKg }); else if (e.water !== undefined && ref) out.water.push({ d, v: ref * e.water / 100 });
     if (e.bone !== undefined) out.bone.push({ d, v: +e.bone });
   });
+  out.w = kzNoOutliers(out.w, () => 3.5); out.bf = kzNoOutliers(out.bf, () => 3.5);
+  const okBf = new Set(out.bf.map(p => p.d));
+  ['fat', 'lean', 'muscle', 'water'].forEach(k => { out[k] = kzNoOutliers(out[k].filter(p => !out.bf.length || okBf.has(p.d) || !e0(p.d)), m => Math.max(3.5, m * 0.07)); });
+  function e0(d){ const x = b[d] || {}; return x.fatKg !== undefined || x.bf !== undefined; }
   return out;
 }
 function seriesChange(s, days){
