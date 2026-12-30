@@ -2673,6 +2673,43 @@
   :root[data-skin="nacht"][data-glass="light"] .dx{ --dx-1:#4F6EF0; --dx-2:#E8632A; --dx-3:#0F9E8F; --dx-4:#C4870A; --dx-5:#D94F92; --dx-6:#1E9A48; --dx-7:#6A4CE2; --dx-8:#E04A5E; }
   :root[data-skin="nacht"] html, :root[data-skin="nacht"] header.top{ }
   :root[data-skin="nacht"][data-glass="dark"] header.top{ background:color-mix(in srgb, #080B20 96%, transparent) !important; }
+
+  /* ================= v31.1: Kompakte Übersicht (Sleep-Cycle-Stil) ================= */
+  .kc{ display:flex; flex-direction:column; gap:12px; }
+  .kc .kz-today-g{ display:flex; flex-direction:column; gap:12px; }
+  .kc-top h2{ margin:2px 0 0; font-size:26px; letter-spacing:-.02em; }
+  .kc-seg{ display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; padding:4px; border-radius:14px; background:var(--bg2); margin:6px 0 0; position:sticky; top:calc(env(safe-area-inset-top, 0px) + 62px); z-index:5; -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+  .kc-seg button{ border:0; background:transparent; color:var(--ink-dim); font:700 14px inherit; font-family:inherit; padding:9px 0; border-radius:10px; cursor:pointer; }
+  .kc-seg button.on{ background:var(--card-solid, var(--card)); color:var(--ink); box-shadow:0 1px 6px rgba(0,0,0,.18); }
+  html[data-glass] .kc-seg button.on{ background:rgba(255,255,255,.14); } html[data-glass="light"] .kc-seg button.on{ background:#fff; }
+  .kc-sec{ font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-dim); margin:14px 4px -2px; }
+  .kc-card{ background:var(--card); border:1px solid var(--line); border-radius:24px; padding:16px 16px 14px; }
+  .kc-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .kc-t{ display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:var(--ink-dim); }
+  .kc-t i{ width:10px; height:10px; border-radius:50%; background:var(--kc); box-shadow:0 0 10px var(--kc); }
+  .kc-t small{ font-size:11px; font-weight:600; opacity:.7; }
+  .kc-dl{ font-size:12px; font-weight:700; padding:3px 8px; border-radius:99px; background:var(--bg2); color:var(--ink-dim); white-space:nowrap; }
+  .kc-dl.gut{ color:var(--rec-hi); background:color-mix(in srgb, var(--rec-hi) 14%, transparent); } .kc-dl.schl{ color:var(--amber, #FF9F43); background:color-mix(in srgb, var(--amber, #FF9F43) 14%, transparent); }
+  .kc-hero{ margin:8px 0 6px; min-height:52px; } .kc-hero b{ display:block; font-size:34px; font-weight:780; letter-spacing:-.025em; line-height:1.05; font-variant-numeric:tabular-nums; }
+  .kc-hero span{ display:block; font-size:12.5px; color:var(--ink-dim); font-weight:600; margin-top:2px; }
+  .kc-card.scrub .kc-hero b{ color:var(--kc); }
+  .kc-ch{ margin:4px -2px 0; touch-action:pan-y; } .kc-svg{ display:block; width:100%; height:auto; overflow:visible; }
+  .kc-grid{ stroke:var(--dx-grid); stroke-width:1; stroke-dasharray:2 5; } .kc-ax{ fill:var(--ink-dim); font-size:10.5px; opacity:.8; font-variant-numeric:tabular-nums; }
+  .kc-bar{ transition:opacity .15s; opacity:.72; } .kc-bar.last{ opacity:1; } .kc-bar.dim{ opacity:.25 !important; }
+  .kc-nil{ fill:var(--ink-dim); opacity:.25; }
+  .kc-lbl{ paint-order:stroke; stroke:var(--gl-base, var(--bg)); stroke-width:4px; stroke-linejoin:round; font-size:11px; font-weight:800; }
+  .kc-avg{ stroke:var(--ink); stroke-width:1.2; stroke-dasharray:4 4; opacity:.55; } .kc-avgl{ fill:var(--ink); font-size:11px; font-weight:700; opacity:.7; }
+  .kc-tg{ stroke:var(--kc); stroke-width:1.6; opacity:.9; } .kc-tgl{ fill:var(--kc); font-size:10.5px; font-weight:700; }
+  .kc-xl{ fill:var(--ink-dim); font-size:11px; font-weight:600; } .kc-xl.now{ fill:var(--ink); font-weight:800; }
+  .kc-mm{ fill:var(--ink); font-size:11px; font-weight:700; opacity:.85; }
+  .kc-cross{ stroke:var(--ink-dim); stroke-width:1; stroke-dasharray:3 3; }
+  .kc-ins{ margin-top:10px; border-top:1px solid var(--line); padding-top:9px; } .kc-ins p{ margin:4px 0; font-size:13px; line-height:1.45; color:var(--ink); opacity:.88; }
+  .kc-ins p::before{ content:'• '; color:var(--kc); font-weight:900; }
+  .kc-rec-b{ display:flex; align-items:center; gap:16px; margin-top:8px; } .kc-rec .dx-ring-w{ flex:none; width:118px; }
+  .kc-rec-w{ font-weight:800; font-size:15px; margin-bottom:6px; } .kc-drv{ display:grid; grid-template-columns:1fr auto; gap:0 6px; font-size:13px; margin:5px 0; } .kc-drv small{ grid-column:1 / -1; color:var(--ink-dim); font-size:11.5px; }
+  .kc-drv b.up{ color:var(--rec-hi); } .kc-drv b.dn{ color:var(--amber, #FF9F43); }
+  .kc-more{ margin:6px 0 0; padding:14px; border-radius:18px; border:1px solid var(--line); background:var(--bg2); color:var(--ink); font:700 14.5px inherit; font-family:inherit; cursor:pointer; }
+  html[data-glass] .kc-card{ background:linear-gradient(180deg, var(--gl-tint), transparent 46%), var(--card) !important; -webkit-backdrop-filter:blur(26px) saturate(185%); backdrop-filter:blur(26px) saturate(185%); border:1px solid var(--gl-edge) !important; box-shadow:inset 0 1px 0 var(--gl-hi), var(--gl-shadow) !important; }
 </style>
 </head>
 <body>
@@ -4171,9 +4208,9 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '31.0';
+const KZ_VERSION = '31.1';
 var __kzRev = 0;
-try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights/.test(String(k))) __kzRev++; };
+try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights|^cutplan_settings_v1$/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
 const KZ_TEST = (() => { try { return /^kaizen-(user)?test\./i.test(location.hostname) || /\/kaizen-(user)?test[^/]*\//i.test(location.pathname) || localStorage.getItem('kz_edition') === 'test'; } catch(e) { return false; } })();
 if (KZ_TEST) { try { document.documentElement.dataset.edition = 'test'; } catch(e) {} }
@@ -12553,7 +12590,7 @@ function dxView(){
   const nDays = ['rec', 'slh', 'hrv', 'stp', 'wgt'].reduce((m, k) => Math.max(m, g(k).filter(x => x !== null).length), 0);
   let h = `<div class="dx" id="dxRoot">
     <div class="dx-top"><div><div class="dx-eye">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div><h2>${greet}${name ? ', ' + svgEsc(name) : ''}</h2></div>
-      <div class="dx-tools"><div class="dx-seg" role="tablist" aria-label="Zeitraum">${rangeBtns}</div>${KZ_TEST ? '' : `<button class="dx-sync" id="dxSync" data-kzs-status>${kzsStatusHTML()}</button>`}</div></div>
+      <div class="dx-tools"><button class="dx-sync" onclick="kcSetMode('compact')">${kzIsDesk() ? 'Kompakt' : '‹ Kompakt'}</button><div class="dx-seg" role="tablist" aria-label="Zeitraum">${rangeBtns}</div>${KZ_TEST ? '' : `<button class="dx-sync" id="dxSync" data-kzs-status>${kzsStatusHTML()}</button>`}</div></div>
     <nav class="dx-secnav">${DX_SECS.map(([id, l]) => `<button data-s="${id}">${l}</button>`).join('')}<span class="dx-cov">${span} Tage · ${nDays} mit Messwerten</span></nav><div class="dx-grid kz-today-g">${kzTodayHTML()}${(() => { try { return kzInsCardHTML(); } catch(e) { return ''; } })()}</div>
     <div class="dx-sec" id="dxs-ov"><div class="dx-grid">
       <section class="dx-card dx-s4 dx-hero"><header class="dx-ch"><div><h3>Erholung ${recD === today ? 'heute' : fmtDate(recD)}</h3><p>${rec ? (rec.zone === 'hi' ? 'Bereit für hohe Belastung' : rec.zone === 'mid' ? 'Normal trainieren' : 'Heute eher locker') : 'Noch keine Werte'}</p></div></header>
@@ -12879,21 +12916,221 @@ function dxDrawBody(P){
 // ---------- Ansicht ----------
 // Während der Auswertung jede Datenquelle nur einmal lesen (sonst wird z. B. der Health-Speicher hunderte Male geparst)
 function dxMemoRun(fn, C){   // C: optionaler Cache über mehrere Läufe (für die stückweise Berechnung der Erkenntnisse)
-  const orig = {}; ['_js', 'intakeOf', 'loadNutrition', 'loadSleep', 'hkDaily', 'nutDayInfo', 'nutFlags', 'nmNights'].concat(C ? ['strainScore'] : []).forEach(n => { if (typeof window[n] !== 'function') return; const f = orig[n] = window[n], c = C ? (C[n] || (C[n] = new Map())) : new Map();
+  const orig = {}; ['_js', 'intakeOf', 'loadNutrition', 'loadSleep', 'hkDaily', 'nutDayInfo', 'nutFlags', 'nmNights', 'recoveryScore', 'sleepScore', 'strainScore'].forEach(n => { if (typeof window[n] !== 'function') return; const f = orig[n] = window[n], c = C ? (C[n] || (C[n] = new Map())) : new Map();
     window[n] = function(a){ const k = arguments.length ? String(a) : '_'; if (c.has(k)) return c.get(k); const r = f.apply(this, arguments); c.set(k, r); return r; }; });
   const outer = _ciMemo === null; if (outer) _ciMemo = C ? (C._ci || (C._ci = loadCheckinsRaw())) : loadCheckinsRaw();
   try { return fn(); } finally { Object.keys(orig).forEach(n => { window[n] = orig[n]; }); if (outer) _ciMemo = null; }
 }
 let _dxResize = null;
-const kzDashSig = () => __kzRev + '|' + localDateStr(Date.now()) + '|' + DX.range + '|' + (innerWidth >= 900) + '|' + (document.documentElement.dataset.theme || '') + '|' + (document.documentElement.dataset.glass || '');
+// ================= v31.1: Kompakte Übersicht im Sleep-Cycle-Stil =================
+// Eine Kennzahl je Karte: große Zahl, Vergleich zur Vorperiode, klare Säulen mit Ø- und Ziellinie, Antippen zeigt den Tag,
+// darunter 1–2 Sätze, was die Daten sagen. Woche / Monat / Jahr wie in Sleep Cycle.
+const KC_P = { w: ['Woche', 7], m: ['Monat', 30], y: ['Jahr', 365] };
+const KC_WD = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+const KC_MON = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const KC_MONL = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+function kcMode(){ const S = kzSettings(); return S.dashMode || (kzIsDesk() ? 'full' : 'compact'); }
+function kcSetMode(m){ kzSetSetting('dashMode', m); try { renderHealthDash(true); window.scrollTo({ top: 0 }); } catch(e) {} }
+function kcPeriod(){ return KC_P[kzSettings().kcPeriod] ? kzSettings().kcPeriod : 'm'; }
+const kcHM = h => { if (h === null || h === undefined || isNaN(h)) return '–'; const m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
+const kcHMd = h => { const m = Math.round(Math.abs(h) * 60); return m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min'; };
+function kcFmt(c, v){ if (v === null || v === undefined || isNaN(v)) return '–'; if (c.hm) return kcHM(v); return dxN(v, c.dec || 0) + (c.u || ''); }
+function kcFmtD(c, v){ if (c.hm) return kcHMd(v); return dxN(Math.abs(v), c.dec || 0) + (c.u || ''); }
+const KC_METRICS = [
+  { sec: 'Schlaf', k: 'slh', t: 'Schlafdauer', hm: true, c: 'var(--dx-7)', up: true, tgt: d => { const s = sleepScore(d); return s ? s.need : null; }, tgtL: 'Bedarf', meet: 'Schlafbedarf erreicht' },
+  { sec: 'Schlaf', k: 'scq', t: 'Schlafqualität', u: ' %', c: 'var(--dx-7)', up: true, min0: true, src: 'Sleep Cycle' },
+  { sec: 'Schlaf', k: 'lat', t: 'Einschlafdauer', u: ' min', c: 'var(--dx-6)', up: false },
+  { sec: 'Erholung & Herz', k: 'rec', t: 'Erholung', u: ' %', c: 'var(--dx-3)', up: true, zone: true },
+  { sec: 'Erholung & Herz', k: 'hrv', t: 'HRV', u: ' ms', c: 'var(--dx-3)', up: true, noZero: true },
+  { sec: 'Erholung & Herz', k: 'rhr', t: 'Ruhepuls', u: ' bpm', c: 'var(--dx-8)', up: false, noZero: true },
+  { sec: 'Aktivität & Training', k: 'stp', t: 'Schritte', u: '', c: 'var(--dx-3)', up: true, tgt: () => 8000, tgtL: 'Ziel', meet: '8.000 Schritte geschafft' },
+  { sec: 'Aktivität & Training', k: 'vol', t: 'Trainingsvolumen', u: ' t', dec: 1, c: 'var(--dx-1)', up: true, sum: true },
+  { sec: 'Aktivität & Training', k: 'rpe', t: 'Anstrengung', u: ' / 10', dec: 1, c: 'var(--dx-2)', up: null },
+  { sec: 'Ernährung', k: 'kcal', t: 'Kalorien', u: ' kcal', c: 'var(--dx-4)', up: null, tgt: d => { try { return goalsForDate(d).kcal; } catch(e) { return null; } }, tgtL: 'Ziel', band: 0.1, meet: 'im Zielbereich (± 10 %)' },
+  { sec: 'Ernährung', k: 'prot', t: 'Eiweiß', u: ' g', c: 'var(--dx-1)', up: true, tgt: d => { try { return goalsForDate(d).p; } catch(e) { return null; } }, tgtL: 'Ziel', meet: 'Eiweißziel erreicht' },
+  { sec: 'Körper', k: 'wgt', t: 'Gewicht', u: ' kg', dec: 1, c: 'var(--dx-4)', line: true },
+  { sec: 'Körper', k: 'bfp', t: 'Körperfett', u: ' %', dec: 1, c: 'var(--dx-2)', line: true, up: false },
+];
+// Werte je Tag (nutzt die Kennzahlen des Dashboards + zwei Ergänzungen)
+const _kcC = { rev: -1, day: '', m: {} };   // Tageswerte bleiben gespeichert, bis sich Daten ändern → Wechsel Woche/Monat/Jahr ist sofort da
+function kcDaily(k, M, dates){
+  const td = localDateStr(Date.now()); if (_kcC.rev !== __kzRev || _kcC.day !== td) { _kcC.rev = __kzRev; _kcC.day = td; _kcC.m = {}; }
+  const C = _kcC.m[k] || (_kcC.m[k] = {});
+  if (k === 'vol' && !C._built) { C._built = 1; try { loadSessionsLive().forEach(s => { if (s.volume) C[s.date] = (C[s.date] || 0) + s.volume / 1000; }); } catch(e) {} }
+  if (k === 'bfp' && !C._built) { C._built = 1; try { ((bodySeries() || {}).bf || []).forEach(p => { C[p.d] = p.v; }); } catch(e) {} }
+  if (k === 'vol' || k === 'bfp') return dates.map(d => C[d] !== undefined ? C[d] : null);
+  if (!M[k]) return dates.map(() => null);
+  return dates.map(d => { if (d in C) return C[d]; let v = null; try { v = M[k].f(d); v = v === null || v === undefined || isNaN(v) ? null : +v; } catch(e) { v = null; } return (C[d] = v); });
+}
+const kcMean = a => { const v = a.filter(x => x !== null && x !== undefined); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+function kcBuild(c, M, p){
+  const today = localDateStr(Date.now()), N = KC_P[p][1];
+  const dates = []; for (let i = N - 1; i >= 0; i--) dates.push(addDays(today, -i));
+  const prevD = []; for (let i = 2 * N - 1; i >= N; i--) prevD.push(addDays(today, -i));
+  const vals = kcDaily(c.k, M, dates), prev = kcDaily(c.k, M, p === 'y' ? prevD.filter((_, i) => i % 3 === 0) : prevD);   // Vorjahr: Stichprobe reicht für den Mittelwert
+  const n = vals.filter(v => v !== null).length; if (!n) return null;
+  const agg = a => c.sum ? (a.filter(v => v !== null).length ? a.reduce((s, x) => s + (x || 0), 0) : null) : kcMean(a);
+  let bars;
+  if (p === 'y') { const by = {}; dates.forEach((d, i) => { const m = d.slice(0, 7); (by[m] = by[m] || []).push(vals[i]); });
+    const months = []; for (let i = 11; i >= 0; i--) { const t = new Date(); t.setDate(1); t.setMonth(t.getMonth() - i); months.push(t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0')); }
+    bars = months.map(m => ({ v: agg(by[m] || []), l: KC_MON[+m.slice(5) - 1], L: KC_MONL[+m.slice(5) - 1] + ' ' + m.slice(0, 4), key: m }));
+  } else bars = dates.map((d, i) => { const t = new Date(d + 'T12:00:00'); return { v: vals[i], d, l: p === 'w' ? KC_WD[(t.getDay() + 6) % 7].slice(0, 2) : (i % 7 === (N - 1) % 7 ? t.getDate() + '.' + (t.getMonth() + 1) + '.' : ''), L: t.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }), today: d === today }; });
+  const mean = c.sum ? agg(vals) : kcMean(vals), pm = c.sum ? (p === 'y' ? (agg(prev) || 0) * 3 : agg(prev)) : kcMean(prev), pn = prev.filter(v => v !== null).length * (p === 'y' ? 3 : 1);
+  let tg = null; if (c.tgt) { const t = dates.filter((d, i) => p !== 'y' || i % 7 === 0).map(d => { try { return c.tgt(d); } catch(e) { return null; } }).filter(x => x); tg = t.length ? kcMean(t) : null; }
+  return { c, p, dates, vals, bars, mean, prevMean: pn >= Math.max(2, n / 3) ? pm : null, n, tg, latest: (() => { for (let i = vals.length - 1; i >= 0; i--) if (vals[i] !== null) return { v: vals[i], d: dates[i] }; return null; })() };
+}
+// 1–2 Sätze: was sagen die Daten?
+function kcInsights(R){
+  const { c, vals, dates, p } = R, out = [], good = x => c.up === false ? -x : x;
+  if (c.line) {
+    const pts = vals.map((v, i) => [i, v]).filter(q => q[1] !== null); if (pts.length >= 4) {
+      const n = pts.length, mx = pts.reduce((s, q) => s + q[0], 0) / n, my = pts.reduce((s, q) => s + q[1], 0) / n; let sxy = 0, sxx = 0; pts.forEach(q => { sxy += (q[0] - mx) * (q[1] - my); sxx += (q[0] - mx) ** 2; });
+      const perWeek = sxx ? sxy / sxx * 7 : 0;
+      if (Math.abs(perWeek) >= (c.k === 'wgt' ? 0.05 : 0.05)) {
+        let t = `Trend: ${perWeek > 0 ? '+' : '−'}${dxN(Math.abs(perWeek), 2)}${c.u} pro Woche`;
+        if (c.k === 'wgt') { try { const g = loadGoalCfg() || {}, rk = gsRateKg(Object.assign({}, GOAL_DEFAULTS, g), R.latest.v); if (g.goal === 'cut' && rk) t += perWeek < 0 ? ` · Ziel ${dxN(rk, 2)} kg — ${Math.abs(perWeek) >= rk * 0.7 && Math.abs(perWeek) <= rk * 1.4 ? 'passt' : Math.abs(perWeek) > rk * 1.4 ? 'schneller als geplant' : 'langsamer als geplant'}` : ' · Ziel ist Abnehmen'; if (g.goal === 'bulk' && rk) t += ` · Ziel +${dxN(rk, 2)} kg`; } catch(e) {} }
+        out.push(t);
+      } else out.push('Stabil im Zeitraum');
+    }
+    return out;
+  }
+  // Ziel erreicht an x von y Tagen
+  if (c.tgt && p !== 'y') { let hit = 0, tot = 0; dates.forEach((d, i) => { const v = vals[i]; if (v === null) return; let t = null; try { t = c.tgt(d); } catch(e) {} if (!t) return; tot++;
+      if (c.band ? Math.abs(v - t) <= t * c.band : v >= t * 0.98) hit++; });
+    if (tot >= 3) out.push(`An ${hit} von ${tot} ${c.k === 'slh' ? 'Nächten' : 'Tagen'} ${c.meet}`); }
+  // Wochentage
+  if (p !== 'w' && !c.sum) { const by = [[], [], [], [], [], [], []]; dates.forEach((d, i) => { if (vals[i] !== null) by[(new Date(d + 'T12:00:00').getDay() + 6) % 7].push(vals[i]); });
+    const m = by.map(a => a.length >= 2 ? kcMean(a) : null), ok = m.map((v, i) => [i, v]).filter(q => q[1] !== null);
+    if (ok.length >= 5) { const best = ok.reduce((a, b) => good(b[1]) > good(a[1]) ? b : a), worst = ok.reduce((a, b) => good(b[1]) < good(a[1]) ? b : a), mean = kcMean(vals);
+      if (mean && Math.abs(best[1] - worst[1]) >= Math.abs(mean) * (c.hm ? 0.06 : 0.08) && c.up !== null) out.push(`${c.up === false ? 'Am niedrigsten' : 'Am höchsten'} am ${KC_WD[best[0]]} (${kcFmt(c, best[1])}), ${c.up === false ? 'am höchsten' : 'am niedrigsten'} am ${KC_WD[worst[0]]} (${kcFmt(c, worst[1])})`); } }
+  // Tendenz
+  if (out.length < 2 && p !== 'w' && !c.sum) { const pts = vals.map((v, i) => [i, v]).filter(q => q[1] !== null); if (pts.length >= 10) {
+      const n = pts.length, mx = pts.reduce((s, q) => s + q[0], 0) / n, my = pts.reduce((s, q) => s + q[1], 0) / n; let sxy = 0, sxx = 0; pts.forEach(q => { sxy += (q[0] - mx) * (q[1] - my); sxx += (q[0] - mx) ** 2; });
+      const tot = sxx ? sxy / sxx * (vals.length - 1) : 0;
+      if (my && Math.abs(tot) >= Math.abs(my) * 0.06) out.push(`Tendenz ${tot > 0 ? 'steigend' : 'fallend'}: ${tot > 0 ? '+' : '−'}${kcFmtD(c, tot)} über den Zeitraum${c.up === null ? '' : good(tot) > 0 ? ' — gut so' : ' — im Blick behalten'}`); } }
+  return out.slice(0, 2);
+}
+function kcCardHTML(R, i){
+  const { c } = R, pl = { w: 'Vorwoche', m: 'Vormonat', y: 'Vorjahr' }[R.p];
+  const hero = c.line ? R.latest.v : R.mean, heroL = c.line ? 'aktuell · ' + fmtDate(R.latest.d) : c.sum ? 'gesamt' : 'Ø pro ' + (c.k === 'slh' || c.k === 'lat' || c.k === 'scq' ? 'Nacht' : 'Tag');
+  let dl = '';
+  if (c.line) { const f = R.vals.find(v => v !== null); const ch = R.latest.v - f; if (R.n >= 2) dl = `<span class="kc-dl ${c.up === undefined || c.up === null ? 'neu' : (ch > 0) === c.up ? 'gut' : Math.abs(ch) < 1e-9 ? 'neu' : 'schl'}">${ch > 0 ? '▲' : ch < 0 ? '▼' : '='} ${kcFmtD(c, ch)} im Zeitraum</span>`; }
+  else if (R.prevMean !== null && R.mean !== null) { const ch = R.mean - R.prevMean, rel = R.prevMean ? ch / Math.abs(R.prevMean) : 0;
+    const cls = c.up === null || Math.abs(rel) < 0.02 ? 'neu' : (ch > 0) === c.up ? 'gut' : 'schl';
+    dl = `<span class="kc-dl ${cls}">${Math.abs(rel) < 0.005 ? '= wie' : (ch > 0 ? '▲ ' : '▼ ') + kcFmtD(c, ch) + ' vs.'} ${pl}</span>`; }
+  const ins = kcInsights(R);
+  return `<section class="kc-card" data-i="${i}" style="--kc:${c.c}"><div class="kc-h"><span class="kc-t"><i></i>${c.t}${c.src ? `<small>${c.src}</small>` : ''}</span>${dl}</div>
+    <div class="kc-hero"><b data-def="${svgEsc(kcFmt(c, hero))}">${kcFmt(c, hero)}</b><span data-def="${svgEsc(heroL)}">${heroL}</span></div>
+    <div class="kc-ch" id="kc-ch-${i}"></div>
+    ${ins.length ? `<div class="kc-ins">${ins.map(t => `<p>${t}</p>`).join('')}</div>` : ''}</section>`;
+}
+function kcRecHero(){
+  const today = localDateStr(Date.now()); let rec = null, recD = today; for (let i = 0; i < 3 && !rec; i++) { recD = addDays(today, -i); rec = recoveryScore(recD); }
+  if (!rec) return '';
+  const zc = rec.zone === 'hi' ? 'var(--rec-hi)' : rec.zone === 'mid' ? 'var(--rec-mid)' : 'var(--rec-lo)';
+  const dr = rec.parts.map(p => ({ l: p[0], d: (p[1] - 0.5) * p[2], s: p[3] })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
+  return `<section class="kc-card kc-rec"><div class="kc-h"><span class="kc-t"><i style="background:${zc}"></i>Erholung ${recD === today ? 'heute' : fmtDate(recD)}</span></div>
+    <div class="kc-rec-b"><div class="dx-ring-w">${dxRing(rec.score, zc)}<div class="dx-ring-v"><b>${rec.score}</b><span>%</span></div></div>
+    <div><div class="kc-rec-w" style="color:${zc}">${rec.zone === 'hi' ? 'Bereit für hohe Belastung' : rec.zone === 'mid' ? 'Normal trainieren' : 'Heute eher locker'}</div>
+    ${dr.map(d => `<div class="kc-drv"><span>${svgEsc(d.l)}</span><b class="${d.d >= 0 ? 'up' : 'dn'}">${d.d >= 0 ? '▲' : '▼'}</b><small>${svgEsc(d.s)}</small></div>`).join('')}</div></div></section>`;
+}
+let _kcR = [];
+function kcView(){
+  const p = kcPeriod(), M = dxMetrics(), name = localStorage.getItem('cutplan_name') || '';
+  const hr = new Date().getHours(), greet = hr < 11 ? 'Guten Morgen' : hr < 18 ? 'Hallo' : 'Guten Abend';
+  _kcR = KC_METRICS.map(c => { try { return kcBuild(c, M, p); } catch(e) { return null; } }).filter(Boolean);
+  if (KZ_TEST) _kcR = _kcR.filter(R => { const s = R.c.sec; return s === 'Ernährung' ? kzMod('food') : s === 'Schlaf' ? kzMod('sleep') : s === 'Körper' ? kzMod('body') : s === 'Erholung & Herz' ? (kzMod('checkin') || kzMod('sleep')) : true; });
+  let h = `<div class="dx kc" id="dxRoot"><div class="kc-top"><div class="dx-eye">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><h2>${greet}${name ? ', ' + svgEsc(name) : ''}</h2></div>
+    <div class="dx-grid kz-today-g">${kzTodayHTML()}${(() => { try { return kzInsCardHTML(); } catch(e) { return ''; } })()}</div>
+    ${kcRecHero()}
+    <div class="kc-seg" role="tablist">${Object.entries(KC_P).map(([k, [l]]) => `<button class="${k === p ? 'on' : ''}" data-p="${k}">${l}</button>`).join('')}</div>`;
+  let sec = '';
+  _kcR.forEach((R, i) => { if (R.c.sec !== sec) { sec = R.c.sec; h += `<div class="kc-sec">${sec}</div>`; } h += kcCardHTML(R, i); });
+  if (!_kcR.length) h += `<div class="kc-card"><div class="kc-ins"><p>Noch keine Daten in diesem Zeitraum. Sobald du Schlaf, Training, Ernährung oder Gewicht einträgst, erscheinen hier deine Auswertungen.</p></div></div>`;
+  h += `<button class="kc-more" onclick="kcSetMode('full')">Alle Grafiken & Details ›</button>
+    <p class="dx-foot">Alle Werte bleiben auf deinen Geräten. Zusammenhänge sind Muster aus deinen eigenen Daten, keine bewiesenen Ursachen. Kein Medizinprodukt.</p></div>`;
+  return h;
+}
+function kcBars(el, R){
+  const { c, bars, mean, tg } = R, W = Math.max(260, el.clientWidth || 340), H = 150, padR = 40, T = 14, B = 22, n = bars.length;
+  const vs = bars.map(b => b.v).filter(v => v !== null);
+  let hi = Math.max(...vs, tg || 0, c.sum ? 0 : (mean || 0)) * 1.1, lo = 0;
+  if (c.noZero) { const mn = Math.min(...vs); lo = Math.max(0, mn - (hi / 1.1 - mn) * 0.6 - mn * 0.05); }
+  if (c.min0 && c.k === 'scq') hi = Math.max(hi, 100);
+  const nz = dxNice(lo, hi, 3); lo = c.noZero ? nz.lo : 0; hi = nz.hi;
+  const slot = (W - padR) / n, bw = Math.min(n <= 7 ? 26 : n <= 12 ? 18 : 14, slot * (n <= 12 ? 0.56 : 0.64)), X = i => i * slot + (slot - bw) / 2, Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B), b0 = H - B;
+  const col = (b, i) => { if (c.zone) return b.v >= 67 ? 'var(--rec-hi)' : b.v >= 34 ? 'var(--rec-mid)' : 'var(--rec-lo)';
+    if (c.tgt && b.d) { let t = null; try { t = c.tgt(b.d); } catch(e) {} if (t) { const ok = c.band ? Math.abs(b.v - t) <= t * c.band : b.v >= t * 0.98; return ok ? c.c : `color-mix(in srgb, ${c.c} 38%, var(--dx-mid))`; } }
+    return c.c; };
+  let lastI = -1; bars.forEach((b, i) => { if (b.v !== null) lastI = i; });
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="kc-svg" role="img" aria-label="${svgEsc(c.t)}">`;
+  nz.ticks.filter(t => t > lo && t <= hi).forEach(t => s += `<line x1="0" x2="${W - padR + 4}" y1="${Y(t)}" y2="${Y(t)}" class="kc-grid"/><text x="${W}" y="${Y(t) + 3.5}" text-anchor="end" class="kc-ax">${c.hm ? dxN(t, 0) + ' h' : t >= 10000 ? dxN(t / 1000, 0) + 'k' : dxN(t, c.dec && t < 10 ? 1 : 0)}</text>`);
+  bars.forEach((b, i) => { if (b.v === null) { s += `<circle cx="${X(i) + bw / 2}" cy="${b0 - 3}" r="2" class="kc-nil"/>`; return; }
+    s += `<path d="${dxBarPath(X(i), Y(Math.max(lo, b.v)), bw, b0)}" fill="${col(b, i)}" class="kc-bar${i === lastI ? ' last' : ''}" data-i="${i}"/>`; });
+  const showT = tg && !c.zone, showM = mean !== null && !c.sum, close = showT && showM && Math.abs(Y(tg) - Y(mean)) < 14;
+  if (showT) s += `<line x1="0" x2="${W - padR + 4}" y1="${Y(tg)}" y2="${Y(tg)}" class="kc-tg"/>`;
+  if (showM) s += `<line x1="0" x2="${W - padR + 4}" y1="${Y(mean)}" y2="${Y(mean)}" class="kc-avg"/>`;
+  if (showT) s += `<text x="3" y="${close && Y(tg) > Y(mean) ? Y(tg) + 13 : Y(tg) - 5}" class="kc-tgl kc-lbl">${c.tgtL || 'Ziel'} ${kcFmt(Object.assign({}, c, { hm: false, u: c.hm ? ' h' : c.u, dec: c.hm ? 1 : c.dec }), tg)}</text>`;
+  if (showM) s += `<text x="3" y="${close && Y(mean) >= Y(tg) ? Y(mean) + 13 : Y(mean) - 5}" class="kc-avgl kc-lbl">Ø</text>`;
+  bars.forEach((b, i) => { if (b.l) s += `<text x="${X(i) + bw / 2}" y="${H - 5}" text-anchor="middle" class="kc-xl${b.today ? ' now' : ''}">${b.l}</text>`; });
+  s += `<rect x="0" y="0" width="${W - padR}" height="${H}" fill="transparent" class="kc-hit"/></svg>`;
+  el.innerHTML = s; kcScrub(el, R, i => bars[i] && bars[i].v !== null ? [kcFmt(c, bars[i].v), bars[i].L] : null, px => Math.max(0, Math.min(n - 1, Math.floor(px / slot))), W);
+}
+function kcLine(el, R){
+  const { c, vals, dates } = R, W = Math.max(260, el.clientWidth || 340), H = 150, padR = 44, T = 16, B = 22, n = vals.length;
+  // geglättet (7 Tage), Rohwerte als zarte Punkte
+  const sm = vals.map((v, i) => { const w = vals.slice(Math.max(0, i - 3), i + 4).filter(x => x !== null); return v === null && !w.length ? null : w.length ? kcMean(w) : null; });
+  const idx = vals.map((v, i) => v === null ? null : i).filter(i => i !== null), first = idx[0], last = idx[idx.length - 1];
+  const sv = sm.map((v, i) => i < first || i > last ? null : v);
+  const all = vals.filter(v => v !== null).concat(sv.filter(v => v !== null)); let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.25 || 1; lo -= pad; hi += pad;
+  const nz = dxNice(lo, hi, 3); lo = nz.lo; hi = nz.hi;
+  const X = i => 4 + i * (W - padR - 8) / Math.max(1, n - 1), Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B), gid = 'kcg' + Math.random().toString(36).slice(2, 7);
+  const sg = [], p = dxPathS(sv, X, Y, true, 0, sg);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="kc-svg"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.c}" stop-opacity=".32"/><stop offset="1" stop-color="${c.c}" stop-opacity="0"/></linearGradient></defs>`;
+  nz.ticks.filter(t => t > lo && t < hi).forEach(t => s += `<line x1="0" x2="${W - padR + 4}" y1="${Y(t)}" y2="${Y(t)}" class="kc-grid"/><text x="${W}" y="${Y(t) + 3.5}" text-anchor="end" class="kc-ax">${dxN(t, (hi - lo) < 5 ? 1 : 0)}</text>`);
+  sg.forEach(g => { if (g.x1 > g.x0) s += `<path d="${g.d} L${g.x1.toFixed(1)} ${H - B} L${g.x0.toFixed(1)} ${H - B}Z" fill="url(#${gid})"/>`; });
+  vals.forEach((v, i) => { if (v !== null) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="1.8" fill="${c.c}" opacity=".3"/>`; });
+  s += `<path d="${p}" fill="none" stroke="${c.c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // Tiefst- und Höchstwert markieren
+  const svIdx = sv.map((v, i) => [i, v]).filter(q => q[1] !== null);
+  if (svIdx.length > 3) { const mn = svIdx.reduce((a, b) => b[1] < a[1] ? b : a), mx = svIdx.reduce((a, b) => b[1] > a[1] ? b : a);
+    [[mx, -9], [mn, 16]].forEach(([q, dy]) => { if (q[0] === last) return; s += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.4" fill="var(--card-solid, var(--bg))" stroke="${c.c}" stroke-width="2"/><text x="${Math.min(W - padR - 20, Math.max(18, X(q[0])))}" y="${Y(q[1]) + dy}" text-anchor="middle" class="kc-mm">${dxN(q[1], c.dec || 0)}</text>`; }); }
+  if (last !== undefined) s += `<circle cx="${X(last)}" cy="${Y(sv[last])}" r="9" fill="${c.c}" opacity=".2"/><circle cx="${X(last)}" cy="${Y(sv[last])}" r="5" fill="${c.c}" stroke="var(--dx-dotring, #fff)" stroke-width="2"/>`;
+  const lab = R.p === 'y' ? [0, 91, 182, 273, 364] : R.p === 'm' ? [0, 7, 14, 21, 29] : [0, 1, 2, 3, 4, 5, 6];
+  lab.forEach(i => { if (i < n) { const t = new Date(dates[i] + 'T12:00:00'); s += `<text x="${Math.max(10, Math.min(W - padR - 10, X(i)))}" y="${H - 5}" text-anchor="middle" class="kc-xl">${R.p === 'w' ? KC_WD[(t.getDay() + 6) % 7].slice(0, 2) : R.p === 'y' ? KC_MONL[t.getMonth()].slice(0, 3) : t.getDate() + '.' + (t.getMonth() + 1) + '.'}</text>`; } });
+  s += `<line class="kc-cross" x1="0" x2="0" y1="${T}" y2="${H - B}" style="display:none"/><rect x="0" y="0" width="${W - padR}" height="${H}" fill="transparent" class="kc-hit"/></svg>`;
+  el.innerHTML = s;
+  kcScrub(el, R, i => { let j = i; while (j > 0 && vals[j] === null) j--; return vals[j] !== null ? [kcFmt(c, vals[j]), new Date(dates[j] + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })] : null; },
+    px => Math.max(0, Math.min(n - 1, Math.round((px - 4) / ((W - padR - 8) / Math.max(1, n - 1))))), W, X);
+}
+// Antippen/Wischen: Wert des Tages oben anzeigen (wie in Sleep Cycle)
+function kcScrub(el, R, valAt, idxAt, W, Xc){
+  const card = el.closest('.kc-card'), hb = card.querySelector('.kc-hero b'), hs = card.querySelector('.kc-hero span'), svg = el.querySelector('svg'), hit = svg.querySelector('.kc-hit'), cross = svg.querySelector('.kc-cross');
+  let t = null;
+  const show = ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, i = idxAt(px), v = valAt(i); clearTimeout(t);
+    svg.querySelectorAll('.kc-bar').forEach(b => b.classList.toggle('dim', +b.dataset.i !== i));
+    if (cross && Xc) { cross.setAttribute('x1', Xc(i)); cross.setAttribute('x2', Xc(i)); cross.style.display = ''; }
+    if (v) { hb.textContent = v[0]; hs.textContent = v[1]; card.classList.add('scrub'); } };
+  const reset = () => { clearTimeout(t); t = setTimeout(() => { hb.textContent = hb.dataset.def; hs.textContent = hs.dataset.def; card.classList.remove('scrub'); svg.querySelectorAll('.kc-bar').forEach(b => b.classList.remove('dim')); if (cross) cross.style.display = 'none'; }, 1600); };
+  hit.addEventListener('pointerdown', show); hit.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons || true) show(e); });
+  hit.addEventListener('pointerup', reset); hit.addEventListener('pointerleave', reset); hit.addEventListener('pointercancel', reset);
+}
+function kcDraw(box){
+  _kcR.forEach((R, i) => { const el = box.querySelector('#kc-ch-' + i); if (!el) return; try { R.c.line ? kcLine(el, R) : kcBars(el, R); } catch(e) { console.warn('kc', R.c.k, e); } });
+  box.querySelectorAll('.kc-seg button').forEach(b => b.onclick = () => { kzSetSetting('kcPeriod', b.dataset.p); renderHealthDash(true); });
+}
+
+const kzDashSig = () => kcMode() + kcPeriod() + '|' + __kzRev + '|' + localDateStr(Date.now()) + '|' + DX.range + '|' + (innerWidth >= 900) + '|' + (document.documentElement.dataset.theme || '') + '|' + (document.documentElement.dataset.glass || '');
 function renderHealthDash(force){
   const box = document.getElementById('hdashBox'); if (!box) return;
   document.body.classList.add('dx-wide');
-  if (force !== true && box.dataset.sig && box.dataset.sig === kzDashSig() && box.querySelector('.dx-sec')) return;   // nichts geändert → nicht neu rechnen
+  if (force !== true && box.dataset.sig && box.dataset.sig === kzDashSig() && box.querySelector('.dx-sec, .kc-card')) return;   // nichts geändert → nicht neu rechnen
   box.innerHTML = '<div class="dx-load"><span></span>Berechne deine Auswertung …</div>';
   setTimeout(() => {
     const t0 = performance.now();
-    try { dxMemoRun(() => { box.innerHTML = dxView(); dxDraw(); }); } catch(e) { console.error(e); box.innerHTML = `<div class="card"><div class="ana-empty">Das Dashboard konnte nicht geladen werden: ${svgEsc(e.message)}</div></div>`; return; }
+    const compact = kcMode() === 'compact';
+    try { dxMemoRun(() => { if (compact) { box.innerHTML = kcView(); kcDraw(box); } else { box.innerHTML = dxView(); dxDraw(); } }); } catch(e) { console.error(e); box.innerHTML = `<div class="card"><div class="ana-empty">Das Dashboard konnte nicht geladen werden: ${svgEsc(e.message)}</div></div>`; return; }
+    if (compact) { try { kzTodayBind(box); } catch(e) { console.warn(e); } DX._t = performance.now() - t0; box.dataset.sig = kzDashSig(); return; }
     dxBindUI(box); try { kzDashApplyMods(box); } catch(e) { console.warn(e); } try { kzTodayBind(box); dxDetailLinks(box); } catch(e) { console.warn(e); } DX._t = performance.now() - t0;
     box.dataset.sig = kzDashSig();
     try { box.querySelectorAll('.dx-card').forEach(c => { const b = c.querySelector('[id$="-b"]'); c.classList.toggle('dx-hide', !!(b && b.children.length === 1 && b.firstElementChild.classList.contains('dx-empty'))); });
