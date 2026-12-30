@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<script>(function(){try{var t=localStorage.getItem('cutplan_theme_v1');if(!localStorage.getItem('cutplan_theme_mig14')){t='performance';localStorage.setItem('cutplan_theme_v1',t);localStorage.setItem('cutplan_theme_mig14','1');}t=(function(){var g=function(k){return localStorage.getItem(k)};if(!g('cutplan_glass_mig')){var om=g('cutplan_mode_v1'),ot=g('cutplan_theme_v1');localStorage.setItem('cutplan_mode_v1',om||((ot==='sand'||ot==='kaizen-light')?'light':ot==='auto'?'system':'dark'));localStorage.setItem('cutplan_design_v1','glass');localStorage.setItem('cutplan_glass_mig','1');}var d=g('cutplan_design_v1'),m=g('cutplan_mode_v1'),t=g('cutplan_theme_v1');if(d&&m){var dk=m==='dark'||(m==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var M={glass:['kaizen-light','performance'],kaizen:['kaizen-light','performance'],warm:['sand','walnuss'],graphit:['graphit','graphit'],original:['original','original']}[d]||['kaizen-light','performance'];t=M[dk?1:0];localStorage.setItem('cutplan_theme_v1',t);if(d==='glass')document.documentElement.setAttribute('data-glass',dk?'dark':'light');}return t;})()||t;document.documentElement.setAttribute('data-theme',t||'performance');}catch(e){document.documentElement.setAttribute('data-theme','performance');}})();</script>
+<script>(function(){try{var t=localStorage.getItem('cutplan_theme_v1');if(!localStorage.getItem('cutplan_theme_mig14')){t='performance';localStorage.setItem('cutplan_theme_v1',t);localStorage.setItem('cutplan_theme_mig14','1');}t=(function(){var g=function(k){return localStorage.getItem(k)};if(!g('cutplan_glass_mig')){var om=g('cutplan_mode_v1'),ot=g('cutplan_theme_v1');localStorage.setItem('cutplan_mode_v1',om||((ot==='sand'||ot==='kaizen-light')?'light':ot==='auto'?'system':'dark'));localStorage.setItem('cutplan_design_v1','glass');localStorage.setItem('cutplan_glass_mig','1');}var d=g('cutplan_design_v1'),m=g('cutplan_mode_v1'),t=g('cutplan_theme_v1');if(d&&m){var dk=m==='dark'||(m==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var M={nacht:['kaizen-light','performance'],glass:['kaizen-light','performance'],kaizen:['kaizen-light','performance'],warm:['sand','walnuss'],graphit:['graphit','graphit'],original:['original','original']}[d]||['kaizen-light','performance'];t=M[dk?1:0];localStorage.setItem('cutplan_theme_v1',t);if(d==='glass'||d==='nacht')document.documentElement.setAttribute('data-glass',dk?'dark':'light');if(d==='nacht')document.documentElement.setAttribute('data-skin','nacht');}return t;})()||t;document.documentElement.setAttribute('data-theme',t||'performance');}catch(e){document.documentElement.setAttribute('data-theme','performance');}})();</script>
 
 <meta charset="UTF-8">
 <link rel="manifest" href="manifest.json">
@@ -2640,6 +2640,39 @@
   .kz-post-skip{ display:block; width:100%; margin-top:8px; background:none; border:0; color:var(--ink-dim); font:600 14px inherit; font-family:inherit; padding:10px; cursor:pointer; }
   .kz-post-sum{ cursor:pointer; margin-top:10px; }
   .nav-btn{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+
+  /* ================= v31.0: Grafiken im Sleep-Cycle-Stil + Design „Nacht“ ================= */
+  .dx-grid line, line.dx-grid{ stroke-dasharray:2 5; }
+  .dx-ax{ font-size:11px; opacity:.85; }
+  .dx-base{ opacity:.6; }
+  .dx-bar{ transition:opacity .2s; } .dx-bar.soft{ opacity:.5; } .dx-bar.dim{ opacity:.28 !important; }
+  .dx-hv{ display:flex; align-items:baseline; gap:8px; margin:4px 0 2px; flex-wrap:wrap; }
+  .dx-hv b{ font-size:26px; font-weight:780; letter-spacing:-.02em; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .dx-hv span{ font-size:12px; color:var(--ink-dim); font-weight:600; }
+  .dx-ch h3{ font-size:14px; color:var(--ink-dim); font-weight:700; letter-spacing:0; }
+  .dx-ch p{ font-size:11.5px; opacity:.85; }
+  .dx-card{ border-radius:24px; }
+  .dx-spark{ height:38px !important; }
+  .dx-hide{ display:none !important; }
+  @media (max-width:899px){ #dxs-zu .dx-card{ display:none !important; } }
+  /* Nacht (dunkel): Tiefblau mit weichen Violett-Lichtern */
+  :root[data-skin="nacht"][data-glass="dark"]{
+    --bg:#090C22; --bg2:rgba(58,64,132,.42); --card:rgba(30,36,92,.40); --line:rgba(170,176,255,.12); --ink:#F3F4FF; --ink-dim:#A4A9D8;
+    --gl-hi:rgba(200,204,255,.16); --gl-hi2:rgba(200,204,255,.05); --gl-edge:rgba(190,196,255,.15); --gl-shadow:0 16px 44px rgba(3,4,20,.55);
+    --gl-bar:rgba(16,20,56,.62); --gl-tint:rgba(190,196,255,.07); --ring-track:rgba(170,176,255,.13);
+    --gl-a:#2433A8; --gl-b:#5236C8; --gl-c:#163E8C; --gl-d:#7A2E8C; --gl-base:#080B20;
+    --lime:#8E92FF; --acc-ink:#0A0D2A; --sleep:#B3A8FF; --strain:#8E92FF; --up:#5EE2C4; --steps:#5EE2C4;
+    --bar-bg:rgba(9,12,34,.94); --dx-dotring:#0E1236;
+  }
+  :root[data-skin="nacht"][data-glass="light"]{
+    --bg:#ECEEFA; --bg2:rgba(255,255,255,.66); --card:rgba(255,255,255,.62); --ink:#171A3D; --ink-dim:#62668A;
+    --gl-a:#9DB2FF; --gl-b:#C7B4FF; --gl-c:#A8D8FF; --gl-d:#FFC2DD; --gl-base:#EAECFA; --lime:#4F55E0; --acc-ink:#FFFFFF; --dx-dotring:#FFFFFF;
+  }
+  :root[data-skin="nacht"][data-glass="dark"] .dx{ --dx-1:#5B7CF5; --dx-2:#F0703F; --dx-3:#13B3A2; --dx-4:#C98F16; --dx-5:#E2629F; --dx-6:#2AA95A; --dx-7:#9A86F7; --dx-8:#EE5A6F;
+    --dx-grid:rgba(190,196,255,.10); --dx-base:rgba(190,196,255,.25); --dx-mid:#2A3068; --dx-empty:rgba(190,196,255,.06); }
+  :root[data-skin="nacht"][data-glass="light"] .dx{ --dx-1:#4F6EF0; --dx-2:#E8632A; --dx-3:#0F9E8F; --dx-4:#C4870A; --dx-5:#D94F92; --dx-6:#1E9A48; --dx-7:#6A4CE2; --dx-8:#E04A5E; }
+  :root[data-skin="nacht"] html, :root[data-skin="nacht"] header.top{ }
+  :root[data-skin="nacht"][data-glass="dark"] header.top{ background:color-mix(in srgb, #080B20 96%, transparent) !important; }
 </style>
 </head>
 <body>
@@ -4138,7 +4171,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '30.9';
+const KZ_VERSION = '31.0';
 var __kzRev = 0;
 try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
@@ -10488,6 +10521,7 @@ const KZ_SET_KEY = 'cutplan_settings_v1';
 function kzSettings(){ try { return JSON.parse(localStorage.getItem(KZ_SET_KEY) || '{}') || {}; } catch(e) { return {}; } }
 function kzSetSetting(k, v){ const o = kzSettings(); o[k] = v; try { localStorage.setItem(KZ_SET_KEY, JSON.stringify(o)); } catch(e) {} }
 const KZ_DESIGNS = [
+  { id: 'nacht', name: 'Nacht', sub: 'Tiefblau · ruhig · im Stil von Sleep Cycle', light: 'kaizen-light', dark: 'performance', glass: true, skin: 'nacht', sw: { light: ['#ECEEFA', '#9DB2FF', '#C7B4FF', '#4F55E0'], dark: ['#090C22', '#2B39B8', '#5B3FD0', '#8E92FF'] } },
   { id: 'glass', name: 'Liquid Glass', sub: 'Durchscheinend · im Apple-Stil', light: 'kaizen-light', dark: 'performance', glass: true, sw: { light: ['#E6ECF4', '#7fb6ff', '#c9a7ff', '#1B74C5'], dark: ['#04060A', '#1d5fd8', '#6a3df0', '#3FA9F5'] } },
   { id: 'kaizen', name: 'Kaizen', sub: 'Standard · nach WHOOP-Vorbild', light: 'kaizen-light', dark: 'performance', sw: { light: ['#F1F3F6', '#FFFFFF', '#1B74C5', '#139A45'], dark: ['#07090B', '#12161B', '#3FA9F5', '#22E07A'] } },
   { id: 'warm', name: 'Sand & Walnuss', sub: 'Warm · natürlich', light: 'sand', dark: 'walnuss', sw: { light: ['#EEE8DD', '#FFFCF7', '#8B5E3C', '#5E7F52'], dark: ['#1A1714', '#2E2923', '#D4A979', '#9DBA8A'] } },
@@ -10508,10 +10542,14 @@ function kzApplyDesign(d, m, rerender){
   try { localStorage.setItem('cutplan_design_v1', D.id); localStorage.setItem('cutplan_mode_v1', m); localStorage.setItem('cutplan_theme_v1', t); } catch(e) {}
   document.documentElement.setAttribute('data-theme', t);
   if (D.glass) document.documentElement.setAttribute('data-glass', dark ? 'dark' : 'light'); else document.documentElement.removeAttribute('data-glass');
+  if (D.skin) document.documentElement.setAttribute('data-skin', D.skin); else document.documentElement.removeAttribute('data-skin');
   try { syncThemeColors(); syncMetaTheme(); } catch(e) {}
   const sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]'); if (sb) sb.setAttribute('content', (dark || !D.light) ? 'black-translucent' : 'default');
   if (rerender) { try { showView(currentViewId); } catch(e) {} }
 }
+// v31.0: einmalig auf das neue Design „Nacht“ umstellen (nur in der eigenen App, wenn Liquid Glass aktiv war)
+setTimeout(() => { try { if (localStorage.getItem('cutplan_nacht_mig')) return; localStorage.setItem('cutplan_nacht_mig', '1');
+  if (KZ_TEST || !kzOwner()) return; const x = kzDesignMode(); if (x.d === 'glass') { kzApplyDesign('nacht', x.m, true); setTimeout(() => { try { pbToast('Neues Design „Nacht“ aktiv — umstellbar unter Einstellungen'); } catch(e) {} }, 1500); } } catch(e) {} }, 0);
 if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const x = kzDesignMode(); if (x.m === 'system') kzApplyDesign(x.d, 'system', true); }); } catch(e) {} }
 function kzIsDesk(){ try { return matchMedia('(min-width:900px)').matches || (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1)); } catch(e) { return false; } }
 function kzStartTab(){ const S = kzSettings(), desk = kzIsDesk(), v = KZ_TEST ? (S.start || 'analyse') : desk ? (S.startDesk || 'analyse') : (S.start || 'analyse'); { const gx = navGroups.find(x => x.id === v); if (!gx || !kzGroupVisible(gx)) return 'analyse'; } return ['dashboard', 'train', 'food', 'analyse'].includes(v) ? v : 'dashboard'; }
@@ -12276,6 +12314,32 @@ function dxPath(vals, X, Y, connect, maxGap){
   vals.forEach((v, i) => { if (v === null || v === undefined) { if (!connect) pen = false; return; } if (pen && maxGap && i - li > maxGap) pen = false; d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; li = i; });
   return d;
 }
+// v31.0: weiche, monotone Kurve (Fritsch-Carlson) — kein Überschwingen über echte Werte
+function dxPathS(vals, X, Y, connect, maxGap, segOut){
+  const segs = []; let cur = [], li = -1;
+  vals.forEach((v, i) => { if (v === null || v === undefined) { if (!connect && cur.length) { segs.push(cur); cur = []; } return; }
+    if (cur.length && maxGap && i - li > maxGap) { segs.push(cur); cur = []; } cur.push([X(i), Y(v)]); li = i; });
+  if (cur.length) segs.push(cur);
+  return segs.map(P => { const res = dxPathSeg(P); if (segOut) segOut.push({ d: res, x0: P[0][0], x1: P[P.length - 1][0] }); return res; }).join('');
+}
+function dxPathSeg(P){ { if (P.length < 3) return P.map((q, k) => (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('');
+    const n = P.length, d = [], m = new Array(n);
+    for (let i = 0; i < n - 1; i++) d.push((P[i + 1][1] - P[i][1]) / ((P[i + 1][0] - P[i][0]) || 1));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+    for (let i = 0; i < n - 1; i++) { if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; } const a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b; if (h > 9) { const t = 3 / Math.sqrt(h); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; } }
+    let out = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
+    for (let i = 0; i < n - 1; i++) { const dx = (P[i + 1][0] - P[i][0]) / 3;
+      out += `C${(P[i][0] + dx).toFixed(1)} ${(P[i][1] + m[i] * dx).toFixed(1)} ${(P[i + 1][0] - dx).toFixed(1)} ${(P[i + 1][1] - m[i + 1] * dx).toFixed(1)} ${P[i + 1][0].toFixed(1)} ${P[i + 1][1].toFixed(1)}`; }
+    return out; }
+}
+// v31.0: großer Kennwert im Kartenkopf (wie bei Sleep Cycle: erst die Zahl, dann die Grafik)
+function dxHero(el, val, lbl){
+  if (!el || !el.id || !/-b$/.test(el.id) || el.closest('.dxz-box')) return;
+  const card = el.closest('.dx-card'), hd = card && card.querySelector('.dx-ch > div'); if (!hd) return;
+  let h = hd.querySelector('.dx-hv'); if (!h) { h = document.createElement('div'); h.className = 'dx-hv'; const t = hd.querySelector('h3'); t ? t.after(h) : hd.prepend(h); }
+  h.innerHTML = `<b>${val}</b><span>${lbl}</span>`;
+}
 // Leerer Vorlauf: Grafik beginnt kurz vor dem ersten Messwert, statt 90 % leere Fläche zu zeigen
 function dxTrim(o, arrays){
   const n = o.x.length, has = new Uint8Array(n);
@@ -12300,24 +12364,29 @@ function dxLine(el, o){
   if (!vals.length) { el.innerHTML = `<div class="dx-empty">${o.empty || 'Noch keine Daten in diesem Zeitraum.'}</div>`; return; }
   let lo = o.min !== undefined ? o.min : Math.min(...vals), hi = o.max !== undefined ? o.max : Math.max(...vals);
   if (o.min === undefined) { const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += o.max === undefined ? pad : 0; }
-  const nz = dxNice(lo, hi, o.ticks || 4); if (o.min === undefined) lo = nz.lo; if (o.max === undefined) hi = nz.hi;
+  const nz = dxNice(lo, hi, o.ticks || (W < 520 ? 3 : 4)); if (o.min === undefined) lo = nz.lo; if (o.max === undefined) hi = nz.hi;
   const X = i => L + (n <= 1 ? 0 : i * (W - L - R) / (n - 1)), Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
   const yf = o.yFmt || (v => dxN(v, o.dec || 0));
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="dx-svg" role="img" aria-label="${svgEsc(o.label || '')}">`;
+  const gid = 'dxg' + Math.random().toString(36).slice(2, 8), single = o.series.length === 1;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="dx-svg" role="img" aria-label="${svgEsc(o.label || '')}"><defs>${o.series.map((se, k) => `<linearGradient id="${gid}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${se.c}" stop-opacity="${single ? .34 : .16}"/><stop offset="1" stop-color="${se.c}" stop-opacity="0"/></linearGradient>`).join('')}</defs>`;
   (o.bands || []).forEach(b => { const y1 = Y(Math.min(hi, b.to)), y2 = Y(Math.max(lo, b.from)); if (y2 > y1) s += `<rect x="${L}" y="${y1}" width="${W - L - R}" height="${y2 - y1}" fill="${b.c}" opacity="${b.o || 0.1}"/>` + (b.l && y2 - y1 > 12 ? `<text x="${W - R - 4}" y="${y1 + 11}" text-anchor="end" class="dx-ax">${b.l}</text>` : ''); });
   nz.ticks.filter(t => t >= lo - 1e-9 && t <= hi + 1e-9).forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="dx-grid"/><text x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end" class="dx-ax">${yf(t)}</text>`);
   if (!o.noX) s += dxXTicks(o.x, X, H);
-  o.series.forEach(se => { if (se.raw) se.raw.forEach((v, i) => { if (v !== null && v !== undefined) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${n > 200 ? 1.4 : 2}" fill="${se.c}" opacity=".32"/>`; }); });
-  o.series.forEach(se => { const p = dxPath(se.v, X, Y, se.connect, se.connect ? (se.gap || 60) : 0);
-    if (se.area && p) { const idx = se.v.map((v, i) => v === null || v === undefined ? null : i).filter(i => i !== null); s += `<path d="${p} L${X(idx[idx.length - 1])} ${H - B} L${X(idx[0])} ${H - B}Z" fill="${se.c}" opacity=".1"/>`; }
-    s += `<path d="${p}" fill="none" stroke="${se.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${se.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+  const rawR = n > 200 ? 1.2 : W < 520 && n > 45 ? 1.4 : 2;
+  o.series.forEach(se => { if (se.raw) se.raw.forEach((v, i) => { if (v !== null && v !== undefined) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${rawR}" fill="${se.c}" opacity=".2"/>`; }); });
+  o.series.forEach((se, k) => { const sg = [], straight = o.smooth === false || se.dash, p = straight ? dxPath(se.v, X, Y, se.connect, se.connect ? (se.gap || 60) : 0) : dxPathS(se.v, X, Y, se.connect, se.connect ? (se.gap || 60) : 0, sg);
+    if ((se.area || (single && o.area !== false)) && p) { if (sg.length) sg.forEach(g => { if (g.x1 > g.x0) s += `<path d="${g.d} L${g.x1.toFixed(1)} ${H - B} L${g.x0.toFixed(1)} ${H - B}Z" fill="url(#${gid}${k})"/>`; });
+      else { const idx = se.v.map((v, i) => v === null || v === undefined ? null : i).filter(i => i !== null); s += `<path d="${p} L${X(idx[idx.length - 1])} ${H - B} L${X(idx[0])} ${H - B}Z" fill="url(#${gid}${k})"/>`; } }
+    s += `<path d="${p}" fill="none" stroke="${se.c}" stroke-width="${single ? 2.8 : 2.4}" stroke-linejoin="round" stroke-linecap="round"${se.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
     if (se.dots) se.v.forEach((v, i) => { if (v !== null && v !== undefined) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="${se.c}" stroke="var(--card)" stroke-width="1.5"/>`; }); });
   (o.refs || []).forEach(r => { if (r.v < lo || r.v > hi) return; s += `<line x1="${L}" x2="${W - R}" y1="${Y(r.v)}" y2="${Y(r.v)}" class="dx-ref"/><text x="${W - R - 4}" y="${Y(r.v) - 5}" text-anchor="end" class="dx-ax dx-refl">${r.l} ${yf(r.v)}</text>`; });
   // Endpunkte + direkte Beschriftung
   const ends = [];
   o.series.forEach(se => { let i = se.v.length - 1; while (i >= 0 && (se.v[i] === null || se.v[i] === undefined)) i--; if (i < 0) return;
-    s += `<circle cx="${X(i)}" cy="${Y(se.v[i])}" r="4" fill="${se.c}" stroke="var(--card)" stroke-width="2"/>`; ends.push({ y: Y(se.v[i]), t: se.name, v: yf(se.v[i]), x: X(i) }); });
-  if (endL) { ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 26) ends[i].ly = ends[i - 1].ly !== undefined ? Math.max(ends[i].y, ends[i - 1].ly + 26) : ends[i - 1].y + 26;
+    s += `<circle cx="${X(i)}" cy="${Y(se.v[i])}" r="9" fill="${se.c}" opacity=".18"/><circle cx="${X(i)}" cy="${Y(se.v[i])}" r="4.6" fill="${se.c}" stroke="var(--dx-dotring, #fff)" stroke-width="2"/>`; ends.push({ y: Y(se.v[i]), t: se.name, v: yf(se.v[i]), x: X(i) }); });
+  if (o.hero !== false && (single || o.hero)) { const se = o.series[0]; let i = se.v.length - 1; while (i >= 0 && (se.v[i] === null || se.v[i] === undefined)) i--;
+    if (i >= 0) dxHero(el, yf(se.v[i]), o.heroLbl || (se.raw ? 'aktuell · Trend' : 'aktuell')); }
+  if (endL) { ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) { const prev = ends[i - 1].ly !== undefined ? ends[i - 1].ly : ends[i - 1].y; if (ends[i].y - prev < 26) ends[i].ly = prev + 26; }
     ends.forEach(e => { const ly = e.ly !== undefined ? e.ly : e.y; if (ly !== e.y) s += `<line x1="${e.x + 5}" x2="${W - R + 6}" y1="${e.y}" y2="${ly}" class="dx-lead"/>`; s += `<text x="${W - R + 8}" y="${ly - 1}" class="dx-el">${svgEsc(e.t)}</text><text x="${W - R + 8}" y="${ly + 11}" class="dx-ev">${e.v}</text>`; }); }
   s += `<line class="dx-cross" x1="0" x2="0" y1="${T}" y2="${H - B}" style="display:none"/><g class="dx-hdots"></g><rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" class="dx-hit"/></svg>`;
   el.innerHTML = s + (!endL && o.series.length > 1 ? `<div class="dx-leg">${o.series.map(se => `<span><i style="background:${se.c}"></i>${svgEsc(se.name)}</span>`).join('')}</div>` : ''); el.classList.add('dx-chart');
@@ -12331,7 +12400,7 @@ function dxLine(el, o){
   hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
   hit.addEventListener('pointerleave', () => { dxHideTip(el); cross.style.display = 'none'; hd.innerHTML = ''; });
 }
-function dxBarPath(x, y, w, b){ const r = Math.min(4, w / 2, Math.abs(b - y)); if (y > b) return `M${x} ${b}H${x + w}V${y - r}Q${x + w} ${y} ${x + w - r} ${y}H${x + r}Q${x} ${y} ${x} ${y - r}Z`;
+function dxBarPath(x, y, w, b){ const r = Math.min(w > 10 ? 7 : w / 2, w / 2, Math.abs(b - y)); if (y > b) return `M${x} ${b}H${x + w}V${y - r}Q${x + w} ${y} ${x + w - r} ${y}H${x + r}Q${x} ${y} ${x} ${y - r}Z`;
   return `M${x} ${b}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${b}Z`; }
 // Säulen mit Hover; Farbe je Säule möglich (Status), Referenzlinien
 function dxBars(el, o){
@@ -12340,14 +12409,17 @@ function dxBars(el, o){
   if (o.xIsDate !== false && o.x) { const off = dxTrim(o, [o.v]); if (off) { const v0 = o.v, c0 = o.c; o = Object.assign({}, o, { x: o.x.slice(off), v: o.v.slice(off), tip: dxShift(o.tip, off), xLbl: dxShift(o.xLbl, off), c: typeof c0 === 'function' ? ((v, i) => c0(v, i + off)) : c0 }); } } const W = Math.max(260, el.clientWidth || 600), H = o.h || 200, n = o.v.length, L = 40, R = 14, T = 14, B = 24;
   const vs = o.v.filter(v => v !== null && v !== undefined);
   if (!vs.length) { el.innerHTML = `<div class="dx-empty">${o.empty || 'Noch keine Daten in diesem Zeitraum.'}</div>`; return; }
-  const lo = Math.min(0, ...vs), nz = dxNice(lo, o.max || Math.max(...vs, ...(o.refs || []).map(r => r.v)) * 1.06, 4), hi = o.max || nz.hi;
+  const lo = Math.min(0, ...vs), nz = dxNice(lo, o.max || Math.max(...vs, ...(o.refs || []).map(r => r.v)) * 1.06, o.ticks || ((el.clientWidth || 600) < 520 ? 3 : 4)), hi = o.max || nz.hi;
   const slot = (W - L - R) / n, bw = Math.max(1.5, Math.min(24, slot * (slot > 8 ? 0.62 : 0.8))), X = i => L + i * slot + (slot - bw) / 2, Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B), b0 = Y(0);
   const yf = o.yFmt || (v => dxN(v, o.dec || 0));
   let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="dx-svg" role="img" aria-label="${svgEsc(o.label || '')}">`;
   nz.ticks.filter(t => t <= hi).forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="dx-grid"/><text x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end" class="dx-ax">${yf(t)}</text>`);
   if (o.x) { const xs = o.xIsDate === false ? o.x.map((l, i) => [i, l]) : null;
     s += xs ? xs.filter((_, i) => n <= 14 || i % Math.ceil(n / 12) === 0).map(([i, l]) => `<text x="${X(i) + bw / 2}" y="${H - 4}" class="dx-ax" text-anchor="middle">${l}</text>`).join('') : dxXTicks(o.x, i => X(i) + bw / 2, H); }
-  o.v.forEach((v, i) => { if (v === null || v === undefined || v === 0) return; const c = typeof o.c === 'function' ? o.c(v, i) : o.c; s += `<path d="${dxBarPath(X(i), Y(v), bw, b0)}" fill="${c}" class="dx-bar" data-i="${i}"/>`; });
+  let lastI = -1; o.v.forEach((v, i) => { if (v !== null && v !== undefined && v !== 0) lastI = i; });
+  const mono = typeof o.c !== 'function' && o.xIsDate !== false && n > 3;   // eine Farbe: ältere Säulen ruhiger, die neueste kräftig
+  o.v.forEach((v, i) => { if (v === null || v === undefined || v === 0) return; const c = typeof o.c === 'function' ? o.c(v, i) : o.c; s += `<path d="${dxBarPath(X(i), Y(v), bw, b0)}" fill="${c}" class="dx-bar${mono && i !== lastI ? ' soft' : ''}" data-i="${i}"/>`; });
+  if (o.hero !== false && o.xIsDate !== false && vs.length) dxHero(el, yf(vs.reduce((a, b) => a + b, 0) / vs.length), o.heroLbl || 'Ø im Zeitraum');
   (o.refs || []).forEach(r => s += `<line x1="${L}" x2="${W - R}" y1="${Y(r.v)}" y2="${Y(r.v)}" class="dx-ref"/><text x="${W - R - 4}" y="${Y(r.v) - 5}" text-anchor="end" class="dx-ax dx-refl">${r.l} ${yf(r.v)}</text>`);
   if (o.labels && n <= 14) o.v.forEach((v, i) => { if (v) s += `<text x="${X(i) + bw / 2}" y="${Y(v) - 5}" text-anchor="middle" class="dx-ev">${yf(v)}</text>`; });
   s += `<line x1="${L}" x2="${W - R}" y1="${b0}" y2="${b0}" class="dx-base"/><rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" class="dx-hit"/></svg>`;
@@ -12430,8 +12502,11 @@ function dxMatrix(el, o){
 function dxSpark(vals, c){
   const v = vals.map((x, i) => [i, x]).filter(p => p[1] !== null && p[1] !== undefined); if (v.length < 2) return '<svg class="dx-spark"></svg>';
   const W = 120, H = 34, lo = Math.min(...v.map(p => p[1])), hi = Math.max(...v.map(p => p[1])), X = i => i / (vals.length - 1) * (W - 4) + 2, Y = y => 3 + (1 - (y - lo) / (hi - lo || 1)) * (H - 6);
-  const p = v.map((q, k) => (k ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join(''), last = v[v.length - 1];
-  return `<svg class="dx-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${p}" fill="none" stroke="var(--ink-dim)" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".55"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="2.6" fill="${c}"/></svg>`;
+  const k = Math.max(1, Math.round(v.length / 14)), sm = v.map((q, j) => { const w = v.slice(Math.max(0, j - k), j + k + 1); return [q[0], w.reduce((a, b) => a + b[1], 0) / w.length]; });
+  const lo2 = Math.min(...sm.map(q => q[1])), hi2 = Math.max(...sm.map(q => q[1])), Y2 = y => 4 + (1 - (y - lo2) / (hi2 - lo2 || 1)) * (H - 8);
+  const full = sm.map(q => q[1]), arr = vals.map(() => null); sm.forEach(q => { arr[q[0]] = q[1]; });
+  const p = dxPathS(arr, X, Y2, true, 0), last = sm[sm.length - 1], gid = 'spk' + Math.random().toString(36).slice(2, 7);
+  return `<svg class="dx-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${p} L${X(last[0])} ${H} L${X(sm[0][0])} ${H}Z" fill="url(#${gid})"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"/><circle cx="${X(last[0])}" cy="${Y2(last[1])}" r="2.8" fill="${c}"/></svg>`;
 }
 function dxZoneBar(vals){
   const v = vals.filter(x => x !== null); if (v.length < 5) return '';
@@ -12551,7 +12626,7 @@ function dxDraw(){
   lifts.sort((a, b) => b.cnt - a.cnt); DX._lifts = lifts.slice(0, 8);
   const top = lifts.slice(0, 4), idx = {}; D.forEach((d, i) => idx[d] = i);
   dxLine($('dxLF-b'), { x: D, h: 260, label: 'Kraftentwicklung', empty: 'Noch keine Kraftübungen mit Gewicht in diesem Zeitraum.',
-    series: top.map((l, j) => { const v = D.map(() => null); l.ss.forEach(s => { if (idx[s.date] !== undefined) v[idx[s.date]] = s.e1rm / l.base * 100; }); return { name: dxShort(l.n), v, c: DX_LIFT_COL[j], connect: true }; }),
+    series: top.map((l, j) => { const v = D.map(() => null), raw = D.map(() => null); l.ss.forEach((s, k) => { if (idx[s.date] === undefined) return; const w = l.ss.slice(Math.max(0, k - 1), k + 2); raw[idx[s.date]] = s.e1rm / l.base * 100; v[idx[s.date]] = w.reduce((a, x) => a + x.e1rm, 0) / w.length / l.base * 100; }); return { name: dxShort(l.n), v, raw, c: DX_LIFT_COL[j], connect: true }; }),
     refs: top.length ? [{ v: 100, l: 'Start' }] : [], yFmt: v => dxN(v), tip: i => top.map(l => { const s = l.ss.find(x => x.date === D[i]); return s ? `<div class="dx-tip-n">${svgEsc(l.n.replace(/\s*\(.*\)$/, ''))}: ${dxN(s.e1rm, 1)} kg geschätztes 1RM</div>` : ''; }).join('') });
   $('dxPR-b').innerHTML = DX._lifts.length ? `<div class="dx-pr">${DX._lifts.slice(0, 6).map((l, j) => `<div class="dx-pr-r"><i style="background:${j < 4 ? DX_LIFT_COL[j] : 'var(--ink-dim)'}"></i><span>${svgEsc(l.n.replace(/\s*\(.*\)$/, ''))}<small>Bestwert am ${fmtDate(l.bestD)}</small></span><b>${dxN(l.best, 1)}<small> kg</small></b><em class="${l.chg === null ? '' : l.chg >= 0 ? 'gut' : 'schl'}">${l.chg === null ? '–' : (l.chg >= 0 ? '▲ ' : '▼ ') + dxN(Math.abs(l.chg), 1) + ' %'}</em></div>`).join('')}</div>` : '<div class="dx-empty">Noch keine Kraftübungen mit Gewicht in diesem Zeitraum.</div>';
   let wv = {}; try { wv = weeklyVolumes(); } catch(e) {}
@@ -12821,6 +12896,8 @@ function renderHealthDash(force){
     try { dxMemoRun(() => { box.innerHTML = dxView(); dxDraw(); }); } catch(e) { console.error(e); box.innerHTML = `<div class="card"><div class="ana-empty">Das Dashboard konnte nicht geladen werden: ${svgEsc(e.message)}</div></div>`; return; }
     dxBindUI(box); try { kzDashApplyMods(box); } catch(e) { console.warn(e); } try { kzTodayBind(box); dxDetailLinks(box); } catch(e) { console.warn(e); } DX._t = performance.now() - t0;
     box.dataset.sig = kzDashSig();
+    try { box.querySelectorAll('.dx-card').forEach(c => { const b = c.querySelector('[id$="-b"]'); c.classList.toggle('dx-hide', !!(b && b.children.length === 1 && b.firstElementChild.classList.contains('dx-empty'))); });
+      box.querySelectorAll('.dx-sec').forEach(sec => { const cs = sec.querySelectorAll('.dx-card'); if (cs.length && [...cs].every(c => c.classList.contains('dx-hide'))) sec.classList.add('dx-hide'); else sec.classList.remove('dx-hide'); }); } catch(e) {}
   }, 30);
 }
 // Detailseiten (frühere Unteransichten der Analyse) über die Abschnitte erreichbar
