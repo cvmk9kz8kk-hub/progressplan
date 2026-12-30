@@ -2710,6 +2710,19 @@
   .kc-drv b.up{ color:var(--rec-hi); } .kc-drv b.dn{ color:var(--amber, #FF9F43); }
   .kc-more{ margin:6px 0 0; padding:14px; border-radius:18px; border:1px solid var(--line); background:var(--bg2); color:var(--ink); font:700 14.5px inherit; font-family:inherit; cursor:pointer; }
   html[data-glass] .kc-card{ background:linear-gradient(180deg, var(--gl-tint), transparent 46%), var(--card) !important; -webkit-backdrop-filter:blur(26px) saturate(185%); backdrop-filter:blur(26px) saturate(185%); border:1px solid var(--gl-edge) !important; box-shadow:inset 0 1px 0 var(--gl-hi), var(--gl-shadow) !important; }
+
+  /* v31.2: Supplements & Booster */
+  .sx-intro{ font-size:12.5px; color:var(--ink-dim); margin:4px 0 10px; line-height:1.45; }
+  .sx-c{ border-top:1px solid var(--line); padding:12px 0 6px; } .sx-c:first-of-type{ border-top:0; }
+  .sx-h b{ display:block; font-size:15.5px; } .sx-h span{ font-size:12px; color:var(--ink-dim); }
+  .sx-ing{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .sx-ing > span{ font-size:12px; padding:5px 9px; border-radius:10px; background:var(--bg2); line-height:1.35; }
+  .sx-ing em{ display:block; font-style:normal; font-size:10.5px; font-weight:700; } .sx-ing em.ok{ color:var(--rec-hi); } .sx-ing em.lo{ color:var(--amber, #FF9F43); } .sx-ing em.hi{ color:var(--rec-lo); }
+  .sx-r{ display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); } .sx-r:last-child{ border-bottom:0; }
+  .sx-r > div{ flex:1; min-width:0; } .sx-r b{ display:block; font-size:13.5px; } .sx-r span{ display:block; font-size:12px; color:var(--ink-dim); margin-top:1px; }
+  .sx-s{ flex:none; font-style:normal; font-size:11px; font-weight:800; padding:4px 8px; border-radius:99px; background:var(--bg2); color:var(--ink-dim); }
+  .sx-s.ok{ background:color-mix(in srgb, var(--rec-hi) 18%, transparent); color:var(--rec-hi); } .sx-s.tend{ background:color-mix(in srgb, var(--amber, #FF9F43) 16%, transparent); color:var(--amber, #FF9F43); }
+  .sx-hint{ font-size:12.5px; color:var(--ink-dim); margin:6px 0; line-height:1.45; }
+  .sx-card .in-ev p{ margin:6px 0; }
 </style>
 </head>
 <body>
@@ -4208,7 +4221,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '31.1';
+const KZ_VERSION = '31.3';
 var __kzRev = 0;
 try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights|^cutplan_settings_v1$/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
@@ -10945,7 +10958,7 @@ function showOwnForm(prefill){
 function addFoodToDiary(f, grams, slot){
   const s = loadNutrition(), d = currentNutDate;
   s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
-  s[d][slot].push({ name: f.n, brand: f.brand || '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: Math.round(grams * 10) / 10, por: f.por || null });
+  s[d][slot].push(Object.assign({ name: f.n, brand: f.brand || '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: Math.round(grams * 10) / 10, por: f.por || null }, f.act ? { act: f.act } : {}));
   saveNutrition(s);
   addRecent({ n: f.n, kcal: f.kcal, p: f.p, c: f.c, f: f.f, por: f.por || null });
   AS.lastAdd = { d, slot, idx: s[d][slot].length - 1 };
@@ -11007,7 +11020,8 @@ Regeln:
 - "bekannt": exakter Name aus der Liste oben, wenn es passt, sonst null.
 - "quelle": "genannt", wenn die Menge in der Beschreibung steht, sonst "geschätzt".
 - Nährwerte pro 100 g bzw. 100 ml nach deutschen Durchschnittswerten (BLS/Packungsangaben).
-Antworte NUR mit JSON ohne Codeblock: {"items":[{"name":"kurzer deutscher Name","bekannt":null,"menge":0,"einheit":"g","quelle":"geschätzt","kcal100":0,"p100":0,"c100":0,"f100":0}]}`;
+- "wirk100": nur wenn enthalten, Wirkstoffe in mg je 100 g/ml, z. B. {"Koffein":40} für Filterkaffee, {"Koffein":32,"Taurin":400} für Energy Drinks, {"Alkohol":3900} für Bier; sonst {}.
+Antworte NUR mit JSON ohne Codeblock: {"items":[{"name":"kurzer deutscher Name","bekannt":null,"menge":0,"einheit":"g","quelle":"geschätzt","kcal100":0,"p100":0,"c100":0,"f100":0,"wirk100":{}}]}`;
     const key = localStorage.getItem(KZ_KEY);
     const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
@@ -11031,8 +11045,9 @@ function descResolve(x){
   if (x.bekannt) { f = hist.find(h => h.n === x.bekannt) || loadCustomFoods().find(c => c.n === x.bekannt); if (f) src = 'verlauf'; }
   if (!f) { const h = hist.find(h => norm(h.n) === norm(x.name)); if (h) { f = h; src = 'verlauf'; } }
   if (!f) { try { const l = searchLocal(x.name).find(z => norm(z.n) === norm(x.name)); if (l) { f = l; src = 'datenbank'; } } catch(e) {} }
-  const food = f ? { n: f.n, kcal: f.kcal, p: f.p, c: f.c, f: f.f, por: f.por || null, brand: f.brand || '' }
-               : { n: String(x.name).slice(0, 60), kcal: Math.round(+x.kcal100 || 0), p: r1(x.p100), c: r1(x.c100), f: r1(x.f100), por: null, unit };
+  const w100 = x.wirk100 && typeof x.wirk100 === 'object' ? Object.fromEntries(Object.entries(x.wirk100).filter(([k, v]) => k && +v > 0).map(([k, v]) => [String(k).slice(0, 30), +v])) : null;
+  const food = f ? { n: f.n, kcal: f.kcal, p: f.p, c: f.c, f: f.f, por: f.por || null, brand: f.brand || '', act: f.act || (w100 && Object.keys(w100).length ? w100 : undefined) }
+               : { n: String(x.name).slice(0, 60), kcal: Math.round(+x.kcal100 || 0), p: r1(x.p100), c: r1(x.c100), f: r1(x.f100), por: null, unit, act: w100 && Object.keys(w100).length ? w100 : undefined };
   return { food, g: Math.round(+x.menge), unit: f ? unitOf(f) : unit, src, amt: x.quelle === 'genannt' ? 'genannt' : 'geschätzt', on: true };
 }
 function renderDescReview(){
@@ -11144,7 +11159,7 @@ function renderNowCard(){
       <div class="nn-sug-f"><input id="nnName" value="${svgEsc(s0.name)}" aria-label="Name der Routine"><button class="nn-save" id="nnSave">Als Routine speichern</button><button class="nn-no" id="nnNo">Nein</button></div></div>` : ''}`;
   el.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { const m = meals[+b.dataset.rt], u = rtAdd(m, slot); renderNutToday(); nutToast(`✓ ${m.name} → ${slot} · ${rtItemsKcal(m)} kcal`, u); });
   el.querySelectorAll('[data-fq]').forEach(b => b.onclick = () => { const f = freq[+b.dataset.fq], g = defaultGrams(f), s = loadNutrition(), d = currentNutDate; s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
-    s[d][slot].push({ name: f.n, brand: f.brand || '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: g, por: f.por || null }); saveNutrition(s); const u = { d, slot, start: s[d][slot].length - 1, n: 1 }; renderNutToday(); nutToast(`✓ ${f.n} → ${slot}`, u); });
+    s[d][slot].push(Object.assign({ name: f.n, brand: f.brand || '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: g, por: f.por || null }, f.act ? { act: f.act } : {})); saveNutrition(s); const u = { d, slot, start: s[d][slot].length - 1, n: 1 }; renderNutToday(); nutToast(`✓ ${f.n} → ${slot}`, u); });
   const sv = document.getElementById('nnSave'); if (sv) sv.onclick = () => { const name = (document.getElementById('nnName').value || s0.name).trim().slice(0, 40); const all = loadMyMeals(); all.push({ name, slot: s0.slot, items: s0.items, auto: true, uses: 0 }); saveMyMeals(all); renderNutToday(); pbToast('Routine „' + name + '“ gespeichert'); };
   const no = document.getElementById('nnNo'); if (no) no.onclick = () => { const a = _js(RT_DISMISS_KEY); const arr = a instanceof Array ? a : []; arr.push(s0.k); localStorage.setItem(RT_DISMISS_KEY, JSON.stringify(arr)); renderNowCard(); };
 }
@@ -11339,8 +11354,9 @@ Regeln:
 - "menge" immer in Gramm (fest) oder Milliliter (Getränke), mit realistischen deutschen Portionen (1 Ei M ≈ 60 g, 1 Brötchen ≈ 60 g, 1 Scheibe Brot ≈ 45 g, 1 Scheibe Käse ≈ 20 g, 1 TL Butter ≈ 5 g, 1 Tasse Kaffee ≈ 200 ml).
 - "quelle": "genannt", wenn die Menge gesagt wurde, sonst "geschätzt".
 - Nährwerte pro 100 g/ml nach deutschen Durchschnittswerten.
+- "wirk100": nur wenn enthalten, Wirkstoffe in mg je 100 g/ml, z. B. {"Koffein":40} für Filterkaffee, {"Koffein":32,"Taurin":400} für Energy Drinks, {"Alkohol":3900} für Bier; sonst {}.
 - "mahlzeit": nur wenn ausdrücklich gesagt (Frühstück, Mittagessen, Abendessen, Snack), sonst null.
-Antworte NUR mit JSON ohne Codeblock: {"mahlzeit":null,"items":[{"routine":null,"faktor":1,"name":"kurzer deutscher Name","bekannt":null,"menge":0,"einheit":"g","quelle":"geschätzt","kcal100":0,"p100":0,"c100":0,"f100":0}]}`;
+Antworte NUR mit JSON ohne Codeblock: {"mahlzeit":null,"items":[{"routine":null,"faktor":1,"name":"kurzer deutscher Name","bekannt":null,"menge":0,"einheit":"g","quelle":"geschätzt","kcal100":0,"p100":0,"c100":0,"f100":0,"wirk100":{}}]}`;
     const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': localStorage.getItem(KZ_KEY), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
       body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 1600, messages: [{ role: 'user', content: prompt }] }) });
@@ -11359,7 +11375,7 @@ Antworte NUR mit JSON ohne Codeblock: {"mahlzeit":null,"items":[{"routine":null,
         const all = loadMyMeals(), i = all.findIndex(z => z.name === m.name); if (i >= 0) { all[i].uses = (all[i].uses || 0) + 1; saveMyMeals(all); } return; }
       if (!x.name || !(+x.menge > 0)) return;
       const rr = descResolve(x);
-      entries.push({ name: rr.food.n, brand: rr.food.brand || '', kcal: rr.food.kcal, p: rr.food.p, c: rr.food.c, f: rr.food.f, amount: rr.g, por: rr.food.por || null, unit: rr.unit, est: rr.src === 'geschätzt' || rr.amt === 'geschätzt' ? 1 : undefined });
+      entries.push({ name: rr.food.n, brand: rr.food.brand || '', kcal: rr.food.kcal, p: rr.food.p, c: rr.food.c, f: rr.food.f, amount: rr.g, por: rr.food.por || null, unit: rr.unit, est: rr.src === 'geschätzt' || rr.amt === 'geschätzt' ? 1 : undefined, act: rr.food.act || undefined });
     });
     if (!entries.length) throw new Error('Keine Lebensmittel erkannt — bitte etwas genauer sagen.');
     vcCommit(slot, entries, []);
@@ -12294,6 +12310,7 @@ function dxMetrics(){
     deep: { l: 'Tiefschlaf', u: ' min', f: d => SL[d] && SL[d].sc && SL[d].sc.deep !== undefined ? +SL[d].sc.deep : null, up: true },
     rem: { l: 'REM-Schlaf', u: ' min', f: d => SL[d] && SL[d].sc && SL[d].sc.rem !== undefined ? +SL[d].sc.rem : null, up: true },
     lat: { l: 'Einschlafdauer', u: ' min', f: d => slLat(SL[d]), up: false },
+    cafBed: { l: 'Koffein beim Schlafengehen', u: ' mg', f: d => kzCafBed(d), up: false },
     rpe: { l: 'Trainings-Anstrengung', u: ' / 10', f: d => { const x = kzSessFeel(d); return x && x.rpe ? +x.rpe : null; }, up: null },
     fat: { l: 'Erschöpfung nach Training', u: ' / 5', f: d => { const x = kzSessFeel(d); return x && x.fat ? +x.fat : null; }, up: false },
     str: { l: 'Belastung', u: '', dec: 1, f: d => { const s = strainScore(d); return s ? s.score : null; }, up: null },
@@ -12940,6 +12957,7 @@ const KC_METRICS = [
   { sec: 'Schlaf', k: 'slh', t: 'Schlafdauer', hm: true, c: 'var(--dx-7)', up: true, tgt: d => { const s = sleepScore(d); return s ? s.need : null; }, tgtL: 'Bedarf', meet: 'Schlafbedarf erreicht' },
   { sec: 'Schlaf', k: 'scq', t: 'Schlafqualität', u: ' %', c: 'var(--dx-7)', up: true, min0: true, src: 'Sleep Cycle' },
   { sec: 'Schlaf', k: 'lat', t: 'Einschlafdauer', u: ' min', c: 'var(--dx-6)', up: false },
+  { sec: 'Schlaf', k: 'cafBed', t: 'Koffein beim Schlafengehen', u: ' mg', c: 'var(--dx-2)', up: false, tgt: () => 50, tgtL: 'Grenze', tgtMax: true, meet: 'unter 50 mg' },
   { sec: 'Erholung & Herz', k: 'rec', t: 'Erholung', u: ' %', c: 'var(--dx-3)', up: true, zone: true },
   { sec: 'Erholung & Herz', k: 'hrv', t: 'HRV', u: ' ms', c: 'var(--dx-3)', up: true, noZero: true },
   { sec: 'Erholung & Herz', k: 'rhr', t: 'Ruhepuls', u: ' bpm', c: 'var(--dx-8)', up: false, noZero: true },
@@ -12996,7 +13014,7 @@ function kcInsights(R){
   }
   // Ziel erreicht an x von y Tagen
   if (c.tgt && p !== 'y') { let hit = 0, tot = 0; dates.forEach((d, i) => { const v = vals[i]; if (v === null) return; let t = null; try { t = c.tgt(d); } catch(e) {} if (!t) return; tot++;
-      if (c.band ? Math.abs(v - t) <= t * c.band : v >= t * 0.98) hit++; });
+      if (c.tgtMax ? v <= t : c.band ? Math.abs(v - t) <= t * c.band : v >= t * 0.98) hit++; });
     if (tot >= 3) out.push(`An ${hit} von ${tot} ${c.k === 'slh' ? 'Nächten' : 'Tagen'} ${c.meet}`); }
   // Wochentage
   if (p !== 'w' && !c.sum) { const by = [[], [], [], [], [], [], []]; dates.forEach((d, i) => { if (vals[i] !== null) by[(new Date(d + 'T12:00:00').getDay() + 6) % 7].push(vals[i]); });
@@ -13042,7 +13060,7 @@ function kcView(){
   if (KZ_TEST) _kcR = _kcR.filter(R => { const s = R.c.sec; return s === 'Ernährung' ? kzMod('food') : s === 'Schlaf' ? kzMod('sleep') : s === 'Körper' ? kzMod('body') : s === 'Erholung & Herz' ? (kzMod('checkin') || kzMod('sleep')) : true; });
   let h = `<div class="dx kc" id="dxRoot"><div class="kc-top"><div class="dx-eye">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><h2>${greet}${name ? ', ' + svgEsc(name) : ''}</h2></div>
     <div class="dx-grid kz-today-g">${kzTodayHTML()}${(() => { try { return kzInsCardHTML(); } catch(e) { return ''; } })()}</div>
-    ${kcRecHero()}
+    ${kcRecHero()}${(() => { try { return kzWkHTML(true); } catch(e) { return ''; } })()}
     <div class="kc-seg" role="tablist">${Object.entries(KC_P).map(([k, [l]]) => `<button class="${k === p ? 'on' : ''}" data-p="${k}">${l}</button>`).join('')}</div>`;
   let sec = '';
   _kcR.forEach((R, i) => { if (R.c.sec !== sec) { sec = R.c.sec; h += `<div class="kc-sec">${sec}</div>`; } h += kcCardHTML(R, i); });
@@ -13060,7 +13078,7 @@ function kcBars(el, R){
   const nz = dxNice(lo, hi, 3); lo = c.noZero ? nz.lo : 0; hi = nz.hi;
   const slot = (W - padR) / n, bw = Math.min(n <= 7 ? 26 : n <= 12 ? 18 : 14, slot * (n <= 12 ? 0.56 : 0.64)), X = i => i * slot + (slot - bw) / 2, Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B), b0 = H - B;
   const col = (b, i) => { if (c.zone) return b.v >= 67 ? 'var(--rec-hi)' : b.v >= 34 ? 'var(--rec-mid)' : 'var(--rec-lo)';
-    if (c.tgt && b.d) { let t = null; try { t = c.tgt(b.d); } catch(e) {} if (t) { const ok = c.band ? Math.abs(b.v - t) <= t * c.band : b.v >= t * 0.98; return ok ? c.c : `color-mix(in srgb, ${c.c} 38%, var(--dx-mid))`; } }
+    if (c.tgt && b.d) { let t = null; try { t = c.tgt(b.d); } catch(e) {} if (t) { const ok = c.tgtMax ? b.v <= t : c.band ? Math.abs(b.v - t) <= t * c.band : b.v >= t * 0.98; return ok ? (c.tgtMax ? 'var(--dx-3)' : c.c) : (c.tgtMax ? c.c : `color-mix(in srgb, ${c.c} 38%, var(--dx-mid))`); } }
     return c.c; };
   let lastI = -1; bars.forEach((b, i) => { if (b.v !== null) lastI = i; });
   let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="kc-svg" role="img" aria-label="${svgEsc(c.t)}">`;
@@ -14784,7 +14802,7 @@ function offToFood(pr, brandName){
   const p = +(nu.proteins_100g || 0), c = +(nu.carbohydrates_100g || 0), f = +(nu.fat_100g || 0);
   if (kcal < 0 || kcal > 900 || p > 100 || c > 100 || f > 100 || p + c + f > 105) return null;   // offensichtliche Datenfehler
   return { n: name, brand: brandName, kcal: Math.round(+kcal), p: Math.round(p * 10) / 10, c: Math.round(c * 10) / 10, f: Math.round(f * 10) / 10,
-           por: offPortions(pr, name), code: pr.code || '', origin: 'brand:' + brandName, src: 'own' };
+           por: offPortions(pr, name), code: pr.code || '', origin: 'brand:' + brandName, src: 'own', act: offActives(nu) || undefined };
 }
 async function fetchJSONRetry(url, tries){
   let last;
@@ -15806,9 +15824,6 @@ function ntDay(d){
     } } catch(e) {}
   return (_ntC.m[d] = res);
 }
-function ntCafAfter(d, h){ try { const S = loadArr(SUPP_KEY); return loadArr(INTAKE_KEY).filter(x => localDateStr(x.ts) === d && new Date(x.ts).getHours() >= h).reduce((s, x) => {
-  if (x.k.startsWith('supp:')) { const sp = S.find(y => 'supp:' + y.id === x.k); return s + (sp && sp.caf ? sp.caf * (x.n || 1) : 0); } const I = INTAKES.find(y => y[0] === x.k); return s + (I && I[4] === 'caf' ? I[3] : 0); }, 0); } catch(e) { return 0; } }
-function ntCafLogged(d){ try { return loadArr(INTAKE_KEY).some(x => localDateStr(x.ts) === d) || Object.keys(loadCheckins()[d] || {}).length > 0; } catch(e) { return false; } }
 // ---------- Wissen: was sagt die Studienlage? s = erwartete Richtung von „mehr X“ auf das Ziel (+1 gut, −1 schlecht, 0 unklar) ----------
 const KZ_EVID = {
   eveK: { s: -1, ev: 'mittel', n: 'Große Mahlzeiten spät am Abend verschlechtern in Studien häufig Einschlafen und Schlaftiefe — der Körper verdaut noch, Körpertemperatur und Puls bleiben höher.' },
@@ -15858,8 +15873,9 @@ const KZ_EVID_BY_NAME = { 'Kalorien (Vortag)': 'kcal', 'Kohlenhydrate (Vortag)':
 const KZ_UNIT_BY_NAME = { 'Kalorien (Vortag)': ' kcal', 'Kohlenhydrate (Vortag)': ' g', 'Eiweiß (Vortag)': ' g', 'Koffein (mg)': ' mg', 'Schlafdauer': ' h', 'HRV': ' ms', 'Ruhepuls': ' bpm', 'Schritte (Vortag)': ' Schritte', 'Einschlafdauer': ' min', 'Schnarchen (min)': ' min', 'Stress': ' / 5', 'Muskelkater': ' / 5', 'Tiefschlaf (min)': ' min', 'REM-Schlaf (min)': ' min', 'Schlafqualität (Sleep Cycle)': ' %', 'Schlafeffizienz': ' %', 'Regelmäßigkeit (Sleep Cycle)': ' %' };
 const KZ_FMT_BY_NAME = { 'Bettzeit': v => dxHM(v) + ' Uhr' };
 // Familien: eng verwandte Faktoren zeigen sich meist gemeinsam — pro Ziel(gruppe) nur den stärksten zeigen
-const KZ_FAM = { trRpe: 'tl', trRpeS: 'tl', trLate: 'tl2', kcal: 'en', eveK: 'en', eveShare: 'en', bal: 'en', carb: 'cb', eveC: 'cb', pre: 'cb', prot: 'pr', eveP: 'pr', post: 'pr', gap: 'tm', late: 'tm', cafPM: 'cf' };
+const KZ_FAM = { cafBed: 'cf', cafTrain: 'cf2', trRpe: 'tl', trRpeS: 'tl', trLate: 'tl2', kcal: 'en', eveK: 'en', eveShare: 'en', bal: 'en', carb: 'cb', eveC: 'cb', pre: 'cb', prot: 'pr', eveP: 'pr', post: 'pr', gap: 'tm', late: 'tm', cafPM: 'cf' };
 function kzEvidFor(name, meta, tgt){
+  if (meta && meta.ev) return Object.assign({ k: meta.k }, meta.ev);
   const k = (meta && meta.k) || KZ_EVID_BY_NAME[name]; if (!k || !KZ_EVID[k]) return null;
   if (k === 'cafPM' && !(KZ_SLEEP_T.includes(tgt) || tgt === 'sleepQ')) return null;
   if (['kcal', 'carb', 'prot'].includes(k) && !['perf', 'rec'].includes(tgt)) return null;
@@ -15873,6 +15889,176 @@ function kzEffTxt(st, T, bin, meta){
   const fx = v => { const m = meta || {}; if (m.fmt) return m.fmt(v); const dd = m.dec || 0; return (v > 0 && m.sgn ? '+' : '') + fmtNum(Math.round(v * 10 ** dd) / 10 ** dd) + (m.u || ''); };
   if (bin) return `mit: Ø ${f(st.hi)}${u} · ohne: Ø ${f(st.lo)}${u} (${st.nh} / ${st.nl} Tage)`;
   return `bei ≥ ${fx(st.a)}: Ø ${f(st.hi)}${u} · bei ${st.b === 0 ? fx(0) : '≤ ' + fx(st.b)}: Ø ${f(st.lo)}${u}`;
+}
+
+// ================= v31.2: Wirkstoffe — Koffein aus allen Quellen, Booster & Supplements mit Inhaltsstoffen =================
+// Wissen je Inhaltsstoff: wirksame Dosis laut Studien, Zeitpunkt, Wirkung auf Training und Schlaf, Evidenz.
+// tr/sl: erwartete Richtung von „genommen“ auf Training bzw. Schlaf (+1 besser, −1 schlechter, 0 unklar/kein Effekt)
+const KZ_ING = [
+  { k: 'caf', re: /koffein|caffein|coffein|guarana|kola.?nuss/i, n: 'Koffein', dose: [3, 6, 'mg/kg'], when: '30–60 min vor dem Training', tr: 1, sl: -1, ev: 'stark',
+    t: 'Am besten belegter Leistungs-Wirkstoff: 3–6 mg je kg Körpergewicht steigern Kraft, Wiederholungen und Ausdauer messbar. Halbwertszeit etwa 5 Stunden — was am Nachmittag genommen wird, ist beim Schlafengehen oft noch zur Hälfte im Körper und verkürzt den Tiefschlaf, auch wenn man trotzdem einschläft.' },
+  { k: 'citr', re: /citrullin/i, n: 'Citrullin', dose: [6000, 8000, 'mg'], when: '60 min vor dem Training', tr: 1, sl: 0, ev: 'begrenzt',
+    t: 'In Studien mit 6–8 g Citrullinmalat (≈ 3,5–4,5 g reines L-Citrullin) kleine Vorteile bei Wiederholungen und weniger Muskelkater; die Ergebnisse sind gemischt. Unter 4 g Citrullinmalat ist kaum ein Effekt zu erwarten. Kein bekannter Einfluss auf den Schlaf.' },
+  { k: 'bala', re: /beta.?alanin/i, n: 'Beta-Alanin', dose: [3200, 6400, 'mg'], when: 'täglich, Zeitpunkt egal', tr: 1, sl: 0, ev: 'mittel', chronic: true,
+    t: 'Wirkt nicht akut, sondern über Einlagerung (Carnosin) nach 2–4 Wochen täglicher Einnahme — vor allem bei Belastungen von 1–4 Minuten, kaum bei schweren Einzelwiederholungen. Das Kribbeln ist harmlos. Ein Tag mit vs. ohne zeigt deshalb fast nichts.' },
+  { k: 'crea', re: /kreatin|creatin/i, n: 'Kreatin', dose: [3000, 5000, 'mg'], when: 'täglich, Zeitpunkt egal', tr: 1, sl: 0, ev: 'stark', chronic: true,
+    t: 'Am besten belegtes Supplement für Kraft und Muskelaufbau. Wirkt über volle Speicher nach 3–4 Wochen, nicht am Einnahmetag — tageweise Vergleiche sind deshalb nicht aussagekräftig, wichtig ist die tägliche Einnahme.' },
+  { k: 'betain', re: /betain/i, n: 'Betain', dose: [2500, 2500, 'mg'], when: 'täglich', tr: 1, sl: 0, ev: 'begrenzt', chronic: true, t: 'Einzelne Studien zeigen kleine Vorteile bei Kraft und Körperzusammensetzung mit 2,5 g pro Tag über Wochen; die Datenlage ist dünn.' },
+  { k: 'arg', re: /arginin/i, n: 'Arginin', dose: [6000, 6000, 'mg'], when: 'vor dem Training', tr: 0, sl: 0, ev: 'begrenzt', t: 'Bei gesunden Trainierenden ohne messbaren Leistungseffekt — wird im Darm stark abgebaut. Citrullin hebt den Arginin-Spiegel wirksamer.' },
+  { k: 'taur', re: /taurin/i, n: 'Taurin', dose: [1000, 3000, 'mg'], when: 'vor dem Training', tr: 0, sl: 0, ev: 'begrenzt', t: 'Kleine, uneinheitliche Effekte auf Ausdauer; für Kraft kaum belegt.' },
+  { k: 'tyr', re: /tyrosin/i, n: 'Tyrosin', dose: [500, 2000, 'mg'], when: '60 min vorher', tr: 0, sl: 0, ev: 'begrenzt', t: 'Kann Konzentration unter Stress oder Schlafmangel stützen; mehr Kraft ist nicht belegt.' },
+  { k: 'gpc', re: /alpha.?gpc|cholin/i, n: 'Alpha-GPC / Cholin', dose: [300, 600, 'mg'], when: 'vor dem Training', tr: 0, sl: 0, ev: 'begrenzt', t: 'Wenige kleine Studien zu Kraft und Fokus; die Effekte sind unsicher.' },
+  { k: 'theanin', re: /theanin/i, n: 'L-Theanin', dose: [100, 200, 'mg'], when: 'zusammen mit Koffein', tr: 0, sl: 1, ev: 'begrenzt', t: 'Mildert die Nervosität von Koffein. Am Abend kann es das Einschlafen etwas erleichtern.' },
+  { k: 'syn', re: /synephrin|bitterorange|yohimbin|hordenin|dmha|dmaa/i, n: 'Stimulanzien (Synephrin u. a.)', dose: null, when: '—', tr: 0, sl: -1, ev: 'begrenzt', t: 'Kaum Leistungsvorteil, aber höherer Puls und Blutdruck — zusammen mit Koffein häufig ein Grund für unruhigen Schlaf. DMAA ist in Deutschland verboten.' },
+  { k: 'nitrat', re: /nitrat|rote.?bete|beetroot/i, n: 'Nitrat (Rote Bete)', dose: [400, 800, 'mg'], when: '2–3 h vor dem Training', tr: 1, sl: 0, ev: 'mittel', t: 'Verbessert die Ausdauerleistung messbar, bei Krafttraining sind die Effekte klein.' },
+  { k: 'na', re: /natrium|sodium|\bsalz\b|elektrolyt/i, n: 'Natrium / Elektrolyte', dose: null, when: 'vor dem Training', tr: 0, sl: 0, ev: 'begrenzt', t: 'Hilft bei starkem Schwitzen und für den „Pump“; Leistungsvorteile sind sonst klein.' },
+  { k: 'mg', re: /magnes/i, n: 'Magnesium', dose: [200, 400, 'mg'], when: 'abends', tr: 0, sl: 1, ev: 'begrenzt', t: 'Verbessert den Schlaf vor allem bei niedriger Zufuhr; bei guter Versorgung ist der Effekt klein. Die Dosis meint elementares Magnesium.' },
+  { k: 'mela', re: /melatonin/i, n: 'Melatonin', dose: [0.5, 1, 'mg'], when: '30–60 min vor dem Schlafen', tr: 0, sl: 1, ev: 'mittel', t: 'Verkürzt die Einschlafzeit etwas, vor allem bei verschobenem Rhythmus. Mehr als 1 mg bringt meist nicht mehr.' },
+  { k: 'ashw', re: /ashwagandha/i, n: 'Ashwagandha', dose: [300, 600, 'mg'], when: 'täglich', tr: 1, sl: 1, ev: 'begrenzt', chronic: true, t: 'Studien zeigen etwas weniger Stress, besseren Schlaf und leichte Kraftvorteile nach Wochen. Selten Leberprobleme — bei Beschwerden absetzen.' },
+  { k: 'glyc', re: /glycin/i, n: 'Glycin', dose: [3000, 3000, 'mg'], when: 'vor dem Schlafen', tr: 0, sl: 1, ev: 'begrenzt', t: '3 g vor dem Schlafen verbesserten in kleinen Studien die empfundene Schlafqualität.' },
+  { k: 'vitd', re: /vitamin.?d|cholecalciferol/i, n: 'Vitamin D', dose: null, when: 'zum Essen', tr: 0, sl: 0, ev: 'mittel', chronic: true, t: 'Wirkt über den Blutspiegel nach Wochen; ein Mangel senkt Kraft und Stimmung. Tagesvergleiche sind nicht aussagekräftig — besser den Blutwert messen lassen.' },
+  { k: 'omega', re: /omega|\bepa\b|\bdha\b|fischöl/i, n: 'Omega-3', dose: null, when: 'zum Essen', tr: 0, sl: 0, ev: 'mittel', chronic: true, t: 'Langfristig gut für Herz und Entzündungswerte, akut ohne messbaren Trainingseffekt.' },
+  { k: 'eaa', re: /\beaa\b|\bbcaa\b|leucin|aminos/i, n: 'EAA / BCAA', dose: null, when: 'rund ums Training', tr: 0, sl: 0, ev: 'mittel', t: 'Bei ausreichend Eiweiß am Tag (≈ 1,6–2,2 g je kg) ohne zusätzlichen Nutzen.' },
+  { k: 'alc', re: /alkohol/i, n: 'Alkohol', dose: null, when: '—', tr: -1, sl: -1, ev: 'stark', t: 'Schon 1–2 Getränke senken HRV und Tiefschlaf messbar und verschlechtern die Erholung am nächsten Tag.' },
+];
+function kzIngInfo(name){ return KZ_ING.find(x => x.re.test(name || '')) || null; }
+// Mengen in mg umrechnen (µg, g, IE bei Vitamin D)
+function kzToMg(amount, unit, name){ const a = +amount; if (!isFinite(a)) return null; const u = String(unit || 'mg').toLowerCase().replace('μ', 'µ');
+  if (u === 'g') return a * 1000; if (u === 'mg') return a; if (u === 'µg' || u === 'mcg' || u === 'ug') return a / 1000; if (/^(ie|iu)$/.test(u)) return /vitamin.?d/i.test(name || '') ? a * 0.000025 : null; if (u === 'mmol' && /nitrat/i.test(name || '')) return a * 62; return null; }
+// Schnell-Einträge: was steckt drin?
+const KZ_INTAKE_ING = { coffee: [['Koffein', 80]], espresso: [['Koffein', 65]], energy: [['Koffein', 80], ['Taurin', 1000]], prewo: [['Koffein', 200]], creatine: [['Kreatin', 5000]],
+  magn: [['Magnesium', 300]], vitd: [['Vitamin D', 0.025]], omega: [['Omega-3', 1000]], betaala: [['Beta-Alanin', 3200]], electro: [['Natrium', 500]], alc: [['Alkohol', 14000]] };
+// Koffein in Lebensmitteln aus dem Tagebuch (mg je 100 ml/g), wenn nichts hinterlegt ist
+function kzFoodCaf100(it){
+  if (it.caf !== undefined && it.caf !== null && it.caf !== '') return +it.caf || 0;
+  const n = String(it.name || it.n || '').toLowerCase(); if (!n || /entkoff|koffeinfrei|decaf|kaffeesahne|kaffeeweißer|kaffeeweisser|kaffeebohnen.?schoko/.test(n)) return 0;
+  if (/espresso|ristretto|doppio/.test(n)) return 212;
+  if (/cold.?brew/.test(n)) return 45;
+  if (/cappuccino|flat.?white|cortado/.test(n)) return 43;
+  if (/latte.?macchiato|caff[eè].?latte|cafe.?latte|milchkaffee/.test(n)) return 25;
+  if (/kaffee|coffee|americano|filterkaffee/.test(n)) return 40;
+  if (/energy|red.?bull|monster|rockstar|effect/.test(n) && !/riegel|bar\b|gel|ball/.test(n)) return 32;
+  if (/\bcola\b|coca.?cola|pepsi|fritz.?kola|club.?mate|\bmate\b/.test(n)) return /mate/.test(n) ? 20 : 10;
+  if (/matcha/.test(n)) return /pulver|powder/.test(n) ? 3000 : 30;
+  if (/schwarztee|schwarzer tee|black tea|earl grey|assam|darjeeling|chai/.test(n)) return 20;
+  if (/grüntee|grüner tee|green tea|gruener tee/.test(n)) return 15;
+  return 0;
+}
+// Alle Wirkstoff-Ereignisse je Tag: {ts, src, key, label, ing: {Name: mg}}
+const _kzAct = { rev: -1, day: '', idx: null };
+function kzActIndex(){
+  const td = localDateStr(Date.now()); if (_kzAct.idx && _kzAct.rev === __kzRev && _kzAct.day === td) return _kzAct.idx;
+  const by = {}, srcs = {}, add = (ev) => { const d = localDateStr(ev.ts); (by[d] = by[d] || []).push(ev); const s = srcs[ev.key] || (srcs[ev.key] = { key: ev.key, label: ev.label, kind: ev.kind, ing: {}, days: new Set(), times: [], sp: ev.sp });
+    s.days.add(d); s.times.push(ev.ts); Object.keys(ev.ing).forEach(n => { s.ing[n] = Math.max(s.ing[n] || 0, ev.ing[n] / (ev.n || 1)); }); };
+  let S = []; try { S = loadArr(SUPP_KEY); } catch(e) {}
+  try { loadArr(INTAKE_KEY).forEach(x => { const n = +x.n || 1;
+    if (x.k.startsWith('supp:')) { const sp = S.find(y => 'supp:' + y.id === x.k); if (!sp) return; const ing = {};
+      (sp.items || []).forEach(it => { const mg = kzToMg(it.amount, it.unit, it.name); if (mg) ing[it.name] = (ing[it.name] || 0) + mg * n; });
+      if (sp.caf && !Object.keys(ing).some(k => /koffein|caffein|coffein/i.test(k))) ing['Koffein'] = sp.caf * n;
+      add({ ts: x.ts, key: 'sp:' + sp.id, label: sp.n, kind: sp.med ? 'med' : 'supp', ing, n, sp: sp.id }); return; }
+    const I = INTAKES.find(y => y[0] === x.k); if (!I) return; const ing = {}; (KZ_INTAKE_ING[x.k] || []).forEach(([nm, mg]) => { ing[nm] = mg * n; });
+    add({ ts: x.ts, key: 'in:' + x.k, label: I[2], kind: 'intake', ing, n }); }); } catch(e) {}
+  // Lebensmittel aus dem Tagebuch: Wirkstoffe stehen am Eintrag (wie Eiweiß) — sonst Koffein aus bekannten Getränken
+  const PERF = new Set(['caf', 'citr', 'bala', 'crea', 'betain', 'arg', 'taur', 'tyr', 'gpc', 'theanin', 'syn', 'nitrat', 'mela', 'ashw', 'glyc', 'eaa', 'alc']);
+  try { const N = loadNutrition(); Object.keys(N).forEach(d => { const day = N[d]; if (!day || typeof day !== 'object') return;
+    Object.keys(day).forEach(slot => { const arr = day[slot]; if (!Array.isArray(arr)) return; arr.forEach(it => { if (!it || typeof it !== 'object') return; const amt = +it.amount || 0; if (!amt) return;
+      const per = it.act && typeof it.act === 'object' && Object.keys(it.act).length ? it.act : (kzFoodCaf100(it) ? { Koffein: kzFoodCaf100(it) } : null); if (!per) return;
+      const ing = {}; Object.keys(per).forEach(k => { const v = +per[k] * amt / 100; if (v > 0) ing[k] = v; });
+      const ts = +it.ts || new Date(d + 'T' + (SLOT_TIME[slot] || '12:00') + ':00').getTime();
+      const perf = Object.keys(ing).filter(k => { const x = kzIngInfo(k); return x && PERF.has(x.k); });
+      if (!perf.length) { add({ ts, key: 'food:micro', label: 'Mikronährstoffe aus Lebensmitteln', kind: 'micro', ing, n: 1 }); return; }
+      const onlyCaf = perf.every(k => kzIsCaf(k)) && !Object.keys(ing).some(k => { const x = kzIngInfo(k); return x && x.k === 'taur'; });
+      if (onlyCaf) { add({ ts, key: 'food:caf', label: 'Koffein aus Getränken', kind: 'food', ing, n: 1 }); return; }
+      const nm = String(it.name || 'Lebensmittel').replace(/\s*\(.*\)\s*$/, '').trim();
+      add({ ts, key: 'fd:' + nm.toLowerCase(), label: nm, kind: 'food', ing, n: 1 }); }); }); }); } catch(e) {}
+  _kzAct.rev = __kzRev; _kzAct.day = td; _kzAct.idx = { by, srcs }; return _kzAct.idx;
+}
+const kzIsCaf = n => /koffein|caffein|coffein|guarana/i.test(n);
+function kzCafEvents(fromTs, toTs){ const I = kzActIndex(), out = []; let d = localDateStr(fromTs); const end = localDateStr(toTs);
+  for (let k = 0; k < 4 && d <= end; k++, d = addDays(d, 1)) (I.by[d] || []).forEach(ev => { if (ev.ts < fromTs || ev.ts > toTs) return; const mg = Object.keys(ev.ing).filter(kzIsCaf).reduce((s, n) => s + ev.ing[n], 0); if (mg) out.push({ ts: ev.ts, mg }); });
+  return out; }
+// Koffein im Körper zu einem Zeitpunkt (Aufnahme ~45 min, Halbwertszeit 5 h)
+function kzCafAt(ts){ return Math.round(kzCafEvents(ts - 24 * 3600e3, ts).reduce((s, e) => { const h = (ts - e.ts) / 3.6e6; return s + e.mg * (h < 0.75 ? h / 0.75 : Math.pow(0.5, (h - 0.75) / 5)); }, 0)); }
+// Koffein beim Schlafengehen für die Nacht, die am Tag d endet
+function kzCafBed(d){ const prev = addDays(d, -1); const I = kzActIndex(); if (!(I.by[prev] || []).length && !(I.by[addDays(prev, -1)] || []).length) return null;
+  let bed = null; try { bed = slBedOf(d); } catch(e) {} if (bed === null) { const sl = loadSleep()[d]; if (!sl) return null; bed = 23; }
+  return kzCafAt(new Date(prev + 'T00:00:00').getTime() + bed * 3.6e6); }
+function kzCafTrain(d){ const tw = ntTrain(d); if (!tw) return null; if (!(kzActIndex().by[d] || []).length) return null; return kzCafAt(tw.s); }
+// ersetzt die alten Koffein-Zähler: jetzt inkl. Kaffee aus dem Tagebuch und Inhaltsstoffen der Supplements
+function cafToday(d){ return Math.round((kzActIndex().by[d] || []).reduce((s, ev) => s + Object.keys(ev.ing).filter(kzIsCaf).reduce((a, n) => a + ev.ing[n], 0), 0)); }
+function lastCaffeineHours(ts){ const ev = kzCafEvents(ts - 48 * 3600e3, ts); return ev.length ? (ts - Math.max(...ev.map(e => e.ts))) / 3.6e6 : null; }
+function ntCafAfter(d, h){ return Math.round((kzActIndex().by[d] || []).filter(ev => new Date(ev.ts).getHours() >= h).reduce((s, ev) => s + Object.keys(ev.ing).filter(kzIsCaf).reduce((a, n) => a + ev.ing[n], 0), 0)); }
+function ntCafLogged(d){ return (kzActIndex().by[d] || []).length > 0 || (() => { try { return Object.keys(loadCheckins()[d] || {}).length > 0; } catch(e) { return false; } })(); }
+// Faktoren für die Erkenntnis-Engine — mit richtigem Zeitbezug je Ziel
+const KZ_TRAIN_T = ['perf', 'feelStr', 'postFresh'], KZ_MORNING_T = ['rec', 'hrv', 'energy', 'mood', 'joy', 'calm', 'focus', 'lust', 'nerv'];
+function kzSuppEvid(src, tgt){
+  const sleepT = KZ_SLEEP_T.includes(tgt) || tgt === 'sleepQ', trainT = KZ_TRAIN_T.includes(tgt);
+  const ings = Object.keys(src.ing).map(n => ({ n, mg: src.ing[n], I: kzIngInfo(n) })).filter(x => x.I);
+  if (src.key === 'in:alc') ings.push({ n: 'Alkohol', mg: 1, I: KZ_ING.find(x => x.k === 'alc') });
+  if (!ings.length) return null;
+  const rank = { stark: 3, mittel: 2, begrenzt: 1 }, pick = ings.filter(x => sleepT ? x.I.sl !== 0 : x.I.tr !== 0).sort((a, b) => rank[b.I.ev] - rank[a.I.ev])[0];
+  if (!pick) return { s: 0, ev: 'begrenzt', n: `Für ${sleepT ? 'den Schlaf' : trainT ? 'das Training' : 'dieses Ziel'} ist bei den Inhaltsstoffen (${ings.map(x => x.I.n).join(', ')}) kein klarer Effekt aus Studien bekannt.` };
+  const s = sleepT ? pick.I.sl : pick.I.tr;
+  return { s: sleepT || trainT ? s : 0, ev: pick.I.ev, n: `Entscheidend ist hier vor allem ${pick.I.n}: ${pick.I.t}` };
+}
+function kzActFactors(tgt){
+  const F = [], I = kzActIndex(), sleepT = KZ_SLEEP_T.includes(tgt) || tgt === 'sleepQ', trainT = KZ_TRAIN_T.includes(tgt), mornT = KZ_MORNING_T.includes(tgt);
+  if (!sleepT && !trainT && !mornT) return F;
+  const logged = d => (I.by[d] || []).length > 0;
+  const refDay = d => trainT ? d : addDays(d, -1);   // Training: am selben Tag · Schlaf und Morgenwerte: am Vortag
+  Object.values(I.srcs).forEach(src => {
+    if (src.key === 'food:caf' || src.key === 'food:micro' || src.days.size < 3) return;
+    if (['in:coffee', 'in:espresso'].includes(src.key)) return;   // Kaffee läuft über Koffein-Menge
+    const when = trainT ? '' : ' (Vortag)', ev = kzSuppEvid(src, tgt);
+    F.push([src.label + when, d => { const dd = refDay(d); return logged(dd) || ntDay(dd) ? (src.days.has(dd) ? 1 : 0) : null; }, true, src.label, { k: src.key, cat: 'supp', grp: src.key, ev }]);
+    // Booster & Co.: kurz vor dem Training genommen?
+    if (trainT && Object.keys(src.ing).some(n => { const x = kzIngInfo(n); return x && /vor dem Training/.test(x.when); })) {
+      F.push([src.label + ' ≤ 90 min vor dem Training', d => { const tw = ntTrain(d); if (!tw) return null; const evs = (I.by[d] || []).filter(e => e.key === src.key); if (!evs.length) return logged(d) ? 0 : null;
+        return evs.some(e => e.ts <= tw.s + 10 * 60e3 && tw.s - e.ts <= 90 * 60e3) ? 1 : 0; }, true, src.label + ' kurz vor dem Training', { k: src.key + ':t', cat: 'supp', grp: src.key, ev }]);
+    }
+  });
+  // Wirkstoffe, die aus mehreren Quellen kommen, zusätzlich einzeln (Menge pro Tag)
+  const ingSrc = {}; Object.values(I.srcs).forEach(src => Object.keys(src.ing).forEach(n => { const info = kzIngInfo(n); const key = info ? info.k : n.toLowerCase(); (ingSrc[key] = ingSrc[key] || { n: info ? info.n : n, info, srcs: new Set() }).srcs.add(src.key); }));
+  Object.entries(ingSrc).forEach(([key, x]) => { if (x.srcs.size < 2 || key === 'caf' || !x.info || [...x.srcs].every(k => k === 'food:micro')) return;
+    F.push([x.n + ' (mg' + (trainT ? '' : ', Vortag') + ')', d => { const dd = refDay(d); if (!logged(dd)) return null; return Math.round((I.by[dd] || []).reduce((s, e) => s + Object.keys(e.ing).filter(n => { const i2 = kzIngInfo(n); return (i2 ? i2.k : n.toLowerCase()) === key; }).reduce((a, n) => a + e.ing[n], 0), 0)); },
+      false, 'mehr ' + x.n, { k: 'ing:' + key, cat: 'supp', grp: 'ing:' + key, u: ' mg', ev: x.info ? { s: sleepT ? x.info.sl : trainT ? x.info.tr : 0, ev: x.info.ev, n: x.info.t } : null }]); });
+  // Koffein mit Abbau über die Zeit
+  if (sleepT) F.push(['Koffein im Körper beim Schlafengehen', d => kzCafBed(d), false, 'mehr Koffein im Körper beim Schlafengehen', { k: 'cafBed', cat: 'supp', grp: 'caf', u: ' mg', ev: { s: -1, ev: 'stark', n: KZ_ING[0].t } }]);
+  if (trainT) F.push(['Koffein im Körper beim Training', d => kzCafTrain(d), false, 'mehr Koffein beim Training', { k: 'cafTrain', cat: 'supp', grp: 'caf', u: ' mg', ev: { s: 1, ev: 'stark', n: KZ_ING[0].t } }]);
+  return F;
+}
+// Kurzbeschreibung einer Quelle für die Wirkstoff-Karte
+function kzSrcInfo(src){
+  const w = (() => { try { return latestBodyStats().weight || 80; } catch(e) { return 80; } })();
+  const ings = Object.keys(src.ing).map(n => { const I = kzIngInfo(n), mg = src.ing[n]; let chk = '';
+    if (I && I.dose) { const [lo, hi, u] = I.dose, lo2 = u === 'mg/kg' ? lo * w : lo, hi2 = u === 'mg/kg' ? hi * w : hi;
+      chk = mg < lo2 * 0.75 ? 'unter der Studien-Dosis' : mg > hi2 * 1.5 ? 'über der üblichen Dosis' : 'im Studienbereich';
+      chk = `<em class="${mg < lo2 * 0.75 ? 'lo' : mg > hi2 * 1.5 ? 'hi' : 'ok'}">${chk} (${u === 'mg/kg' ? Math.round(lo2) + '–' + Math.round(hi2) + ' mg bei deinem Gewicht' : kzMgTxt(lo2) + (hi2 !== lo2 ? '–' + kzMgTxt(hi2) : '')})</em>`; }
+    return { n, I, mg, chk }; });
+  return ings;
+}
+function kzMgTxt(mg){ return mg >= 1000 ? dxN(mg / 1000, mg % 1000 ? 1 : 0) + ' g' : mg >= 1 ? Math.round(mg) + ' mg' : Math.round(mg * 1000) + ' µg'; }
+function kzWkHTML(compact){
+  const I = kzActIndex(), M = _js('cutplan_insights_meta_v1'), wk = M.wk || {};
+  const srcs = Object.values(I.srcs).filter(s => s.key !== 'food:caf' && s.key !== 'food:micro' && !['in:coffee', 'in:espresso'].includes(s.key) && s.days.size >= 1).sort((a, b) => b.days.size - a.days.size);
+  const cafDays = Object.keys(I.by).filter(d => cafToday(d) > 0).length;
+  if (!srcs.length && !cafDays) return compact ? '' : `<div class="card"><div class="card-title">Supplements & Booster</div><div class="ana-note" style="margin-top:0">Noch nichts eingetragen. Trag Booster und Supplements über „Einnahme“ ein — am besten fotografierst du einmal das Etikett, dann kennt die App alle Inhaltsstoffe.</div></div>`;
+  const stLbl = { ok: '✓ belastbar', tend: 'Tendenz', none: 'kein klarer Unterschied', few: 'Daten sammeln', const: 'kein Vergleich' };
+  const rowsOf = key => { const R = wk[key] || []; if (R.length && R.every(r => r.st === 'const')) return `<div class="sx-hint">Du nimmst es an jedem erfassten Tag — ohne Tage ohne Einnahme lässt sich kein Unterschied messen. Wenn du es prüfen willst: 2 Wochen weglassen, dann wieder nehmen.</div>`;
+    return R.filter(r => r.st !== 'const').slice(0, compact ? 3 : 6).map(r => `<div class="sx-r"><div><b>${svgEsc(r.tl)}</b>${r.eff ? `<span>${r.eff}</span>` : `<span>${Math.min(r.n, KZ_INS_MIN_N - 1)} von ${KZ_INS_MIN_N} Tagen mit Daten</span>`}</div><i class="sx-s ${r.st}">${stLbl[r.st]}</i></div>`).join(''); };
+  const card = src => { const ings = kzSrcInfo(src), tms = src.times.map(t => new Date(t)), med = tms.length ? tms.map(t => t.getHours() * 60 + t.getMinutes()).sort((a, b) => a - b)[Math.floor(tms.length / 2)] : null;
+    let pre = ''; try { const ds = [...src.days].map(d => { const tw = ntTrain(d); if (!tw) return null; const e = (I.by[d] || []).filter(x => x.key === src.key).map(x => (tw.s - x.ts) / 60e3).filter(m => m > -30 && m < 240); return e.length ? e[0] : null; }).filter(x => x !== null).sort((a, b) => a - b); if (ds.length >= 2) pre = ` · meist ${Math.round(ds[Math.floor(ds.length / 2)])} min vor dem Training`; } catch(e) {}
+    const generic = src.key === 'in:prewo';
+    return `<div class="sx-c"><div class="sx-h"><b>${src.kind === 'med' ? '🩺' : src.key === 'in:prewo' || /booster|pre.?workout|pump/i.test(src.label) ? '⚡' : '💊'} ${svgEsc(src.label)}</b><span>an ${src.days.size} ${src.days.size === 1 ? 'Tag' : 'Tagen'}${med !== null ? ' · meist ' + String(Math.floor(med / 60)).padStart(2, '0') + ':' + String(med % 60).padStart(2, '0') + ' Uhr' : ''}${pre}</span></div>
+      ${ings.length ? `<div class="sx-ing">${ings.map(x => `<span>${svgEsc(x.n)} <b>${kzMgTxt(x.mg)}</b>${x.chk}</span>`).join('')}</div>` : ''}
+      ${generic ? `<div class="sx-hint">Allgemeiner Eintrag mit geschätzt 200 mg Koffein. Trag deinen Booster wie ein Lebensmittel ein (Barcode oder Foto vom Etikett) — dann liest die App alle Inhaltsstoffe selbst.</div>` : ''}
+      ${rowsOf(src.key) || `<div class="sx-hint">Die Auswertung startet, sobald es genug Tage mit und ohne Einnahme gibt.</div>`}
+      ${!compact && ings.some(x => x.I) ? `<details class="in-ev"><summary>Was die Forschung zu den Inhaltsstoffen sagt</summary><div>${ings.filter(x => x.I).map(x => `<p><b>${x.I.n}</b> · Evidenz ${x.I.ev} · ${x.I.when}<br>${x.I.t}</p>`).join('')}</div></details>` : ''}</div>`; };
+  const caf = cafDays ? `<div class="sx-c"><div class="sx-h"><b>☕ Koffein gesamt</b><span>aus allem, was du einträgst — Kaffee, Getränke, Booster, Supplements · an ${cafDays} Tagen</span></div>${rowsOf('caf') || '<div class="sx-hint">Die App rechnet, wie viel Koffein beim Training und beim Schlafengehen noch im Körper ist (Halbwertszeit ≈ 5 h).</div>'}</div>` : '';
+  const list = (compact ? srcs.slice(0, 2) : srcs).map(card).join('');
+  return `<${compact ? 'section class="kc-card sx-card"' : 'div class="card sx-card"'}><div class="${compact ? 'kc-h' : 'card-title'}">${compact ? '<span class="kc-t"><i style="background:var(--dx-2)"></i>Supplements & Booster</span>' : 'Supplements & Booster — wirken sie bei dir?'}</div>
+    <div class="sx-intro">Vergleicht Tage mit und ohne Einnahme — beim Training am selben Tag, beim Schlaf die Nacht danach. „Belastbar“ erst, wenn der Unterschied kein Zufall sein kann.</div>
+    ${caf}${list}${compact && srcs.length > 2 ? `<button class="kc-more" onclick="kzInsGo()">Alle ${srcs.length} prüfen ›</button>` : ''}</${compact ? 'section' : 'div'}>`;
 }
 
 const JOURNAL_TARGETS = [
@@ -15934,11 +16120,10 @@ function journalFactors(tgt){
   const logged = d => loadArr(INTAKE_KEY).some(x => localDateStr(x.ts) === d);
   F.push(['Kreatin', d => hadIntake(d, 'creatine') || C(d).creatine === true ? 1 : (C(d).creatine === false || logged(d)) ? 0 : null, true, 'Kreatin']);
   F.push(['Koffein (mg)', d => { const m = cafToday(d); if (m) return m; return C(d).cafN !== undefined ? C(d).cafN * 80 : (logged(d) ? 0 : null); }, false, 'mehr Koffein']);
-  F.push(['Pre-Workout', d => hadIntake(d, 'prewo') ? 1 : (logged(d) || Object.keys(C(d)).length ? 0 : null), true, 'Pre-Workout']);
   F.push(['Training am selben Tag', d => { const s = strainScore(d); return s ? (s.vol > 0 ? 1 : 0) : null; }, true, 'Krafttraining']);
   // Abends Eingenommenes wirkt auf den nächsten Tag — dann bei allen Zielen den Vortag betrachten
   const evening = id => { const hrs = loadArr(INTAKE_KEY).filter(x => x.k === 'supp:' + id).map(x => new Date(x.ts).getHours()); if (!hrs.length) return false; hrs.sort((a, b) => a - b); return hrs[Math.floor(hrs.length / 2)] >= 17; };
-  loadArr(SUPP_KEY).forEach(sp => { const lg = lag || evening(sp.id); F.push([(sp.med ? '🩺 ' : '') + sp.n + (lg ? ' (Vortag)' : ''), d => { const dd = lg ? addDays(d, -1) : d; return loadArr(INTAKE_KEY).some(x => x.k === 'supp:' + sp.id && localDateStr(x.ts) === dd) ? 1 : (logged(dd) ? 0 : null); }, true, sp.n]); });
+  try { F.push(...kzActFactors(tgt)); } catch(e) {}   // v31.2: Supplements, Booster, Inhaltsstoffe, Koffein mit Zeitbezug
   F.push(['Alkohol am Vorabend', d => Object.keys(C(d)).length ? (C(d).alc ? 1 : 0) : null, true, 'Alkohol']);
   F.push(['Koffein vor dem Training', d => Object.keys(C(d)).length ? (C(d).coffee ? 1 : 0) : null, true, 'Koffein']);
   F.push(['Sexuelle Aktivität (24 h) 🔒', d => Object.keys(C(d)).length ? ((C(d).sexA || C(d).sexM) ? 1 : 0) : null, true, 'sexuelle Aktivität']);
@@ -15954,7 +16139,7 @@ function renderMotivation(){
     ...(tgt === 'nerv' ? loadArr(MOM_KEY).map(m => localDateStr(m.ts)) : [])])].sort();
   const today = localDateStr(Date.now()), from = addDays(today, -180);
   const dates = pool.filter(d => d >= from && d <= today && Y(d) !== null && Y(d) !== undefined);
-  const ins = (() => { try { return insightsHTML() + '<div class="sec-h">Im Detail</div>'; } catch(e) { return ''; } })();
+  const ins = (() => { try { return insightsHTML() + (() => { try { return kzWkHTML(false); } catch(e) { return ''; } })() + '<div class="sec-h">Im Detail</div>'; } catch(e) { return ''; } })();
   const sw = ins + `<div class="jr-sw">${JOURNAL_TARGETS.map(([k, l]) => `<button class="${k === tgt ? 'on' : ''}" data-t="${k}">${l}</button>`).join('')}</div>`;
   const bind = () => el.querySelectorAll('.jr-sw button').forEach(b => b.onclick = () => { motivTarget = b.dataset.t; renderMotivation(); });
   const extra = () => (tgt === 'nerv' ? momentAnalysisHTML() : '') + experimentsHTML();
@@ -16908,8 +17093,6 @@ function momentTip(v, tags){
   if (tags.includes('Bildschirm')) tips.push('Bildschirm kurz weglegen und für ein paar Minuten in die Ferne oder nach draußen schauen.');
   return `<div class="fc-tips">${tips.map(t => `<div><span>🫁</span><p>${t}</p></div>`).join('')}</div>`;
 }
-function cafToday(d){ const S = loadArr(SUPP_KEY); return loadArr(INTAKE_KEY).filter(x => localDateStr(x.ts) === d).reduce((s, x) => { if (x.k.startsWith('supp:')) { const sp = S.find(y => 'supp:' + y.id === x.k); return s + (sp && sp.caf ? sp.caf * (x.n || 1) : 0); } const I = INTAKES.find(y => y[0] === x.k); return s + (I && I[4] === 'caf' ? I[3] : 0); }, 0); }
-function lastCaffeineHours(ts){ const S = loadArr(SUPP_KEY); const c = loadArr(INTAKE_KEY).filter(x => x.ts <= ts && ((INTAKES.find(y => y[0] === x.k) || [])[4] === 'caf' || (x.k.startsWith('supp:') && (S.find(y => 'supp:' + y.id === x.k) || {}).caf))).map(x => x.ts); return c.length ? (ts - Math.max(...c)) / 3.6e6 : null; }
 function hadIntake(d, k){ return loadArr(INTAKE_KEY).some(x => x.k === k && localDateStr(x.ts) === d); }
 // Tageswert Unruhe: Checkout-Frage, sonst Mittel der Momente
 function nervOfDay(d){ const c = (loadCheckins()[d] || {}).nerv; if (c) return c; const m = loadArr(MOM_KEY).filter(x => x.nerv && localDateStr(x.ts) === d); return m.length ? m.reduce((s, x) => s + x.nerv, 0) / m.length : null; }
@@ -17225,9 +17408,15 @@ async function prepImage(file){
 const LABEL_PROMPT = `Lies die Angaben auf dieser Produktverpackung (Nährwerttabelle, Zutaten, Verzehrempfehlung) und antworte NUR mit einem JSON-Objekt, ohne Erklärung, ohne Codeblock:
 {"kind":"food" oder "supplement","name":"Produktname","brand":"Marke oder leer",
  "per100":{"kcal":Zahl,"protein":Zahl,"carbs":Zahl,"sugar":Zahl,"fat":Zahl,"satfat":Zahl,"fiber":Zahl,"salt":Zahl} oder null,
+ "actives":[{"name":"Koffein","mg":Zahl}] — bei Lebensmitteln und Getränken ALLE weiteren angegebenen Wirk- und Mikronährstoffe (z. B. Koffein, Taurin, Citrullin, Beta-Alanin, Kreatin, Vitamine, Mineralstoffe) in mg je 100 g bzw. 100 ml, sonst [],
  "serving":{"label":"z. B. 1 Riegel","grams":Zahl} oder null,
  "supplement":{"unit":"Kapsel|Tablette|Messlöffel|Tropfen|ml|g","perServing":[{"name":"Magnesium","amount":Zahl,"unit":"mg|µg|g|IE"}],"servingsPerDay":Zahl,"caffeineMg":Zahl} oder null}
 Regeln: Werte exakt von der Verpackung, nichts schätzen; unbekannt = null. Lebensmittel-Werte pro 100 g; steht nur ein Wert pro Portion da und die Portionsgröße ist bekannt, rechne auf 100 g um. Nur kJ angegeben: kcal = kJ / 4,184. Bei Nahrungsergänzung alle Wirkstoffe mit Menge je Portion (Tagesportion durch Anzahl Einheiten teilen, falls nötig). Dezimalpunkt verwenden.`;
+function scActOf(d){ const A = {};   // Wirkstoffe eines erkannten Lebensmittels: aus dem Foto (Claude) oder dem Etiketten-Text
+  (Array.isArray(d.actives) ? d.actives : []).forEach(x => { if (x && x.name && +x.mg > 0) A[String(x.name).slice(0, 30)] = +x.mg; });
+  if (!Object.keys(A).length && d.kind !== 'supplement' && d.supplement && Array.isArray(d.supplement.perServing)) d.supplement.perServing.forEach(x => { const mg = kzToMg(x.amount, x.unit, x.name); if (mg) A[x.name] = mg; });
+  if (!Object.keys(A).length && Array.isArray(d.items)) d.items.forEach(x => { const mg = kzToMg(x.amount, x.unit, x.name); if (mg) A[x.name] = mg; });
+  return A; }
 async function aiReadLabel(images){
   const key = localStorage.getItem(KZ_KEY); if (!key) throw new Error('nokey');
   const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
@@ -17289,7 +17478,7 @@ function scanReview(){
     <label class="sr-f wide"><span>Marke</span><input id="srB" value="${svgEsc(d.brand || '')}"></label>
     ${food ? `<div class="sc-sec">Pro 100 ${SCAN.drink ? 'ml' : 'g'}</div><div class="sr-grid">
         ${num('srK', 'Kalorien', p.kcal, 'kcal')}${num('srP', 'Eiweiß', p.protein, 'g')}${num('srC', 'Kohlenhydrate', p.carbs, 'g')}${num('srS', 'davon Zucker', p.sugar, 'g')}
-        ${num('srF', 'Fett', p.fat, 'g')}${num('srSF', 'davon gesättigt', p.satfat, 'g')}${num('srFi', 'Ballaststoffe', p.fiber, 'g')}${num('srSa', 'Salz', p.salt, 'g')}</div>
+        ${num('srF', 'Fett', p.fat, 'g')}${num('srSF', 'davon gesättigt', p.satfat, 'g')}${num('srFi', 'Ballaststoffe', p.fiber, 'g')}${num('srSa', 'Salz', p.salt, 'g')}</div>${(() => { const A = scActOf(d); return Object.keys(A).length ? `<div class="sc-sec">Erkannte Wirkstoffe je 100 ${SCAN.drink ? 'ml' : 'g'}</div><div class="sx-ing">${Object.entries(A).map(([k, v]) => `<span>${svgEsc(k)} <b>${kzMgTxt(v)}</b></span>`).join('')}</div>` : ''; })()}
       <div class="sc-sec">Portion (optional)</div><div class="sr-grid"><label class="sr-f"><span>Bezeichnung</span><input id="srPl" value="${svgEsc((d.serving || {}).label || '')}"></label>${num('srPg', SCAN.drink ? 'Menge (ml)' : 'Gewicht (g)', (d.serving || {}).grams, SCAN.drink ? 'ml' : 'g')}</div>`
     : `<div class="sr-grid"><label class="sr-f"><span>Einheit</span><input id="srU" value="${svgEsc(s.unit || 'Kapsel')}"></label>${num('srSpd', 'Empfohlen pro Tag', s.servingsPerDay || 1, 'Stück')}${num('srCaf', 'Koffein je Einheit', s.caffeineMg || '', 'mg')}</div>
       <div class="sc-sec">Inhaltsstoffe je Einheit</div>
@@ -17306,7 +17495,7 @@ function scanReview(){
       const kcal = v('srK'), pp = v('srP') || 0, cc = v('srC') || 0, ff = v('srF') || 0;
       if (kcal === null) { document.getElementById('scMsg').innerHTML = '<div class="quick-msg c-down">Kalorien fehlen.</div>'; return; }
       const pg = v('srPg'), pl = (document.getElementById('srPl').value || '').trim();
-      const fd = { n: name, brand, kcal: Math.round(kcal), p: pp, c: cc, f: ff, sugar: v('srS'), satfat: v('srSF'), fiber: v('srFi'), salt: v('srSa'), por: pg ? [[pl || '1 Portion', pg]] : null, origin: 'photo', src: 'own', added: localDateStr(Date.now()) };
+      const fd = { n: name, brand, kcal: Math.round(kcal), p: pp, c: cc, f: ff, sugar: v('srS'), satfat: v('srSF'), fiber: v('srFi'), salt: v('srSa'), act: Object.keys(scActOf(d)).length ? scActOf(d) : undefined, por: pg ? [[pl || '1 Portion', pg]] : null, origin: 'photo', src: 'own', added: localDateStr(Date.now()) };
       if (!storeWithCleanup(() => { const list = loadCustomFoods().filter(x => x.n !== name); list.unshift(fd); return saveCustomFoods(list); }, () => loadCustomFoods().some(x => x.n === name))) {
         document.getElementById('scMsg').innerHTML = saveFailHTML(); return; }
       if (CR && CR.opts && CR.opts.slot) { const slot = CR.opts.slot; closeScan(); openAddSheet(slot, fd); return; }   // direkt Menge wählen und hinzufügen
@@ -17360,13 +17549,13 @@ function jcPrep(tgt){
 function jcFactor(X, f, out){
   const [name, fx, bin, dir, meta] = f, { tgt, T, yv, dates } = X;
   const pairs = []; dates.forEach(d => { let x = null; try { x = fx(d); } catch(e) {} if (x !== null && x !== undefined && !isNaN(x)) pairs.push({ d, x: +x, y: yv[d] }); });
-  const nut = !!((meta && meta.cat !== 'train') || KZ_EVID_BY_NAME[name]);
+  const nut = !!((meta && !meta.cat) || KZ_EVID_BY_NAME[name]), cat = meta && meta.cat || null, grp = meta && meta.grp || null;
   const few = pairs.length < 8 || (bin && (pairs.filter(p => p.x === 1).length < 3 || pairs.filter(p => p.x === 0).length < 3));
-  if (few) { if (nut) out.push({ id: tgt + '|' + name, tgt, tl: T[1], name, n: pairs.length, few: true, nut }); return; }
+  if (few) { if (nut || cat === 'supp') out.push({ id: tgt + '|' + name, tgt, tl: T[1], name, n: pairs.length, few: true, nut, cat, grp }); return; }
   const st = kzStat(pairs, bin); if (!st) return;
   const r = st.r, inv = bin ? 'ohne ' + dir : dir.replace(/^ein anstrengenderes /, 'ein leichteres ').replace(/^spätere /, 'frühere ').replace(/^bessere /, 'schlechtere ').replace(/^regelmäßigerer /, 'unregelmäßigerer ').replace(/^mehr /, 'weniger ').replace(/^höhere /, 'niedrigere ').replace(/^höherer /, 'niedrigerer ').replace(/^ein größerer /, 'ein kleinerer ');
   const dirB = bin && dir.startsWith('eine Mahlzeit') ? (r > 0 ? dir : 'keine Mahlzeit kurz vor dem Schlafen') : bin && dir.startsWith('Training am späten') ? (r > 0 ? dir : 'Training vor 19 Uhr') : (r > 0 ? dir : inv);
-  out.push({ id: tgt + '|' + name, tgt, tl: T[1], name, r, n: st.n, p: st.p, sig: isSignificant(r, st.n), dir: dirB, eff: kzEffTxt(st, T, bin, meta || { u: KZ_UNIT_BY_NAME[name], fmt: KZ_FMT_BY_NAME[name] }), ev: kzEvidFor(name, meta, tgt), nut, fk: (meta && meta.k) || KZ_EVID_BY_NAME[name] || null });
+  out.push({ id: tgt + '|' + name, tgt, tl: T[1], name, r, n: st.n, p: st.p, sig: isSignificant(r, st.n), dir: dirB, eff: kzEffTxt(st, T, bin, meta || { u: KZ_UNIT_BY_NAME[name], fmt: KZ_FMT_BY_NAME[name] }), ev: kzEvidFor(name, meta, tgt), nut, cat, grp, fk: (meta && meta.k) || KZ_EVID_BY_NAME[name] || null });
 }
 function journalCompute(tgt){ const X = jcPrep(tgt); if (!X) return []; const out = []; X.F.forEach(f => jcFactor(X, f, out)); return out; }
 let _kzInsBusy = null;
@@ -17395,7 +17584,7 @@ function updateInsights(force, pre){
   all.filter(x => !x.few).forEach(x => { const q = !!x.fdr && Math.abs(x.r) >= KZ_INS_MIN_R && x.n >= KZ_INS_MIN_N;
     if (!H[x.id] && !q) return;
     const h = H[x.id] || (H[x.id] = { first: today, tl: x.tl, name: x.name, rs: [] });
-    h.dir = q ? x.dir : (h.dir || x.dir); h.tl = x.tl; h.name = x.name; h.nut = x.nut; h.fk = x.fk; h.eff = x.eff; h.p = Math.round(x.p * 10000) / 10000; h.ev = x.ev ? { k: x.ev.k, s: x.ev.s, ev: x.ev.ev } : null;
+    h.dir = q ? x.dir : (h.dir || x.dir); h.tl = x.tl; h.name = x.name; h.nut = x.nut; h.fk = x.fk; h.cat = x.cat; h.grp = x.grp; h.eff = x.eff; h.p = Math.round(x.p * 10000) / 10000; h.ev = x.ev ? { k: x.ev.k, s: x.ev.s, ev: x.ev.ev, n: x.ev.n && !KZ_EVID[x.ev.k] ? x.ev.n : undefined } : null;
     if (q && !h.firstSig) h.firstSig = today;
     const last = h.rs[h.rs.length - 1]; const rec = [today, Math.round(x.r * 100) / 100, x.n, q ? 1 : 0];
     if (last && last[0] === today) h.rs[h.rs.length - 1] = rec; else h.rs.push(rec);
@@ -17404,8 +17593,14 @@ function updateInsights(force, pre){
   const pri = t => KZ_SLEEP_T.includes(t) || t === 'sleepQ' ? 0 : ['perf', 'rec', 'hrv'].includes(t) ? 1 : 2;
   const seen = new Set(), pend = all.filter(x => x.nut && x.n < KZ_INS_MIN_N && x.n > 0).sort((a, b) => (pri(a.tgt) - pri(b.tgt)) || b.n - a.n)
     .filter(x => { const k = x.name.replace(/ \(Vortag\)$/, ''); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6).map(x => [x.name.replace(/ \(Vortag\)$/, ''), x.tl, x.n]);
+  const wk = {}, stR = { ok: 0, tend: 1, none: 2, few: 3, const: 4 }, tP = t => ['perf', 'feelStr', 'postFresh', 'slScore', 'slFast', 'slDeep', 'scQ', 'slH', 'slCalm', 'rec', 'hrv', 'energy', 'mood', 'sleepQ'].indexOf(t);
+  all.filter(x => x.cat === 'supp' && x.grp && tP(x.tgt) >= 0).forEach(x => {
+    if (!x.n) return;
+    const st = x.few && x.n >= KZ_INS_MIN_N ? 'const' : x.few || x.n < KZ_INS_MIN_N ? 'few' : (x.fdr && Math.abs(x.r) >= KZ_INS_MIN_R) ? 'ok' : x.p < 0.1 ? 'tend' : 'none';
+    (wk[x.grp] = wk[x.grp] || []).push({ tl: x.tl + (/vor dem Training/.test(x.name) ? ' (kurz vorher genommen)' : ''), st, eff: x.few ? '' : x.eff, n: x.n, t: tP(x.tgt) }); });
+  Object.keys(wk).forEach(k => { wk[k].sort((a, b) => (stR[a.st] - stR[b.st]) || (a.t - b.t)); wk[k] = wk[k].slice(0, 8); });
   localStorage.setItem(INS_KEY, JSON.stringify(H));
-  localStorage.setItem('cutplan_insights_meta_v1', JSON.stringify({ d: today, v: 2, tests: tested.length, nutTests: tested.filter(x => x.nut).length, pend }));
+  localStorage.setItem('cutplan_insights_meta_v1', JSON.stringify({ d: today, v: 2, tests: tested.length, nutTests: tested.filter(x => x.nut).length, pend, wk }));
   return H;
 }
 function loadInsightsStore(){ return _js(INS_KEY); }
@@ -17428,20 +17623,20 @@ function insightsList(noUpdate){
     const weeks = Math.max(0, Math.round((new Date(today) - new Date(h.firstSig)) / (7 * 864e5)));
     return { id, h, st, r: cur[1], n: cur[2], tgt, weeks, mine: goals.includes(goalOf[tgt]) }; }).filter(Boolean)
     .sort((a, b) => (INS_ORDER[a.st] - INS_ORDER[b.st]) || ((b.h.nut ? 1 : 0) - (a.h.nut ? 1 : 0)) || (b.mine - a.mine) || Math.abs(b.r) - Math.abs(a.r))
-    .reduce((acc, x) => { const f = x.h.fk && KZ_FAM[x.h.fk];
+    .reduce((acc, x) => { const f = (x.h.fk && KZ_FAM[x.h.fk]) || (x.h.grp ? 'g:' + x.h.grp : null);
       if (f) { const g = (KZ_SLEEP_T.includes(x.tgt) || x.tgt === 'sleepQ' ? 'sleep' : x.tgt) + '|' + f + '|' + (x.st === 'widerlegt' ? 'w' : 'a'), k = acc.m[g];
         if (k) { if (x.h.ev && !k.h.ev && Math.abs(x.r) >= Math.abs(k.r) - 0.05 && x.st === k.st) { x.also = k.also; acc.l[acc.l.indexOf(k)] = x; acc.m[g] = x; return acc; }
           if (k.h.tl !== x.h.tl && !k.also.includes(x.h.tl)) k.also.push(x.h.tl); return acc; } x.also = []; acc.m[g] = x; }
       acc.l.push(x); return acc; }, { l: [], m: {} }).l;
 }
-function kzEvChip(x){ const e = x.h.ev; if (!e || x.st === 'widerlegt') return ''; const N = (KZ_EVID[e.k] || {}).n || '';
+function kzEvChip(x){ const e = x.h.ev; if (!e || x.st === 'widerlegt') return ''; const N = e.n || (KZ_EVID[e.k] || {}).n || '';
   const ok = e.s === 0 ? null : Math.sign(x.r) === e.s;
   const lbl = ok === null ? '📚 Studienlage gemischt — deine Daten entscheiden' : ok ? '📚 Passt zur Studienlage (Evidenz ' + e.ev + ')' : '⚠️ Anders als die Studienlage — bei dir ist es so';
   return `<details class="in-ev ${ok === false ? 'warn' : ''}"><summary>${lbl}</summary><div>${N}</div></details>`; }
 function kzInsRowHTML(x){
   const lab = { neu: 'Neu', bestätigt: 'Bestätigt', abgeschwächt: 'Abgeschwächt', widerlegt: 'Widerlegt' };
   const a = Math.abs(x.r), str = a >= 0.5 ? 'starker' : a >= 0.3 ? 'mittlerer' : 'schwacher';
-  return `<div class="in-row ${x.st}"><div class="in-top"><span class="in-st ${x.st}">${lab[x.st]}</span>${x.h.nut ? '<span class="in-goal">Ernährung</span>' : ''}${x.mine ? '<span class="in-goal">dein Ziel</span>' : ''}</div>
+  return `<div class="in-row ${x.st}"><div class="in-top"><span class="in-st ${x.st}">${lab[x.st]}</span>${x.h.nut ? '<span class="in-goal">Ernährung</span>' : x.h.cat === 'supp' ? '<span class="in-goal">Supplement</span>' : ''}${x.mine ? '<span class="in-goal">dein Ziel</span>' : ''}</div>
     <div class="in-t">${x.st === 'widerlegt' ? `<s>${x.h.dir} → ${x.h.tl} ↑</s>` : `<b>${x.h.dir}</b> → ${x.h.tl} ↑`}</div>
     ${x.h.eff && x.st !== 'widerlegt' ? `<div class="in-e">${x.h.eff}</div>` : ''}
     <div class="in-s">${x.st === 'widerlegt' ? 'Hat sich mit mehr Daten nicht gehalten' : x.st === 'neu' ? 'Neu entdeckt' : x.st === 'abgeschwächt' ? 'Wird schwächer' : 'Bestätigt seit ' + x.weeks + (x.weeks === 1 ? ' Woche' : ' Wochen')} · ${str} Zusammenhang · ${x.n} Tage${x.also && x.also.length ? ' · zeigt sich auch bei: ' + x.also.join(', ') : ''}</div>
@@ -17547,7 +17742,7 @@ function parseLabelText(raw){
   if (dm && +dm[1] > 1 && +dm[1] <= 10) { perDay = +dm[1]; items.forEach(it => { it.amount = Math.round(it.amount / perDay * 100) / 100; }); }
   const kind = items.length >= 2 && nut < 3 ? 'supplement' : 'food';
   const name = (lines.find(l => /[a-zäöü]{3}/i.test(l) && !/nährwert|durchschnitt|pro 100|je 100|per 100|brennwert|energie/i.test(l) && !LBL.some(([, re]) => re.test(l)) && !numTok(l).length) || '').slice(0, 60);
-  return { kind, name, brand: '', per100: nut || per100.kcal ? per100 : null, serving,
+  return { kind, name, brand: '', per100: nut || per100.kcal ? per100 : null, serving, items: kind === 'food' ? items : undefined,
     supplement: kind === 'supplement' ? { unit: /tablette/i.test(text) ? 'Tablette' : /tropfen/i.test(text) ? 'Tropfen' : /messlöffel|scoop/i.test(text) ? 'Messlöffel' : 'Kapsel', perServing: items, servingsPerDay: perDay } : null,
     found: nut + (per100.kcal ? 1 : 0) + items.length };
 }
@@ -18803,6 +18998,16 @@ function searchLocal(q){
 
 
 // Echte Portionen aus Open Food Facts: "1 Riegel · 45 g", "1 Packung · 500 g"
+// v31.3: Wirkstoffe und Mikronährstoffe aus Open Food Facts (Werte dort in g je 100 g) → mg je 100 g/ml
+const OFF_ACT = { caffeine: 'Koffein', taurine: 'Taurin', 'vitamin-c': 'Vitamin C', 'vitamin-d': 'Vitamin D', 'vitamin-b12': 'Vitamin B12', 'vitamin-b6': 'Vitamin B6', magnesium: 'Magnesium',
+  zinc: 'Zink', iron: 'Eisen', calcium: 'Calcium', potassium: 'Kalium', sodium: 'Natrium', 'beta-alanine': 'Beta-Alanin', creatine: 'Kreatin', 'l-citrulline': 'Citrullin', citrulline: 'Citrullin', 'l-arginine': 'Arginin', 'l-carnitine': 'Carnitin', alcohol: 'Alkohol' };
+function offActives(nu){ const a = {}; if (!nu) return null;
+  Object.keys(OFF_ACT).forEach(k => { let v = nu[k + '_100g']; if (v === undefined || v === null || v === '' || isNaN(+v) || +v <= 0) return; v = +v;
+    if (k === 'alcohol') v = v * 789;   // % vol → mg je 100 ml (Dichte Ethanol)
+    else { const u = String(nu[k + '_unit'] || 'g').toLowerCase(); v = u === 'mg' ? v : u === 'µg' || u === 'mcg' ? v / 1000 : v * 1000; }
+    if (k === 'sodium' && nu.salt_100g) return;   // Salz steht schon als Salz drin
+    a[OFF_ACT[k]] = Math.round(v * 100) / 100; });
+  return Object.keys(a).length ? a : null; }
 function offPortions(pr, name){
   const por = [];
   const sq = parseFloat(pr.serving_quantity), pq = parseFloat(pr.product_quantity);
@@ -18835,7 +19040,7 @@ async function fetchOFF(url){
       p: Math.round((nu.proteins_100g || 0) * 10)/10,
       c: Math.round((nu.carbohydrates_100g || 0) * 10)/10,
       f: Math.round((nu.fat_100g || 0) * 10)/10,
-      src: 'off', brand: pr.brands ? pr.brands.split(',')[0].trim() : '', por: offPortions(pr, name)
+      src: 'off', brand: pr.brands ? pr.brands.split(',')[0].trim() : '', por: offPortions(pr, name), act: offActives(nu) || undefined
     };
   }).filter(Boolean);
 }
@@ -18875,7 +19080,7 @@ function addFoodEntry(f, amount, slotName, dateStr){
   const d = dateStr || currentNutDate;
   if (!s[d]) s[d] = {};
   if (!s[d][slotName]) s[d][slotName] = [];
-  s[d][slotName].push({name: f.n, kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: amount, por: f.por || null});
+  s[d][slotName].push(Object.assign({name: f.n, kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: amount, por: f.por || null}, f.act ? { act: f.act } : {}));
   saveNutrition(s);
   addRecent(f);
 }
@@ -20112,7 +20317,7 @@ async function fetchProductByBarcode(code){
     p: Math.round((nu.proteins_100g || 0) * 10)/10,
     c: Math.round((nu.carbohydrates_100g || 0) * 10)/10,
     f: Math.round((nu.fat_100g || 0) * 10)/10,
-    src: 'off', brand: pr.brands ? pr.brands.split(',')[0].trim() : '', por: offPortions(pr, name)
+    src: 'off', brand: pr.brands ? pr.brands.split(',')[0].trim() : '', por: offPortions(pr, name), act: offActives(nu) || undefined
   };
 }
 
