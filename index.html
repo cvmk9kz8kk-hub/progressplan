@@ -2728,6 +2728,47 @@
 .dx-bk{font-size:11.5px;color:var(--ink-dim);text-align:right;margin-top:4px}
 .dx-refl{stroke:var(--card-solid, var(--bg)) !important}
 #dxWG{align-self:start}
+.ka{ display:block; width:100%; }
+.ka path,.ka circle{ vector-effect:none; }
+.ka path{ fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.ka .ka-n{ stroke:var(--ka-n); } .ka .ka-n.ka-d{ fill:var(--ka-n); stroke:none; } .ka .ka-n.ka-tf{ fill:var(--ka-n); }
+.ka .ka-f{ stroke:var(--ka-f); } .ka .ka-f.ka-d{ fill:var(--ka-f); stroke:none; }
+.ka .ka-h{ stroke:var(--ka-bg); } .ka .ka-h.ka-d{ fill:var(--ka-bg); stroke:none; }
+.ka .ka-m1{ stroke:#ff5a4e; } .ka .ka-m1.ka-d{ fill:#ff5a4e; stroke:none; } .ka .ka-m2{ stroke:#f2a65a; } .ka .ka-m2.ka-d{ fill:#f2a65a; stroke:none; }
+.ka .ka-gr{ stroke:var(--line); stroke-width:1.6; } .ka .ka-post{ stroke:var(--line); stroke-width:2; } .ka .ka-bar{ fill:#8a97a8; stroke:var(--ka-bg); stroke-width:1; }
+.ka .ka-barl,.ka .ka-pb{ stroke:#8a97a8; stroke-width:3.6; } .ka .ka-box{ fill:var(--line); stroke:none; } .ka .ka-strap{ stroke:#8a97a8; stroke-width:1.6; } .ka .ka-ring{ fill:none; stroke:#d9a441; stroke-width:2.4; }
+.ka .ka-band{ stroke:#4fb6ff; stroke-width:2; stroke-dasharray:5 4; } .ka .ka-plate{ fill:#8a97a8; } .ka .ka-pl2{ stroke:#4fb6ff; }
+:root{ --ka-bg:#12161c; --ka-n:#c3ced9; --ka-f:#66748a; }
+:root.ka-light{ --ka-bg:#eef1f5; --ka-n:#59677a; --ka-f:#a7b2c0; }
+.ka-stage{ background:var(--ka-bg); border:1px solid var(--line); border-radius:16px; padding:10px; margin:12px 0 10px; }
+.ka-stage .ka{ width:100%; max-height:46vh; }
+.ka-meta{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px; font-size:14px; color:var(--ink-dim); } .ka-meta b{ color:var(--ink); }
+.ka-lg{ display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-dim); margin-left:auto; } .ka-lg i{ width:10px; height:10px; border-radius:50%; background:#ff5a4e; } .ka-lg i.m2{ background:#f2a65a; margin-left:6px; }
+.ex-t{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:7px; font-size:13px; font-weight:800; font-style:normal; line-height:1; color:#10151b; }
+.ex-t.t-E, .xf-t.t-E.on{ background:#7fd6a0; } .ex-t.t-D, .xf-t.t-D.on{ background:#69c6e8; } .ex-t.t-C, .xf-t.t-C.on{ background:#f0cd5a; } .ex-t.t-B, .xf-t.t-B.on{ background:#f59a55; } .ex-t.t-A, .xf-t.t-A.on{ background:#f4837d; }
+.xf{ margin-top:10px; } .xf-top{ display:flex; gap:8px; align-items:center; } .xf-tiers{ display:flex; gap:6px; flex:1; }
+.xf-t{ flex:1; max-width:56px; height:40px; border-radius:10px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; cursor:pointer; } .xf-t.on{ color:#10151b; border-color:transparent; }
+.xf-btn{ height:40px; padding:0 14px; border-radius:10px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:14px; font-weight:700; white-space:nowrap; cursor:pointer; } .xf-btn.on{ border-color:var(--lime); color:var(--lime); }
+.xf-p{ margin-top:10px; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--card); } .xf-leg{ display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; color:var(--ink-dim); } .xf-leg span{ display:inline-flex; align-items:center; gap:5px; } .xf-leg .ex-t{ width:18px; height:18px; font-size:11px; border-radius:5px; }
+.xf-g{ margin-top:12px; } .xf-g > span{ display:block; font-size:12px; font-weight:700; color:var(--ink-dim); margin-bottom:6px; } .xf-g .pb-chips{ margin-top:0; } .xf-clr{ margin-top:6px; }
+.pb-ex-b .ex-en{ font-style:italic; opacity:.85; }
+.pb-imgbtn.isk{ overflow:hidden; padding:2px; background:var(--ka-bg); } .pb-imgbtn.isk .ka{ width:100%; height:100%; }
+#kaSheet, #ttfSheet{ z-index:190; }
+.ka-path{ display:grid; gap:6px; margin-top:8px; } .ka-st{ display:flex; align-items:center; gap:10px; min-height:44px; padding:8px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:14px; text-align:left; cursor:pointer; } .ka-st span:nth-child(2){ flex:1; } .ka-st.on{ border-color:var(--lime); } .ka-st em{ font-style:normal; font-size:11.5px; color:var(--ink-dim); white-space:nowrap; }
+.pb-seg.lib-seg{ grid-template-columns:1fr 1fr; margin-top:0; }
+.lib-cat{ flex-wrap:wrap; }
+.lib-p{ margin-top:16px; } .lib-ph{ display:flex; justify-content:space-between; align-items:baseline; font-size:16px; } .lib-ph span{ font-size:12.5px; color:var(--ink-dim); }
+.lib-row{ display:flex; gap:8px; overflow-x:auto; margin:8px -16px 0; padding:0 16px 4px; scrollbar-width:none; } .lib-row::-webkit-scrollbar{ display:none; }
+.lib-c{ flex:0 0 124px; padding:8px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:6px; } .lib-c b{ font-size:12.5px; line-height:1.25; font-weight:650; hyphens:auto; overflow-wrap:anywhere; } .lib-c .ka-tb{ width:100%; height:70px; } .lib-c.done{ border-color:color-mix(in srgb, var(--up) 55%, var(--line)); }
+.lib-ct{ display:flex; justify-content:space-between; align-items:center; } .lib-ct em{ font-style:normal; font-weight:800; color:var(--up); }
+.ka-tb{ flex:0 0 auto; width:64px; height:46px; border-radius:10px; background:var(--ka-bg); display:flex; align-items:center; justify-content:center; padding:3px; box-sizing:border-box; color:var(--ink-dim); } .ka-tb .ka{ width:100%; height:100%; } .ka-tb.d3{ font-size:14px; font-weight:900; color:var(--lime); }
+.lib-r{ width:100%; display:flex; align-items:center; gap:12px; padding:8px 10px; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); text-align:left; cursor:pointer; } .lib-rt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; } .lib-rt b{ font-size:14.5px; } .lib-rt i{ font-size:12.5px; color:var(--ink-dim); } .lib-rt small{ font-size:12px; color:var(--ink-dim); }
+.lib-more{ width:100%; margin:12px 0; }
+.sw-t .ex-t, .sw-row > .ex-t{ width:22px; height:22px; font-size:12px; }
+.ka-stage ~ .ttf-tip{ margin-top:12px; }
+.pb-row-h b.grow{ overflow-wrap:anywhere; }
+.pb-swaprow:has(.ex-tl){ display:flex; align-items:center; justify-content:space-between; } .ex-tl{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--ink-dim); } .ex-tl .ex-t{ width:20px; height:20px; font-size:11px; border-radius:6px; }
+.ka-ni{ background:var(--ka-bg) !important; padding:3px; box-sizing:border-box; } .ka-ni .ka{ width:100%; height:100%; }
 </style>
 </head>
 <body>
@@ -4226,7 +4267,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '31.8';
+const KZ_VERSION = '31.9';
 var __kzRev = 0;
 try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights|^cutplan_settings_v1$/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
@@ -5393,6 +5434,489 @@ var TTF_MAP = {"bp":"barbell-bench-press","sbkh":"dumbbell-incline-bench-press",
 var TTF_MIS = {"Arm does not straighten":"Arm wird nicht gestreckt","Arm stops short":"Arm stoppt zu früh","Arms do not lock out":"Arme werden oben nicht durchgestreckt","Arms do not straighten":"Arme werden nicht gestreckt","Arms go too far back":"Arme gehen zu weit nach hinten","Arms go too high":"Arme gehen zu hoch","Arms go too low":"Arme gehen zu tief","Arms stop short":"Arme stoppen zu früh","Arms stop too early":"Arme stoppen zu früh","Back knee stays too high":"Hinteres Knie bleibt zu hoch","Back leaves the pad":"Rücken löst sich vom Polster","Back leaves the wall":"Rücken löst sich von der Wand","Back moves only a little":"Rücken bewegt sich kaum","Back rounds":"Rücken wird rund","Back rounds in the pull":"Rücken wird beim Zug rund","Back stays flat":"Rücken bleibt flach","Back stays straight":"Rücken bleibt gerade","Bar stops too high":"Stange stoppt zu hoch","Bending forward as well":"Oberkörper beugt sich mit nach vorn","Body jerks up":"Körper reißt nach oben","Body leans away":"Körper lehnt sich weg","Body leans forward to help":"Körper lehnt sich zur Hilfe nach vorn","Body rocks forward":"Körper schaukelt nach vorn","Body swings":"Körper schwingt","Body swings to help":"Körper schwingt mit","Body tips forward to help":"Körper kippt zur Hilfe nach vorn","Body tips to one side":"Körper kippt zur Seite","Catching with stiff legs":"Fangen mit steifen Beinen","Chest caves in":"Brust fällt ein","Chest falls forward":"Brust fällt nach vorn","Chest rolls forward":"Brust rollt nach vorn","Chest stays far from the bar":"Brust bleibt weit von der Stange","Chest stays far from the door":"Brust bleibt weit von der Tür","Chest swings up":"Brust schwingt hoch","Chin is pulled to the chest":"Kinn wird zur Brust gezogen","Chin reaches for the bar":"Kinn reckt sich zur Stange","Chin stays below the bar":"Kinn bleibt unter der Stange","Elbow drops":"Ellenbogen sinkt ab","Elbow leaves the side":"Ellenbogen löst sich vom Körper","Elbows bend into a press":"Arme beugen sich zum Drücken","Elbows bend into a row":"Arme beugen sich zum Rudern","Elbows bend too much":"Ellenbogen zu stark gebeugt","Elbows bend, it becomes a pushdown":"Ellenbogen beugen sich – wird zum Pushdown","Elbows drift forward":"Ellenbogen wandern nach vorn","Elbows drop":"Ellenbogen sinken ab","Elbows flare out":"Ellenbogen gehen zu weit raus","Elbows go too high":"Ellenbogen gehen zu hoch","Elbows spread apart":"Ellenbogen gehen auseinander","Elbows stop too early":"Ellenbogen stoppen zu früh","Eyes leave the weight":"Blick verlässt das Gewicht","Feet move only half of the way":"Füße bewegen sich nur halb","Feet stay too far out":"Füße bleiben zu weit draußen","Foot lands too far in front":"Fuß landet zu weit vorn","Forearms lift off the legs":"Unterarme heben von den Beinen ab","Going up too far":"Geht zu weit nach oben","Handles stop too high":"Griffe stoppen zu hoch","Hands drop from the face":"Hände sinken vom Gesicht","Hands stop too high":"Hände stoppen zu hoch","Hanging on the handles":"Hängt sich an die Griffe","Hanging on the straps":"Hängt sich in die Schlingen","Head drops forward":"Kopf fällt nach vorn","Head hangs back":"Kopf hängt nach hinten","Head is thrown back":"Kopf wird nach hinten geworfen","Head lifts off the mat":"Kopf hebt von der Matte ab","Head lifts out of the water":"Kopf hebt sich aus dem Wasser","Head moves only a little":"Kopf bewegt sich kaum","Head pokes forward":"Kopf schiebt sich nach vorn","Head pushes forward":"Kopf drückt nach vorn","Heel comes off the floor":"Ferse hebt vom Boden ab","Heels come off the floor":"Fersen heben vom Boden ab","Heels rise only half of the way":"Fersen gehen nur halb hoch","Heels sink only half of the way":"Fersen sinken nur halb ab","Hip drops to the side":"Hüfte sackt zur Seite","Hips are too high":"Hüfte ist zu hoch","Hips bend":"Hüfte knickt ein","Hips come off the bench":"Hüfte hebt von der Bank ab","Hips drop":"Hüfte sackt ab","Hips lift to help":"Hüfte hebt zur Hilfe an","Hips roll back":"Hüfte rollt nach hinten","Hips roll back with the chest":"Hüfte rollt mit der Brust nach hinten","Hips roll open":"Hüfte dreht sich auf","Hips sag":"Hüfte hängt durch","Hips sit back to pull":"Hüfte setzt sich zum Ziehen nach hinten","Hips start too low":"Hüfte startet zu tief","Hips stop too low":"Hüfte stoppt zu tief","Hips turn with the row":"Hüfte dreht beim Rudern mit","Knee bends only a little":"Knie beugt sich kaum","Knee caves in":"Knie knickt nach innen","Knees bend":"Knie beugen sich","Knees bend too much":"Knie beugen sich zu stark","Knees cave in":"Knie knicken nach innen","Knees do not straighten":"Knie werden nicht gestreckt","Knees point outwards":"Knie zeigen nach außen","Knees pull up":"Knie werden hochgezogen","Knees stay too low":"Knie bleiben zu tief","Landing on stiff legs":"Landung mit steifen Beinen","Leaning back at the top":"Oben nach hinten lehnen","Leaning back to help":"Lehnt sich zur Hilfe zurück","Leaning back to pull":"Lehnt sich zum Ziehen zurück","Leaning far back":"Lehnt sich weit zurück","Leaning on the weight":"Stützt sich aufs Gewicht","Leaning over to push off":"Beugt sich zum Abdrücken vor","Leaning too far back":"Lehnt sich zu weit zurück","Leg does not reach down":"Bein kommt nicht ganz nach unten","Leg slides only halfway":"Bein gleitet nur halb","Leg stops halfway":"Bein stoppt auf halbem Weg","Legs close only halfway":"Beine schließen nur halb","Legs drop":"Beine sinken ab","Legs kick to help":"Beine schwingen mit","Legs lift only a little":"Beine heben sich kaum","Legs open only halfway":"Beine öffnen nur halb","Legs sink":"Beine sinken ab","Legs stay too straight":"Beine bleiben zu gestreckt","Lower back arches":"Hohlkreuz","Lower back arches too much":"Zu starkes Hohlkreuz","Lower back lifts off the floor":"Unterer Rücken hebt vom Boden ab","Movement is too small":"Bewegung ist zu klein","Not deep enough":"Nicht tief genug","Not far enough":"Nicht weit genug","Only half of the way":"Nur halber Weg","Only half of the way down":"Nur halber Weg nach unten","Only the arms move":"Nur die Arme bewegen sich","Pulling on the neck":"Zieht am Nacken","Ribs lift and the back arches":"Rippen heben sich, Hohlkreuz","Rushing the reps":"Wiederholungen zu schnell","Shoulders creep up to the ears":"Schultern wandern zu den Ohren","Shoulders lift":"Schultern ziehen hoch","Shoulders lift to help":"Schultern ziehen zur Hilfe hoch","Shoulders rise only a little":"Schultern heben sich kaum","Shoulders roll forward":"Schultern rollen nach vorn","Shoulders sink to the ears":"Schultern sinken zu den Ohren","Sitting too high":"Sitzt zu hoch","Squat is too shallow":"Kniebeuge zu flach","Squatting instead of hinging":"Kniebeuge statt Hüftbeuge","Stopping too early":"Stoppt zu früh","Toes lift only half of the way":"Zehen heben sich nur halb","Too much up and down":"Zu viel Auf und Ab","Torso tips over the front leg":"Oberkörper kippt übers vordere Bein","Trunk gives way to the pull":"Rumpf gibt dem Zug nach","Trunk twists":"Rumpf verdreht sich","Upper back slouches":"Oberer Rücken sackt ein","Weight drifts forward":"Gewicht wandert nach vorn","Wrists bend back":"Handgelenke knicken nach hinten"};
 var TTF_MUS = {"Quads":"Oberschenkel vorn","Glutes":"Gesäß","Adductors":"Adduktoren","Hamstrings":"Beinbeuger","Lower Back":"Unterer Rücken","Core":"Rumpf","Upper Back":"Oberer Rücken","Forearms":"Unterarme","Traps":"Trapez","Front Delts":"Vordere Schulter","Triceps":"Trizeps","Side Delts":"Seitliche Schulter","Hip Flexors":"Hüftbeuger","Biceps":"Bizeps","Calves":"Waden","Abductors":"Abduktoren","Obliques":"Seitliche Bauchmuskeln","Rear Delts":"Hintere Schulter","Tibialis":"Schienbeinmuskel","Chest":"Brust","Lats":"Latissimus","Neck":"Nacken"};
 
+// ================= v31.9: CALISTHENICS — eigene Bewegungs-Animationen (Gelenkfigur, offline, keine fremden Bilder) =================
+// Winkel in Grad (0 = rechts, 90 = oben), Boden y = 0. Jede Folgepose übernimmt alles Nichtgenannte aus der vorherigen.
+// Körperlage über einen Ankerpunkt: p Hüfte · s Schulter · g Hand (gestreckter Arm A) · f Knöchel (Bein L) · kn Knie
+// t Rumpf (Hüfte→Schulter) · A/B Arme [Oberarm, Unterarm] · H/G Handziele [x, y, Beugeseite] · L/R Beine [Ober-, Unterschenkel] · F/E Fußziele
+const KA_S = { to: 42, ua: 23, fa: 22, th: 35, sh: 33, ft: 9, hd: 16, hr: 8.5 };
+const KA_ANCH = ['p', 's', 'g', 'f', 'kn'];
+function kaKeys(c){
+  if (c._k) return c._k; let last = {}; const out = [];
+  c.k.forEach(k => { const m = Object.assign({}, last, k);
+    if (KA_ANCH.some(a => k[a])) KA_ANCH.forEach(a => { if (!k[a]) delete m[a]; });
+    if (k.A) delete m.H; if (k.H) delete m.A; if (k.B) delete m.G; if (k.G) delete m.B; if (k.L) delete m.F; if (k.F) delete m.L; if (k.R) delete m.E; if (k.E) delete m.R;
+    Object.keys(m).forEach(q => { if (m[q] === null) delete m[q]; }); if (k.d === undefined) delete m.d; if (k.w === undefined) delete m.w; out.push(m); last = m; });
+  return (c._k = out);
+}
+function kaIK(S, T, a, b, side){
+  const dx = T[0] - S[0], dy = T[1] - S[1], d = Math.max(1, Math.min(a + b - 0.05, Math.hypot(dx, dy))), base = Math.atan2(dy, dx);
+  const q = Math.acos(Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d)))) * (side < 0 ? -1 : 1), E = [S[0] + Math.cos(base + q) * a, S[1] + Math.sin(base + q) * a];
+  const r = Math.atan2(S[1] + Math.sin(base) * d - E[1], S[0] + Math.cos(base) * d - E[0]); return [E, [E[0] + Math.cos(r) * b, E[1] + Math.sin(r) * b]];
+}
+function kaSolve(c, p){
+  const S = KA_S, rad = Math.PI / 180, v = (a, l) => [Math.cos(a * rad) * l, Math.sin(a * rad) * l], add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  const fr = c.v === 'f', ts = p.ts || 1, ls = p.ls || 1, as = p.as || 1, sw = p.sw !== undefined ? p.sw : fr ? 11 : 0, hw = p.hw !== undefined ? p.hw : fr ? 6 : 0;
+  const to = v(p.t, S.to * ts), pr = [Math.sin(p.t * rad), -Math.cos(p.t * rad)], so = [pr[0] * sw, pr[1] * sw], ho = [pr[0] * hw, pr[1] * hw];
+  let hip, sh;
+  if (p.p) hip = p.p; else if (p.s) hip = sub(p.s, to);
+  else if (p.g) hip = sub(sub(sub(sub(p.g, v(p.A[1], S.fa * as)), v(p.A[0], S.ua * as)), so), to);
+  else if (p.f) hip = sub(sub(sub(p.f, v(p.L[1], S.sh * ls)), v(p.L[0], S.th * ls)), ho);
+  else hip = sub(sub(p.kn, v(p.L[0], S.th * ls)), ho);
+  sh = add(hip, to);
+  const arm = (o, a, h) => { const s0 = add(sh, o); if (a) { const e = add(s0, v(a[0], S.ua * as)); return [s0, e, add(e, v(a[1], S.fa * as))]; } const k = kaIK(s0, h, S.ua * as, S.fa * as, h[2] || 1); return [s0, k[0], k[1]]; };
+  const leg = (o, l, f) => { const h0 = add(hip, o); if (l) { const k = add(h0, v(l[0], S.th * ls)); return [h0, k, add(k, v(l[1], S.sh * ls)), l[1]]; } const k = kaIK(h0, f, S.th * ls, S.sh * ls, f[2] || 1); return [h0, k[0], k[1], null]; };
+  const mir = a => a && a.map(x => 2 * p.t - x), no = o => [-o[0], -o[1]];
+  const a1 = arm(so, p.A, p.H), a2 = p.B || p.G ? arm(no(so), p.B, p.G) : fr ? arm(no(so), mir(p.A), p.H && [2 * sh[0] - p.H[0], p.H[1], -(p.H[2] || 1)]) : null;
+  const l1 = leg(ho, p.L, p.F), l2 = p.R || p.E ? leg(no(ho), p.R, p.E) : fr ? leg(no(ho), mir(p.L), p.F && [2 * hip[0] - p.F[0], p.F[1], -(p.F[2] || 1)]) : null;
+  const foot = (l, second) => { let a = second && p.ft2 !== undefined ? p.ft2 : p.ft; if (a === undefined) a = l[3] === null ? (fr ? -90 : 0) : l[3]; return add(l[2], v(a, S.ft * (fr && a === -90 ? 0.4 : 1))); };
+  return { hip, sh, t: p.t, hd: add(sh, v(p.h !== undefined ? p.h : p.t, p.nk || S.hd)), a1, a2, l1, l2, f1: foot(l1), f2: l2 ? foot(l2, true) : null, fr, so, ho };
+}
+const kaLerp = (a, b, q) => { const o = {}; new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => { const x = a[k], y = b[k];
+  if (x === undefined) { if (!(k === 'R' || k === 'B' || k === 'E' || k === 'G' || KA_ANCH.includes(k))) o[k] = y; return; } if (y === undefined) { o[k] = x; return; }
+  o[k] = Array.isArray(x) ? x.map((n, i) => i === 2 ? n : n + (y[i] - n) * q) : typeof x === 'number' ? x + (y - x) * q : x; }); return o; };
+function kaTimeline(c){ // Abschnitte [von, bis, ms]; Ping-Pong, außer c.cyc
+  if (c._t) return c._t; const k = kaKeys(c), n = k.length, seg = [], hold = i => { const w = k[i].w !== undefined ? k[i].w : (i === n - 1 && c.hold ? 1900 : 320); if (w) seg.push([i, i, w]); };
+  for (let i = 0; i < n; i++) { hold(i); if (i < n - 1) seg.push([i, i + 1, k[i + 1].d || 850]); else if (c.cyc) seg.push([i, 0, c.cyc === true ? 850 : c.cyc]); }
+  if (!c.cyc) for (let i = n - 1; i > 0; i--) { seg.push([i, i - 1, k[i].d || 850]); if (i > 1) hold(i - 1); }
+  return (c._t = { seg, sum: seg.reduce((a, x) => a + x[2], 0) });
+}
+function kaPoseAt(c, ms){ const k = kaKeys(c), T = kaTimeline(c); let t = ms % T.sum; for (const s of T.seg) { if (t <= s[2]) { const q = c.linear ? t / s[2] : 0.5 - Math.cos(Math.PI * t / s[2]) / 2; return s[0] === s[1] ? k[s[0]] : kaLerp(k[s[0]], k[s[1]], q); } t -= s[2]; } return k[0]; }
+function kaPts(j){ return [j.hip, j.sh, j.hd, ...j.a1, ...(j.a2 || []), ...j.l1.slice(0, 3), ...(j.l2 || []).slice(0, 3), j.f1, ...(j.f2 ? [j.f2] : [])]; }
+function kaBox(c){ // Bildausschnitt über die ganze Bewegung
+  if (c._b) return c._b; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const T = kaTimeline(c), put = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
+  for (let i = 0; i <= 40; i++) kaPts(kaSolve(c, kaPoseAt(c, T.sum * i / 40 * 0.999))).forEach(q => put(q[0], q[1]));
+  (c.pr || []).forEach(r => { if (r[0] === 'bar') { put(r[1], r[2] + 4); } else if (r[0] === 'barf') put(0, r[1] + 4); else if (r[0] === 'box') { put(r[1], r[3]); put(r[2], 0); } else if (r[0] === 'pbar') put((r[1] + r[2]) / 2, r[3]); });
+  if (c.gr === undefined && y0 > 24) c.gr = 0;   // Figur hängt: Boden weglassen, dafür größer zeigen
+  if (c.gr !== 0) put(x0, -3); x0 -= 13; x1 += 13; y1 += 13; y0 -= 6;
+  let w = x1 - x0, h = y1 - y0; if (w < h * 1.45) { const a = h * 1.45 - w; x0 -= a / 2; w += a; } else if (h < w / 1.75) { h = w / 1.75; }
+  return (c._b = [x0, -(y0 + h), w, h]);
+}
+const KA_MP = { chest_upper: 'T', chest_lower: 'T', abs: 'T', obliques: 'T', lats: 'T', upper_back: 'T', traps: 'T', lower_back: 'T' };
+const KA_TSEG = { chest_upper: [1, .72, .92], chest_lower: [1, .58, .82], abs: [1, .1, .5], obliques: [0, .15, .48], lats: [-1, .42, .76], upper_back: [-1, .68, .94], traps: [-1, .84, 1], lower_back: [-1, .06, .36] };
+function kaDraw(c, p, ex){
+  const j = kaSolve(c, p), b = kaBox(c), f1 = n => n.toFixed(1), P = q => f1(q[0]) + ' ' + f1(-q[1]), ln = (a, z, w, cl) => `<path d="M${P(a)}L${P(z)}" stroke-width="${w}" class="${cl}"/>`, pl = (arr, w, cl) => `<path d="M${arr.map(P).join('L')}" stroke-width="${w}" class="${cl}"/>`;
+  const limb = (arr, w, cl) => pl(arr, w + 2.6, 'ka-h') + pl(arr, w, cl), mix = (a, z, q) => [a[0] + (z[0] - a[0]) * q, a[1] + (z[1] - a[1]) * q], off = (a, z, d) => { const l = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1, n = [(z[1] - a[1]) / l * d, -(z[0] - a[0]) / l * d]; return [[a[0] + n[0], a[1] + n[1]], [z[0] + n[0], z[1] + n[1]]]; };
+  let s = '', over = '';
+  // ---- Umgebung
+  const R = b[0] + b[2], Lx = b[0], top = b[1];
+  if (c.gr !== 0) s += `<path d="M${f1(Lx)} 0H${f1(R)}" class="ka-gr"/>`;
+  (c.pr || []).forEach(r => { const k = r[0];
+    if (k === 'bar') s += `<path d="M${r[1]} ${-r[2]}V0" class="ka-post"/>`, over += `<circle cx="${r[1]}" cy="${-r[2]}" r="3.6" class="ka-bar"/>`;
+    else if (k === 'barf') s += `<path d="M${f1(Lx)} ${-r[1]}H${f1(R)}" class="ka-barl"/>`;
+    else if (k === 'pbar') s += `<path d="M${r[1]} ${-r[3]}H${r[2]}M${r[1] + 6} ${-r[3]}V0M${r[2] - 6} ${-r[3]}V0" class="ka-pb"/>`;
+    else if (k === 'box') s += `<rect x="${r[1]}" y="${-r[3]}" width="${r[2] - r[1]}" height="${r[3]}" rx="3" class="ka-box"/>`;
+    else if (k === 'wall') s += `<rect x="${r[1]}" y="${f1(top)}" width="5" height="${f1(-top)}" class="ka-box"/>`;
+    else if (k === 'pole') s += `<path d="M${r[1]} ${f1(top)}V0" class="ka-barl"/>`;
+    else if (k === 'para') s += `<path d="M${r[1] - 9} ${-r[2]}H${r[1] + 9}M${r[1] - 6} ${-r[2]}V0M${r[1] + 6} ${-r[2]}V0" class="ka-pb"/>`;
+    else if (k === 'ring') { [j.a1, j.a2].forEach((a, i) => { if (!a || (r[2] && i)) return; const h = a[2], x = r[1] === undefined ? h[0] : r[1] * (i ? -1 : 1); s += `<path d="M${f1(x)} ${f1(top)}L${P([h[0], h[1] + 5])}" class="ka-strap"/>`; over += `<circle cx="${f1(h[0])}" cy="${f1(-h[1])}" r="5" class="ka-ring"/>`; }); }
+    else if (k === 'band') { const q = r[3] === 'hip' ? j.hip : r[3] === 'foot' ? j.l1[2] : r[3] === 'knee' ? j.l1[1] : r[3] === 'sh' ? j.sh : j.a1[2]; over += `<path d="M${r[1]} ${-r[2]}L${P(q)}" class="ka-band"/>`; }
+    else if (k === 'plate') { const q = j.hip; over += `<path d="M${P(q)}v20" class="ka-strap"/><circle cx="${f1(q[0])}" cy="${f1(-q[1] + 24)}" r="7.5" class="ka-plate"/>`; }
+    else if (k === 'backp') { const q = off(mix(j.hip, j.sh, .5), mix(j.hip, j.sh, .9), -10); over += ln(q[0], q[1], 9, 'ka-pl2'); } });
+  // ---- Figur: hintere Gliedmaßen, Rumpf, Kopf, vordere Gliedmaßen
+  const far = 'ka-f', near = 'ka-n';
+  const legD = (l, f, cl) => limb([l[0], l[1]], 12, cl) + limb([l[1], l[2], f], 8.5, cl), armD = (a, cl) => limb([a[0], a[1]], 8, cl) + limb([a[1], a[2]], 7, cl) + `<circle cx="${f1(a[2][0])}" cy="${f1(-a[2][1])}" r="4" class="${cl} ka-d"/>`;
+  const head = `<circle cx="${f1(j.hd[0])}" cy="${f1(-j.hd[1])}" r="${KA_S.hr + 1.3}" class="ka-h ka-d"/><circle cx="${f1(j.hd[0])}" cy="${f1(-j.hd[1])}" r="${KA_S.hr}" class="ka-n ka-d"/>`;
+  const torso = j.fr ? (() => { const a = [j.sh[0] + j.so[0], j.sh[1] + j.so[1]], z = [j.sh[0] - j.so[0], j.sh[1] - j.so[1]], h1 = [j.hip[0] + j.ho[0], j.hip[1] + j.ho[1]], h2 = [j.hip[0] - j.ho[0], j.hip[1] - j.ho[1]]; return `<path d="M${[a, z, h2, h1].map(P).join('L')}Z" stroke-width="9" class="ka-n ka-tf"/>`; })() : limb([j.hip, j.sh], 17, near);
+  // ---- Muskeln
+  const mus = (m, cl) => { let o = '';
+    if (KA_TSEG[m]) { const [sd, q0, q1] = KA_TSEG[m], A = mix(j.hip, j.sh, q0), Z = mix(j.hip, j.sh, q1);
+      if (j.fr) { const e = off(A, Z, 5.2), g = off(A, Z, -5.2); o += ln(e[0], e[1], m === 'obliques' ? 3.5 : 6, cl) + ln(g[0], g[1], m === 'obliques' ? 3.5 : 6, cl); } else { const e = off(A, Z, sd * 4.6); o += ln(e[0], e[1], 6, cl); } return ['t', o]; }
+    const arms = j.a2 && j.fr ? [j.a1, j.a2] : [j.a1], legs = j.l2 && j.fr ? [j.l1, j.l2] : [j.l1];
+    if (m.startsWith('delt')) return ['a', arms.map(a => `<circle cx="${f1(a[0][0])}" cy="${f1(-a[0][1])}" r="4.6" class="${cl} ka-d"/>`).join('')];
+    if (m === 'biceps' || m === 'triceps') return ['a', arms.map(a => ln(mix(a[0], a[1], .25), mix(a[0], a[1], .85), 4.4, cl)).join('')];
+    if (m === 'forearm') return ['a', arms.map(a => ln(mix(a[1], a[2], .15), mix(a[1], a[2], .7), 4, cl)).join('')];
+    if (m === 'glutes' || m === 'glute_med') { const e = off(j.hip, j.sh, j.fr ? 0 : -4); return ['g', `<circle cx="${f1(e[0][0])}" cy="${f1(-e[0][1])}" r="6" class="${cl} ka-d"/>`]; }
+    const on = (i, q0, q1, sd, w) => ['l', legs.map(l => { const e = off(mix(l[i], l[i + 1], q1), mix(l[i], l[i + 1], q0), j.fr ? 0 : sd); return ln(e[0], e[1], w, cl); }).join('')];
+    return m === 'quads' ? on(0, .2, .88, 2.8, 5) : m === 'hamstrings' ? on(0, .2, .88, -2.8, 5) : m === 'adductors' ? on(0, .1, .6, 0, 4.5) : m === 'calves' ? on(1, .1, .6, -1.8, 4.2) : m === 'tibialis' ? on(1, .15, .8, 1.8, 3.6) : ['t', '']; };
+  const lay = { t: '', a: '', g: '', l: '' }; if (ex) { (ex.s || []).forEach(m => { const q = mus(m, 'ka-m2'); lay[q[0]] += q[1]; }); (ex.m || []).forEach(m => { const q = mus(m, 'ka-m1'); lay[q[0]] += q[1]; }); }
+  if (j.fr) s += legD(j.l2, j.f2, near) + legD(j.l1, j.f1, near) + lay.l + torso + lay.t + lay.g + (c.hb ? '' : head) + armD(j.a2, near) + armD(j.a1, near) + lay.a + (c.hb ? head : '');
+  else s += (j.a2 ? armD(j.a2, far) : '') + (j.l2 ? legD(j.l2, j.f2, far) : '') + torso + lay.t + head + legD(j.l1, j.f1, near) + lay.g + lay.l + armD(j.a1, near) + lay.a;
+  return s + over;
+}
+function kaClip(ex){ const id = ex && KA_MAP[ex.id]; return id ? KA_CLIP[id] || null : null; }
+function kaSVG(c, ms, ex, cls){ const b = kaBox(c); return `<svg class="ka ${cls || ''}" viewBox="${b.map(x => x.toFixed(1)).join(' ')}" aria-hidden="true">${kaDraw(c, kaPoseAt(c, ms), ex)}</svg>`; }
+// Standbild = typischste Haltung (Halteposition bzw. tiefster Punkt)
+function kaThumb(ex){ const c = kaClip(ex); if (!c) return ''; const k = kaKeys(c), i = c.th !== undefined ? c.th : k.length - 1; let b = c._tb; if (!b) { const o = c._b, g = c.gr; c._b = null; b = kaBox(Object.assign({}, c, { k: [k[i]], _k: [k[i]], _t: null, cyc: undefined, hold: 0 })); c._b = o; c.gr = g; c._tb = b; } const full = kaBox(c); return `<svg class="ka ka-th" viewBox="${b.map(x => x.toFixed(1)).join(' ')}" aria-hidden="true">${(() => { c._b = b; const h = kaDraw(c, k[i], null); c._b = full; return h; })()}</svg>`; }
+const KA_CLIP = (() => {
+  const C = {}, toe = -75, bar = ['bar', 0, 178], W = (...pr) => pr;
+  // ---------- Liegestütz-Familie (Seite): Körperlinie phi, Hände hx/hy, Füße fy ----------
+  const pu = (o) => { o = Object.assign({ a: 19.5, b: 4.5, hx: 101, hy: 3, fy: 9 }, o); return Object.assign({ k: [{ f: [0, o.fy], L: [o.a + 180, o.a + 180], t: o.a, h: o.a + 8, ft: toe, H: [o.hx, o.hy, -1] }, { L: [o.b + 180, o.b + 180], t: o.b, h: o.b + 8 }].concat(o.more || []) }, o.c || {}); };
+  const puk = (o) => { o = Object.assign({ a: 30, b: 9, hx: 68, hy: 3 }, o); return Object.assign({ k: [{ kn: [0, 6], L: [o.a + 180, 172], t: o.a, h: o.a + 6, ft: 165, H: [o.hx, o.hy, -1] }, { L: [o.b + 180, 172], t: o.b, h: o.b + 6 }] }, o.c || {}); };
+  C.pu = pu({}); C.puslow = pu({ c: {} }); C.puslow.k[1].w = 1700; C.puneg = pu({}); C.puneg.k[1].d = 2600; C.puneg.cyc = 700;
+  C.puk = puk({}); C.pukdia = puk({ hx: 62 }); C.puwall = { pr: W(['wall', 62]), k: [{ f: [0, 5], L: [-106, -106], t: 74, h: 74, ft: 0, H: [60, 100, -1] }, { L: [-120, -120], t: 60, h: 62 }], gr: 1 };
+  C.puwt = pu({ c: { pr: W(['backp']) } }); C.puband = pu({ c: { pr: W(['band', 101, 3, 'sh']) } });
+  C.puring = pu({ a: 23, b: 8, hy: 11, c: { pr: W(['ring']) } }); C.pupar = pu({ a: 25, b: 3.5, hy: 15, c: { pr: W(['para', 101, 14]) } });
+  C.pppu = pu({ a: 18, b: 5, hx: 76 }); C.pppuk = puk({ a: 27, b: 10, hx: 46 });
+  C.pusphinx = { k: [{ f: [0, 9], L: [197, 197], t: 17, h: 25, ft: toe, H: [122, 3, -1] }, { L: [190, 190], t: 10, h: 18, H: [122, 3, -1] }, { L: [197, 197], t: 17, h: 25 }] }; C.pusphinx.k.length = 2;
+  C.purus = { k: [{ f: [0, 9], L: [199, 199], t: 19, h: 26, ft: toe, H: [101, 3, -1] }, { L: [184, 184], t: 4, h: 14 }, { f: [-16, 9], L: [188, 188], t: 8, h: 18, H: [101, 3, -1], d: 700 }] };
+  C.tiger = { k: [{ f: [-6, 9], L: [188.5, 188.5], t: 8.5, h: 18, ft: toe, H: [124, 3, -1] }, { f: [-3, 9], L: [194, 194], t: 14, h: 22 }, { f: [0, 9], L: [198, 198], t: 18, h: 26 }] };
+  C.puhindu = { k: [{ p: [45, 72], t: -42, h: -50, F: [0, 5, 1], ft: toe, H: [100, 3, -1] }, { p: [55, 30], t: -10, h: 5 }, { p: [66, 16], t: 45, h: 70 }] };
+  C.puspid = { k: [{ f: [0, 9], L: [199, 199], t: 19, h: 26, ft: toe, H: [101, 3, -1] }, { L: [185, 185], t: 5, h: 14, R: [14, 194], ft2: 200 }] }; C.puspid.k[0].R = [199, 199]; C.puspid.k[0].ft2 = toe;
+  C.puclap = { k: [{ f: [0, 9], L: [184, 184], t: 4, h: 12, ft: toe, H: [101, 3, -1] }, { L: [208, 208], t: 28, h: 34, H: [104, 30, -1], d: 320, w: 120 }] };
+  C.puclapb = { k: [{ f: [0, 9], L: [184, 184], t: 4, h: 12, ft: toe, H: [101, 3, -1] }, { L: [213, 213], t: 33, h: 38, H: [66, 64, -1], d: 380, w: 140 }] };
+  C.pusuper = { k: [{ f: [0, 9], L: [184, 184], t: 4, h: 12, ft: toe, H: [101, 3, -1] }, { f: [0, 34], L: [180, 180], t: 0, h: 12, H: [152, 37, -1], d: 380, w: 160 }] };
+  C.pu1 = { k: [{ f: [0, 9], L: [199, 199], t: 19, h: 26, ft: toe, H: [101, 3, -1], G: [64, 46, 1], R: [204, 196], ft2: toe }, { L: [185, 185], t: 5, h: 14, G: [66, 24, 1], R: [190, 182] }] };
+  C.pu1inc = { pr: W(['box', 84, 122, 38]), k: [{ f: [0, 9], L: [218, 218], t: 38, h: 42, ft: toe, H: [92, 40, -1], G: [46, 58, 1] }, { L: [209, 209], t: 29, h: 33, G: [52, 46, 1] }] };
+  C.putap = { k: [{ f: [0, 9], L: [199, 199], t: 19, h: 26, ft: toe, H: [101, 3, -1], G: [101, 3, -1] }, { G: [108, 42, -1] }] };
+  C.plankud = { k: [{ f: [-3, 9], L: [188.5, 188.5], t: 8.5, h: 14, ft: toe, H: [128, 3, -1] }, { f: [0, 9], L: [199, 199], t: 19, h: 24, H: [103, 3, -1] }] };
+  C.llplank = { hold: 1, k: [{ f: [0, 9], L: [199, 199], t: 19, h: 24, ft: toe, H: [102, 3, -1] }, { L: [191, 191], t: 11, h: 18, H: [141, 3, -1] }] };
+  // Ansicht von vorn: Körper liegt nach hinten weg (verkürzt)
+  const pf = (k, extra) => Object.assign({ v: 'f', hb: 1, k: k.map((q, i) => Object.assign(i ? {} : { t: 90, ts: .1, ls: .01, L: [-90, -90], h: 95 }, q)) }, extra || {});
+  C.puarch = pf([{ s: [0, 44], H: [44, 3, 1], G: [-44, 3, -1], h: 88 }, { s: [22, 17], h: 82 }, { s: [0, 44], h: 88 }, { s: [-22, 17], h: 98 }]); C.puarch.cyc = true;
+  C.putype = pf([{ s: [20, 17], H: [44, 3, 1], G: [-44, 3, -1] }, { s: [-20, 17], d: 1300 }]);
+  C.puwide = pf([{ s: [0, 38], H: [40, 3, 1] }, { s: [0, 15] }]); C.ringfly = pf([{ s: [0, 48], H: [14, 8, 1] }, { s: [0, 17], H: [50, 12, 1] }], { pr: W(['ring']) });
+  C.puarchk = C.puarch;
+  // ---------- Dips & Stütz ----------
+  const PB = ['pbar', -26, 26, 92], dip = (o) => Object.assign({ pr: [o.pr || PB], k: [{ s: [0, 137], t: 88, h: 88, H: [0, 93, -1], L: [-82, -165], ft: 190 }, { s: [o.x || 10, o.y || 110], t: o.t || 66, h: (o.t || 66) + 6 }] }, o.c || {});
+  C.dip = dip({}); C.dipneg = dip({}); C.dipneg.k[1].d = 2600; C.dipneg.cyc = 800; C.dipband = dip({}); C.dipband.pr = [PB, ['band', -22, 92, 'knee'], ['band', 22, 92, 'knee']]; C.dipw = dip({}); C.dipw.pr = [PB, ['plate']];
+  C.dipring = dip({ pr: ['ring'] }); C.dipringneg = dip({ pr: ['ring'] }); C.dipringneg.k[1].d = 2600; C.dipringneg.cyc = 800;
+  C.dipexp = dip({}); C.dipexp.k = [{ s: [10, 110], t: 66, h: 72, H: [0, 93, -1], L: [-82, -165], ft: 190 }, { s: [0, 148], t: 88, h: 88, H: [2, 104, -1], d: 380, w: 120 }];
+  C.dipshr = { pr: [PB], k: [{ g: [0, 93], A: [-90, -90], t: 90, h: 90, ts: .9, nk: 9, L: [-82, -165], ft: 190 }, { ts: 1.08, nk: 18 }] };
+  C.diprus = { pr: [PB], k: [{ s: [0, 137], t: 88, h: 88, H: [0, 93, -1], L: [-82, -165], ft: 190 }, { s: [12, 112], t: 62, h: 70 }, { s: [-20, 112], t: 74, h: 80, H: [0, 95, -1] }] };
+  C.dipimp = { pr: [PB], k: [{ s: [-22, 97], t: 86, h: 86, H: [0, 95, -1], L: [-82, -165], ft: 190 }, { s: [-10, 118], d: 1100 }, { s: [0, 138] }] };
+  C.dipbar = { pr: [['bar', 0, 95]], k: [{ s: [0, 139], t: 100, h: 92, H: [0, 95, -1], L: [-78, -84] }, { s: [18, 112], t: 58, h: 64, L: [-98, -104] }] };
+  C.dipkor = { pr: [['bar', 0, 95]], k: [{ s: [6, 138], t: 88, h: 88, H: [0, 95, -1], L: [-86, -90] }, { s: [20, 108], t: 78, h: 82, L: [-84, -92] }] };
+  C.sup = { hold: 1, pr: [['ring']], k: [{ s: [0, 128], t: 90, h: 90, H: [0, 93, -1], L: [-90, -92] }, { s: [0, 138] }] };
+  C.supf = { v: 'f', hold: 1, pr: [['ring', 20]], k: [{ s: [0, 138], t: 90, H: [18, 93, 1], L: [-90, -90] }, { H: [28, 95, 1] }] };
+  C.dipbulg = { v: 'f', pr: [['ring', 20]], k: [{ s: [0, 138], t: 90, H: [20, 93, 1], L: [-90, -90] }, { s: [0, 108], H: [44, 95, 1] }] };
+  C.cross = { v: 'f', hold: 1, pr: [['ring', 34]], k: [{ s: [0, 142], t: 90, H: [20, 98, 1], L: [-90, -90] }, { s: [0, 104], H: [56, 103, 1], d: 1600 }] };
+  C.crossb = { v: 'f', hold: 1, pr: [['ring', 34], ['band', 0, 190, 'hip']], k: C.cross.k.map(x => Object.assign({}, x)) };
+  C.icross = { v: 'f', hold: 1, pr: [['ring', 34]], k: [{ s: [0, 60], t: -90, H: [-18, 15, 1], L: [90, 90], h: -90 }, { s: [0, 46], H: [-55, 45, 1], d: 1500 }], gr: 1 };
+  C.ringtri = { pr: [['ring']], k: [{ f: [0, 9], L: [226, 226], t: 46, h: 48, ft: toe, H: [102, 60, -1] }, { L: [214, 214], t: 34, h: 40, H: [112, 62, 1] }] }; C.ringtri.k = [{ f: [0, 9], L: [222, 222], t: 42, h: 46, ft: toe, A: [-62, -62] }, { L: [212, 212], t: 32, h: 38, A: [22, 152] }];
+  C.bodytri = { pr: [['bar', 96, 52]], k: [{ f: [0, 9], L: [216, 216], t: 36, h: 40, ft: toe, A: [-20, -20] }, { L: [203, 203], t: 23, h: 26, A: [10, 120] }] };
+  C.bodytri.k = [{ f: [0, 9], L: [219, 219], t: 39, h: 42, ft: toe, H: [118, 52, 1] }, { L: [202, 202], t: 22, h: 20, H: [118, 52, 1] }]; C.bodytri.pr = [['bar', 118, 52]];
+  C.hspikebox = { hold: 1, pr: [['box', -84, -46, 40]], k: [{ p: [-26, 74], t: -38, h: -50, H: [0, 3, 1], F: [-54, 46, 1], ft: toe }, { p: [-2, 88], t: -87, h: -88 }] };
+  C.pikeel = { pr: [['box', -92, -52, 36]], k: [{ p: [-8, 86], t: -78, h: -80, H: [0, 3, -1], F: [-60, 43, 1], ft: toe }, { p: [-2, 64], t: -70, h: -52 }] };
+  // ---------- Handstand ----------
+  const hs = { p: [0, 90], t: -90, h: -90, L: [90, 90], H: [0, 3, -1] }, pikeS = { p: [-28, 66], t: -42, h: -55, L: [248, 262], R: [248, 262], H: [0, 3, 1], ft: -30, ft2: -30 };
+  const kick = [Object.assign({}, pikeS), { p: [-14, 80], t: -68, h: -75, L: [150, 150], R: [235, 262], ft: 150, ft2: -60, d: 650, w: 0 }, { p: [0, 90], t: -90, h: -90, L: [90, 90], R: [100, 92], ft: 90, ft2: 90, d: 650 }];
+  const cp = k => k.map(x => JSON.parse(JSON.stringify(x)));
+  C.hs = { hold: 1, k: cp(kick) }; C.hskick = { k: cp(kick) }; C.hskick.k[2].w = 500;
+  C.hswall = { hold: 1, pr: [['wall', 9]], k: cp(kick) }; C.hschest = { hold: 1, pr: [['wall', -16]], k: [{ p: [-3, 88], t: -87, h: -90, H: [1, 3, 1], L: [150, 60], R: [94, 93], ft: 60 }, { L: [93, 92], R: [94, 93], ft: 90 }] };
+  C.wallw = { pr: [['wall', -96]], k: [{ f: [-84, 9], L: [199, 199], t: 19, h: 26, ft: 100, H: [18, 3, -1], R: [199, 199] }, { f: [-88, 62], L: [165, 165], R: [172, 150], t: -12, h: -8, H: [4, 3, -1] }, { f: [-90, 108], L: [130, 130], R: [138, 118], t: -50, h: -50, H: [-22, 3, -1] }, { f: [-88, 152], L: [100, 100], R: [100, 100], t: -82, h: -82, H: [-64, 3, -1] }] };
+  const hsw = (x, y, e) => Object.assign({ p: [x, y], t: -90, h: -90, L: [90, 90], ft: 90, H: [0, 3, -1] }, e || {});
+  C.hspu = { pr: [['wall', 9]], k: [hsw(0, 90), { p: [-4, 64], t: -84, h: -62, L: [84, 84] }] }; C.hspuneg = { pr: [['wall', 9]], k: cp(C.hspu.k) }; C.hspuneg.k[1].d = 2600; C.hspuneg.cyc = 900;
+  C.hspudef = { pr: [['wall', 9], ['para', 0, 16]], k: [hsw(0, 103, { H: [0, 17, -1] }), { p: [-4, 64], t: -84, h: -62, L: [84, 84] }] };
+  C.hspufree = { k: [hsw(0, 90), { p: [-14, 62], t: -66, h: -42, L: [98, 98] }] };
+  C.hs90 = { k: [hsw(0, 90), { p: [-40, 27], t: -3, h: 8, L: [178, 178], H: [0, 3, -1], ft: 178, d: 1300 }] };
+  C.hspike = { k: [hsw(0, 90), { p: [-10, 90], t: -78, L: [200, 262], R: [200, 262] }] };
+  C.hsshr = { pr: [['wall', 9]], k: [{ g: [0, 3], A: [-90, -90], t: -90, h: -90, ts: .9, nk: 9, L: [90, 90], ft: 90 }, { ts: 1.08, nk: 18 }] };
+  C.hstap = { pr: [['wall', 9]], k: [hsw(0, 90, { G: [0, 3, -1] }), { G: [-9, 42, -1], p: [2, 90] }] };
+  C.hswalk = { k: [hsw(-14, 90, { H: [-22, 3, -1], G: [-4, 3, -1], L: [80, 110], R: [88, 120] }), { p: [0, 90], H: [14, 8, -1], G: [-4, 3, -1], d: 500, w: 0 }, { p: [10, 90], H: [18, 3, -1], G: [-4, 3, -1], d: 250, w: 60 }, { p: [24, 90], G: [34, 8, -1], d: 500, w: 0 }, { p: [34, 90], G: [40, 3, -1], d: 250, w: 60 }] };
+  C.hs1 = { v: 'f', hold: 1, k: [{ p: [0, 90], t: -90, h: -90, L: [110, 110], H: [-11, 3, 1], G: [11, 3, -1] }, { p: [3, 90], t: -82, h: -84, L: [135, 135], R: [38, 38], H: [-40, 70, 1], G: [14, 3, -1], d: 1100 }] };
+  C.hstuck = { hold: 1, k: [hsw(0, 90), { p: [6, 88], t: -84, L: [215, 75], ft: 75 }] };
+  C.hsring = { hold: 1, pr: [['ring']], k: [hsw(0, 97, { H: [0, 10, -1] }), { p: [0, 98] }] };
+  C.hollowb = { hold: 1, k: [hsw(0, 90), { p: [22, 86], t: -116, h: -40, L: [128, 150], ft: 150, d: 1200 }] };
+  C.hstoe = { pr: [['wall', -22]], k: [hsw(-3, 89, { t: -86, L: [97, 97] }), { p: [0, 90], t: -90, L: [90, 90], d: 1100 }] };
+  C.press = { k: [{ p: [-26, 64], t: -48, h: -60, L: [242, 255], R: [248, 258], H: [0, 3, 1], ft: -40, ft2: -40 }, { p: [4, 84], t: -78, L: [225, 225], R: [232, 232], ft: 225, ft2: 232, d: 900, w: 0 }, { p: [8, 89], t: -96, L: [150, 150], R: [150, 150], ft: 150, ft2: 150, ls: .8, d: 900, w: 0 }, { p: [0, 90], t: -90, L: [90, 90], R: [90, 90], ft: 90, ft2: 90, ls: 1, d: 900 }] };
+  C.pressneg = { cyc: 900, k: cp(kaKeys(C.press)).reverse() }; C.pressneg.k.forEach(x => { x.d = 1400; });
+  C.stalder = { k: [{ p: [0, 22], t: 72, h: 60, L: [20, 20], H: [4, 3, -1], ft: 20 }, { p: [-22, 46], t: 10, h: 0, L: [-25, -25], ls: .8, d: 1000, w: 0 }, { p: [-6, 82], t: -66, h: -70, L: [-150, -150], d: 1000, w: 0 }, { p: [0, 90], t: -90, h: -90, L: [-270, -270], ls: 1, ft: -270, d: 1000 }] };
+  C.stalder.k[0].ls = 1; C.stalder.k[1].ft = -25; C.stalder.k[2].ft = -150;
+  C.bentpress = { k: [{ p: [-20, 48], t: -30, h: -10, L: [-60, -165], H: [6, 3, -1], ft: -170 }, { p: [-10, 62], t: -62, h: -40, L: [-120, -230], d: 1000, w: 0 }, { p: [0, 90], t: -90, h: -90, L: [-270, -270], ft: -270, d: 1100 }] };
+  C.headst = { hold: 1, k: [{ p: [-24, 66], t: -62, h: -74, L: [250, 258], H: [-22, 3, -1], ft: -40 }, { p: [0, 66], t: -88, h: -88, L: [200, 300], H: [-20, 3, -1], ft: 300 }, { p: [0, 67], t: -90, h: -90, L: [90, 90], ft: 90 }] };
+  C.frog = { hold: 1, k: [{ p: [-26, 28], t: 22, h: 30, L: [20, 215], H: [14, 3, -1], ft: -10 }, { p: [-16, 40], t: -8, h: 10, L: [-28, 190], H: [10, 3, -1], ft: 190 }] };
+  C.krahe = { hold: 1, k: [{ p: [-26, 28], t: 22, h: 30, L: [20, 215], H: [14, 3, -1], ft: -10 }, { p: [-14, 50], t: -12, h: 12, L: [-32, 172], H: [10, 3, -1], ft: 172 }] };
+  C.elbowl = { hold: 1, k: [{ p: [-8, 20], t: 12, h: 20, L: [200, 200], H: [8, 3, -1], ft: toe }, { p: [-8, 27], t: 4, h: 14, L: [178, 178], ft: 178 }] };
+  C.bridge = { k: [{ p: [0, 9], t: 0, h: 0, F: [-48, 5, -1], H: [56, 3, 1], ft: 180 }, { p: [-6, 54], t: -10, h: -70, H: [44, 3, 1], F: [-46, 5, -1] }] };
+  // ---------- Planche (Seite) ----------
+  const P0 = (L, o) => Object.assign({ hold: 1, k: [{ p: [-38, 33], t: 12, h: 20, L: [192, 192], H: [0, 3, -1], ft: toe }, Object.assign({ g: [0, 3], A: [-112, -112], t: 0, h: 12 }, L)] }, o || {});
+  const PL = (L, o) => Object.assign({ hold: 1, k: [Object.assign({ g: [0, 3], A: [-97, -97], t: 20, h: 28, L: [-35, 200], ft: 200 }, {}), Object.assign({ A: [-112, -112], t: 1, h: 14 }, L)] }, o || {});
+  C.plean = { hold: 1, k: [{ f: [0, 9], L: [199, 199], t: 19, h: 26, ft: toe, H: [101, 3, -1] }, { f: [14, 11], L: [197.5, 197.5], t: 17.5, h: 24, ft: -95 }] }; C.pleanr = { hold: 1, pr: [['ring']], k: [{ f: [0, 9], L: [202, 202], t: 22, h: 28, ft: toe, H: [101, 10, -1] }, { f: [13, 11], L: [201, 201], t: 21, h: 26, ft: -95 }] };
+  C.pltuck = PL({ L: [-38, 196], t: 4, ft: 196 }); C.pladv = PL({ L: [-88, 184], t: 0, ft: 184 }); C.plone = PL({ L: [180, 180], R: [-80, 186], ft: 180, ft2: 186 }); C.plone.k[0].R = [-35, 200];
+  C.plhalf = PL({ L: [180, 95], ft: 95 }); C.plstr = PL({ L: [174, 174], R: [186, 186], ls: .78, ft: 174, ft2: 186 }); C.plstr.k[0].R = [-35, 200]; C.plfull = PL({ L: [180, 180], ft: 180 });
+  C.plband = PL({ L: [180, 180], ft: 180 }, { pr: [['band', -42, 150, 'hip']] });
+  const plp = (L, R) => ({ k: [Object.assign({ p: [-25, 44], t: 1, h: 14, H: [0, 3, -1], L, ft: L[1] }, R ? { R, ft2: R[1], ls: .78 } : {}), { p: [-32, 22], t: 0, h: 12 }] });
+  C.pltuckpu = plp([-14, 192]); C.plstrpu = plp([174, 174], [186, 186]); C.plfullpu = plp([180, 180]);
+  C.plpress = { k: [{ p: [-25, 44], t: 1, h: 14, H: [0, 3, -1], L: [180, 180], ft: 180 }, { p: [-14, 72], t: -45, h: -30, L: [135, 135], ft: 135, d: 1100, w: 0 }, { p: [0, 90], t: -90, h: -90, L: [90, 90], ft: 90, d: 1100 }] };
+  C.pl1 = { hold: 1, k: [{ p: [-25, 44], t: 1, h: 14, A: [-112, -112], G: [0, 3, -1], L: [174, 174], R: [186, 186], ls: .78, ft: 174, ft2: 186 }, { A: [150, 176], d: 1100 }] };
+  C.maltese = { v: 'f', hb: 1, hold: 1, pr: [['ring', 40]], k: [{ s: [0, 52], t: 90, ts: .1, ls: .01, L: [-90, -90], h: 92, H: [20, 10, 1] }, { s: [0, 30], H: [54, 13, 1], d: 1400 }] };
+  // ---------- Klimmzug (Seite) ----------
+  const hang = { s: [0, 133], t: 90, h: 92, H: [0, 178, -1], L: [-90, -98] }, topP = { s: [-9, 161], t: 78, h: 88, L: [-98, -112] }, pullc = (o, pr) => Object.assign({ pr: pr || [bar], k: [Object.assign({}, hang), Object.assign({}, topP)] }, o || {});
+  C.pull = pullc(); C.pullneg = pullc({ cyc: 700 }); C.pullneg.k = [Object.assign({}, topP, { H: [0, 178, -1] }), Object.assign({}, hang, { d: 2600 })]; C.pullring = pullc({}, [['ring']]); C.pullhold = pullc({ hold: 1 });
+  C.pullhigh = pullc(); C.pullhigh.k[1] = { s: [-14, 178], t: 66, h: 80, L: [-96, -106], d: 520, w: 150 }; C.pullwaist = pullc(); C.pullwaist.k[1] = { s: [-14, 196], t: 72, h: 84, L: [-90, -98], d: 560, w: 150 };
+  C.pullclap = pullc(); C.pullclap.k[1] = { s: [-10, 182], t: 74, h: 84, H: [0, 196, -1], L: [-96, -106], d: 480, w: 130 };
+  C.pullball = pullc({ hold: 1 }); C.pullball.k[1] = { s: [-4, 148], t: 86, h: 90, L: [-94, -104] };
+  C.pulljump = pullc(); C.pulljump.pr = [['bar', 0, 142]]; C.pulljump.k = [{ p: [-4, 50], t: 84, h: 90, H: [0, 142, -1], F: [-8, 5, 1], ft: 0 }, { p: [-8, 86], t: 84, h: 90, F: [-10, 20, 1], ft: -50, d: 480 }];
+  C.pullL = pullc(); C.pullL.k = [Object.assign({}, hang, { L: [0, 0] }), Object.assign({}, topP, { t: 84, L: [2, 2] })];
+  C.scap = { pr: [bar], k: [{ s: [0, 133], t: 90, h: 92, H: [0, 178, -1], L: [-90, -98] }, { s: [-4, 141], t: 84, h: 92, H: [0, 184, -1] }] }; C.scap.k = [{ g: [0, 178], A: [90, 90], t: 90, h: 92, L: [-90, -98] }, { A: [84, 84], t: 76, h: 94, L: [-96, -106] }];
+  C.acthang = { hold: 1, pr: [bar], k: cp(C.scap.k) };
+  C.pull360 = { pr: [bar], k: [Object.assign({}, hang), { s: [-14, 184], t: 72, h: 84, H: [0, 178, -1], L: [-95, -104], d: 480, w: 0 }, { s: [-6, 198], t: 88, h: 92, H: [-4, 168, -1], G: [-10, 168, 1], L: [-90, -94], d: 300, w: 0 }, { s: [4, 184], t: 100, h: 92, H: [0, 178, 1], L: [-86, -80], d: 300 }] }; 
+  // Klimmzug (Vorder-/Rückansicht)
+  const kf = (o) => Object.assign({ v: 'f', pr: [['barf', 178]] }, o), h0 = { t: 90, h: 90, L: [-90, -90], R: [-90, -90] };
+  C.pullwide = kf({ k: [Object.assign({ s: [0, 145], H: [40, 178, -1] }, h0), { s: [0, 164] }] });
+  C.pullarch = kf({ cyc: true, k: [Object.assign({ s: [0, 143], H: [42, 178, -1], G: [-42, 178, 1] }, h0), { s: [22, 166] }, { s: [0, 143] }, { s: [-22, 166] }] });
+  C.pulltype = kf({ k: [Object.assign({ s: [22, 166], H: [42, 178, -1], G: [-42, 178, 1] }, h0), { s: [-22, 166], d: 1400 }] });
+  C.pullmix = kf({ k: [Object.assign({ s: [0, 133], H: [14, 178, -1] }, h0), { s: [0, 162] }] });
+  C.pull1 = kf({ k: [Object.assign({ s: [-8, 134], H: [2, 178, -1], B: [-100, -80] }, h0), { s: [-8, 162], t: 84, B: [-120, -40] }] }); C.pull1neg = kf({ cyc: 800, k: [Object.assign({ s: [-8, 162], H: [2, 178, -1], B: [-120, -40] }, h0), { s: [-8, 134], B: [-100, -80], d: 2800 }] });
+  C.pull1band = kf({ k: cp(C.pull1.k) }); C.pull1band.pr = [['barf', 178], ['band', -24, 178, 'foot']]; C.pull1band.k.forEach(x => { x.G = [-24, x.s[1] - 12, -1]; delete x.B; });
+  C.hang1 = kf({ hold: 1, k: [Object.assign({ s: [0, 133], H: [14, 178, -1], G: [-14, 178, 1] }, h0), { s: [-8, 133], H: [2, 178, -1], G: [-24, 92, -1], t: 88 }] });
+  C.scap1 = kf({ k: [Object.assign({ g: [2, 178], A: [90, 90], B: [-100, -80] }, h0), { A: [99, 99], t: 84, h: 92 }] });
+  C.pullcom = { pr: [['barl']], k: [] }; C.pullcom = { v: 'f', hold: 0, cyc: true, pr: [bar], k: [Object.assign({ s: [0, 134], H: [1, 178, -1], G: [-1, 178, 1], sw: 7 }, h0), { s: [13, 164], t: 82 }, { s: [0, 134], t: 90 }, { s: [-13, 164], t: 98 }] };
+  C.towel = { pr: [bar], k: [{ s: [0, 110], t: 90, h: 92, H: [0, 155, -1], L: [-90, -98] }, { s: [-9, 138], t: 78, h: 88, L: [-98, -112] }] }; C.towel.pr = [bar, ['band', 0, 178, 'hand']];
+  C.rope = { pr: [['pole', 0]], gr: 1, k: [{ s: [-9, 60], t: 84, h: 90, H: [0, 104, -1], G: [0, 92, -1], F: [0, 16, 1], ft: 0 }, { s: [-9, 62], t: 84, F: [0, 44, 1], H: [0, 104, -1], G: [0, 92, -1] }, { s: [-9, 90], H: [0, 104, -1], G: [0, 92, -1], F: [0, 44, 1] }, { s: [-9, 90], H: [0, 134, -1], G: [0, 122, -1] }], cyc: 1 }; C.rope.cyc = 400;
+  // ---------- Muscle-up (Stange y = 178) ----------
+  const muk = [{ s: [0, 133], t: 90, h: 92, H: [0, 178, -1], L: [-90, -98] }, { s: [-22, 168], t: 62, h: 78, L: [-80, -90], d: 620, w: 0 }, { s: [-2, 192], t: 58, h: 62, H: [0, 178, -1], L: [-100, -108], d: 420, w: 0 }, { s: [2, 222], t: 96, h: 92, L: [-82, -86], d: 620 }];
+  C.mu = { pr: [bar], k: cp(muk) }; C.muslow = { pr: [bar], k: cp(muk) }; C.muslow.k.forEach(x => { if (x.d) x.d = 1500; }); C.muring = { pr: [['ring']], k: cp(muk) }; C.muband = { pr: [bar, ['band', 0, 178, 'foot']], k: cp(muk) };
+  C.muneg = { pr: [bar], cyc: 900, k: [{ s: [2, 222], t: 96, h: 92, H: [0, 178, -1], L: [-82, -86] }, { s: [-2, 192], t: 58, h: 62, L: [-100, -108], d: 1600, w: 0 }, { s: [-22, 168], t: 62, h: 78, L: [-80, -90], d: 1500, w: 0 }, { s: [0, 133], t: 90, h: 92, L: [-90, -98], d: 1400 }] };
+  C.mukip = { pr: [bar], k: [{ s: [12, 136], t: 110, h: 106, H: [0, 178, -1], L: [-112, -128] }, { s: [-22, 142], t: 62, h: 70, L: [-40, -60], d: 480, w: 0 }, { s: [-20, 176], t: 58, h: 66, L: [-60, -80], d: 380, w: 0 }, { s: [0, 198], t: 60, h: 62, L: [-100, -110], d: 320, w: 0 }, { s: [2, 222], t: 96, h: 92, L: [-82, -86], d: 480 }] };
+  C.mujump = { pr: [['bar', 0, 104]], k: [{ p: [-14, 46], t: 82, h: 84, H: [0, 104, -1], F: [-18, 5, 1], ft: 0 }, { p: [-22, 78], t: 62, h: 70, F: [-24, 20, 1], ft: -50, d: 420, w: 0 }, { p: [4, 106], t: 96, h: 92, F: [6, 42, 1], ft: -80, d: 620 }] };
+  C.mutrans = { pr: [['ring']], k: [{ s: [-22, 52], t: 66, h: 78, H: [0, 72, -1], F: [44, 5, 1], ft: 60 }, { s: [-6, 82], t: 66, h: 66, H: [0, 72, -1], F: [40, 5, 1], d: 1000, w: 0 }, { s: [0, 112], t: 88, h: 88, F: [34, 5, 1] }] };
+  C.hefesto = { pr: [['bar', 0, 110]], k: [{ s: [8, 152], t: 90, h: 90, H: [0, 110, -1], L: [-88, -96] }, { s: [16, 116], t: 76, h: 80, H: [0, 110, -1], L: [-86, -96], d: 1300, w: 0 }, { s: [22, 82], t: 64, h: 70, H: [0, 110, 1], L: [-100, -160], d: 1300 }] };
+  // ---------- Front Lever / Back Lever (Seite, Stange) ----------
+  const FL = (L, o) => Object.assign({ hold: 1, pr: [bar], k: [{ g: [0, 178], A: [90, 90], t: 92, h: 94, L: [-88, -96], ft: -96 }, Object.assign({ A: [60, 60], t: 180, h: 172, d: 1300 }, L)] }, o || {});
+  const two = (L, R, x) => Object.assign({ L, R, ft: L[1], ft2: R[1] }, x || {}), pre2 = c => { c.k[0].R = c.k[0].L; c.k[0].ft2 = -96; return c; };
+  C.fltuck = FL({ L: [118, -14], ft: -14 }); C.fladv = FL({ L: [84, -6], ft: -6 }); C.flone = pre2(FL(two([0, 0], [84, -6]))); C.flhalf = FL({ L: [0, 92], ft: 92 }); C.flstr = pre2(FL(two([7, 7], [-7, -7], { ls: .78 }))); C.flfull = FL({ L: [0, 0], ft: 0 });
+  C.flband = FL({ L: [0, 0], ft: 0 }, { pr: [bar, ['band', 0, 178, 'foot']] });
+  const flr = (L, o) => { const c = FL(L, o); delete c.hold; return c; }; C.flraise = flr({ L: [0, 0], ft: 0 }); C.fltuckr = flr({ L: [118, -14], ft: -14 });
+  C.flneg = { pr: [bar], cyc: 1000, k: [{ g: [0, 178], A: [96, 96], t: 262, h: 262, L: [84, 84], ft: 84 }, { A: [60, 60], t: 180, h: 172, L: [0, 0], ft: 0, d: 2200, w: 0 }, { A: [90, 90], t: 92, h: 94, L: [-88, -96], ft: -96, d: 2200 }] };
+  const flrow = (L) => ({ pr: [bar], k: [{ s: [-22, 139], t: 180, h: 172, H: [0, 178, 1], L, ft: L[1] }, { s: [-24, 163], H: [0, 178, 1] }] }); C.flrowt = flrow([118, -14]); C.flrowa = flrow([84, -6]); C.flrowf = flrow([0, 0]);
+  C.fltouch = { hold: 1, pr: [bar], k: [{ s: [-22, 139], t: 180, h: 172, H: [0, 178, 1], L: [0, 0], ft: 0 }, { p: [4, 172], t: 180, H: [0, 178, 1], d: 800 }] };
+  C.fl1 = { hold: 1, pr: [bar], k: [{ p: [20, 139], t: 180, h: 172, A: [60, 60], G: [0, 178, -1], L: [6, 6], R: [-6, -6], ls: .78, ft: 6, ft2: -6 }, { A: [28, 4], d: 1100 }] };
+  C.ice = { pr: [bar], k: [{ s: [-9, 161], t: 80, h: 88, H: [0, 178, -1], L: [-98, -104] }, { s: [-22, 139], t: 180, h: 172, L: [0, 0], d: 900 }] };
+  C.victor = { hold: 1, pr: [['ring']], k: [{ g: [0, 130], A: [62, 62], t: 180, h: 174, L: [0, 0], ft: 0 }, { A: [6, 6], t: 180, d: 1400 }] };
+  const BL = (L, o) => Object.assign({ hold: 1, pr: [bar], k: [{ g: [0, 178], A: [90, 90], t: 270, h: 268, L: [62, -40], ft: -40 }, Object.assign({ A: [116, 116], t: 360, h: 368, d: 1400 }, L)] }, o || {});
+  C.bltuck = BL({ L: [320, 200], ft: 200 }); C.bltuck.k[0].L = [300, 180]; C.bltuck.k[0].ft = 180; C.blone = BL({ L: [180, 180], R: [300, 190], ft: 180, ft2: 190 }); C.blone.k[0] = { g: [0, 178], A: [90, 90], t: 270, h: 268, L: [90, 90], R: [200, 90], ft: 90, ft2: 90 };
+  C.blstr = BL({ L: [173, 173], R: [187, 187], ls: .78, ft: 173, ft2: 187 }); C.blstr.k[0] = { g: [0, 178], A: [90, 90], t: 270, h: 268, L: [90, 90], R: [90, 90], ft: 90, ft2: 90 }; C.blfull = BL({ L: [180, 180], ft: 180 }); C.blfull.k[0] = { g: [0, 178], A: [90, 90], t: 270, h: 268, L: [90, 90], ft: 90 };
+  C.blpull = { pr: [bar], k: [{ g: [0, 178], A: [112, 112], t: 410, h: 400, L: [240, 250], ft: 250 }, { A: [116, 116], t: 360, h: 368, L: [180, 180], ft: 180, d: 1300 }] };
+  C.skin = { pr: [bar], k: [{ g: [0, 178], A: [90, 90], t: 90, h: 92, L: [-90, -96], ft: -96 }, { A: [72, 72], t: 180, h: 172, L: [110, -20], ft: -20, d: 900, w: 0 }, { A: [92, 92], t: 268, h: 262, L: [215, 90], ft: 90, d: 800, w: 0 }, { A: [112, 112], t: 345, h: 345, L: [290, 200], ft: 200, d: 900, w: 0 }, { A: [108, 108], t: 405, h: 400, L: [262, 250], ft: 250, d: 800 }] };
+  C.invdl = { pr: [bar], k: [{ g: [0, 178], A: [72, 72], t: 180, h: 172, L: [68, 60], ft: 60 }, { A: [94, 94], t: 266, h: 262, L: [92, 90], ft: 90, d: 1100 }] };
+  C.pullover = { pr: [bar], k: [{ s: [0, 133], t: 90, h: 92, H: [0, 178, -1], L: [-90, -96] }, { s: [-18, 160], t: 130, h: 120, L: [30, 10], d: 800, w: 0 }, { s: [-10, 148], t: 235, h: 235, H: [0, 178, 1], L: [140, 110], d: 700, w: 0 }, { s: [22, 156], t: 330, h: 330, H: [0, 178, 1], L: [220, 215], d: 700, w: 0 }, { s: [2, 222], t: 456, h: 452, H: [0, 178, 1], L: [278, 274], d: 900 }] };
+  C.giant = { gr: 0, pr: [bar], cyc: 1, k: [0, 60, 120, 180, 240, 300, 360].map((q, i) => ({ g: [0, 178], A: [450 - q, 450 - q].map(x => x - 360 + 0), t: 90 - q, h: 90 - q, L: [-90 - q, -90 - q], ft: -90 - q, d: i ? [0, 520, 560, 620, 620, 430, 380][i] : 1, w: 0 })) }; C.giant.linear = 1;
+  C.swing360 = { pr: [bar], k: [{ g: [0, 178], A: [70, 70], t: 66, h: 70, L: [-110, -116], ft: -116 }, { A: [118, 118], t: 124, h: 122, L: [-50, -40], ft: -40, d: 620, w: 0 }, { s: [-4, 196], t: 96, h: 94, H: [0, 178, -1], G: [-30, 190, 1], L: [-84, -96], ft: -96, d: 460, w: 120 }] }; C.swing360.k[0] = { s: [-16, 136], t: 66, h: 70, H: [0, 178, -1], L: [-110, -116], ft: -116 }; C.swing360.k[1] = { s: [22, 139], t: 124, h: 122, H: [0, 178, -1], L: [-50, -40], ft: -40, d: 620, w: 0 };
+  C.lache = { pr: [['bar', -60, 178], ['bar', 62, 178]], k: [{ s: [-82, 139], t: 62, h: 66, H: [-60, 178, -1], L: [-118, -130] }, { s: [-36, 141], t: 124, h: 120, L: [-46, -40], d: 620, w: 0 }, { s: [14, 158], t: 108, h: 104, H: [34, 196, -1], L: [-64, -80], d: 420, w: 0 }, { s: [46, 136], t: 104, h: 100, H: [62, 178, -1], L: [-76, -96], d: 300 }] };
+  C.uprise = { pr: [bar], k: [{ s: [24, 140], t: 126, h: 122, H: [0, 178, -1], L: [-46, -40] }, { s: [0, 133], t: 88, h: 88, L: [-96, -110], d: 420, w: 0 }, { s: [-34, 152], t: 42, h: 46, L: [-142, -146], d: 420, w: 0 }, { s: [4, 222], t: 70, h: 74, L: [-108, -110], d: 620 }] };
+  C.kip = { pr: [['bar', 0, 120]], k: [{ s: [-34, 94], t: 128, h: 120, H: [0, 120, -1], L: [-30, -24], ft: -24 }, { s: [-14, 82], t: 168, h: 160, L: [38, 40], ft: 40, d: 560, w: 0 }, { s: [-20, 104], t: 100, h: 100, L: [-40, -44], ft: -44, d: 480, w: 0 }, { s: [2, 164], t: 96, h: 92, L: [-82, -86], ft: -86, d: 600 }] };
+  // ---------- Rudern ----------
+  const row = (o) => { o = Object.assign({ a: 152, b: 168, y: 78 }, o); return Object.assign({ pr: o.pr || [['bar', 6, o.y]], k: [{ f: [104, 6], L: [o.a - 180, o.a - 180], t: o.a, h: o.a - 4, H: [6, o.y, 1], ft: 70 }, { L: [o.b - 180, o.b - 180], t: o.b, h: o.b - 4 }] }, o.c || {}); };
+  C.row = row({ a: 166, b: 149 }); C.rowring = row({ a: 166, b: 149, pr: [['ring']] }); C.rowhigh = row({ a: 128, b: 142, y: 104 }); C.rowhigh.pr = [['ring']]; C.rowhigh.k.forEach(x => { x.H = [22, 112, 1]; if (x.f) x.f = [96, 6]; }); C.rowhigh.k = [{ f: [96, 6], L: [-52, -52], t: 128, h: 124, H: [66, 104, 1], ft: 40 }, { L: [-66, -66], t: 114, h: 112 }];
+  C.rowel = { pr: [['ring'], ['box', 92, 128, 46]], k: [{ f: [104, 52], L: [-2, -2], t: 178, h: 174, H: [2, 98, 1], ft: 70 }, { L: [-14, -14], t: 166, h: 164 }] };
+  C.rowscap = row({ a: 164, b: 168 }); C.rowscap.k = [{ f: [104, 6], L: [-13, -13], t: 167, h: 163, H: [2, 76, 1], ft: 70 }, { L: [-18, -18], t: 162, h: 160 }];
+  C.row1 = { pr: [['ring', undefined, 1]], k: [{ f: [104, 6], L: [-14, -14], t: 166, h: 162, H: [2, 76, 1], B: [-8, -8], ft: 70 }, { L: [-31, -31], t: 149, h: 146 }] };
+  const rf = k => ({ v: 'f', hb: 0, pr: [['barf', 88]], cyc: k.length > 2 ? true : undefined, k: k.map((q, i) => Object.assign(i ? {} : { t: 90, ts: .1, ls: .01, L: [-90, -90], h: 90 }, q)) });
+  C.rowarch = rf([{ s: [0, 54], H: [42, 88, -1], G: [-42, 88, 1] }, { s: [22, 76] }, { s: [0, 54] }, { s: [-22, 76] }]); C.rowtype = rf([{ s: [22, 76], H: [42, 88, -1], G: [-42, 88, 1] }, { s: [-22, 76], d: 1300 }]);
+  // ---------- Rumpf ----------
+  C.hollow = { hold: 1, k: [{ p: [0, 9], t: 180, h: 180, L: [0, 0], A: [180, 180], ft: 10 }, { t: 164, h: 156, L: [18, 18], A: [158, 158], ft: 18 }] }; C.hollowt = { hold: 1, k: [{ p: [0, 9], t: 180, h: 176, L: [50, -50], A: [0, 0], ft: 0 }, { t: 162, h: 150, L: [72, -20], A: [10, 10], ft: -10 }] };
+  C.hollowr = { k: [{ p: [0, 10], t: 152, h: 146, L: [8, 8], A: [148, 148], ft: 8 }, { p: [0, 10], t: 172, h: 166, L: [30, 30], A: [170, 170], ft: 30, d: 650 }] };
+  C.archr = { k: [{ p: [0, 10], t: 28, h: 36, L: [172, 172], A: [32, 32], ft: 172 }, { t: 6, h: 14, L: [150, 150], A: [12, 12], ft: 150, d: 650 }] };
+  C.flutter = { cyc: 420, k: [{ p: [0, 9], t: 172, h: 160, L: [26, 26], R: [8, 8], A: [-4, -4], ft: 26, ft2: 8, w: 40 }, { L: [8, 8], R: [26, 26], ft: 8, ft2: 26, d: 420, w: 40 }] };
+  C.jack = { k: [{ p: [0, 9], t: 180, h: 180, L: [0, 0], A: [180, 180], ft: 10 }, { t: 128, h: 122, L: [66, 66], A: [26, 26], ft: 66 }] };
+  C.obcr = { k: [{ p: [0, 9], t: 178, h: 174, F: [40, 5, 1], A: [158, 20], ft: 0 }, { t: 152, h: 142, A: [110, 190] }] };
+  C.plank = { hold: 1, k: [{ f: [0, 9], L: [188.5, 188.5], t: 8.5, h: 14, ft: toe, H: [128, 3, -1] }, { L: [190, 190], t: 10, h: 15 }] };
+  C.revpl = { hold: 1, k: [{ p: [0, 10], t: 118, h: 112, L: [-4, -4], H: [-34, 3, 1], ft: 60 }, { f: [72, 7], L: [-22, -22], t: 158, h: 152, H: [-38, 3, 1], ft: 40 }] };
+  C.comp = { k: [{ p: [0, 9], t: 78, h: 76, L: [0, 0], H: [34, 3, 1], ft: 10 }, { L: [18, 18], ft: 18 }] }; C.compstr = { k: [{ p: [0, 9], t: 72, h: 70, L: [0, 0], R: [0, 0], ls: .78, H: [24, 3, 1], ft: 10, ft2: 10 }, { L: [18, 18], R: [12, 12], ft: 18, ft2: 12 }] };
+  const pa = ['para', 0, 14], ls = (L, t, o) => Object.assign({ hold: 1, pr: [pa], k: [{ g: [0, 15], A: [-90, -90], t: 88, h: 88, L: [30, -75], ft: 0 }, Object.assign({ t: t || 92, h: 90 }, L)] }, o || {});
+  C.lsitt = ls({ L: [60, -60], ft: -30 }); C.lsit1 = ls({ L: [0, 0], R: [60, -60], ft: 0, ft2: -30 }); C.lsit1.k[0].R = [30, -75]; C.lsit1.k[0].ft2 = 0; C.lsits = ls({ L: [5, 5], R: [-3, -3], ls: .78, ft: 5, ft2: -3 }); C.lsits.k[0].R = [30, -75];
+  C.vsit = { hold: 1, pr: [pa], k: [{ g: [0, 15], A: [-90, -90], t: 92, h: 90, L: [0, 0], ft: 0 }, { A: [-76, -76], t: 124, h: 104, L: [62, 62], ft: 62, d: 1200 }] };
+  C.manna = { hold: 1, pr: [pa], k: [{ g: [0, 15], A: [-90, -90], t: 92, h: 90, L: [0, 0], ft: 0 }, { A: [-76, -76], t: 124, h: 104, L: [62, 62], ft: 62, d: 1000, w: 0 }, { A: [-40, -40], t: 190, h: 150, L: [142, 142], ft: 142, d: 1300 }] };
+  const hk = (L, o) => Object.assign({ pr: [bar], k: [{ g: [0, 178], A: [90, 90], t: 90, h: 92, L: [-90, -96], ft: -96 }, Object.assign({ A: [82, 82], t: 100, h: 98 }, L)] }, o || {});
+  C.hanglsit = hk({ L: [0, 0], ft: 0 }, { hold: 1 }); C.hangk2e = hk({ A: [72, 72], t: 146, h: 130, L: [112, -30], ft: -30 }); C.hangknee = hk({ L: [22, -80], ft: -40 });
+  C.hangob = { v: 'f', pr: [['barf', 178]], cyc: true, k: [Object.assign({ s: [0, 133], H: [16, 178, -1] }, h0), { t: 96, L: [-12, -100], R: [-34, -110] }, { t: 90, L: [-90, -90], R: [-90, -90] }, { t: 84, L: [214, 290], R: [192, 280] }] }; C.hangob.k[0].R = [-90, -90];
+  C.wiper = { v: 'f', pr: [['barf', 178]], cyc: undefined, k: [{ s: [0, 140], t: 90, ts: .45, h: 100, H: [18, 178, -1], L: [30, 30], R: [34, 34] }, { L: [90, 90], R: [90, 90], d: 700, w: 0 }, { L: [150, 150], R: [146, 146], d: 700 }] };
+  C.atw = { v: 'f', pr: [['barf', 178]], cyc: 700, k: [{ s: [0, 134], t: 90, h: 92, H: [18, 178, -1], L: [-90, -90], R: [-90, -90], w: 0 }, { L: [-10, -10], R: [-14, -14], t: 94, d: 700, w: 0 }, { L: [74, 74], R: [78, 78], ts: .6, d: 700, w: 0 }, { L: [190, 190], R: [194, 194], ts: 1, t: 86, d: 700, w: 0 }] };
+  const DF = (L, o) => Object.assign({ pr: [['box', -70, 24, 30]], k: [{ s: [-34, 39], t: 262, h: 184, H: [-62, 34, 1], L: [82, 82], ft: 82 }, L] }, o || {});
+  C.dfneg = DF({ t: 192, h: 184, L: [12, 12], ft: 12, d: 2400 }, { cyc: 900 }); C.dftuck = DF({ t: 196, h: 184, L: [96, -20], ft: -20, d: 1300 }); C.dftuck.k[0].L = [140, 20];
+  C.dfneg.k[0].s = [-34, 40]; 
+  const HF = (L, R, o) => Object.assign({ v: 'f', hold: 1, pr: [['pole', 0]], k: [{ p: [44, 76], t: 138, h: 132, H: [0, 142, 1], G: [0, 62, 1], L: [-70, -100], R: [-90, -110], sw: 9, hw: 5 }, Object.assign({ p: [78, 104], t: 180, h: 176, H: [0, 136, 1], G: [0, 70, -1], L, R, d: 1300 })] }, o || {});
+  C.hftuck = HF([50, -70], [30, -85]); C.hfstr = HF([26, 26], [-26, -26]); C.hffull = HF([0, 0], [0, 0]); C.clutch = { v: 'f', hold: 1, pr: [['pole', 0]], k: [{ p: [42, 60], t: 120, h: 118, H: [2, 104, 1], G: [2, 76, 1], L: [-80, -95], R: [-90, -100], sw: 9, hw: 5 }, { p: [56, 90], t: 178, h: 176, H: [2, 106, 1], G: [2, 74, -1], L: [6, 6], R: [-6, -6], d: 1200 }] };
+  C.rollring = { pr: [['ring']], k: [{ kn: [0, 6], L: [-104, 184], t: 76, h: 74, A: [-78, -72], ft: 190 }, { L: [-146, 184], t: 24, h: 24, A: [14, 14] }] }; C.rollring.k = [{ kn: [0, 6], L: [248, 176], t: 66, h: 64, A: [-60, -60], ft: 176 }, { L: [214, 176], t: 30, h: 32, A: [24, 24], d: 1200 }];
+  C.bauch = { k: [{ p: [0, 9], t: 178, h: 174, F: [40, 5, 1], A: [158, 20], ft: 0 }, { t: 150, h: 138, A: [130, 10] }] };
+  // ---------- Beine ----------
+  const sq = (o) => Object.assign({ k: [{ p: [0, 73], t: 90, h: 90, F: [0, 5, 1], A: [-88, -84], ft: 0 }, { p: [-17, o.y || 34], t: o.t || 62, h: (o.t || 62) + 12, A: [4, 4] }] }, o.c || {});
+  C.squat = sq({}); C.squatn = sq({ y: 36, t: 66 }); C.squats = { v: 'f', k: [{ p: [0, 69], t: 90, h: 90, F: [26, 5, 1], A: [-80, 60] }, { p: [0, 36], F: [30, 5, 1] }] }; C.squats.k.forEach(x => { x.E = [-x.F[0], 5, -1]; });
+  C.archsq = { v: 'f', cyc: true, k: [{ p: [0, 62], t: 90, h: 90, F: [38, 5, 1], E: [-38, 5, -1], A: [-20, 200] }, { p: [24, 30], t: 94 }, { p: [0, 62], t: 90 }, { p: [-24, 30], t: 86 }] }; C.archsq.k.forEach(x => { if (x.F || x.E) { x.F = [38, 5, 1]; x.E = [-38, 5, -1]; } });
+  const pi = (o) => Object.assign({ k: [{ p: [0, 73], t: 88, h: 90, F: [0, 5, 1], R: [-62, -58], A: [-60, -50], ft: 0, ft2: 30 }, { p: [-16, o.y || 24], t: o.t || 54, h: (o.t || 54) + 18, R: [4, 4], A: [6, 6], ft2: 60 }] }, o.c || {});
+  C.pistol = pi({}); C.pistneg = pi({}); C.pistneg.k[1].d = 2600; C.pistneg.cyc = 900; C.pistbox = pi({ y: 40, t: 60, c: { pr: [['box', -44, -8, 32]] } });
+  C.pistjump = { k: [{ p: [-16, 24], t: 54, h: 72, F: [0, 5, 1], R: [4, 4], A: [6, 6], ft: 0, ft2: 60 }, { p: [0, 98], t: 88, h: 90, F: [0, 30, 1], R: [-40, -40], A: [70, 70], ft: -60, d: 460, w: 110 }] };
+  C.dragon = { k: [{ p: [0, 73], t: 86, h: 88, F: [0, 5, 1], R: [-112, -150], A: [-30, -20], ft: 0, ft2: -140 }, { p: [-14, 24], t: 52, h: 70, R: [-20, -4], A: [10, 10], ft2: 20 }] };
+  C.shrimp = { k: [{ p: [0, 73], t: 86, h: 88, F: [0, 5, 1], R: [-96, 165], A: [-20, -10], B: [-110, -130], ft: 0, ft2: 120 }, { p: [-15, 36], t: 48, h: 62, R: [-128, 160], A: [14, 14], B: [-150, -172], ft2: 140 }] }; C.shrimpb = { k: [{ p: [0, 73], t: 86, h: 88, F: [0, 5, 1], R: [-96, -170], A: [-20, -10], ft: 0, ft2: 200 }, { p: [-15, 36], t: 50, h: 62, R: [-128, 184], A: [14, 14], ft2: 184 }] };
+  C.revnord = { k: [{ kn: [0, 6], L: [90, 180].map((x, i) => i ? 180 : -90), t: 90, h: 90, A: [-80, -60], ft: 180 }, { L: [-38, 180], t: 142, h: 140, A: [-30, -10] }] }; C.revnord.k = [{ kn: [0, 6], L: [270, 180], t: 90, h: 90, A: [-70, -40], ft: 180 }, { L: [318, 180], t: 138, h: 134, A: [-20, 0], d: 1300 }];
+  C.nordb = { pr: [['band', 84, 150, 'sh']], k: [{ kn: [0, 6], L: [270, 180], t: 90, h: 90, A: [-60, 60], ft: 180 }, { L: [204, 180], t: 24, h: 26, A: [-50, 30], d: 2000 }] };
+  C.donkey = { k: [{ p: [-8, 40], t: 12, h: 16, F: [-44, 5, 1], R: [-110, 180], H: [34, 3, -1], ft: 180, ft2: 180, L: null }, { R: [190, 110], ft2: 110 }] }; C.donkey.k = [{ p: [-6, 42], t: 2, h: 8, L: [-95, 180], R: [-95, 180], H: [34, 3, -1], ft: 180, ft2: 180 }, { R: [176, 92], ft2: 120 }];
+  C.curtsy = { v: 'f', k: [{ p: [0, 72], t: 90, h: 90, F: [7, 5, 1], E: [-7, 5, -1], A: [-70, 70] }, { p: [6, 42], t: 92, E: [44, 8, -1], F: [7, 5, 1] }] };
+  C.hipth = { pr: [['box', -68, -30, 34]], k: [{ s: [-36, 40], t: 128, h: 120, F: [40, 5, 1], A: [-60, -30], ft: 0 }, { s: [-34, 41], t: 180, h: 160, F: [40, 5, 1], A: [-20, 10] }] };
+  C.calf = { pr: [['box', -4, 40, 12]], k: [{ p: [0, 80], t: 90, h: 90, F: [0, 13, 1], A: [-88, -84], ft: 25 }, { p: [0, 94], F: [0, 27, 1], ft: -55 }] };
+  C.crab = { cyc: 500, k: [{ p: [0, 30], t: 150, h: 130, F: [44, 5, 1], E: [34, 5, 1], H: [-44, 3, 1], G: [-34, 3, 1], ft: 0, ft2: 0, w: 60 }, { p: [6, 30], F: [44, 12, 1], E: [34, 5, 1], G: [-34, 12, 1], d: 360, w: 0 }, { p: [10, 30], F: [56, 5, 1], G: [-22, 3, 1], d: 300, w: 60 }, { p: [4, 30], F: [50, 5, 1], E: [34, 10, 1], H: [-40, 10, 1], d: 360, w: 0 }] };
+  C.hamwalk = { k: [{ p: [0, 34], t: 205, h: 178, F: [30, 5, 1], H: [-10, 3, 1], A: null, ft: 40 }, { p: [0, 20], t: 190, h: 176, F: [66, 5, 1], d: 1300 }] }; C.hamwalk.k.forEach(x => { delete x.H; x.A = [-5, -5]; });
+  C.ducks = { cyc: 600, k: [{ p: [0, 28], t: 66, h: 80, F: [14, 5, 1], E: [-18, 9, 1], A: [-20, 30], ft: 0, ft2: -50, w: 60 }, { p: [16, 30], F: [14, 5, 1], E: [20, 12, 1], ft2: -10, d: 500, w: 0 }, { p: [22, 28], E: [40, 5, 1], F: [10, 9, 1], ft2: 0, ft: -50, d: 400, w: 60 }] };
+  C.wallsit1 = { hold: 1, pr: [['wall', -31]], k: [{ p: [-16, 40], t: 90, h: 90, F: [18, 5, 1], R: [0, -88], A: [-80, -70], ft: 0, ft2: 0 }, { R: [2, 2], ft2: 50 }] };
+  C.horse = { v: 'f', hold: 1, k: [{ p: [0, 62], t: 90, h: 90, F: [36, 5, 1], A: [-60, 100] }, { p: [0, 40] }] };
+  C.kipup = { k: [{ p: [0, 20], t: 192, h: 184, L: [165, 150], H: [-52, 3, 1], ft: 150 }, { p: [0, 34], t: 206, h: 196, L: [60, 20], H: [-52, 3, 1], ft: 20, d: 420, w: 0 }, { p: [22, 44], t: 130, h: 120, L: [-60, -130], H: [-20, 60, 1], ft: -40, d: 380, w: 0 }, { p: [30, 54], t: 70, h: 80, L: [-40, -112], H: [66, 84, 1], ft: 0, d: 380 }] };
+  return C;
+})();
+// Neue Übungen. Namen und Stufen mit mehreren öffentlichen Übungslisten abgeglichen; Texte, Einstufung und Zeichnungen sind eigene Arbeit.
+// [id, deutscher Name, englischer Name, primär, sekundär, Gerät, Stufe E–A, Grundübung, Art, Animation, Tipp, weitere Suchwörter]
+const EXDB_CALI = [
+  // ---------- Liegestütz ----------
+  ['lswand', 'Wand-Liegestütz', 'Wall Push-up', 'chest_lower', 'triceps delt_front', 'koerper', 'E', 1, 'r', 'puwall', 'Leichtester Einstieg: Hände auf Brusthöhe an die Wand, Körper bleibt ein Brett. Je weiter die Füße weg, desto schwerer.'],
+  ['lsneg', 'Liegestütz-Negative', 'Negative Push-up', 'chest_lower', 'triceps delt_front', 'koerper', 'E', 1, 'r', 'puneg', 'In 3–5 Sekunden ablassen, unten ablegen, auf den Knien wieder hoch.'],
+  ['lsdiaknie', 'Diamant-Liegestütz auf den Knien', 'Knee Diamond Push-up', 'triceps', 'chest_lower delt_front', 'koerper', 'E', 1, 'r', 'pukdia', 'Daumen und Zeigefinger berühren sich unter der Brust, Ellenbogen nah am Körper.'],
+  ['lseng', 'Enge Liegestütz', 'Close-Grip Push-up', 'triceps', 'chest_lower delt_front', 'koerper', 'D', 1, 'r', 'pu', 'Hände schulterbreit oder enger, Ellenbogen streifen am Körper entlang.', 'narrow push up trizeps'],
+  ['lsarchk', 'Archer-Liegestütz auf den Knien', 'Knee Archer Push-up', 'chest_lower', 'triceps delt_front', 'koerper', 'D', 1, 'r', 'puarch', 'Wie der Archer, nur mit Knien am Boden — guter Test, ob du bereit für die volle Variante bist.'],
+  ['lssphinx', 'Sphinx-Liegestütz', 'Sphinx Push-up', 'triceps', 'delt_front chest_lower abs', 'koerper', 'C', 0, 'r', 'pusphinx', 'Hände vor den Schultern, Unterarme senken und wieder hochdrücken. Ellenbogen bleiben eng.'],
+  ['lsrus', 'Russischer Liegestütz', 'Russian Push-up', 'chest_lower', 'triceps delt_front', 'koerper', 'C', 1, 'r', 'purus', 'Unten nach hinten auf die Unterarme schieben und wieder nach vorn, dann hochdrücken.'],
+  ['lsband', 'Liegestütz mit Widerstandsband', 'Band-Resisted Push-up', 'chest_lower', 'triceps delt_front', 'band', 'C', 1, 'r', 'puband', 'Band über den oberen Rücken, Enden unter den Händen — oben wird es am schwersten.'],
+  ['lspseudk', 'Pseudo-Planche-Liegestütz auf den Knien', 'Knee Pseudo Planche Push-up', 'delt_front', 'chest_lower triceps', 'koerper', 'D', 1, 'r', 'pppuk', 'Hände Richtung Hüfte setzen, Schultern bleiben immer vor den Händen.'],
+  ['lssuper', 'Superman-Liegestütz', 'Superman Push-up', 'chest_lower', 'triceps delt_front abs lower_back', 'koerper', 'A', 1, 'r', 'pusuper', 'Explosiv abdrücken, bis Hände und Füße fliegen und die Arme nach vorn zeigen. Weicher Boden.'],
+  ['lsklatschr', 'Klatsch-Liegestütz hinter dem Rücken', 'Behind-the-Back Clap Push-up', 'chest_lower', 'triceps delt_front', 'koerper', 'B', 1, 'r', 'puclapb', 'Erst sicher, wenn normale Klatsch-Liegestütz locker 8-mal gehen. Hände rechtzeitig zurück.'],
+  ['ls1inc', 'Einarmiger Liegestütz, Hand erhöht', 'Incline One-Arm Push-up', 'chest_lower', 'triceps delt_front obliques', 'koerper', 'C', 1, 'r', 'pu1inc', 'Hand auf Bank oder Kasten, Füße breit. Erhöhung Schritt für Schritt senken.'],
+  // ---------- Dips ----------
+  ['dipshr', 'Schulterblatt-Dips', 'Scapular Dips', 'upper_back', 'chest_lower triceps', 'ringe', 'E', 0, 'r', 'dipshr', 'Arme bleiben gestreckt: Schultern zu den Ohren sinken lassen, dann aktiv nach unten drücken.', 'dip shrugs support shrugs skapula'],
+  ['dipgew', 'Dips mit Gewicht', 'Weighted Dips', 'chest_lower', 'triceps delt_front', 'ringe', 'B', 1, 'r', 'dipw', 'Ab etwa 12 sauberen Dips sinnvoll. Gewicht hängt ruhig, kein Schwung.'],
+  ['dipexpl', 'Explosive Dips', 'Explosive Dips', 'chest_lower', 'triceps delt_front', 'ringe', 'B', 1, 'r', 'dipexp', 'Kontrolliert runter, oben so schnell drücken, dass die Hände kurz leicht werden.', 'plyo dips'],
+  ['dipruss', 'Russische Dips', 'Russian Dips', 'triceps', 'chest_lower delt_front', 'ringe', 'B', 1, 'r', 'diprus', 'Unten nach hinten auf die Unterarme gleiten, wieder nach vorn und hochdrücken. Hilft beim Muscle-Up.'],
+  ['dipimp', 'Impossible Dips', 'Impossible Dips', 'triceps', 'chest_lower delt_front', 'ringe', 'A', 1, 'r', 'dipimp', 'Ohne Vorlage aus den Unterarmen in den Stütz. Ellenbogen brauchen lange Vorbereitung.'],
+  ['dipbulg', 'Bulgarische Ring-Dips', 'Bulgarian Ring Dips', 'chest_lower', 'triceps delt_front', 'ringe', 'B', 1, 'r', 'dipbulg', 'Ellenbogen gehen unten weit nach außen. Nur so tief, wie die Schulter ruhig bleibt.'],
+  ['dipringneg', 'Ring-Dips-Negative', 'Negative Ring Dips', 'chest_lower', 'triceps delt_front', 'ringe', 'C', 1, 'r', 'dipringneg', 'Oben im stabilen Stütz starten, 3–5 Sekunden senken, Ringe am Körper.'],
+  ['ringtri', 'Trizepsstrecken an Ringen', 'Ring Triceps Extension', 'triceps', 'abs chest_lower', 'ringe', 'C', 0, 'r', 'ringtri', 'Schräg stützen, nur die Ellenbogen beugen. Ringe höher hängen = leichter.'],
+  // ---------- Planche ----------
+  ['pleanr', 'Planche Lean an Ringen', 'Ring Planche Lean', 'delt_front', 'chest_lower triceps abs', 'ringe', 'B', 0, 'h', 'pleanr', 'Ringe tief, Schultern langsam nach vorn. Arme bleiben durchgestreckt.'],
+  ['bandplan', 'Planche mit Band', 'Band-Assisted Planche', 'delt_front', 'chest_lower triceps abs', 'band', 'B', 0, 'h', 'plband', 'Band von oben um die Hüfte. So lässt sich die volle Körperlinie früh üben.'],
+  ['olplan', 'Planche einbeinig', 'One-Leg Planche', 'delt_front', 'chest_lower triceps abs', 'koerper', 'B', 0, 'h', 'plone', 'Ein Bein gestreckt, eins angezogen. Seiten wechseln, Hüfte auf Schulterhöhe.'],
+  ['halfplan', 'Half-Lay Planche', 'Half-Lay Planche', 'delt_front', 'chest_lower triceps abs glutes', 'koerper', 'A', 0, 'h', 'plhalf', 'Oberschenkel gestreckt, Unterschenkel nach oben gebeugt — verkürzt den Hebel vor der vollen Planche.'],
+  ['stplanpu', 'Straddle-Planche-Liegestütz', 'Straddle Planche Push-up', 'delt_front', 'chest_lower triceps abs', 'koerper', 'A', 1, 'r', 'plstrpu', 'Körper sinkt parallel zum Boden. Erst, wenn du die Straddle Planche etwa 8 Sekunden hältst.'],
+  ['fplanpu', 'Planche-Liegestütz (voll)', 'Full Planche Push-up', 'delt_front', 'chest_lower triceps abs glutes', 'koerper', 'A', 1, 'r', 'plfullpu', 'Beine geschlossen, ganze Linie bleibt waagerecht. Wenige, saubere Wiederholungen.'],
+  ['planhs', 'Planche zum Handstand drücken', 'Planche Press to Handstand', 'delt_front', 'triceps chest_lower abs traps', 'koerper', 'A', 1, 'r', 'plpress', 'Arme gestreckt, Körper als Brett nach oben drehen. Höchste Druckkraft nötig.'],
+  ['plan1', 'Einarmige Planche', 'One-Arm Planche', 'delt_front', 'obliques triceps chest_lower abs', 'koerper', 'A', 0, 'h', 'pl1', 'Extrem-Skill: Gewicht über eine Hand schieben, Beine weit gegrätscht.'],
+  ['maltese', 'Maltese (Ringe)', 'Maltese', 'delt_front', 'chest_lower biceps abs', 'ringe', 'A', 0, 'h', 'maltese', 'Waagerechter Körper, Arme weit außen. Bizepssehne und Schulter über Jahre aufbauen.', 'malteser'],
+  // ---------- Handstand ----------
+  ['hsbox', 'Pike-Handstand an der Box', 'Box Pike Handstand Hold', 'delt_front', 'triceps traps abs', 'koerper', 'D', 0, 'h', 'hspikebox', 'Füße auf der Box, Hüfte über die Schultern. Idealer erster Schritt zum Handstand.'],
+  ['hsshrug', 'Handstand-Shrugs an der Wand', 'Handstand Shrugs', 'traps', 'delt_front upper_back', 'koerper', 'C', 0, 'r', 'hsshr', 'Nur die Schultern bewegen: einsinken, dann lang aus dem Boden schieben.'],
+  ['hstap', 'Handstand mit Schulter-Tippen (Wand)', 'Handstand Shoulder Taps', 'delt_front', 'triceps traps obliques', 'koerper', 'B', 0, 'r', 'hstap', 'Gewicht ruhig auf eine Hand verlagern, mit der anderen kurz die Schulter antippen.'],
+  ['hstoe', 'Zehen-Ablösen im Wandhandstand', 'Wall Handstand Toe Pulls', 'delt_front', 'abs forearm traps', 'koerper', 'C', 0, 'r', 'hstoe', 'Bauch zur Wand, Zehen mit Fingerdruck langsam lösen und kurz frei balancieren.', 'toe pulls heel pulls'],
+  ['hstuck', 'Tuck-Handstand', 'Tuck Handstand', 'delt_front', 'triceps traps abs', 'koerper', 'B', 0, 'h', 'hstuck', 'Aus dem freien Handstand die Knie anziehen — Schultern bleiben offen und hoch.'],
+  ['hswalk', 'Handstandlauf', 'Handstand Walk', 'delt_front', 'triceps traps abs forearm', 'koerper', 'B', 0, 'r', 'hswalk', 'Leicht nach vorn fallen lassen und kleine Schritte setzen. Zähle Schritte als Wiederholungen.', 'auf haenden laufen'],
+  ['hspudef', 'Tiefer Handstand-Liegestütz (Wand)', 'Deficit Handstand Push-up', 'delt_front', 'triceps traps', 'koerper', 'B', 1, 'r', 'hspudef', 'Hände erhöht, Kopf sinkt zwischen die Griffe. Mehr Weg als der normale HSPU.'],
+  ['hspress', 'Press to Handstand (gestreckte Arme)', 'Press to Handstand', 'delt_front', 'abs traps triceps', 'koerper', 'A', 1, 'r', 'press', 'Schultern vor die Hände, Hüfte hoch, dann Beine gegrätscht heben — ohne Sprung.'],
+  ['hspressneg', 'Press-Handstand-Negative', 'Negative Handstand Press', 'delt_front', 'abs traps', 'koerper', 'B', 1, 'r', 'pressneg', 'Aus dem Handstand langsam die Füße zum Boden senken. Bester Aufbau für den Press.'],
+  ['hsbent', 'Handstand mit gebeugten Armen drücken', 'Bent-Arm Press to Handstand', 'delt_front', 'triceps chest_lower abs', 'koerper', 'B', 1, 'r', 'bentpress', 'Aus dem Froschstand hochdrücken: erst Hüfte hoch, dann Beine strecken.'],
+  ['stalder', 'Stalder Press', 'Stalder Press', 'delt_front', 'abs traps triceps', 'koerper', 'A', 1, 'r', 'stalder', 'Vom Grätsch-Stütz in den Handstand. Braucht starke Kompression und offene Hüfte.'],
+  ['hs90', '90°-Liegestütz (Handstand zu Planche)', '90-Degree Push-up', 'delt_front', 'triceps chest_lower abs', 'koerper', 'A', 1, 'r', 'hs90', 'Vom Handstand in die gebeugte Waagerechte senken und zurückdrücken.', '90 degree hold'],
+  ['hsring', 'Handstand an den Ringen', 'Ring Handstand', 'delt_front', 'triceps traps abs', 'ringe', 'A', 0, 'h', 'hsring', 'Arme anfangs leicht an den Gurten abstützen. Erst mit sicherem Parallettes-Handstand.'],
+  ['hollowb', 'Hollowback-Handstand', 'Hollowback Handstand', 'delt_front', 'traps abs lower_back', 'koerper', 'A', 0, 'h', 'hollowb', 'Schultern öffnen, Brust durchschieben, Beine als Gegengewicht. Viel Schulterbeweglichkeit nötig.'],
+  ['hs1', 'Einarmiger Handstand', 'One-Arm Handstand', 'delt_front', 'obliques traps forearm triceps', 'koerper', 'A', 0, 'h', 'hs1', 'Beine gegrätscht, Gewicht langsam über eine Hand. Erst Fingerspitzen der zweiten Hand entlasten.'],
+  // ---------- Ringe ----------
+  ['crossb', 'Kreuzhang mit Band', 'Band-Assisted Iron Cross', 'lats', 'chest_lower biceps delt_front', 'ringe', 'B', 0, 'h', 'crossb', 'So viel Bandhilfe, dass die Arme gestreckt und die Schultern tief bleiben.'],
+  ['cross', 'Kreuzhang', 'Iron Cross', 'lats', 'chest_lower biceps delt_front', 'ringe', 'A', 0, 'h', 'cross', 'Arme waagerecht und gestreckt. Sehnen brauchen Jahre — nie unaufgewärmt.', 'christushang'],
+  ['icross', 'Umgekehrter Kreuzhang', 'Inverted Cross', 'delt_side', 'delt_front traps triceps', 'ringe', 'A', 0, 'h', 'icross', 'Kopfüber mit waagerechten Armen. Nur mit sicherem Ring-Handstand.'],
+  // ---------- Hängen & Klimmzug ----------
+  ['hang1', 'Einarmiges Hängen', 'One-Arm Hang', 'forearm', 'lats upper_back', 'stange', 'C', 0, 'h', 'hang1', 'Schulter aktiv, nicht ins Gelenk fallen lassen. Anfangs mit zwei Fingern der anderen Hand helfen.'],
+  ['skap1', 'Einarmige Skapula-Klimmzüge', 'One-Arm Scapular Pull-up', 'lats', 'forearm upper_back', 'stange', 'B', 0, 'r', 'scap1', 'Arm bleibt gestreckt, nur das Schulterblatt nach unten ziehen.'],
+  ['fghang', 'Hängen im False Grip', 'False-Grip Hang', 'forearm', 'lats', 'ringe', 'D', 0, 'h', 'pullring', 'Handgelenk über den Ring legen. Basis für den Ring-Muscle-Up.'],
+  ['fgkz', 'Klimmzüge im False Grip', 'False-Grip Pull-up', 'lats', 'forearm biceps', 'ringe', 'C', 1, 'r', 'pullring', 'Der Griff darf beim Strecken nicht verrutschen. Ziehe tief zur Brust.'],
+  ['kzjump', 'Sprung-Klimmzüge', 'Jumping Pull-up', 'lats', 'biceps quads', 'stange', 'E', 1, 'r', 'pulljump', 'Mit den Beinen so viel helfen wie nötig, langsam ablassen.'],
+  ['kzmix', 'Klimmzüge im Zwiegriff', 'Mixed-Grip Pull-up', 'lats', 'biceps upper_back', 'stange', 'C', 1, 'r', 'pullmix', 'Eine Hand im Obergriff, eine im Untergriff. Jede Runde wechseln, damit beide Seiten gleich arbeiten.'],
+  ['kz90', 'Klimmzug bei 90° halten', '90-Degree Pull-up Hold', 'lats', 'biceps forearm', 'stange', 'C', 0, 'h', 'pullball', 'Ellenbogen im rechten Winkel, Körper ruhig. Stärkt genau den schwersten Punkt.', 'lock off'],
+  ['kzhigh', 'Hohe Klimmzüge (bis zum Bauch)', 'High Pull-up', 'lats', 'upper_back biceps', 'stange', 'B', 1, 'r', 'pullwaist', 'So explosiv ziehen, dass die Stange an Bauch oder Hüfte landet. Letzte Stufe vor dem Muscle-Up.'],
+  ['kzclap', 'Klatsch-Klimmzüge', 'Clapping Pull-up', 'lats', 'biceps upper_back forearm', 'stange', 'B', 1, 'r', 'pullclap', 'Oben loslassen, klatschen, sicher greifen. Niedrig über weicher Matte anfangen.'],
+  ['kz360', '360°-Klimmzug', '360 Pull-up', 'lats', 'biceps upper_back obliques', 'stange', 'A', 1, 'r', 'pull360', 'Explosiv hoch, loslassen, ganz drehen, wieder greifen. Nur mit Matte und Erfahrung.'],
+  ['kz1band', 'Einarmiger Klimmzug mit Bandhilfe', 'Band-Assisted One-Arm Pull-up', 'lats', 'biceps forearm obliques', 'stange', 'B', 1, 'r', 'pull1band', 'Freie Hand hält das Band, so tief wie möglich. Hilfe über Wochen verringern.'],
+  ['kz1neg', 'Einarmiger Klimmzug Negative', 'One-Arm Pull-up Negative', 'lats', 'biceps forearm obliques', 'stange', 'A', 1, 'r', 'pull1neg', 'Oben beidarmig starten, eine Hand lösen, 3–5 Sekunden senken. Wenig Volumen, Ellenbogen schonen.'],
+  // ---------- Muscle-up & Schwung ----------
+  ['mutrans', 'Muscle-Up-Übergang an tiefen Ringen', 'Low-Ring Muscle-up Transition', 'chest_lower', 'lats triceps forearm', 'ringe', 'D', 1, 'r', 'mutrans', 'Füße am Boden, im False Grip von der Zug- in die Dip-Position wandern. Technik vor Kraft.'],
+  ['mujump', 'Muscle-Up mit Sprung', 'Jumping Muscle-up', 'lats', 'chest_lower triceps', 'stange', 'C', 1, 'r', 'mujump', 'Niedrige Stange: mit Absprung über die Stange, dann sauber hochdrücken.'],
+  ['mukip', 'Kipping Muscle-Up', 'Kipping Muscle-up', 'lats', 'chest_lower triceps abs', 'stange', 'B', 1, 'r', 'mukip', 'Schwung aus der Hüfte, Stange bleibt nah. Beherrsche vorher strikte hohe Klimmzüge.'],
+  ['muslow', 'Langsamer Muscle-Up', 'Slow Muscle-up', 'lats', 'chest_lower triceps forearm', 'stange', 'A', 1, 'r', 'muslow', 'Ganz ohne Schwung, im False Grip durch den Übergang. Dauer 5 Sekunden oder mehr.'],
+  ['hefesto', 'Hefesto', 'Hefesto', 'biceps', 'delt_rear lats triceps', 'stange', 'A', 1, 'r', 'hefesto', 'Stange hinter dem Körper, Untergriff. Sehr hohe Bizepslast — zuerst mit Füßen am Boden.'],
+  ['pullover', 'Felgaufschwung', 'Pull-over', 'lats', 'abs biceps', 'stange', 'C', 1, 'r', 'pullover', 'Klimmzug und Beine gleichzeitig zur Stange, Hüfte darüber rollen.', 'pull over stange'],
+  ['uprise', 'Back Uprise', 'Back Uprise', 'lats', 'chest_lower triceps delt_front', 'stange', 'A', 1, 'r', 'uprise', 'Im Rückschwung gestreckte Arme nach unten drücken und in den Stütz kommen.', 'stemme rueckwaerts'],
+  ['kip', 'Kippe an der Stange', 'Glide Kip', 'lats', 'abs triceps delt_front', 'stange', 'B', 1, 'r', 'kip', 'Vorschwingen, Füße zur Stange, dann mit gestreckten Armen hochdrücken. Timing ist alles.', 'kippe turnen'],
+  ['lache', 'Lache (Stangensprung)', 'Lache', 'forearm', 'lats abs', 'stange', 'B', 0, 'r', 'lache', 'Von Stange zu Stange schwingen. Klein anfangen, Landezone frei, Matte darunter.', 'parkour'],
+  ['swing360', 'Swing 360', 'Swing 360', 'lats', 'abs forearm obliques', 'stange', 'A', 1, 'r', 'swing360', 'Freestyle: im höchsten Punkt lösen und um die eigene Achse drehen. Nur mit Matte und Anleitung.', 'freestyle'],
+  ['giant', 'Riesenfelge', 'Giant Swing', 'lats', 'abs forearm delt_front', 'stange', 'A', 1, 'r', 'giant', 'Ganze Umdrehung mit gestrecktem Körper. Nur mit Riemchen oder Schlaufen und Trainer lernen.', 'freestyle riesenfelgaufschwung'],
+  // ---------- Front Lever & Back Lever ----------
+  ['tflraise', 'Tuck-Front-Lever-Raises', 'Tuck Front Lever Raises', 'lats', 'abs upper_back', 'stange', 'C', 0, 'r', 'fltuckr', 'Arme gestreckt, aus dem Hang in den Tuck heben. Schultern nach unten drücken.'],
+  ['flband', 'Front Lever mit Band', 'Band-Assisted Front Lever', 'lats', 'abs upper_back delt_rear', 'stange', 'C', 0, 'h', 'flband', 'Band unter Füße oder Hüfte. Zeigt dir früh die richtige Körperlinie.'],
+  ['flneg', 'Front-Lever-Negative', 'Front Lever Negative', 'lats', 'abs upper_back delt_rear', 'stange', 'B', 0, 'r', 'flneg', 'Kopfüber starten, gestreckt durch die Waagerechte senken. 3–5 Sekunden.'],
+  ['atflrow', 'Advanced-Tuck-Front-Lever-Rows', 'Advanced Tuck Front Lever Rows', 'lats', 'upper_back biceps abs', 'stange', 'B', 1, 'r', 'flrowa', 'Rücken flach, Stange zur Hüfte ziehen. Schwerer als im Tuck, leichter als voll.'],
+  ['hlfl', 'Half-Lay Front Lever', 'Half-Lay Front Lever', 'lats', 'abs upper_back delt_rear', 'stange', 'B', 0, 'h', 'flhalf', 'Hüfte gestreckt, Knie gebeugt. Letzte Stufe vor dem vollen Front Lever.'],
+  ['flpull', 'Front-Lever-Klimmzüge (voll)', 'Front Lever Pull-up', 'lats', 'upper_back biceps abs', 'stange', 'A', 1, 'r', 'flrowf', 'Körper bleibt waagerecht, Stange Richtung Hüfte. Kein Abknicken.', 'front lever row'],
+  ['fltouch', 'Front Lever Touch', 'Front Lever Touch', 'lats', 'upper_back delt_rear abs', 'stange', 'A', 0, 'h', 'fltouch', 'Waagerecht hochziehen, bis die Stange den Körper berührt, und halten.'],
+  ['fl1', 'Einarmiger Front Lever', 'One-Arm Front Lever', 'lats', 'obliques abs upper_back', 'stange', 'A', 0, 'h', 'fl1', 'Elite-Skill: Rumpf verhindert das Wegdrehen. Vorher lange Haltezeiten im vollen Lever.'],
+  ['victor', 'Victorian', 'Victorian Cross', 'lats', 'delt_rear upper_back triceps', 'ringe', 'A', 0, 'h', 'victor', 'Waagerecht mit den Armen neben dem Körper. Gehört zu den schwersten Ring-Haltungen überhaupt.'],
+  ['olbl', 'Back Lever einbeinig', 'One-Leg Back Lever', 'lats', 'chest_lower biceps delt_front', 'ringe', 'C', 0, 'h', 'blone', 'Ein Bein lang, eins angezogen. Ellenbogen gestreckt, Druck nach unten.'],
+  ['stbl', 'Straddle Back Lever', 'Straddle Back Lever', 'lats', 'chest_lower biceps delt_front glutes', 'ringe', 'B', 0, 'h', 'blstr', 'Beine gegrätscht, Gesäß fest. Kein Hohlkreuz.'],
+  ['blpull', 'Back-Lever-Pull-outs', 'Back Lever Pull-out', 'lats', 'chest_lower biceps delt_front', 'ringe', 'B', 1, 'r', 'blpull', 'Aus dem German Hang gestreckt in den Back Lever heben.', 'german hang'],
+  ['invdl', 'Kreuzheben kopfüber an der Stange', 'Inverted Deadlift', 'lats', 'lower_back glutes upper_back', 'stange', 'C', 0, 'r', 'invdl', 'Aus der gebeugten Hüfte kopfüber strecken, Stange nah am Bein. Kein Ersatz für schweres Kreuzheben.', 'upside down deadlift'],
+  // ---------- Rudern ----------
+  ['rowsteh', 'Rudern im Stand (Ringe)', 'Standing Ring Row', 'upper_back', 'lats biceps delt_rear', 'ringe', 'E', 1, 'r', 'rowhigh', 'Je aufrechter, desto leichter. Brust zu den Ringen, Schulterblätter zusammen.'],
+  ['rowskap', 'Schulterblatt-Rudern', 'Scapular Rows', 'upper_back', 'delt_rear', 'stange', 'E', 0, 'r', 'rowscap', 'Arme bleiben lang, nur die Schulterblätter zusammenziehen.'],
+  ['rowchin', 'Australian Chin-ups (Untergriff)', 'Australian Chin-up', 'upper_back', 'biceps lats', 'stange', 'D', 1, 'r', 'row', 'Untergriff bringt mehr Bizeps. Körper vom Kopf bis zur Ferse gerade.'],
+  ['rowarchs', 'Archer Australian Pull-ups (Stange)', 'Archer Australian Pull-up', 'upper_back', 'lats biceps', 'stange', 'C', 1, 'r', 'rowarch', 'Zu einer Hand ziehen, der andere Arm bleibt fast gestreckt.'],
+  ['rowtype', 'Typewriter Australian Pull-ups', 'Typewriter Australian Pull-up', 'upper_back', 'lats biceps', 'stange', 'C', 1, 'r', 'rowtype', 'Oben bleiben und die Brust an der Stange von Hand zu Hand schieben.'],
+  // ---------- Rumpf ----------
+  ['hollowt', 'Hollow Hold mit angezogenen Knien', 'Tuck Hollow Hold', 'abs', 'quads', 'koerper', 'E', 0, 'h', 'hollowt', 'Lendenwirbelsäule fest am Boden. Erst dann Beine weiter strecken.'],
+  ['archrock', 'Arch Rocks (Schaukel in Bauchlage)', 'Arch Body Rocks', 'lower_back', 'glutes upper_back', 'koerper', 'D', 0, 'r', 'archr', 'Gesäß fest, Arme und Beine lang. Der Schwung kommt aus der Spannung, nicht aus dem Nacken.'],
+  ['revplank', 'Umgekehrter Stütz', 'Reverse Plank', 'glutes', 'lower_back hamstrings triceps', 'koerper', 'E', 0, 'h', 'revpl', 'Hüfte hoch, Brust offen, Finger zeigen zu den Füßen oder nach außen.'],
+  ['llplank', 'Plank mit langem Hebel', 'Long-Lever Plank', 'abs', 'lats delt_front', 'koerper', 'C', 0, 'h', 'llplank', 'Hände deutlich vor die Schultern. Becken kippen, kein Durchhängen.'],
+  ['compstr', 'Grätsch-Kompression im Sitzen', 'Straddle Compression Lifts', 'abs', 'quads adductors', 'koerper', 'C', 0, 'r', 'compstr', 'Hände weit vorn zwischen den Beinen, Fersen vom Boden heben.'],
+  ['lsit1', 'L-Sit einbeinig', 'One-Leg L-Sit', 'abs', 'triceps quads', 'koerper', 'D', 0, 'h', 'lsit1', 'Ein Bein gestreckt, eins angezogen. Schultern weg von den Ohren.'],
+  ['lhang', 'Hängender L-Sit', 'Hanging L-Sit', 'abs', 'quads forearm lats', 'stange', 'C', 0, 'h', 'hanglsit', 'Beine waagerecht, Schultern aktiv. Knie dürfen anfangs leicht gebeugt sein.'],
+  ['lsits', 'Grätsch-L-Sit', 'Straddle L-Sit', 'abs', 'triceps quads adductors', 'koerper', 'B', 0, 'h', 'lsits', 'Hände vor dem Becken, Beine weit gegrätscht. Vorstufe zum Stalder.'],
+  ['hk2e', 'Knie zu den Ellenbogen (hängend)', 'Hanging Knees to Elbows', 'abs', 'obliques lats forearm', 'stange', 'C', 0, 'r', 'hangk2e', 'Becken einrollen, Knie zu den Ellenbogen führen, langsam ablassen.'],
+  ['atw', 'Around the World (hängend)', 'Around the World', 'obliques', 'abs lats forearm', 'stange', 'A', 0, 'r', 'atw', 'Gestreckte Beine im Kreis führen. Beide Richtungen trainieren.', 'kreisen hang'],
+  ['dftuck', 'Tuck Dragon Flag', 'Tuck Dragon Flag', 'abs', 'lats obliques', 'koerper', 'C', 0, 'r', 'dftuck', 'Gewicht auf den oberen Rücken, Knie angezogen. Rücken rollt nicht ab, sondern bleibt fest.'],
+  ['dfneg', 'Dragon-Flag-Negative', 'Dragon Flag Negative', 'abs', 'lats obliques glutes', 'koerper', 'B', 0, 'r', 'dfneg', 'Gestreckt in 3–5 Sekunden senken, kurz vor der Bank stoppen.'],
+  ['hftuck', 'Tuck Human Flag', 'Tuck Human Flag', 'obliques', 'lats delt_side delt_front', 'stange', 'B', 0, 'h', 'hftuck', 'Unterer Arm drückt, oberer zieht. Knie angezogen, Hüfte auf Schulterhöhe.'],
+  ['hfstr', 'Straddle Human Flag', 'Straddle Human Flag', 'obliques', 'lats delt_side delt_front glute_med', 'stange', 'A', 0, 'h', 'hfstr', 'Beine gegrätscht verkürzen den Hebel. Unterer Arm bleibt gestreckt.'],
+  ['clutch', 'Clutch Flag', 'Clutch Flag', 'obliques', 'biceps lats chest_lower', 'stange', 'C', 0, 'h', 'clutch', 'Stange mit beiden Armen umklammern, Körper zur Seite heben. Einfacher als die Human Flag.'],
+  // ---------- Beine ----------
+  ['sqsumo', 'Sumo-Kniebeuge (Körpergewicht)', 'Bodyweight Sumo Squat', 'adductors', 'quads glutes', 'koerper', 'E', 1, 'r', 'squats', 'Füße breit, Zehen nach außen, Knie folgen den Zehen.'],
+  ['sqarch', 'Archer Squats', 'Archer Squat', 'quads', 'adductors glutes', 'koerper', 'C', 1, 'r', 'archsq', 'Weit stehen, zu einer Seite sinken, anderes Bein fast gestreckt. Gute Brücke zum Pistol Squat.'],
+  ['pistneg', 'Pistol-Squat-Negative', 'Negative Pistol Squat', 'quads', 'glutes', 'koerper', 'C', 1, 'r', 'pistneg', 'Einbeinig langsam absenken, mit beiden Beinen aufstehen.'],
+  ['shrimpb', 'Shrimp Squat für Einsteiger', 'Beginner Shrimp Squat', 'quads', 'glutes', 'koerper', 'C', 1, 'r', 'shrimpb', 'Hinterer Fuß darf frei bleiben, Arme nach vorn. Knie sanft aufsetzen.'],
+  ['pistjump', 'Gesprungener Pistol Squat', 'Jumping Pistol Squat', 'quads', 'glutes calves', 'koerper', 'A', 1, 'r', 'pistjump', 'Aus der tiefen Position abspringen und weich auf demselben Bein landen.'],
+  ['hamwalk', 'Hamstring Walkouts', 'Hamstring Walkouts', 'hamstrings', 'glutes', 'koerper', 'D', 0, 'r', 'hamwalk', 'Aus der Brücke mit kleinen Schritten nach vorn laufen und zurück. Hüfte bleibt oben.'],
+  ['duckwalk', 'Entengang', 'Duck Walk', 'quads', 'glutes calves', 'koerper', 'C', 0, 'r', 'ducks', 'In der tiefen Hocke kleine Schritte. Bei Kniebeschwerden auslassen.'],
+  ['wallsit1', 'Wandsitzen einbeinig', 'Single-Leg Wall Sit', 'quads', 'glutes', 'koerper', 'C', 0, 'h', 'wallsit1', 'Oberschenkel waagerecht, ein Bein nach vorn strecken. Becken bleibt gerade.'],
+  ['horse', 'Reiterstand halten', 'Horse Stance', 'adductors', 'quads glutes', 'koerper', 'D', 0, 'h', 'horse', 'Breiter Stand, Oberkörper aufrecht, so tief wie sauber möglich.', 'pferdestand'],
+  ['kipup', 'Kip-up (Aufspringen vom Boden)', 'Kip-up', 'abs', 'glutes quads delt_front', 'koerper', 'B', 0, 'r', 'kipup', 'Aus der Schulterlage Beine schnell nach oben-vorn schleudern, Füße unter den Körper ziehen. Weicher Boden.', 'kippaufschwung boden'],
+].map(a => ({ id: 'ca_' + a[0], n: a[1], en: a[2], c: 'c', m: a[3].split(' '), s: a[4] ? a[4].split(' ') : [], eq: a[5], tier: a[6], l: { E: 1, D: 1, C: 2, B: 3, A: 3 }[a[6]], x: a[7], k: a[8], img: '', ka: a[9], t: a[10], al: a[11] || '' }));
+// Animation je vorhandener Übung ohne 3D-Ansicht
+const KA_MAP = Object.assign({
+  rls: 'puring', dips: 'dipring', ppls: 'pppu', lshindu: 'puhindu', ls1: 'pu1', sbdips: 'dipbar', rsup: 'sup', plean: 'plean', tplan: 'pltuck', hspu: 'hspu', hsp: 'hs', pikee: 'pikeel', hswall: 'hswall', wallw: 'wallw',
+  kzneg: 'pullneg', rrow: 'rowel', fl: 'fltuck', murg: 'muring', muband: 'muband', muneg: 'muneg', kzarch: 'pullarch', kzexp: 'pullhigh', kztw: 'pulltype', kz1: 'pull1', flrow: 'flrowt', bl: 'bltuck', skin: 'skin', bwtri: 'bodytri',
+  hollow: 'hollowr', wiper: 'wiper', hflag: 'hffull', flut: 'flutter', jkn: 'jack', obcr: 'obcr', plsh: 'putap', shrimp: 'shrimp', revnord: 'revnord', gkick: 'donkey', lstyp: 'putype', lsspid: 'puspid', lspause: 'puslow', lspar: 'pupar', lsrto: 'puring',
+  tigerb: 'tiger', kordip: 'dipkor', dipneg: 'dipneg', dipband: 'dipband', rto: 'supf', frog: 'frog', krahe: 'krahe', atplan: 'pladv', stplan: 'plstr', fplan: 'plfull', plpu: 'pltuckpu', elbowl: 'elbowl', hschest: 'hschest', hsfree: 'hs', hskick: 'hskick',
+  hspuneg: 'hspuneg', hspufree: 'hspufree', kopfst: 'headst', kzcom: 'pullcom', kztuch: 'towel', kzhalt: 'pullhold', kzring: 'pullring', seilkl: 'rope', archrow: 'rowarch', row1: 'row1', activeh: 'acthang', tflh: 'fltuck', atfl: 'fladv', olfl: 'flone',
+  sfl: 'flstr', ffl: 'flfull', flraise: 'flraise', icecream: 'ice', tbl: 'bltuck', fbl: 'blfull', tucklsit: 'lsitt', vsit: 'vsit', manna: 'manna', complift: 'comp', hangob: 'hangob', plankud: 'plankud', ringroll: 'rollring', pistolbox: 'pistbox', dragpis: 'dragon',
+  skatsq: 'shrimpb', curtsy: 'curtsy', nordband: 'nordb', hipthbw: 'hipth', wadebw: 'calf', crabw: 'crab', bridgepu: 'bridge', kls: 'puclap',
+}, Object.fromEntries(EXDB_CALI.map(e => [e.id, e.ka])));
+// ---------- Stufen E–A ----------
+const EX_TIERS = [['E', 'Einsteiger'], ['D', 'Grundlagen'], ['C', 'Fortgeschritten'], ['B', 'Stark'], ['A', 'Elite']];
+const EX_TIER_C = {}; Object.entries({
+  E: 'lsknie lshe irow super kzskap birddog bnkd hang bauch6 plank splank crunch rtw deadbug situp revcr bicy flut llr obcr plsh bwsq gb tib crein bwlunge wallsit gkick clam activeh captain plankud stepbw latlunge curtsy hipthbw wadebw crabw',
+  D: 'ls lsbr lsfe diam pike kzneg kzband kzhalt khr2 hollow hollowh sgb pistolneg bssbw slrdlbw dipneg dipband tucklsit frog krahe ringfp',
+  C: 'bdips kzn chin kzbr kzeng rls lshindu lsspid lspause lspar sbdips rsup plean pikee hswall hsp wallw hschest hskick kopfst elbowl kzring rrow bwcurl bwtri hlr ttb vup jkn sissy cop coss revnord nordband slcurl skatsq pistolbox muband muneg tflh tbl skin lsit complift hangob bridgepu archrow',
+  B: 'kz lsarch lstyp dips lsrto ringfly kordip tigerb ppls hspu hspuneg hsfree kzarch kzcom kztuch kzexp kzl kztw seilkl row1 mu mub murg wiper dflag pistol shrimp nordic dragpis tplan atplan atfl olfl flrow fl bl fbl rto ls1 ringroll vsit flraise icecream',
+  A: 'stplan fplan plpu hspufree kz1 sfl ffl manna hflag',
+}).forEach(([t, l]) => l.split(' ').forEach(id => EX_TIER_C[id] = t));
+function exTier(ex){ if (!ex || ex.c === 'a' || ex.c === 'm') return ''; if (ex.tier) return ex.tier; const t = EX_TIER_C[ex.id]; if (t) return t;
+  if (ex.c === 'c') return ['E', 'D', 'C'][ex.l - 1] || 'D'; if (ex.c === 'h') return ['E', 'C', 'B'][ex.l - 1] || 'D';
+  return ex.l >= 3 ? 'B' : ex.l === 2 ? (ex.x ? 'C' : 'D') : ex.x ? 'D' : 'E'; }   // Kraft: aus Schwierigkeit und Grundübung/Isolation abgeleitet
+// ---------- Skill-Wege: geordnet von leicht nach schwer ----------
+const c_ = s => s.split(' ');
+const EX_PATHS = [
+  ['hs', 'Handstand', c_('ca_hsbox wallw hschest hswall hskick ca_hsshrug ca_hstoe hsfree ca_hstap ca_hswalk ca_hstuck ca_hspressneg ca_hspress ca_stalder ca_hsring ca_hollowb ca_hs1')],
+  ['hspu', 'Handstand-Liegestütz', c_('pike pikee hspuneg hspu ca_hspudef ca_hsbent hspufree ca_hs90')],
+  ['plan', 'Planche', c_('ca_lspseudk plean frog ppls ca_pleanr tplan atplan plpu ca_olplan ca_bandplan stplan ca_halfplan ca_stplanpu fplan ca_fplanpu ca_planhs ca_plan1 ca_maltese')],
+  ['fl', 'Front Lever', c_('activeh tflh ca_tflraise flrow ca_flband atfl ca_atflrow olfl ca_flneg ca_hlfl flraise icecream sfl ffl ca_flpull ca_fltouch ca_victor ca_fl1')],
+  ['bl', 'Back Lever', c_('skin tbl ca_olbl ca_stbl ca_blpull fbl')],
+  ['mu', 'Muscle-Up', c_('ca_mutrans ca_fghang kzn bdips sbdips ca_fgkz ca_mujump muband muneg kzexp ca_kzhigh ca_mukip mub murg ca_muslow')],
+  ['kz', 'Klimmzug', c_('hang kzskap irow ca_kzjump kzhalt kzneg kzband ca_kz90 chin kzn kzbr kzl kz')],
+  ['kz1', 'Einarmiger Klimmzug', c_('ca_hang1 kztuch kzarch kztw ca_skap1 ca_kz1band ca_kz1neg kz1')],
+  ['ls', 'Liegestütz', c_('ca_lswand lshe lsknie ca_lsneg ls lsbr ca_lseng diam lsfe')],
+  ['ls1', 'Einarmiger Liegestütz', c_('ls diam ca_lsarchk ca_ls1inc lsarch lstyp ls1')],
+  ['dip', 'Dips', c_('bnkd ca_dipshr dipneg dipband bdips ca_dipringneg rsup dips rto ca_dipgew ca_dipbulg ca_dipruss ca_dipimp')],
+  ['lsit', 'L-Sit · V-Sit · Manna', c_('complift tucklsit ca_lsit1 ca_lhang lsit ca_compstr ca_lsits vsit manna')],
+  ['dflag', 'Dragon Flag', c_('ca_hollowt hollowh llr ca_dftuck ca_dfneg dflag')],
+  ['flag', 'Human Flag', c_('splank ca_clutch ca_hftuck ca_hfstr hflag')],
+  ['pist', 'Pistol Squat', c_('bwsq bssbw pistolneg ca_sqarch pistolbox ca_pistneg pistol dragpis ca_pistjump')],
+  ['shrimp', 'Shrimp Squat', c_('bwlunge skatsq ca_shrimpb shrimp')],
+  ['nord', 'Nordic Curl', c_('gb ca_hamwalk slcurl nordband nordic')],
+  ['ring', 'Ringe', c_('rls rsup lsrto ringfly dips rto ca_crossb ca_cross ca_icross')],
+  ['free', 'Freestyle & Schwung', c_('ca_pullover ca_kip ca_lache ca_kzclap ca_uprise ca_kz360 ca_swing360 ca_giant')],
+];
+
 // ================= TRAININGSPLAN-BAUER: Speicher, Logik, Verdrahtung =================
 const PB_KEY = 'cutplan_plans_v1', PB_CUSTOM_KEY = 'cutplan_customex_v1';
 const PB_WD = ['mo', 'di', 'mi', 'do', 'fr', 'sa', 'so'];
@@ -5415,12 +5939,12 @@ function pbMobEx(){
   // Der aktive Plan wird beim Start übernommen, bevor die Mobility-Datenbank existiert — dann ohne sie weiter (nicht zwischenspeichern)
   let src; try { src = MOBDB; } catch(e) { return []; }
   if (!Array.isArray(src)) return [];
-  const have = new Set(EXDB.map(e => pbKey(e.n)));
+  const have = new Set(EXDB.concat(EXDB_CALI).map(e => pbKey(e.n)));
   _pbMob = src.filter(m => !have.has(pbKey(m.n))).map(m => ({ id: 'mb_' + m.id, n: m.n, c: 'm', m: [], s: [], eq: 'koerper', l: 1, x: 0, k: m.k === 'f' ? 't' : m.k,
     img: m.img || '', t: m.t, en: '', al: [MOB_CAT[m.c], ...m.r.map(r => MOB_REG[r])].join(' '), mob: m.c, side: m.side, dose: m.dose, q: m.q, reg: m.r }));
   return _pbMob;
 }
-function pbAllEx(){ return EXDB.concat(EXDB3D, pbMobEx(), pbCustomEx()); }
+function pbAllEx(){ return EXDB.concat(EXDB_CALI, EXDB3D, pbMobEx(), pbCustomEx()); }
 function pbById(id){ return pbAllEx().find(e => e.id === id) || null; }
 const pbNorm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 // Suche: ignoriert Groß/klein, Umlaute, Bindestriche, Leerzeichen, Plural-Endungen; kennt englische Namen
@@ -5430,7 +5954,7 @@ function pbHay(ex){ return [ex.n, ex.en, ex.al, PB_MNAME[ex.m[0]], PB_CAT[ex.c],
 // Treffer nur innerhalb eines Wortes (kein „l sit“ in „kabel sitzend“), Plural-/Beugungsendungen werden toleriert
 function pbHit(h, t){ if (!t) return true; const v = [t]; if (t.length >= 3) v.push(t.replace(/s$/, '')); if (t.length > 3) v.push(t.replace(/en$/, ''), t.replace(/e$/, ''), t.replace(/n$/, ''));
   return v.some(x => x.length >= 2 && h.includes(x)); }
-function pbMatch(ex, q){ const h = pbHay(ex), k = pbKey(q); if (pbHit(h, k.replace(/ /g, ''))) return true; const toks = pbKey(String(q).replace(/-/g, ' ')).split(' ').filter(Boolean); return toks.length > 1 && toks.every(t => pbHit(h, t)); }
+function pbMatch(ex, q){ q = String(q).replace(/\b([lv])[- ]sit/gi, '$1sit'); const h = pbHay(ex), k = pbKey(q); if (pbHit(h, k.replace(/ /g, ''))) return true; const toks = pbKey(String(q).replace(/-/g, ' ')).split(' ').filter(Boolean); return toks.length > 1 && toks.every(t => pbHit(h, t)); }
 function pbVideoUrl(ex){ return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.q ? ex.q : ex.en ? ex.en + ' exercise proper form' : ex.n + ' Übung richtige Ausführung'); }
 function pbExOf(item){
   if (!item) return null;
@@ -5756,7 +6280,7 @@ const PB_ICO = {
   play: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.6v6.8l5.4-3.4z" fill="currentColor"></path></svg>',
 };
 // Bild-Knopf, wenn ein passendes Foto existiert; sonst Info/Video-Knopf
-function pbInfoBtn(ex){ const d3 = ttfFor(ex); return `<button class="pb-imgbtn${d3 ? ' is3d' : ''}" data-act="img" data-id="${ex.id}" aria-label="${d3 ? '3D-Ansicht' : ex.img ? 'Bild' : 'Anleitung und Video'} zu ${pbEsc(ex.n)}">${d3 ? '<b>3D</b>' : ex.img ? PB_ICO.img : PB_ICO.play}</button>`; }
+function pbInfoBtn(ex){ const d3 = ttfFor(ex); if (!d3 && kaClip(ex)) return `<button class="pb-imgbtn isk" data-act="img" data-id="${ex.id}" aria-label="Animation zu ${pbEsc(ex.n)}">${kaThumb(ex)}</button>`; return `<button class="pb-imgbtn${d3 ? ' is3d' : ''}" data-act="img" data-id="${ex.id}" aria-label="${d3 ? '3D-Ansicht' : ex.img ? 'Bild' : 'Anleitung und Video'} zu ${pbEsc(ex.n)}">${d3 ? '<b>3D</b>' : ex.img ? PB_ICO.img : PB_ICO.play}</button>`; }
 let pbUI = null;
 function pbToast(msg){
   let t = document.getElementById('pbToast');
@@ -5791,7 +6315,7 @@ function pbEnsureSheet(){
   const iv = document.createElement('div'); iv.id = 'pbImgOv'; iv.className = 'pb-img-ov'; document.body.appendChild(iv);
   iv.addEventListener('click', e => { if (e.target === iv || e.target.closest('[data-act="imgclose"]')) pbCloseImg(); });
 }
-function pbOpen(){ pbEnsureSheet(); document.getElementById('pbSheet').classList.add('open'); document.body.classList.add('as-lock'); pbRender(); }
+function pbOpen(){ kaTheme(); pbEnsureSheet(); document.getElementById('pbSheet').classList.add('open'); document.body.classList.add('as-lock'); pbRender(); }
 function pbClose(force){
   if (!force && pbUI && pbUI.dirty && !confirm('Planbauer schließen? Nicht gespeicherte Änderungen gehen verloren.')) return;
   const s = document.getElementById('pbSheet'); if (s) s.classList.remove('open'); document.body.classList.remove('as-lock'); pbUI = null;
@@ -5866,19 +6390,22 @@ function pbPickerHTML(sel, wiz){
   const all = pbAllEx(), q = pbNorm(u.q);
   const grpMus = PB_MUSCLES.filter(m => m[2] === u.grp && (!selMus || selMus.has(m[0]))).map(m => m[0]);
   let list = all.filter(ex => {
+    if (!xg(u.grp) && !exFOk(ex, u.f, hist)) return false;
     if (q) return pbMatch(ex, u.q);
+    if (u.f && u.f.p) return true;   // Skill-Ziel gilt über alle Muskelgruppen
     if (xg(u.grp)) return ex.c === xc[u.grp] && (u.grp !== 'dehn' || u.mf === 'all' || (u.mf === 'rout' ? !ex.mob && !ex.id.startsWith('tt_') : u.mf === '3d' ? ex.id.startsWith('tt_') : ex.mob === u.mf));
     if (ex.c === 'a' || ex.c === 'm') return false;
     if (u.grp === 'alle') return !selMus || selMus.has(ex.m[0]);
     const pm = ex.m[0]; if (u.mf !== 'all') return pm === u.mf;
     return grpMus.includes(pm);
   });
-  if (u.cat !== 'alle' && !xg(u.grp) && !q) list = list.filter(ex => ex.c === u.cat);
+  if (u.cat !== 'alle' && !xg(u.grp) && !q && !(u.f && u.f.p)) list = list.filter(ex => ex.c === u.cat);
   const sc = ex => (avail(ex.eq) ? 100 : 0) + (hist[aliasKey(ex.n)] ? 20 : 0) + (ex.x ? 8 : 0) - ex.l;
   const gOf = ex => { const m = PB_MUSCLES.find(x => x[0] === ex.m[0]); return m ? m[2] : 'extra'; }, gIdx = ex => { const i = PB_GROUPS.findIndex(g => g[0] === gOf(ex)); return i < 0 ? 99 : i; };
-  const secs = u.grp === 'alle' && !q;
+  const secs = u.grp === 'alle' && !q && !(u.f && u.f.p);
   const mobOrd = Object.keys(MOB_CAT), mo = ex => ex.mob ? mobOrd.indexOf(ex.mob) : 9;
   if (u.grp === 'dehn' && !q) list.sort((a, b) => mo(a) - mo(b) || (hist[aliasKey(b.n)] ? 1 : 0) - (hist[aliasKey(a.n)] ? 1 : 0) || a.n.localeCompare(b.n, 'de'));
+  else if (u.f && u.f.p) { const o = EX_PATHS.find(p => p[0] === u.f.p)[2]; list.sort((a, b) => o.indexOf(a.id) - o.indexOf(b.id)); }
   else list.sort((a, b) => (secs ? gIdx(a) - gIdx(b) : 0) || sc(b) - sc(a));
   const cnt = g => sel.filter(id => { const ex = pbById(id); return ex && (xg(g) ? ex.c === xc[g] : g === 'alle' ? !(ex.c === 'a' || ex.c === 'm') : PB_MUSCLES.some(m => m[0] === ex.m[0] && m[2] === g)); }).length;
   let lastG = null;
@@ -5888,11 +6415,12 @@ function pbPickerHTML(sel, wiz){
     const meta = ex.mob ? MOB_CAT[ex.mob] + ' · ' + ex.reg.map(r => MOB_REG[r]).slice(0, 3).join(', ') + (ex.side ? ' · je Seite' : '')
       : PB_CAT[ex.c] + ' · ' + (ok ? '' : 'Gerät fehlt: ') + PB_EQ[ex.eq] + (ex.s.length ? ' · auch ' + ex.s.slice(0, 2).map(m => PB_MNAME[m]).join(', ') : '');
     return head + `<div class="pb-ex${ok ? '' : ' dim'}"><button class="pb-chk${on ? ' on' : ''}" data-act="tog" data-id="${ex.id}" aria-pressed="${on}" aria-label="${pbEsc(ex.n)} ${on ? 'abwählen' : 'wählen'}">${on ? PB_ICO.check : ''}</button>
-      <div class="pb-ex-b" data-act="tog" data-id="${ex.id}"><b>${pbEsc(ex.n)}</b><span>${pbEsc(meta)}</span>${h ? `<em>Zuletzt ${pbEsc(h)}</em>` : ''}</div>
-      <span class="pb-lvl" aria-label="Schwierigkeit ${ex.l} von 3">${[1, 2, 3].map(k => `<i class="${k <= ex.l ? 'on' : ''}"></i>`).join('')}</span>
+      <div class="pb-ex-b" data-act="tog" data-id="${ex.id}"><b>${pbEsc(ex.n)}</b>${exEnShow(ex) ? `<span class="ex-en">${pbEsc(exEnShow(ex))}</span>` : ''}<span>${pbEsc(meta)}</span>${h ? `<em>Zuletzt ${pbEsc(h)}</em>` : ''}</div>
+      ${exBadge(ex)}
       ${pbInfoBtn(ex)}</div>`; }).join('');
   return `${wiz ? `<h2 class="pb-h">Übungen wählen</h2><div class="pb-note">Vorschlag aus deinen Antworten${Object.keys(hist).length ? ' — bevorzugt Übungen aus deinem Verlauf' : ''}. Anpassen nach Belieben. <span class="pb-links"><button data-act="repick">Neu vorschlagen</button> · <button data-act="clearpick">Alle abwählen</button></span></div>` : ''}
-    <input class="pb-search" type="search" placeholder="Suchen, z. B. Muscle-Up oder Klimmzug" value="${pbEsc(u.q)}" data-input="q" aria-label="Übung suchen">
+    <input class="pb-search" type="search" placeholder="Deutsch oder Englisch suchen …" value="${pbEsc(u.q)}" data-input="q" aria-label="Übung suchen">
+    ${u.grp === 'dehn' || u.grp === 'ausd' ? '' : exFHTML(u.f = u.f || exF0(), 'pb')}
     ${q ? '' : `<div class="pb-tabs">${groups.map(([g, l]) => { const n = cnt(g); return `<button class="pb-tab${g === u.grp ? ' on' : ''}" data-act="grp" data-v="${g}">${l}${n ? ' · ' + n : ''}</button>`; }).join('')}</div>
     ${u.grp === 'dehn' ? `<div class="pb-chips">${[['all', 'Alle']].concat(Object.entries(MOB_CAT), [['3d', '3D-Übungen'], ['rout', 'Routinen']]).map(([v, l]) => `<button class="pb-chip sm${u.mf === v ? ' on' : ''}" data-act="mf" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
     ${xg(u.grp) ? '' : `<div class="pb-seg">${[['alle', 'Alle'], ['k', 'Kraft'], ['c', 'Calisthenics'], ['h', 'HIIT']].map(([v, l]) => `<button class="${u.cat === v ? 'on' : ''}" data-act="cat" data-v="${v}">${l}</button>`).join('')}</div>
@@ -5928,7 +6456,7 @@ function pbStep4(){
       <p class="pb-p">${sch.why} Bis 1–2 Wiederholungen vor dem Versagen.</p>
       <div class="pb-chips">${Object.entries(PB_SCHEMES).map(([k, s]) => `<button class="pb-chip sm${u.d.ans.ziel === k ? ' on' : ''}" data-act="scheme" data-v="${k}">${u.d.ans.ziel === k ? '✓ ' : ''}${s.label}</button>`).join('')}</div></div>
     ${Object.keys(grp).filter(c => by[c]).map(c => `<div class="pb-sec">${grp[c]}</div><div class="pb-card list">${by[c].map(id => { const it = pbItemFor(id), ex = pbById(id), h = hist[aliasKey(ex.n)];
-      return `<div class="pb-row"><div class="pb-row-h"><b>${pbEsc(ex.n)}</b><span class="pb-tag c-${ex.c}">${PB_CAT[ex.c]}</span></div>${pbItemCtl(it, `data-id="${id}"`)}${h ? `<em class="pb-hist">Zuletzt ${pbEsc(h)}</em>` : ''}${isBodyweightExercise(ex.n) ? '<em class="pb-hist">Körpergewicht wird beim Eintragen automatisch berücksichtigt</em>' : ''}</div>`; }).join('')}</div>`).join('')}`;
+      return `<div class="pb-row"><div class="pb-row-h">${exBadge(ex)}<b>${pbEsc(ex.n)}</b><span class="pb-tag c-${ex.c}">${PB_CAT[ex.c]}</span></div>${pbItemCtl(it, `data-id="${id}"`)}${h ? `<em class="pb-hist">Zuletzt ${pbEsc(h)}</em>` : ''}${isBodyweightExercise(ex.n) ? '<em class="pb-hist">Körpergewicht wird beim Eintragen automatisch berücksichtigt</em>' : ''}</div>`; }).join('')}</div>`).join('')}`;
 }
 // ---------- Schritt 5: Aufteilung ----------
 function pbStep5(){
@@ -5999,7 +6527,7 @@ function pbSessionEdit(s, shared){
         <span class="pb-rowbtns">${ex ? pbInfoBtn(ex) : ''}
         <button class="pb-ib" data-act="mv" data-d="-1" ${a} aria-label="Nach oben" ${i ? '' : 'disabled'}>${PB_ICO.up}</button><button class="pb-ib" data-act="mv" data-d="1" ${a} aria-label="Nach unten" ${i < s.ex.length - 1 ? '' : 'disabled'}>${PB_ICO.down}</button><button class="pb-ib del" data-act="rm" ${a} aria-label="Entfernen">${PB_ICO.x}</button></span></div>
         ${pbItemCtl(it, a)}
-        <div class="pb-swaprow"><button class="pb-swap" data-act="swap" ${a}>${PB_ICO.swap}<span>Übung tauschen</span></button></div>
+        <div class="pb-swaprow">${ex && exTier(ex) ? `<span class="ex-tl">${exBadge(ex)}${EX_TIER_N[exTier(ex)]}</span>` : ''}<button class="pb-swap" data-act="swap" ${a}>${PB_ICO.swap}<span>Übung tauschen</span></button></div>
         ${pbUI && pbUI.swapAsk && pbUI.swapAsk.it === it ? pbSwapAskHTML(pbUI.swapAsk) : ''}</div>`; }).join('')}
     <div class="pb-cxrow"><button class="pb-btn2 acc" data-act="add" data-sid="${s.id}">+ Übung hinzufügen</button></div></div>`;
 }
@@ -6214,7 +6742,7 @@ function ttfEnsure(){
   el.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">3D-ANSICHT</span><button class="pb-close" data-tt="close" aria-label="Schließen">${PB_ICO.x}</button></div>
     <div class="pb-body ttf-body">
       <h2 class="pb-h" id="ttfTitle"></h2>
-      <p class="ttf-tip" id="ttfTip" hidden></p>
+      <div id="ttfInfo"></div><p class="ttf-tip" id="ttfTip" hidden></p>
       <div class="ttf-stage"><canvas id="ttfCanvas"></canvas><div class="ttf-msg" id="ttfMsg">Lade 3D-Modell …</div></div>
       <div class="ttf-ctl">
         <button class="pb-chip sm" data-tt="play" id="ttfPlay">Pause</button>
@@ -6227,6 +6755,7 @@ function ttfEnsure(){
       <div class="pb-chips" id="ttfMis"></div>
       <div class="ttf-seg" id="ttfSeg" hidden><button class="pb-chip sm on" data-tt="wrong" data-v="1">Falsch</button><button class="pb-chip sm" data-tt="wrong" data-v="0">Richtig</button></div>
       <p class="ttf-hint">Ziehen zum Drehen · zwei Finger zum Zoomen · auf einen Muskel tippen</p>
+      <div id="ttfPath"></div>
       <details class="ttf-lic"><summary>Quelle & Lizenzen</summary>
         <p>3D-Übungen: <b>TalktoFit 3D Exercises</b> von Mustafa Cihat Aykaş — MIT-Lizenz, github.com/cihataykas/talktofit-3d-exercises. Gerätemodelle: <b>gym3d</b> von devteamdrew — MIT-Lizenz. Darstellung: three.js — MIT-Lizenz.
         Die Bewegungen sind aus Schlüsselposen berechnet, nicht gefilmt; Muskelfarben zeigen grob, welche Muskeln arbeiten — keine Messwerte, keine medizinische Beratung.</p>
@@ -6285,7 +6814,7 @@ async function ttfOpen(id){
   ttf = { player: null, map: { id: cid, m: [], f: [] }, ex, sex: localStorage.getItem('cutplan_3dsex') || 'male', sel: 0, mis: null, wrong: true };
   const me = ttf;
   document.querySelectorAll('#ttfSheet [data-tt=sex]').forEach(x => x.classList.toggle('on', x.dataset.v === me.sex));
-  document.getElementById('ttfTitle').textContent = ex.n;
+  document.getElementById('ttfTitle').textContent = ex.n; document.getElementById('ttfInfo').innerHTML = exInfoHTML(ex); document.getElementById('ttfPath').innerHTML = exPathHTML(ex);
   const tip = document.getElementById('ttfTip'); tip.textContent = ex.t || ''; tip.hidden = !ex.t;
   ttfChips();
   document.getElementById('ttfSheet').classList.add('open'); document.body.classList.add('as-lock');
@@ -6293,7 +6822,7 @@ async function ttfOpen(id){
   if (ttf === me) ttfLoad();
 }
 function ttfClose(){
-  const el = document.getElementById('ttfSheet'); if (el) el.classList.remove('open'); document.body.classList.remove('as-lock');
+  const el = document.getElementById('ttfSheet'); if (el) el.classList.remove('open'); exUnlock();
   if (ttf) { try { localStorage.setItem('cutplan_3dsex', ttf.sex); } catch(e) {} if (ttf.player) ttf.player.dispose(); }
   ttf = null;
   // frische Leinwand fürs nächste Mal (WebGL-Kontext freigeben)
@@ -6303,6 +6832,7 @@ function ttfClose(){
 function pbShowImg(id){
   const ex = pbById(id); if (!ex) return;
   if (ttfFor(ex)) return ttfOpen(id);   // v25.0: gibt es eine 3D-Ansicht, ersetzt sie Bild & Video
+  if (kaClip(ex)) return kaOpen(id);    // v31.9: eigene Animation
   const ov = document.getElementById('pbImgOv') || (pbEnsureSheet(), document.getElementById('pbImgOv'));
   const src = i => PB_IMG_BASE + ex.img + '/' + i + '.jpg';
   ov.innerHTML = `<div class="pb-img-card" role="dialog" aria-label="${pbEsc(ex.n)}"><div class="pb-img-h"><b>${pbEsc(ex.n)}</b><button class="pb-close" data-act="imgclose" aria-label="Schließen">${PB_ICO.x}</button></div>
@@ -6319,6 +6849,102 @@ function pbShowImg(id){
   a.onerror = () => { ld.textContent = 'Bild nicht erreichbar — offline?'; };
   clearInterval(pbImgTimer); let s = 0;
   pbImgTimer = setInterval(() => { if (!document.getElementById('pbImgA')) return clearInterval(pbImgTimer); s = 1 - s; a.classList.toggle('hide', s === 1); b.classList.toggle('hide', s === 0); const st = document.getElementById('pbImgStep'); if (st) st.textContent = s ? 'Ende' : 'Start'; }, 1300);
+}
+
+// ---------- Filter (Planer, Übungstausch, Zusatzübung, Bibliothek) ----------
+const EX_TIER_N = Object.fromEntries(EX_TIERS);
+EX_PATHS.forEach(p => p[2] = p[2].map((id, i) => [id, i]).sort((a, b) => 'EDCBA'.indexOf(exTier(exRaw(a[0]))) - 'EDCBA'.indexOf(exTier(exRaw(b[0]))) || a[1] - b[1]).map(x => x[0]));
+function exRaw(id){ return EXDB_CALI.find(e => e.id === id) || EXDB.find(e => e.id === id) || null; }
+const EX_PATH_OF = {}; EX_PATHS.forEach(p => p[2].forEach(id => (EX_PATH_OF[id] = EX_PATH_OF[id] || []).push(p[0])));
+const EX_MV = [['hp', 'Waagerecht drücken'], ['vp', 'Senkrecht drücken'], ['hz', 'Waagerecht ziehen'], ['vz', 'Senkrecht ziehen'], ['kn', 'Kniebeuge'], ['hh', 'Hüfte & Rückseite'], ['co', 'Rumpf'], ['ar', 'Arme & Griff'], ['wa', 'Waden & Schienbein']];
+const EX_ART = [['dyn', 'Dynamisch'], ['hold', 'Halten (statisch)'], ['neg', 'Negativ'], ['exp', 'Explosiv'], ['uni', 'Einseitig']];
+const EX_ST = [['alt', 'Schon trainiert'], ['neu', 'Neu für mich'], ['ani', 'Mit Animation / 3D']];
+function exMove(ex){ const p = EX_PATH_OF[ex.id] || [], m = ex.m[0] || '';
+  if (p.includes('plan') || p.includes('dip')) return 'hp'; if (p.includes('fl')) return m === 'lats' && /hängen/i.test(ex.n) ? 'vz' : 'hz'; if (p.includes('hs') || p.includes('hspu')) return 'vp';
+  if (m.startsWith('chest')) return 'hp'; if (m === 'delt_front' || m === 'delt_side') return 'vp'; if (m === 'lats') return /ruder|row/i.test(ex.n + ' ' + ex.en) ? 'hz' : 'vz'; if (m === 'upper_back' || m === 'delt_rear' || m === 'traps') return 'hz';
+  if (m === 'quads' || m === 'adductors') return 'kn'; if (['glutes', 'glute_med', 'hamstrings', 'lower_back'].includes(m)) return 'hh'; if (m === 'abs' || m === 'obliques') return 'co'; if (m === 'calves' || m === 'tibialis') return 'wa';
+  if (m === 'triceps' && ex.x) return 'hp'; return m ? 'ar' : ''; }
+function exArt(ex){ const n = ex.n + ' ' + (ex.en || ''), o = [];
+  if (ex.k === 'h') o.push('hold'); if (/negativ|exzentr|eccentric/i.test(n) && !/negatives langhantel/i.test(n)) o.push('neg');
+  if (/explos|klatsch|clap|sprung|jump|plyo|kipping|swing|lache|360|uprise|superman push|kip-up/i.test(n)) o.push('exp'); if (/einarm|einbein|one[- ]arm|one[- ]leg|single|pistol|shrimp|bulgarian|skater|archer/i.test(n)) o.push('uni');
+  if (!o.includes('hold')) o.push('dyn'); return o; }
+// Englischer Name zur Anzeige (Suchwörter wie „tutorial“ weg)
+const EX_EN = { lsfe: 'Decline Push-up', bdips: 'Parallel Bar Dips', ls1: 'One-Arm Push-up', irow: 'Australian Pull-up (Inverted Row)', super: 'Superman Hold', kz1: 'One-Arm Pull-up', lsarch: 'Archer Push-up', lspar: 'Deficit Parallettes Push-up', hanghold: '' };
+function exEn(ex){ if (!ex || !ex.en) return ''; if (EX_EN[ex.id]) return EX_EN[ex.id]; if (/[A-Z]/.test(ex.en)) return ex.en; return ex.en.replace(/\b(calisthenics|tutorial|technique|progression|beginner|exercise)\b/g, '').replace(/\s+/g, ' ').trim().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/Pull Up/g, 'Pull-up').replace(/Push Up/g, 'Push-up').replace(/Chin Up/g, 'Chin-up').replace(/Muscle Up/g, 'Muscle-up').replace(/Sit Up/g, 'Sit-up').replace(/L Sit/g, 'L-Sit').replace(/V Sit/g, 'V-Sit'); }
+function exEnShow(ex){ const e = ex && ex.c === 'c' ? exEn(ex) : ''; return e && pbKey(e).replace(/ /g, '') !== pbKey(ex.n).replace(/ /g, '') ? e : ''; }
+function exBadge(ex){ const t = exTier(ex); return t ? `<span class="ex-t t-${t}" title="Stufe ${t}: ${EX_TIER_N[t]}" aria-label="Stufe ${t}, ${EX_TIER_N[t]}">${t}</span>` : ''; }
+const exF0 = () => ({ t: [], a: [], mv: [], eq: [], p: '', s: [], open: false });
+function exFN(f){ return f ? f.t.length + f.a.length + f.mv.length + f.eq.length + f.s.length + (f.p ? 1 : 0) : 0; }
+function exFOk(ex, f, hist){ if (!exFN(f)) return true;
+  if (f.t.length && !f.t.includes(exTier(ex))) return false; if (f.eq.length && !f.eq.includes(ex.eq)) return false; if (f.mv.length && !f.mv.includes(exMove(ex))) return false;
+  if (f.a.length) { const a = exArt(ex); if (!f.a.every(x => a.includes(x))) return false; } if (f.p && !(EX_PATH_OF[ex.id] || []).includes(f.p)) return false;
+  if (f.s.length) { const h = !!hist[aliasKey(ex.n)]; if (f.s.includes('alt') && !f.s.includes('neu') && !h) return false; if (f.s.includes('neu') && !f.s.includes('alt') && h) return false; if (f.s.includes('ani') && !ttfFor(ex) && !kaClip(ex)) return false; }
+  return true; }
+function exFHTML(f, w){ const n = exFN(f), ch = (k, v, l, on, c) => `<button class="pb-chip sm${on ? ' on' : ''}${c ? ' ' + c : ''}" data-xf="${k}" data-v="${v}" data-w="${w}" aria-pressed="${on}">${l}</button>`, grp = (t, k, a) => `<div class="xf-g"><span>${t}</span><div class="pb-chips">${a.map(([v, l]) => ch(k, v, l, k === 'p' ? f.p === v : f[k].includes(v))).join('')}</div></div>`;
+  return `<div class="xf"><div class="xf-top"><div class="xf-tiers" role="group" aria-label="Stufe">${EX_TIERS.map(([t, l]) => `<button class="xf-t t-${t}${f.t.includes(t) ? ' on' : ''}" data-xf="t" data-v="${t}" data-w="${w}" aria-pressed="${f.t.includes(t)}" aria-label="Stufe ${t}: ${l}"><b>${t}</b></button>`).join('')}</div>
+    <button class="xf-btn${f.open ? ' on' : ''}" data-xf="open" data-w="${w}" aria-expanded="${f.open}">Filter${n ? ' · ' + n : ''}</button></div>
+    ${f.open ? `<div class="xf-p"><div class="xf-leg">${EX_TIERS.map(([t, l]) => `<span><i class="ex-t t-${t}">${t}</i>${l}</span>`).join('')}</div>${grp('Skill-Ziel', 'p', EX_PATHS.map(p => [p[0], p[1]]))}${grp('Bewegung', 'mv', EX_MV)}${grp('Ausführung', 'a', EX_ART)}${grp('Gerät', 'eq', Object.entries(PB_EQ))}${grp('Mein Stand', 's', EX_ST)}</div>` : ''}
+    ${n ? `<button class="pb-link xf-clr" data-xf="clr" data-w="${w}">Filter zurücksetzen</button>` : ''}</div>`; }
+const EX_FW = { pb: [() => pbUI, () => pbRerender()], sw: [() => swUI, () => swRender()], xt: [() => xtUI, () => xtRender()], lib: [() => libUI, () => libRender()] };
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-xf]'); if (!b) return; const W = EX_FW[b.dataset.w], u = W && W[0](); if (!u) return; ev.preventDefault(); ev.stopPropagation();
+  const f = u.f = u.f || exF0(), k = b.dataset.xf, v = b.dataset.v;
+  if (k === 'open') f.open = !f.open; else if (k === 'clr') { const o = f.open; u.f = exF0(); u.f.open = o; } else if (k === 'p') f.p = f.p === v ? '' : v; else f[k] = f[k].includes(v) ? f[k].filter(x => x !== v) : f[k].concat(v);
+  if (u.max) u.max = 60; W[1](); }, true);
+// ---------- Detailblatt: Animation, Technik, Skill-Weg ----------
+let kaUI = null, kaRaf = 0;
+function exUnlock(){ if (!document.querySelector('.pb-ov.open, .sheet.open')) document.body.classList.remove('as-lock'); }
+function exPathHTML(ex, tap){ const ps = (EX_PATH_OF[ex.id] || []); if (!ps.length) return ''; const hist = pbHistInfo();
+  return ps.map(k => { const p = EX_PATHS.find(x => x[0] === k), i = p[2].indexOf(ex.id), a = Math.max(0, Math.min(i - 1, p[2].length - 4));
+    return `<div class="pb-sec">Weg: ${p[1]}<span class="pb-sec-r">Schritt ${i + 1} von ${p[2].length}</span></div><div class="ka-path">${p[2].slice(a, a + 4).map(id => { const e = pbById(id); return e ? `<button class="ka-st${id === ex.id ? ' on' : ''}" data-xo="${id}">${exBadge(e)}<span>${pbEsc(e.n)}</span>${hist[aliasKey(e.n)] ? '<em>✓ trainiert</em>' : id === ex.id ? '<em>diese Übung</em>' : ''}</button>` : ''; }).join('')}</div>`; }).join(''); }
+function exInfoHTML(ex){ const t = exTier(ex), e = exEnShow(ex); return `<div class="ka-meta">${t ? `${exBadge(ex)}<b>${EX_TIER_N[t]}</b>` : ''}${e ? `<span>${pbEsc(e)}</span>` : ''}</div>`; }
+function kaOpen(id){
+  const ex = pbById(id), c = kaClip(ex); if (!c) return; kaTheme();
+  let el = document.getElementById('kaSheet'); if (!el) { el = document.createElement('div'); el.id = 'kaSheet'; el.className = 'pb-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el);
+    el.addEventListener('click', ev => { const b = ev.target.closest('[data-ka]'); if (!b || !kaUI) return; const a = b.dataset.ka;
+      if (a === 'close') return kaClose(); if (a === 'play') { kaUI.on = !kaUI.on; b.textContent = kaUI.on ? 'Pause' : 'Abspielen'; return; }
+      if (a === 'slow') { kaUI.sp = kaUI.sp === 1 ? 0.5 : 1; b.classList.toggle('on', kaUI.sp !== 1); return; } if (a === 'add') { const x = kaUI.ex; kaClose(); libClose(); try { switchTab('train'); showView('progress'); } catch(e) {} return xtAddEx(x.n, xtDefaultSets(x), null); } }); }
+  el.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">SO GEHT’S</span><button class="pb-close" data-ka="close" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body"><h2 class="pb-h">${pbEsc(ex.n)}</h2>${exInfoHTML(ex)}
+    <div class="ka-stage" role="img" aria-label="Animation: ${pbEsc(ex.n)}"><svg class="ka" id="kaSvg" viewBox="${kaBox(c).map(x => x.toFixed(1)).join(' ')}"></svg></div>
+    <div class="ttf-ctl"><button class="pb-chip sm" data-ka="play">Pause</button><button class="pb-chip sm" data-ka="slow">Zeitlupe</button><span class="ka-lg"><i class="m1"></i>Hauptmuskel<i class="m2"></i>hilft mit</span></div>
+    <p class="ttf-tip">${pbEsc(ex.t || '')}</p>${ex.m.length ? `<p class="pb-p"><b>Trainiert:</b> ${ex.m.map(m => PB_MNAME[m]).join(', ')}${ex.s.length ? ' · mit: ' + ex.s.map(m => PB_MNAME[m]).join(', ') : ''}<br><b>Gerät:</b> ${PB_EQ[ex.eq] || ''}</p>` : ''}
+    ${exPathHTML(ex)}<div class="pb-cxrow" style="margin-top:16px"><button class="pb-btn2 acc" data-ka="add">+ Heute ins Training</button></div>
+    <a class="pb-vid" href="${pbVideoUrl(ex)}" target="_blank" rel="noopener">${PB_ICO.play}<span><b>Video-Anleitung suchen</b><small>YouTube: „${pbEsc(ex.en || ex.n)}“</small></span></a>
+    <p class="pb-p sm">Vereinfachte Zeichnung des Bewegungsablaufs — ersetzt bei schweren Skills keinen Trainer.</p></div>`;
+  el.classList.add('open'); document.body.classList.add('as-lock'); el.querySelector('.pb-body').scrollTop = 0;
+  kaUI = { ex, c, on: !matchMedia('(prefers-reduced-motion: reduce)').matches, sp: 1, ms: 0, last: 0 }; if (!kaUI.on) { el.querySelector('[data-ka=play]').textContent = 'Abspielen'; kaUI.ms = 99; }
+  cancelAnimationFrame(kaRaf); const svg = document.getElementById('kaSvg'); let drawn = 0; svg.innerHTML = kaDraw(c, kaKeys(c)[c.th !== undefined ? c.th : kaKeys(c).length - 1], ex);
+  const step = ts => { const u = kaUI; if (!u || u.c !== c || !svg.isConnected) return; if (u.last && u.on) u.ms += Math.min(80, ts - u.last) * u.sp; u.last = ts; if (u.on && ts - drawn > 30) { drawn = ts; svg.innerHTML = kaDraw(c, kaPoseAt(c, u.ms), ex); } kaRaf = requestAnimationFrame(step); }; kaRaf = requestAnimationFrame(step);
+}
+function kaClose(){ const el = document.getElementById('kaSheet'); if (el) { el.classList.remove('open'); el.innerHTML = ''; } cancelAnimationFrame(kaRaf); kaUI = null; exUnlock(); }
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-xo]'); if (!b) return; ev.preventDefault(); ev.stopPropagation(); const id = b.dataset.xo, t = document.getElementById('ttfSheet'); if (t && t.classList.contains('open')) ttfClose(); const ex = pbById(id); if (ex && ttfFor(ex)) kaClose(); pbShowImg(id); }, true);
+// ---------- Übungsbibliothek ----------
+let libUI = null;
+function kaTheme(){ const m = (getComputedStyle(document.body).getPropertyValue('--ink') || '').trim(), d = document.createElement('i'); d.style.color = m; document.body.appendChild(d); const c = (getComputedStyle(d).color.match(/[\d.]+/g) || [255, 255, 255]).map(Number); d.remove(); document.documentElement.classList.toggle('ka-light', c[0] * 0.3 + c[1] * 0.6 + c[2] * 0.1 < 128); }   // dunkle Schrift = helles Design
+function libOpen(tab){
+  let el = document.getElementById('libSheet'); if (!el) { el = document.createElement('div'); el.id = 'libSheet'; el.className = 'pb-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">ÜBUNGEN &amp; SKILLS</span><button class="pb-close" data-lib="close" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body" id="libBody"></div>`; document.body.appendChild(el);
+    el.addEventListener('click', ev => { const b = ev.target.closest('[data-lib]'); if (!b || !libUI) return; const a = b.dataset.lib, v = b.dataset.v;
+      if (a === 'close') return libClose(); if (a === 'tab') { libUI.tab = v; document.getElementById('libBody').scrollTop = 0; return libRender(); } if (a === 'cat') { libUI.cat = v; libUI.max = 60; return libRender(); } if (a === 'more') { libUI.max += 120; return libRender(); } });
+    el.addEventListener('input', ev => { if (ev.target.id !== 'libQ' || !libUI) return; libUI.q = ev.target.value; libUI.max = 60; clearTimeout(libUI._t); libUI._t = setTimeout(libList, 160); }); }
+  libUI = { tab: tab || 'path', cat: 'c', q: '', max: 60, f: exF0() }; el.classList.add('open'); document.body.classList.add('as-lock'); libRender(); document.getElementById('libBody').scrollTop = 0;
+}
+function libClose(){ const el = document.getElementById('libSheet'); if (el) el.classList.remove('open'); libUI = null; exUnlock(); }
+function exThumb(ex){ return kaClip(ex) ? `<span class="ka-tb">${kaThumb(ex)}</span>` : `<span class="ka-tb d3">${ttfFor(ex) ? '3D' : PB_ICO.play}</span>`; }
+function libRender(){
+  const u = libUI, box = document.getElementById('libBody'); if (!u || !box) return; const sc = box.scrollTop;
+  const tabs = `<div class="pb-seg lib-seg">${[['path', 'Skill-Wege'], ['list', 'Alle Übungen']].map(([v, l]) => `<button class="${u.tab === v ? 'on' : ''}" data-lib="tab" data-v="${v}">${l}</button>`).join('')}</div>`;
+  if (u.tab === 'path') { const hist = pbHistInfo();
+    box.innerHTML = tabs + `<p class="pb-p">Von leicht nach schwer. Das Häkchen zeigt, was du schon trainiert hast.</p>` + EX_PATHS.map(p => { const ex = p[2].map(pbById).filter(Boolean), done = ex.filter(e => hist[aliasKey(e.n)]).length;
+      return `<div class="lib-p"><div class="lib-ph"><b>${p[1]}</b><span>${done} / ${ex.length}</span></div><div class="lib-row">${ex.map(e => `<button class="lib-c${hist[aliasKey(e.n)] ? ' done' : ''}" data-xo="${e.id}">${exThumb(e)}<span class="lib-ct">${exBadge(e)}${hist[aliasKey(e.n)] ? '<em>✓</em>' : ''}</span><b>${pbEsc(e.n)}</b></button>`).join('')}</div></div>`; }).join('');
+  } else { box.innerHTML = tabs + `<input class="pb-search" id="libQ" type="search" placeholder="Deutsch oder Englisch suchen …" value="${pbEsc(u.q)}" autocomplete="off" aria-label="Übung suchen">
+      <div class="pb-chips lib-cat">${[['c', 'Calisthenics'], ['k', 'Kraft'], ['h', 'HIIT'], ['m', 'Mobility'], ['alle', 'Alle']].map(([v, l]) => `<button class="pb-chip sm${u.cat === v ? ' on' : ''}" data-lib="cat" data-v="${v}">${l}</button>`).join('')}</div>${exFHTML(u.f, 'lib')}<div id="libList"></div>`; libList(); }
+  box.scrollTop = sc;
+}
+function libList(){
+  const u = libUI, box = document.getElementById('libList'); if (!u || !box) return; const hist = pbHistInfo(), T = 'EDCBA';
+  const list = pbAllEx().filter(e => (u.cat === 'alle' || e.c === u.cat || (u.q && u.q.trim().length > 1 && e.c !== 'a')) && (!u.q || pbMatch(e, u.q)) && exFOk(e, u.f, hist)).sort((a, b) => (u.q ? (b.c === u.cat) - (a.c === u.cat) : 0) || (T.indexOf(exTier(a)) - T.indexOf(exTier(b))) || a.n.localeCompare(b.n, 'de'));
+  let last = null; box.innerHTML = `<div class="pb-sec">${list.length} Übungen</div><div class="pb-list">` + list.slice(0, u.max).map(e => { const t = exTier(e), h = !u.q && t && t !== last ? `<div class="pb-sec pb-lsec">Stufe ${t} · ${EX_TIER_N[t]}<span>${list.filter(x => exTier(x) === t).length}</span></div>` : ''; last = t; const en = exEnShow(e);
+    return h + `<button class="lib-r" data-xo="${e.id}">${exThumb(e)}<span class="lib-rt"><b>${pbEsc(e.n)}</b>${en ? `<i>${pbEsc(en)}</i>` : ''}<small>${[e.m[0] ? PB_MNAME[e.m[0]] : PB_CAT[e.c], PB_EQ[e.eq]].filter(Boolean).join(' · ')}${hist[aliasKey(e.n)] ? ' · ✓ trainiert' : ''}</small></span>${exBadge(e)}</button>`; }).join('') + `</div>${list.length > u.max ? `<button class="pb-btn2 lib-more" data-lib="more">Weitere ${Math.min(120, list.length - u.max)} zeigen</button>` : ''}${list.length ? '' : '<div class="pb-empty">Nichts gefunden. Filter lockern oder anders suchen.</div>'}`;
 }
 
 // ---------- Muskelverteilung eines Trainingstags (Training → Tagesbilanz) ----------
@@ -6864,7 +7490,7 @@ function mobRunAction(a){
 function pbShort(name){ const w = String(name || '').split(/[ ·+/]/)[0]; return w.length > 6 ? w.slice(0, 5) + '.' : w; }
 function renderPlanView(){
   const box = document.getElementById('tplanBox'); if (!box) return;
-  const st = pbLoad(), act = pbActivePlan(), p = act || pbOriginalPlan(), s = pbStats(p);
+  kaTheme(); const st = pbLoad(), act = pbActivePlan(), p = act || pbOriginalPlan(), s = pbStats(p);
   const strip = PB_WD.map(k => { const x = pbSessionOf(p, k); return `<div class="pb-wcell${x ? ' k-' + x.kind : ''}"><span>${PB_WDS[k]}</span><b>${x ? pbEsc(pbShort(x.name)) : '–'}</b></div>`; }).join('');
   const plans = st.plans.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0));
   box.innerHTML = `<div class="card accent pb-act">
@@ -6872,6 +7498,7 @@ function renderPlanView(){
       <div class="pb-wstrip">${strip}</div>
       <div class="pb-kpis in"><div><b>${s.avgMin || '–'}</b><span>Ø min Kraft</span></div><div><b>${s.sets}</b><span>Sätze/Woche</span></div><div class="${s.gaps.length ? 'warn' : ''}"><b>${s.gaps.length}</b><span>Lücken</span></div></div>
       <div class="pb-2btn"><button class="pb-btn2" id="pbEditAct">Bearbeiten</button><button class="pb-btn2" id="pbDupAct">Duplizieren</button></div></div>
+    <div class="card pb-new"><button class="pb-newrow" id="exLibBtn"><span class="pb-ni acc ka-ni">${kaThumb(pbById('ffl'))}</span><span><b>Übungen &amp; Skills</b><small>${pbAllEx().filter(e => e.c !== 'a').length} Übungen mit Stufen E bis A, Filtern, Animationen und Skill-Wegen</small></span><i>›</i></button></div>
     <div class="pb-sec">Neuen Plan bauen</div>
     <div class="card pb-new">
       <button class="pb-newrow" id="pbNewWiz"><span class="pb-ni acc">${PB_ICO.check}</span><span><b>Geführt <em>Empfohlen</em></b><small>Fragen, Körper antippen, Übungen wählen — die App verteilt den Rest</small></span><i>›</i></button>
@@ -6887,6 +7514,7 @@ function renderPlanView(){
       <label class="pb-import">Plan aus Datei importieren<input type="file" accept=".json,application/json" id="pbImport" hidden></label></div>
     <p class="pb-p sm">Übungsbilder: free-exercise-db (gemeinfrei). Sie werden nur geladen, wenn du bei einer Übung auf das Bild-Symbol tippst.</p>`;
   const $ = id => document.getElementById(id);
+  $('exLibBtn').onclick = () => libOpen('path');
   $('pbEditAct').onclick = () => pbOpenEditor(p, false);
   $('pbDupAct').onclick = () => { const c = JSON.parse(JSON.stringify(p)); c.id = 'p' + Date.now().toString(36); c.name = p.name + ' (Kopie)'; c.created = c.updated = Date.now(); pbOpenEditor(c, true); };
   $('pbNewWiz').onclick = () => pbOpenWizard();
@@ -7698,21 +8326,23 @@ function swClose(){ const s = document.getElementById('swSheet'); if (s) s.class
 function swRow(o, cur){
   const e = o.e, used = swapHistory(swUI.orig)[o.n];
   const meta = e ? [SW_EQ[e.eq] || '', PB_MNAME[e.m[0]] || ''].filter(Boolean).join(' · ') : 'eigene Übung';
-  return `<button class="sw-row${o.n === cur ? ' on' : ''}" data-sw="pick" data-n="${pbEsc(o.n)}"><span class="sw-t"><b>${pbEsc(o.n)}</b><small>${meta}${used ? ` · <span class="sw-used">schon ${used.n}× als Ersatz</span>` : ''}</small><small class="sw-last">${swapLastTxt(o.n)}</small></span><span class="sw-go">${o.n === cur ? '✓' : '›'}</span></button>`;
+  return `<button class="sw-row${o.n === cur ? ' on' : ''}" data-sw="pick" data-n="${pbEsc(o.n)}"><span class="sw-t"><b>${pbEsc(o.n)}</b><small>${meta}${used ? ` · <span class="sw-used">schon ${used.n}× als Ersatz</span>` : ''}</small><small class="sw-last">${swapLastTxt(o.n)}</small></span>${e ? exBadge(e) : ''}<span class="sw-go">${o.n === cur ? '✓' : '›'}</span></button>`;
 }
 function swRender(){
   const u = swUI; if (!u) return; const body = document.getElementById('swBody');
   const swapped = u.cur !== u.orig, q = pbKey(u.q || '');
   let list;
   if (q) {
-    list = pbAllEx().filter(e => e.c !== 'a' && e.c !== 'm' && e.n !== u.orig && pbMatch(e, u.q)).slice(0, 25).map(e => ({ n: e.n, e }));
+    list = pbAllEx().filter(e => e.c !== 'a' && e.c !== 'm' && e.n !== u.orig && pbMatch(e, u.q) && exFOk(e, u.f, exFN(u.f) ? pbHistInfo() : {})).slice(0, 25).map(e => ({ n: e.n, e }));
     Object.keys(collectAllExercises()).filter(n => !list.some(o => o.n === n) && n !== u.orig && pbKey(n).includes(q)).forEach(n => list.push({ n, e: null }));
-  } else list = swapAlternatives(u.orig, u.today, (typeof currentProgDayKey !== 'undefined' ? dayExercisesOn(currentProgDayKey, u.today) : []).map(e => e.name).filter(n => n !== swapNameOn(u.today, u.orig)));
+  } else if (exFN(u.f)) { const hi = pbHistInfo(), og = pbExOf({ n: u.orig }); list = pbAllEx().filter(e => e.c !== 'a' && e.c !== 'm' && e.n !== u.orig && exFOk(e, u.f, hi) && (u.f.p || !og || !og.m.length || e.m[0] === og.m[0])).slice(0, 60).map(e => ({ n: e.n, e })); }
+  else list = swapAlternatives(u.orig, u.today, (typeof currentProgDayKey !== 'undefined' ? dayExercisesOn(currentProgDayKey, u.today) : []).map(e => e.name).filter(n => n !== swapNameOn(u.today, u.orig)));
   const exact = u.q.trim() && list.some(o => pbKey(o.n) === q);
   body.innerHTML = `<h2 class="pb-h">${pbEsc(u.orig)}</h2>
     <p class="pb-p">Gerät besetzt? Wähle einen Ersatz — <b>nur für heute</b>. Dein Plan bleibt, wie er ist. Der Ersatz bekommt seinen eigenen Verlauf, damit du bei beiden Übungen sauber siehst, ob die Gewichte steigen.</p>
     ${swapped ? `<div class="pb-card sw-cur"><div><small>Heute im Training</small><b>${pbEsc(u.cur)}</b></div><button class="pb-btn2" data-sw="reset">Original zurück</button></div>` : ''}
     <input class="pb-search" type="search" data-swq placeholder="Andere Übung suchen …" value="${pbEsc(u.q)}">
+    ${exFHTML(u.f = u.f || exF0(), 'sw')}
     <div class="pb-sec">${q ? 'Suchergebnis' : 'Passende Alternativen'}<span>${list.length}</span></div>
     <div class="pb-card list">${list.map(o => swRow(o, u.cur)).join('') || '<div class="hx-empty">Keine passende Übung gefunden.</div>'}
       ${u.q.trim() && !exact ? `<button class="sw-row" data-sw="pick" data-n="${pbEsc(u.q.trim())}"><span class="sw-t"><b>„${pbEsc(u.q.trim())}“ als eigene Übung</b><small>neu, mit eigenem Verlauf</small></span><span class="sw-go">›</span></button>` : ''}</div>
@@ -7896,6 +8526,7 @@ function xtRender(){
     ${sug ? `<div class="xt-hint">Tipp: <b>${sug[1]}</b> kommt in deinem Wochenplan zu kurz — ${fmtNum(Math.round(u.gap[0][1] * 2) / 2)} Sätze unter deinem Minimum.</div>` : ''}
     <div class="pb-chips xt-chips">${XT_GROUP_LBL.map(([g, l]) => `<button class="pb-chip sm${u.grp === g ? ' on' : ''}" data-xt="grp" data-g="${g}">${l}</button>`).join('')}</div>
     <input class="pb-search" id="xtQ" placeholder="Übung suchen …" value="${pbEsc(u.q)}" autocomplete="off">
+    ${u.grp === 'dehn' ? '' : exFHTML(u.f = u.f || exF0(), 'xt')}
     <div id="xtList"></div>`;
   xtList();
 }
@@ -7904,14 +8535,15 @@ function xtList(){
   const real = localDateStr(Date.now()), today = dayExercisesOn(currentProgDayKey, real).map(e => pbKey(e.name)), hist = collectAllExercises();
   const q = pbKey(u.q), gm = PB_MUSCLES.filter(m => m[2] === u.grp).map(m => m[0]);
   let list = pbAllEx().filter(e => (u.grp === 'dehn' ? e.c === 'm' : (e.m.length && e.c !== 'a' && e.c !== 'm')) && !today.includes(pbKey(e.n)));
-  list = q ? pbAllEx().filter(e => e.c !== 'a' && (e.m.length || e.c === 'm') && !today.includes(pbKey(e.n)) && pbMatch(e, u.q)) : u.grp === 'dehn' ? list : list.filter(e => gm.includes(e.m[0]));
+  list = q ? pbAllEx().filter(e => e.c !== 'a' && (e.m.length || e.c === 'm') && !today.includes(pbKey(e.n)) && pbMatch(e, u.q)) : u.grp === 'dehn' ? list : list.filter(e => gm.includes(e.m[0]) || (u.f && u.f.p));
+  if (u.grp !== 'dehn' && exFN(u.f)) { const hi = pbHistInfo(); list = list.filter(e => exFOk(e, u.f, hi)); }
   list = list.map(e => ({ e, sc: (hist[e.n] ? 10 + Math.min(10, new Set(hist[e.n].map(x => x.date)).size) : 0) + (e.eq === 'koerper' ? 1 : 0) - (e.l || 1) }))
-    .sort((a, b) => b.sc - a.sc || a.e.n.localeCompare(b.e.n)).slice(0, q ? 30 : u.grp === 'dehn' ? 200 : 25);
+    .sort((a, b) => b.sc - a.sc || a.e.n.localeCompare(b.e.n)).slice(0, q ? 30 : u.grp === 'dehn' ? 200 : exFN(u.f) ? 60 : 25);
   const own = q && !list.some(o => pbKey(o.e.n) === q);
   box.innerHTML = `<div class="pb-sec">${q ? 'Treffer' : XT_GROUP_LBL.find(x => x[0] === u.grp)[1]} <span class="pb-sec-r">${list.length}</span></div>
     <div class="pb-card list">${list.map(({ e }) => { const s = xtDefaultSets(e);
       return `<button class="sw-row" data-xt="add" data-n="${pbEsc(e.n)}" data-s="${pbEsc(s)}"><div class="sw-t"><b>${pbEsc(e.n)}</b>
-        <small>${e.mob ? MOB_CAT[e.mob] + ' · ' + e.reg.map(r => MOB_REG[r]).slice(0, 2).join(', ') : [SW_EQ[e.eq] || '', PB_MNAME[e.m[0]] || ''].filter(Boolean).join(' · ')} · ${pbEsc(s)}</small><small class="sw-last">${swapLastTxt(e.n)}</small></div><span class="sw-go">＋</span></button>`; }).join('') || '<div class="pb-p" style="padding:12px">Nichts gefunden.</div>'}</div>
+        <small>${e.mob ? MOB_CAT[e.mob] + ' · ' + e.reg.map(r => MOB_REG[r]).slice(0, 2).join(', ') : [SW_EQ[e.eq] || '', PB_MNAME[e.m[0]] || ''].filter(Boolean).join(' · ')} · ${pbEsc(s)}</small><small class="sw-last">${swapLastTxt(e.n)}</small></div>${exBadge(e)}<span class="sw-go">＋</span></button>`; }).join('') || '<div class="pb-p" style="padding:12px">Nichts gefunden.</div>'}</div>
     ${own && u.grp !== 'dehn' ? `<div class="pb-sec">„${pbEsc(u.q.trim())}“ als eigene Übung — welcher Muskel?</div><div class="pb-chips">${PB_MUSCLES.filter(m => m[2] === u.grp).map(m => `<button class="pb-chip sm" data-xt="own" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>` : ''}`;
 }
 
@@ -8241,7 +8873,7 @@ function renderTodayEntry(){
         ${copyBtn}
         <div class="qc-acts">
           ${ex.extra || ex.swappedFrom ? '' : `<button class="qc-swapbtn qc-act" data-orig="${ex.name}" title="Gerät besetzt? Nur für heute tauschen">⇄ Tauschen</button>`}
-          ${(() => { try { const x = pbExOf({ n: ex.name }); return x ? (ttfFor(x) ? `<button class="qc-how qc-act" data-pbid="${x.id}"><b class="qc-3d">3D</b><span>So geht's</span></button>` : `<button class="qc-how qc-act" data-pbid="${x.id}">${x.img ? PB_ICO.img : PB_ICO.play}<span>So geht's · ${x.img ? 'Bild &amp; ' : ''}Video</span></button>`) : ''; } catch(e) { return ''; } })()}
+          ${(() => { try { const x = pbExOf({ n: ex.name }); return x ? (ttfFor(x) ? `<button class="qc-how qc-act" data-pbid="${x.id}"><b class="qc-3d">3D</b><span>So geht's</span></button>` : `<button class="qc-how qc-act" data-pbid="${x.id}">${x.img ? PB_ICO.img : PB_ICO.play}<span>So geht's · ${kaClip(x) ? 'Animation' : (x.img ? 'Bild &amp; ' : '') + 'Video'}</span></button>`) : ''; } catch(e) { return ''; } })()}
           ${ex.note ? `<button class="qc-act" type="button" onclick="const t=this.parentElement.nextElementSibling;t.hidden=!t.hidden;this.classList.toggle('on',!t.hidden)">Technik</button>` : ''}
         </div>
         ${ex.note ? `<div class="qc-techbox" hidden>${ex.note}</div>` : ''}
