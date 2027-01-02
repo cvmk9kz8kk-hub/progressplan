@@ -2769,6 +2769,42 @@
 .pb-row-h b.grow{ overflow-wrap:anywhere; }
 .pb-swaprow:has(.ex-tl){ display:flex; align-items:center; justify-content:space-between; } .ex-tl{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--ink-dim); } .ex-tl .ex-t{ width:20px; height:20px; font-size:11px; border-radius:6px; }
 .ka-ni{ background:var(--ka-bg) !important; padding:3px; box-sizing:border-box; } .ka-ni .ka{ width:100%; height:100%; }
+/* v32.0 Ernährungsplan */
+.np-hero h2{ margin:2px 0 4px; font-size:24px; line-height:1.15; letter-spacing:-.01em; } .np-hero p{ margin:0; font-size:13.5px; line-height:1.5; color:var(--ink-dim); } .np-kick{ font-size:12.5px; font-weight:700; color:var(--lime); }
+.np-hh{ display:flex; gap:14px; align-items:center; } .np-hh > svg{ flex:0 0 auto; } .np-hh text{ font-size:15px; font-weight:800; fill:var(--ink); } .nr-b,.nr-v{ fill:none; stroke-width:7; stroke:color-mix(in srgb, var(--ink) 12%, transparent); } .nr-v{ stroke:var(--up); stroke-linecap:round; }
+.np-band{ display:block; width:100%; height:auto; margin-top:12px; } .nb-tr{ fill:color-mix(in srgb, var(--ink) 10%, transparent); } .nb-pa{ fill:color-mix(in srgb, var(--lime) 45%, transparent); } .nb-wo{ fill:var(--amber); opacity:.85; } .nb-me{ fill:var(--bg2); stroke:var(--lime); stroke-width:2.5; } .nb-me.dn{ fill:var(--up); stroke:var(--up); } .nb-ck{ fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; } .nb-su{ fill:none; stroke:var(--sleep); stroke-width:2; } .nb-su.dn{ fill:var(--sleep); } .nb-co{ stroke:var(--down); stroke-width:2; stroke-dasharray:3 3; } .nb-nw{ stroke:var(--ink); stroke-width:2; stroke-linecap:round; } .nb-l{ font-size:10.5px; fill:var(--ink-dim); }
+.np-leg{ display:flex; flex-wrap:wrap; gap:5px 12px; font-size:11.5px; color:var(--ink-dim); } .np-leg span{ display:inline-flex; align-items:center; gap:5px; } .np-leg i{ width:9px; height:9px; border-radius:50%; box-sizing:border-box; } .np-leg .me{ border:2px solid var(--lime); } .np-leg .su{ border:2px solid var(--sleep); } .np-leg .wo{ background:var(--amber); border-radius:3px; } .np-leg .co{ width:0; height:11px; border-radius:0; border-left:2px dashed var(--down); }
+.np-wk{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:14px; } .np-wk button{ border:1px solid transparent; background:none; color:var(--ink-dim); font-size:11.5px; padding:6px 0; border-radius:10px; min-height:58px; cursor:pointer; } .np-wk button.on{ background:color-mix(in srgb, var(--ink) 8%, transparent); color:var(--ink); font-weight:700; } .np-wk i{ display:flex; align-items:flex-end; width:14px; height:26px; margin:5px auto 0; border-radius:5px; background:color-mix(in srgb, var(--ink) 10%, transparent); overflow:hidden; } .np-wk em{ display:block; width:100%; background:var(--sleep); } .np-wl{ font-size:11.5px; color:var(--ink-dim); margin:2px 0 12px; text-align:center; }
+.np-w summary{ cursor:pointer; font-size:14px; } .np-w summary b{ color:var(--amber); } .np-w div{ margin-top:12px; font-size:13.5px; } .np-w p{ margin:3px 0 0; color:var(--ink-dim); line-height:1.5; }
+.np-line{ position:relative; margin:4px 0 8px; } .np-r{ display:grid; grid-template-columns:44px minmax(0,1fr); gap:8px; margin-bottom:10px; } .np-r time{ font-size:13px; font-weight:700; padding-top:16px; color:var(--ink-dim); font-variant-numeric:tabular-nums; }
+.np-c{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; min-width:0; } .np-c.sup{ padding:4px 12px; } .np-c.tr{ border-left:4px solid var(--amber); } .np-c.tr b{ display:block; font-size:15px; } .np-c.tr small{ color:var(--ink-dim); font-size:12.5px; } .np-c.dn{ opacity:.82; } .np-c.hl, .np-s.hl{ box-shadow:0 0 0 2px var(--lime); } .np-s.hl{ border-radius:10px; }
+.np-h{ display:flex; align-items:center; gap:10px; margin-bottom:10px; } .np-h > div{ flex:1; min-width:0; } .np-h b{ font-size:16px; } .np-h small{ display:block; font-size:12px; color:var(--ink-dim); } .np-k{ font-size:12px; color:var(--ink-dim); white-space:nowrap; } .np-k b{ font-size:14px; color:var(--ink); } .np-pb{ margin:-2px 0 10px; }
+.np-ck{ flex:0 0 auto; width:44px; height:44px; margin:-6px; border:0; background:none; padding:7px; cursor:pointer; color:transparent; } .np-ck svg{ display:block; width:30px; height:30px; box-sizing:border-box; padding:5px; border-radius:50%; border:2px solid color-mix(in srgb, var(--ink) 35%, transparent); } .dn > .np-ck svg, .np-c.dn > .np-h .np-ck svg{ background:var(--up); border-color:var(--up); color:#fff; }
+.np-mb{ display:flex; gap:2px; height:7px; border-radius:4px; overflow:hidden; } .np-mb i{ display:block; height:100%; } .np-ml{ display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; font-size:12px; color:var(--ink-dim); } .np-ml span{ display:inline-flex; align-items:center; gap:5px; } .np-ml i{ width:8px; height:8px; border-radius:2px; }
+.np-rc{ display:flex; gap:6px; margin-top:10px; } .np-rb{ flex:1; min-width:0; display:flex; align-items:center; gap:10px; text-align:left; padding:9px 11px; border-radius:12px; border:1px solid var(--line); background:color-mix(in srgb, var(--ink) 5%, transparent); color:var(--ink); cursor:pointer; } .np-rb > span:first-child{ font-size:22px; } .np-rb b{ display:block; font-size:13.5px; line-height:1.25; } .np-rb small{ font-size:12px; color:var(--ink-dim); } .np-ro{ width:44px; border-radius:12px; border:1px solid var(--line); background:none; color:var(--ink); font-size:18px; cursor:pointer; }
+.np-ss{ margin-top:10px; border-top:1px solid var(--line); } .np-s{ display:flex; align-items:center; gap:10px; min-height:50px; } .np-i + .np-s, .np-s + .np-s{ border-top:1px solid var(--line); } .np-sb{ flex:1; min-width:0; text-align:left; border:0; background:none; color:var(--ink); padding:7px 0; cursor:pointer; } .np-sb b{ display:block; font-size:14.5px; } .np-sb small{ font-size:12.5px; color:var(--ink-dim); } .np-sb em{ display:block; font-style:normal; font-size:12px; color:var(--amber); font-weight:700; } .np-s.lt small{ color:var(--amber); font-weight:700; } .np-s.sk{ opacity:.55; } .np-s.dn b{ text-decoration:line-through; text-decoration-thickness:1px; } .np-ch{ font-style:normal; color:var(--ink-dim); font-size:14px; }
+.np-i{ padding:0 0 12px 42px; font-size:13.5px; line-height:1.5; } .np-i p{ margin:6px 0 0; } .np-mx{ color:var(--amber); } .np-ev{ display:inline-block; font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; color:var(--ink-dim); background:color-mix(in srgb, var(--ink) 9%, transparent); } .np-ev.e-stark{ color:var(--up); background:color-mix(in srgb, var(--up) 15%, transparent); } .np-ev.e-mittel{ color:var(--amber); background:color-mix(in srgb, var(--amber) 15%, transparent); }
+.np-src{ display:flex; flex-direction:column; align-items:flex-start; margin-top:4px; } .np-src a{ font-size:12.5px; color:var(--lime); text-decoration:none; padding:5px 0; }
+.np-log{ width:100%; min-height:42px; margin-top:10px; border-radius:12px; border:1px dashed var(--line); background:none; color:var(--ink); font-size:13.5px; font-weight:700; cursor:pointer; }
+.np-now{ display:grid; grid-template-columns:44px 1fr; gap:8px; align-items:center; margin:2px 0 10px; } .np-now span{ font-size:12.5px; font-weight:800; color:var(--lime); font-variant-numeric:tabular-nums; } .np-now i{ height:2px; background:var(--lime); border-radius:1px; }
+.np-kn{ font-size:13.5px; line-height:1.5; } .np-kn p{ margin:8px 0 0; } .np-kn details + details{ border-top:1px solid var(--line); } .np-kn summary{ display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:46px; cursor:pointer; list-style:none; } .np-kn summary::-webkit-details-marker{ display:none; } .np-kn details[open]{ padding-bottom:10px; } .np-kn details p{ margin:0; color:var(--ink-dim); }
+.np-tp{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; } .np-tp button{ display:flex; flex-direction:column; gap:4px; text-align:left; padding:14px; border-radius:16px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; } .np-tp button.on{ border-color:var(--lime); box-shadow:inset 0 0 0 1px var(--lime); } .np-tp span{ font-size:26px; } .np-tp b{ font-size:15px; line-height:1.25; } .np-tp small{ font-size:12.5px; line-height:1.4; color:var(--ink-dim); flex:1; } .np-tp em{ font-style:normal; font-size:12px; font-weight:700; color:var(--lime); }
+.pb-seg.np-seg{ grid-template-columns:repeat(3,1fr); margin-top:0; } .np-seg button:disabled{ opacity:.4; }
+.np-t3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:14px; } .np-t3 label{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; min-width:0; } .np-t3 span{ display:block; font-size:12px; color:var(--ink-dim); margin-bottom:6px; white-space:nowrap; }
+#npSheet input[type=time], #npSheet input[type=text], #npSheet select{ box-sizing:border-box; width:100%; min-width:0; min-height:40px; border-radius:10px; border:1px solid var(--line); background:var(--bg2); color:var(--ink); font:600 16px inherit; font-family:inherit; padding:6px 8px; -webkit-appearance:none; appearance:none; } #npSheet .np-t3 input{ border:0; background:none; padding:0; font-size:18px; font-weight:800; }
+.np-me > div{ display:grid; grid-template-columns:92px minmax(0,1fr) auto; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); } .np-me small{ display:block; font-size:12px; color:var(--ink-dim); margin-top:4px; }
+.np-se{ display:grid; gap:10px; margin-top:12px; } .np-se .card{ margin:0; } .np-sh{ display:flex; align-items:center; gap:10px; } .np-sh b{ flex:1; font-size:15.5px; min-width:0; overflow-wrap:anywhere; } .np-sh span{ font-weight:800; font-variant-numeric:tabular-nums; color:var(--lime); } .np-sf{ display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:8px; margin:10px 0 8px; } .np-sf .w{ grid-column:1 / -1; } .np-sf label span{ display:block; font-size:12px; color:var(--ink-dim); margin-bottom:4px; } .np-se small{ font-size:12.5px; line-height:1.45; color:var(--ink-dim); display:block; }
+.np-tg{ display:flex; align-items:center; gap:12px; margin-top:10px; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--card); } .np-tg span{ flex:1; } .np-tg b{ display:block; font-size:15px; } .np-tg small{ font-size:12.5px; color:var(--ink-dim); } .np-tg input{ width:24px; height:24px; accent-color:var(--lime); }
+.np-fl{ display:flex; gap:7px; overflow-x:auto; margin:10px -16px 0; padding:0 16px 2px; scrollbar-width:none; } .np-fl::-webkit-scrollbar{ display:none; } .np-fl .pb-chip{ flex:0 0 auto; white-space:nowrap; }
+.np-rg{ display:grid; grid-template-columns:repeat(auto-fill, minmax(158px,1fr)); gap:10px; margin-top:10px; } .np-rg > button{ display:flex; flex-direction:column; gap:5px; text-align:left; padding:12px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; min-width:0; } .np-ri{ font-size:30px; line-height:1; } .np-rg b{ font-size:14px; line-height:1.25; flex:1; hyphens:auto; } .np-rg small{ font-size:12px; color:var(--ink-dim); } .np-rg .np-ml{ gap:3px 8px; font-size:11.5px; } .np-rg .np-mb{ width:100%; }
+.np-rh{ display:flex; gap:14px; align-items:center; } .np-rh > span{ font-size:46px; line-height:1; } .np-rs{ margin-top:16px; } .np-rk{ font-size:14px; color:var(--ink-dim); margin-bottom:10px; } .np-rk b{ font-size:28px; color:var(--ink); } .np-rk small{ display:block; font-size:12.5px; } .np-po{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; border-top:1px solid var(--line); padding-top:12px; } .np-po button{ width:48px; height:44px; border-radius:12px; border:1px solid var(--line); background:none; color:var(--lime); font-size:22px; font-weight:700; cursor:pointer; } .np-po b{ font-size:18px; }
+.np-in > div{ display:flex; justify-content:space-between; gap:12px; padding:9px 0; font-size:14.5px; } .np-in > div + div{ border-top:1px solid var(--line); } .np-in b{ white-space:nowrap; text-align:right; } .np-in small{ display:block; font-weight:500; color:var(--ink-dim); font-size:12px; } .np-zu{ margin:10px 0 0; padding-left:22px; font-size:15px; line-height:1.5; } .np-zu li{ margin-bottom:8px; padding-left:4px; } .np-zu li::marker{ color:var(--lime); font-weight:800; }
+.np-pop{ position:fixed; inset:0; z-index:170; display:none; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.55); padding:12px 12px calc(env(safe-area-inset-bottom, 0px) + 12px); } .np-pop.open{ display:flex; } .np-px{ width:100%; max-width:480px; max-height:84vh; display:flex; flex-direction:column; border-radius:24px; background:var(--card-solid, var(--bg)); border:1px solid var(--line); color:var(--ink); overflow:hidden; animation:npUp .28s ease-out; } @keyframes npUp{ from{ transform:translateY(30px); opacity:0; } } @media (prefers-reduced-motion:reduce){ .np-px{ animation:none; } } @media (min-width:900px){ .np-pop{ align-items:center; } }
+.np-ph{ display:flex; justify-content:space-between; align-items:flex-start; padding:18px 18px 8px; } .np-ph small{ font-size:13px; color:var(--ink-dim); } .np-ph h2{ margin:2px 0 0; font-size:22px; } .np-pl{ overflow-y:auto; padding:0 18px; } .np-pr{ display:flex; align-items:center; gap:8px; padding:6px 0; } .np-pr + .np-pr{ border-top:1px solid var(--line); } .np-pr.dn{ opacity:.5; } .np-pt{ flex:1; min-width:0; display:flex; gap:12px; align-items:center; text-align:left; border:0; background:none; color:var(--ink); padding:8px 0; cursor:pointer; } .np-pt > span:first-child{ font-size:24px; } .np-pt b{ display:block; font-size:16px; } .np-pt small{ font-size:13px; color:var(--ink-dim); } .np-pt em{ display:block; font-style:normal; font-size:12.5px; color:var(--ink-dim); margin-top:2px; } .np-pm{ font-size:12.5px; font-weight:700; color:var(--ink-dim); margin-top:10px; } .np-pf{ padding:12px 18px 14px; display:flex; flex-direction:column; align-items:center; gap:4px; } .np-pf .pb-link{ min-height:44px; }
+.np-mini{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:12px 14px; margin-bottom:12px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; } .np-mini > span:first-child{ font-size:22px; } .np-mini b{ display:block; font-size:14.5px; } .np-mini small{ font-size:12.5px; color:var(--ink-dim); } .np-mini > span:nth-child(2){ flex:1; } .np-mini em{ font-style:normal; color:var(--ink-dim); font-size:18px; }
+@media (min-width:900px){ #view-nplan .np-line{ max-width:760px; } .np-tp{ grid-template-columns:repeat(3,1fr); } }
+.np-nt{ margin-top:12px; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--card); font-size:14px; line-height:1.5; } .np-lp{ margin:6px 0 0; font-size:14px; line-height:1.5; color:var(--ink-dim); }
+@media (min-width:700px){ .np-band{ max-width:520px; } .np-wk{ max-width:520px; } .np-wl{ text-align:left; } }
 </style>
 </head>
 <body>
@@ -3129,6 +3165,9 @@
   <section class="view" id="view-supps">
     <div id="suppList"></div>
   </section>
+
+  <section class="view" id="view-nplan"><div id="nplanBox"></div></section>
+  <section class="view" id="view-nrez"><div id="nrezBox"></div></section>
 
   <section class="view" id="view-ernaehrung">
     <div class="subtabs" id="nutSubtabs"></div>
@@ -4267,7 +4306,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '31.9';
+const KZ_VERSION = '32.0';
 var __kzRev = 0;
 try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights|^cutplan_settings_v1$/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
@@ -4280,7 +4319,7 @@ const KZ_MODS = [
   ['sleep', '🌙', 'Schlaf & Wecker', 'Schlaf-Tracking mit dem Handy auf dem Nachttisch, smarter Wecker, Schlafanalyse'],
   ['tests', '⚡', 'Leistungstests', 'Sprungkraft, Reaktion und mehr — deine Tagesform in einer Minute messen'],
 ];
-const KZ_VIEW_MOD = { ernaehrung: 'food', schlafhome: 'sleep', schlafana: 'sleep', tests: 'tests', motivation: 'checkin', wbericht: 'checkin', qlab: 'checkin', koerper: 'body' };
+const KZ_VIEW_MOD = { ernaehrung: 'food', nplan: 'food', nrez: 'food', schlafhome: 'sleep', schlafana: 'sleep', tests: 'tests', motivation: 'checkin', wbericht: 'checkin', qlab: 'checkin', koerper: 'body' };
 function kzMods(){ try { return JSON.parse(localStorage.getItem('cutplan_modules_v1') || '{}') || {}; } catch(e) { return {}; } }
 function kzMod(id){ return !KZ_TEST || !!kzMods()[id]; }
 function kzEdHidden(v){
@@ -4356,6 +4395,7 @@ function kzTodayHTML(){
   parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🏋️</span><div><b>${hasPlan ? svgEsc(td.label || 'Training') : 'Noch kein Trainingsplan'}</b><small>${hasPlan ? svgEsc(td.sub || '') : 'In zwei Minuten erstellt — Ziel, Tage und Ausstattung wählen'}</small></div><button class="kz-td-b" data-go="${hasPlan ? 'train' : 'tplan'}">${hasPlan ? (td.rest ? 'Ansehen' : 'Training öffnen') : 'Plan erstellen'}</button></div>`);
   if (kzMod('food')) { let t = { kcal: 0, p: 0 }, gl = {}; try { t = dayTotals(today); gl = goalsForDate(today) || {}; } catch(e) {}
     parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🥗</span><div><b>${t.kcal ? t.kcal + ' kcal' : 'Noch nichts eingetragen'}${gl.kcal ? ` <i>von ${gl.kcal}</i>` : ''}</b><small>${t.p ? 'Eiweiß ' + Math.round(t.p) + ' g' + (gl.p ? ' von ' + gl.p + ' g' : '') : 'Mahlzeiten, Snacks und Getränke'}</small></div><button class="kz-td-b" data-go="food">Eintragen</button></div>`); }
+  if (kzMod('food')) { let m = null; try { m = npMiniTxt(); } catch(e) {} parts.push(`<div class="kz-td-i"><span class="kz-td-ic">💊</span><div><b>${m ? svgEsc(m.t) : 'Ernährungsplan'}</b><small>${m ? svgEsc(m.s) : 'Feste Zeiten für Mahlzeiten und Supplements'}</small></div><button class="kz-td-b" data-np="plan">${m ? 'Öffnen' : 'Anlegen'}</button></div>`); }
   if (kzMod('checkin')) { const c = (loadCheckins()[today] || {}), done = !!c.checkout;
     parts.push(`<div class="kz-td-i"><span class="kz-td-ic">🙂</span><div><b>${done ? 'Check-in erledigt ✓' : 'Abend-Check-in'}</b><small>${done ? 'Danke — fließt in Erholung und Erkenntnisse ein' : '30 Sekunden: Energie, Stimmung, Stress'}</small></div><button class="kz-td-b" data-go="checkin">${done ? 'Ändern' : 'Starten'}</button></div>`); }
   if (kzMod('body')) { const w = loadWeights()[today];
@@ -6892,7 +6932,7 @@ document.addEventListener('click', ev => { const b = ev.target.closest && ev.tar
   if (u.max) u.max = 60; W[1](); }, true);
 // ---------- Detailblatt: Animation, Technik, Skill-Weg ----------
 let kaUI = null, kaRaf = 0;
-function exUnlock(){ if (!document.querySelector('.pb-ov.open, .sheet.open')) document.body.classList.remove('as-lock'); }
+function exUnlock(){ if (!document.querySelector('.pb-ov.open, .np-pop.open, .as-overlay.open, .sheet.open')) document.body.classList.remove('as-lock'); }
 function exPathHTML(ex, tap){ const ps = (EX_PATH_OF[ex.id] || []); if (!ps.length) return ''; const hist = pbHistInfo();
   return ps.map(k => { const p = EX_PATHS.find(x => x[0] === k), i = p[2].indexOf(ex.id), a = Math.max(0, Math.min(i - 1, p[2].length - 4));
     return `<div class="pb-sec">Weg: ${p[1]}<span class="pb-sec-r">Schritt ${i + 1} von ${p[2].length}</span></div><div class="ka-path">${p[2].slice(a, a + 4).map(id => { const e = pbById(id); return e ? `<button class="ka-st${id === ex.id ? ' on' : ''}" data-xo="${id}">${exBadge(e)}<span>${pbEsc(e.n)}</span>${hist[aliasKey(e.n)] ? '<em>✓ trainiert</em>' : id === ex.id ? '<em>diese Übung</em>' : ''}</button>` : ''; }).join('')}</div>`; }).join(''); }
@@ -7699,7 +7739,7 @@ const navGroups = [
   {id:'train', title:'Training', icon:'M6.5 6.5l11 11M4 20l4-1 1-4-1-3-3 1-1 4-4 1zM20 4l-4 1-1 4 1 3 3-1 1-4 4-1z',
    views:[{v:'progress', label:'Training'},{v:'tplan', label:'Plan'},{v:'mob', label:'Mobility'},{v:'tests', label:'Tests'}]},
   {id:'food', title:'Ernährung', icon:'M6 3v8a3 3 0 006 0V3M9 11v10M17 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6zM17 12v9',
-   views:[{v:'ernaehrung', label:'Tagebuch'}]},
+   views:[{v:'ernaehrung', label:'Tagebuch'},{v:'nplan', label:'Plan'},{v:'nrez', label:'Rezepte'}]},
   {id:'sleep', title:'Schlaf', icon:'M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z',
    views:[{v:'schlafhome', label:'Schlaf'}]},
   {id:'mehr', title:'Mehr', icon:'M5 12h.01M12 12h.01M19 12h.01M5 12a1 1 0 100-.01M12 12a1 1 0 100-.01M19 12a1 1 0 100-.01',
@@ -7719,6 +7759,8 @@ const viewMeta = {
   wbericht:{title:'Wochenbericht', sub:'Bilanz und Anpassungen für die neue Woche'},
   motivation:{title:'Erkenntnisse', sub:'Was die App über dich gelernt hat'},
   koerper:{title:'Körper', sub:'Gewicht, Kalorien, Schlaf & Schritte im Verlauf'},
+  nplan:{title:'Ernährungsplan', sub:'Wann du was isst und nimmst'},
+  nrez:{title:'Rezepte', sub:'Passend zu Ziel und Training'},
   mydb:{title:'Meine Datenbank', sub:'Lebensmittel, Supplements und Sicherung'},
   goals:{title:'Deine Ziele', sub:'Worauf die App achten soll'},
   mehrmenu:{title:'Mehr', sub:'Plan, Daten und Einstellungen'},
@@ -7765,6 +7807,8 @@ function showView(viewId){
   if (viewId==='einstellungen') { renderSettings(); try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzSettingsHTML()); kzBindSettings(as); } catch(e) { console.warn(e); } if (!KZ_TEST) { try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzsSettingsHTML()); kzsBind(as); } catch(e) { console.warn(e); } } else { try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('afterbegin', kzModsHTML()); kzModsBind(as); } catch(e) { console.warn(e); } } try { const as = document.getElementById('appSettings'); as.insertAdjacentHTML('beforeend', kzExtrasHTML()); kzExtrasBind(as); } catch(e) { console.warn(e); } }
   if (viewId==='legal') renderLegal();
   if (viewId==='ernaehrung') { try { renderNutToday(); } catch(e) {} }
+  if (viewId==='nplan') { try { renderNPlan(); } catch(e) { console.error(e); } }
+  if (viewId==='nrez') { try { npUI._rl = 0; renderNRez(); } catch(e) { console.error(e); } }
   if (viewId==='motivation') { try { renderMotivation(); } catch(e) {} }
   if (viewId==='wbericht') { try { renderWeekReport(); } catch(e) {} }
   if (viewId==='trends') { try { renderTrends(); } catch(e) {} }
@@ -14027,6 +14071,7 @@ function trainTimeFor(dateStr){
 // Vor und nach dem Training mehr Kohlenhydrate, weniger Fett; Protein gleichmäßig (≈ 0,4 g/kg je Mahlzeit)
 const TIMING_PREPOST = { morgens: ['Snack', 'Frühstück'], mittags: ['Frühstück', 'Mittagessen'], nachmittags: ['Mittagessen', 'Snack'], abends: ['Snack', 'Abendessen'] };
 function mealTargets(dateStr){
+  try { const np = npLoad(); if (np) { const T = npTargets(np, dateStr), o = {}; np.meals.forEach(m => { const t = T.m[m.id], x = o[m.slot] = o[m.slot] || { p: 0, c: 0, f: 0, kcal: 0, role: '' }; x.p += t.p; x.c += t.c; x.f += t.f; x.kcal += t.kcal; if (t.role) x.role = t.role === 'pre' ? 'vor dem Training' : 'nach dem Training'; }); return { tt: trainTimeFor(dateStr), slots: o }; } } catch(e) {}
   const g = goalsForDate(dateStr), tt = trainTimeFor(dateStr);
   const slots = ['Frühstück', 'Mittagessen', 'Abendessen', 'Snack'];
   const base = { 'Frühstück': 27, 'Mittagessen': 32, 'Abendessen': 29, 'Snack': 12 };
@@ -14058,6 +14103,7 @@ function slotTotals(dateStr){
 }
 function renderMealPlan(){
   const el = document.getElementById('nutMealPlan'); if (!el) return;
+  if (npLoad()) { el.style.display = 'none'; el.innerHTML = ''; return; } el.style.display = '';
   const mt = mealTargets(currentNutDate), st = slotTotals(currentNutDate);
   el.innerHTML = `
     <div class="mp-head"><span>Verteilung über den Tag</span><button class="mp-goals" id="openGoals">Ziele anpassen</button></div>
@@ -17621,7 +17667,7 @@ function blitzPick(){
 function blitzMaybe(){
   try {
     const h = new Date().getHours(); if (h < 8 || h >= 20) return;                                   // abends gibt es den Checkout
-    if (document.querySelector('.pb-ov.open, .as-overlay.open, #ckSheet.open, #addSheet.open, #scanSheet.open')) return;
+    if (document.querySelector('.pb-ov.open, .np-pop.open, .as-overlay.open, #ckSheet.open, #addSheet.open, #scanSheet.open')) return;
     if (localStorage.getItem('cutplan_blitz_off') === '1') return;
     try { const r = restTodayList(localDateStr(Date.now())); if (r.length && Date.now() - r[r.length - 1].tsDone < 15 * 60e3) return; } catch(e) {}   // mitten im Training nicht stören
     const L = blitzLoad(), last = L.length ? L[L.length - 1].ts : 0, shown = +localStorage.getItem('cutplan_blitz_shown') || 0;
@@ -17728,7 +17774,7 @@ function weekMiniHTML(ref){
 // ---------- Mehr: Menüliste statt neun Reiter ----------
 const MEHR_MENU = [
   ['Du', [['goals', '🎯', 'Deine Ziele', 'Worauf die App besonders achten soll']]],
-  ['Dein Plan', [['woche', '📅', 'Wochenplan', 'Trainingstage und Ablauf'], ['training', '🏋️', 'Übungen', 'Technik und Hinweise je Übung'], ['mahlzeiten', '🥗', 'Ernährungsplan', 'Musterernährung und Tagesziele'],
+  ['Dein Plan', [['woche', '📅', 'Wochenplan', 'Trainingstage und Ablauf'], ['training', '🏋️', 'Übungen', 'Technik und Hinweise je Übung'], ['nplan', '🥗', 'Ernährungsplan', 'Mahlzeiten und Supplements mit festen Zeiten'],
     ['supps', '💊', 'Supplements', 'Was wirkt, wann und wie viel'], ['roadmap', '🗺️', 'Roadmap', 'Phasen bis zum Ziel'], ['bewegung', '📖', 'Prinzipien', 'Die Grundlagen hinter dem Plan']]],
   ['Daten', [['mydb', '🗂', 'Meine Datenbank', 'Eigene Lebensmittel, Supplements, Backup'], ['health', '😴', 'Schlaf & Schritte', 'Einträge, Apple-Health-Import, Backup'], ['ziel', '👤', 'Profil', 'Größe, Alter, Ziele'], ['qlab', '🧪', 'Fragen-Labor', 'Was deine Abendfragen über dich zeigen']]],
   ['App', [['einstellungen', '⚙️', 'Einstellungen', 'Ansicht, Hell/Dunkel, Startansicht, App-Sperre'], ['legal', '⚖️', 'Datenschutz & Hinweise', 'Gesundheitshinweis, Datenschutz, Impressum']]],
@@ -17737,7 +17783,7 @@ function renderMehrMenu(){
   const el = document.getElementById('mehrMenu'); if (!el) return;
   el.innerHTML = MEHR_MENU.map(([g, items]) => [g, items.filter(it => !kzHidden(it[0]))]).filter(([g, items]) => items.length).map(([g, items]) => `<div class="mm-g">${g}</div><div class="card mm-card">${items.map(([v, ic, t, s]) =>
     `<button class="mm-row" data-v="${v}"><span class="mm-ic">${ic}</span><span class="mm-tx"><b>${t}</b><small>${s}</small></span><em>›</em></button>`).join('')}</div>`).join('');
-  el.querySelectorAll('.mm-row').forEach(b => b.onclick = () => { if (b.dataset.v === 'qlab') return openQlLab(); showView(b.dataset.v); try { window.scrollTo({ top: 0 }); } catch(e) {} });
+  el.querySelectorAll('.mm-row').forEach(b => b.onclick = () => { if (b.dataset.v === 'qlab') return openQlLab(); if (b.dataset.v === 'nplan') return npGo('nplan'); showView(b.dataset.v); try { window.scrollTo({ top: 0 }); } catch(e) {} });
 }
 function ensureMehrBack(viewId){
   const sec = document.getElementById('view-' + viewId); if (!sec || sec.querySelector(':scope > .mm-back')) return;
@@ -19379,7 +19425,7 @@ function renderWeightChart(){
 function renderNutSubtabs(){
   const el = document.getElementById('nutSubtabs');
   el.innerHTML = `
-    <button class="subtab-btn ${currentNutTab==='today'?'active':''}" data-t="today">Tagebuch</button>
+    <button class="subtab-btn ${currentNutTab==='today'?'active':''}" data-t="today">Heute</button>
     <button class="subtab-btn ${currentNutTab==='overview'?'active':''}" data-t="overview">Auswertung</button>
     <button class="subtab-btn ${currentNutTab==='insights'?'active':''}" data-t="insights">Kraft</button>
     <button class="subtab-btn ${currentNutTab==='naehr'?'active':''}" data-t="naehr">Nährstoffe</button>`;
@@ -19608,6 +19654,7 @@ function renderNutToday(){
   document.getElementById('ndNext').onclick = () => { if (currentNutDate < realT) go(addDays(currentNutDate, 1)); };
   const ndt = document.getElementById('ndToday'); if (ndt) ndt.onclick = () => go(realT);
 
+  { let nm = document.getElementById('npMini'); if (!nm) { nm = document.createElement('div'); nm.id = 'npMini'; dn.parentNode.insertBefore(nm, dn); } nm.innerHTML = currentNutDate === realT ? npMiniHTML() : ''; }
   const goals = goalsForDate(currentNutDate);
   const tot = dayTotals(currentNutDate);
   document.getElementById('nutDayTitle').textContent = goals.label || 'Heute';
@@ -21195,6 +21242,436 @@ function initScanner(){
   }
 }
 
+
+// ================= v32.0: ERNÄHRUNGSPLAN — Wissen =================
+// Belege: kurze eigene Zusammenfassungen, Links führen zur Originalquelle
+const NP_SRC = {
+  timing: ['ISSN 2017: Nährstoff-Timing', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471'],
+  prot: ['ISSN 2017: Protein & Training', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153'],
+  caf: ['ISSN 2021: Koffein & Leistung', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221'],
+  cafs: ['Gardiner 2023: Koffein & Schlaf', 'https://pubmed.ncbi.nlm.nih.gov/36870101/'],
+  crea: ['Ribeiro 2021: Kreatin-Zeitpunkt', 'https://pubmed.ncbi.nlm.nih.gov/34445003/'],
+  vitd: ['Dawson-Hughes 2015: Vitamin D & Fett', 'https://pubmed.ncbi.nlm.nih.gov/25441954/'],
+  bfr: ['BfR-Höchstmengen (Verbraucherzentrale)', 'https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392'],
+  mgs: ['Studie 2025: Magnesium-Bisglycinat & Schlaf', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12412596'],
+  cut: ['Helms 2014: Natural Bodybuilding, Diät', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492'],
+  bulk: ['Iraki 2019: Bodybuilding, Aufbau', 'https://pubmed.ncbi.nlm.nih.gov/31247944/'],
+  carb: ['Henselmans 2022: Kohlenhydrate & Kraft', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8878406'],
+  carb2: ['King 2022: Kohlenhydrate vor dem Training', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9584980'],
+  keto: ['ISSN 2024: Ketogene Ernährung', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11212571'],
+  mayo: ['Mayo Clinic: Vitamin D, Calcium, Eisen', 'https://www.mayoclinic.org/connected-care/get-the-most-nutrition-from-your-supplements/cpt-20516440'],
+  yoga: ['Equinox: Essen vor Yoga (Praxis)', 'https://www.equinox.com/articles/2019/04/fast-pre-yoga'],
+};
+// at: fat = Mahlzeit mit dem meisten Fett · first = erste Mahlzeit · main = Mahlzeit nach dem Training bzw. Hauptmahlzeit · din = letzte große Mahlzeit · tr:x = Minuten zum Training · bed:x = Minuten vor dem Schlafen · empty = nüchtern
+const NP_KB = [
+  { k: 'vitd', n: 'Vitamin D3', ic: '☀️', re: /vitamin.?d|\bd3\b|cholecalc/i, at: 'fat', dose: 'laut Packung', when: 'Zu einer Mahlzeit mit Fett', ev: 'mittel', max: 'BfR: höchstens 20 µg (800 IE) pro Tag aus Präparaten, mehr nur mit Blutwert und Arzt', late: 'Geht noch: einfach zur nächsten Mahlzeit mit Fett.', why: 'Fettlöslich: Mit Fett in der Mahlzeit wird mehr davon aufgenommen. Die Uhrzeit ist egal, die Mahlzeit zählt.', src: ['vitd', 'mayo', 'bfr'] },
+  { k: 'omega', n: 'Omega-3', ic: '🐟', re: /omega|\bepa\b|\bdha\b|fischöl|algenöl/i, at: 'fat', dose: 'laut Packung', when: 'Zu einer Mahlzeit mit Fett', ev: 'mittel', max: 'BfR: höchstens 1,5 g Omega-3 pro Tag aus allen Quellen', late: 'Geht noch: zur nächsten Mahlzeit mit Fett.', why: 'Mit Fett besser aufgenommen und weniger Aufstoßen. Morgens oder abends macht keinen Unterschied.', src: ['bfr'] },
+  { k: 'k2', n: 'Vitamin K2', ic: '🥬', re: /vitamin.?k|\bk2\b|menaq/i, at: 'fat', dose: 'laut Packung', when: 'Zu einer Mahlzeit mit Fett', ev: 'begrenzt', max: 'Nicht zusammen mit Blutverdünnern wie Marcumar ohne Arzt', late: 'Geht noch: zur nächsten Mahlzeit mit Fett.', why: 'Fettlöslich wie Vitamin D. Der Zusatznutzen neben D3 ist schwach belegt.', src: ['bfr'] },
+  { k: 'multi', n: 'Multivitamin', ic: '🌈', re: /multi/i, at: 'first', dose: 'laut Packung', when: 'Zur ersten Mahlzeit', ev: 'begrenzt', late: 'Geht noch: zur nächsten Mahlzeit.', why: 'Mit Essen verträglicher, und fettlösliche Vitamine brauchen etwas Fett.', src: ['bfr'] },
+  { k: 'vitb', n: 'B-Komplex / B12', ic: '🅱️', re: /b.?komplex|b.?complex|\bb ?12\b|folsäure|cobalamin/i, at: 'first', dose: 'laut Packung', when: 'Zur ersten Mahlzeit', ev: 'begrenzt', late: 'Geht noch, am besten bis zum Nachmittag.', why: 'Wasserlöslich, Uhrzeit kaum wichtig. Morgens ist Gewohnheit. Vor allem bei veganer Ernährung sinnvoll (B12).', src: ['bfr'] },
+  { k: 'vitc', n: 'Vitamin C', ic: '🍊', re: /vitamin.?c|ascorb/i, at: 'first', dose: 'laut Packung', when: 'Zu einer Mahlzeit', ev: 'begrenzt', max: 'BfR: höchstens 250 mg pro Tag aus Präparaten', late: 'Geht noch: zur nächsten Mahlzeit.', why: 'Hilft, Eisen aus Pflanzen aufzunehmen. Sehr hohe Mengen direkt ums Training bringen keinen Vorteil.', src: ['mayo', 'bfr'] },
+  { k: 'mag', n: 'Magnesium', ic: '🌙', re: /magnes/i, at: 'bed:60', dose: 'höchstens 250 mg', when: 'Abends oder zu einer Mahlzeit', ev: 'begrenzt', max: 'BfR: höchstens 250 mg pro Tag aus Präparaten, am besten auf zwei Gaben verteilt', late: 'Geht noch bis zum Schlafengehen.', why: 'In einer Studie mit Bisglycinat schliefen schlechte Schläfer etwas besser, der Effekt war klein. Abstand zu Eisen und Calcium halten.', src: ['mgs', 'bfr'] },
+  { k: 'zink', n: 'Zink', ic: '🔩', re: /zink|zinc/i, at: 'din', dose: 'höchstens 6,5 mg', when: 'Zu einer Mahlzeit, nicht mit Eisen oder Calcium', ev: 'begrenzt', max: 'BfR: höchstens 6,5 mg pro Tag aus Präparaten', late: 'Geht noch: zur nächsten Mahlzeit.', why: 'Auf leeren Magen wird vielen übel. Hohe Mengen über Wochen können Kupfermangel auslösen.', src: ['bfr'] },
+  { k: 'eisen', n: 'Eisen', ic: '🩸', re: /eisen|\biron\b|ferr/i, at: 'empty', dose: 'laut Arzt', when: 'Nüchtern mit Vitamin C, ohne Kaffee und Milch', ev: 'stark', max: 'Nur bei nachgewiesenem Mangel einnehmen', late: 'Mindestens 2 Stunden nach dem letzten Essen und Kaffee.', why: 'Vitamin C verbessert die Aufnahme, Calcium und Kaffee bremsen sie. Zu viel Eisen schadet, deshalb erst Blutwert prüfen.', src: ['mayo'] },
+  { k: 'calc', n: 'Calcium', ic: '🦴', re: /calcium|kalzium/i, at: 'din', dose: 'höchstens 500 mg auf einmal', when: 'Zu einer Mahlzeit, getrennt von Eisen, Zink und Magnesium', ev: 'mittel', late: 'Geht noch: zur nächsten Mahlzeit.', why: 'Große Mengen auf einmal werden schlechter aufgenommen und stören andere Mineralstoffe.', src: ['mayo', 'bfr'] },
+  { k: 'crea', n: 'Kreatin', ic: '💪', re: /kreatin|creatin/i, at: 'main', dose: '3–5 g', when: 'Täglich, Zeitpunkt egal', ev: 'stark', late: 'Geht jederzeit noch heute.', why: 'Wirkt über volle Speicher, nicht über den Moment. Nach dem Training ist möglicherweise minimal besser, sicher belegt ist das nicht. Wichtig ist: jeden Tag, auch ohne Training.', src: ['crea'] },
+  { k: 'pre', n: 'Pre-Workout-Booster', ic: '⚡', re: /booster|pre.?work|crank/i, at: 'tr:-45', days: 'train', caf: 200, dose: 'laut Packung', when: '30–60 Minuten vor dem Training', ev: 'stark', max: 'Koffein: höchstens 400 mg pro Tag aus allem zusammen', late: '', why: 'Der wirksame Teil ist meist Koffein: 3–6 mg je kg, üblich sind 60 Minuten vorher. Problem ist der Schlaf: Für 217 mg Koffein nennt die Auswertung rund 13 Stunden Abstand zum Schlafen.', src: ['caf', 'cafs'] },
+  { k: 'caf', n: 'Koffein', ic: '☕', re: /koffein|coffein|caffein/i, at: 'tr:-45', days: 'train', caf: 200, dose: '100–200 mg', when: '30–60 Minuten vor dem Training', ev: 'stark', max: 'Höchstens 400 mg pro Tag aus allem zusammen', late: '', why: 'Gut belegt für Kraft und Ausdauer. Bei Abendtraining lieber weglassen oder klein dosieren.', src: ['caf', 'cafs'] },
+  { k: 'citr', n: 'Citrullin', ic: '🍉', re: /citrull/i, at: 'tr:-60', days: 'train', dose: '6–8 g Citrullinmalat', when: '60 Minuten vor dem Training', ev: 'begrenzt', late: '', why: 'Kleine, uneinheitliche Vorteile bei Wiederholungen. Koffeinfrei, daher auch abends möglich.', src: [] },
+  { k: 'bala', n: 'Beta-Alanin', ic: '🔥', re: /beta.?alanin/i, at: 'main', dose: '3–6 g, aufgeteilt', when: 'Täglich, Zeitpunkt egal', ev: 'mittel', late: 'Geht jederzeit noch heute.', why: 'Wirkt erst nach Wochen täglicher Einnahme. Kleine Portionen verringern das Kribbeln.', src: ['cut'] },
+  { k: 'whey', n: 'Whey-Protein', ic: '🥛', re: /whey|isolat|protein.?pulver/i, at: 'tr:90', days: 'train', dose: '30 g', when: 'Nur wenn Eiweiß am Tag fehlt', ev: 'stark', late: 'Nur nötig, wenn dir heute noch Eiweiß fehlt.', why: 'Ein Lebensmittel, kein Wundermittel. Entscheidend ist die Tagesmenge, echte Mahlzeiten zählen genauso.', src: ['prot'] },
+  { k: 'casein', n: 'Casein / Quark am Abend', ic: '🌜', re: /casein|kasein/i, at: 'bed:60', dose: '30–40 g Eiweiß', when: 'Vor dem Schlafen', ev: 'mittel', late: 'Geht bis zum Schlafengehen.', why: 'Mit 30–40 g Casein vor dem Schlafen läuft die Muskelproteinsynthese nachts höher. 300 g Magerquark liefern etwa dieselbe Menge.', src: ['prot'] },
+  { k: 'eaa', n: 'EAA / BCAA', ic: '🧬', re: /\beaa\b|\bbcaa\b|aminos/i, at: 'tr:-15', days: 'train', dose: 'laut Packung', when: 'Rund ums Training, meist unnötig', ev: 'begrenzt', late: '', why: 'Wer genug Eiweiß isst, hat davon kaum Nutzen. Sinnvoll höchstens bei nüchternem Training.', src: ['prot'] },
+  { k: 'koll', n: 'Kollagen + Vitamin C', ic: '🦵', re: /kollagen|collagen|gelatine/i, at: 'tr:-45', days: 'train', dose: '15 g', when: '30–60 Minuten vor dem Training', ev: 'begrenzt', late: '', why: 'Kleine Studien deuten auf mehr Kollagenbildung in Sehnen. Kein Ersatz für normales Eiweiß.', src: [] },
+  { k: 'elek', n: 'Elektrolyte', ic: '💧', re: /elektrolyt|electrolyt|natrium/i, at: 'tr:0', days: 'train', dose: 'laut Packung', when: 'Beim Training, wenn du stark schwitzt', ev: 'mittel', late: '', why: 'Lohnt sich bei Hitze, langen Einheiten oder sehr wenig Kohlenhydraten.', src: ['timing'] },
+  { k: 'thea', n: 'L-Theanin', ic: '🍵', re: /theanin/i, at: 'bed:45', dose: '100–200 mg', when: 'Abends oder zusammen mit Koffein', ev: 'begrenzt', late: 'Geht noch bis zum Schlafengehen.', why: 'Kann beruhigen, die Studien sind klein.', src: [] },
+  { k: 'glyc', n: 'Glycin', ic: '😴', re: /glycin(?!at)/i, at: 'bed:45', dose: '3 g', when: 'Vor dem Schlafen', ev: 'begrenzt', late: 'Geht noch bis zum Schlafengehen.', why: 'In kleinen Studien etwas besserer Schlaf.', src: [] },
+  { k: 'mela', n: 'Melatonin', ic: '🌌', re: /melatonin/i, at: 'bed:45', dose: 'laut Packung, niedrig', when: '30–60 Minuten vor dem Schlafen', ev: 'mittel', late: 'Nur, wenn du jetzt wirklich schlafen gehst.', why: 'Verkürzt das Einschlafen etwas. Nicht als Dauerlösung ohne Arzt.', src: [] },
+  { k: 'ashw', n: 'Ashwagandha', ic: '🌿', re: /ashwa/i, at: 'din', dose: 'laut Packung', when: 'Zu einer Mahlzeit', ev: 'begrenzt', max: 'Nicht bei Leber- oder Schilddrüsenerkrankung und nicht in der Schwangerschaft', late: 'Geht noch: zur nächsten Mahlzeit.', why: 'Kleine Studien zu Stress und Schlaf. Es gibt Berichte über Leberschäden, deshalb nur mit Pausen.', src: [] },
+  { k: 'prob', n: 'Probiotika', ic: '🦠', re: /probiot|milchsäure|lactobac/i, at: 'first', dose: 'laut Packung', when: 'Laut Packung, meist zum Essen', ev: 'begrenzt', late: 'Geht noch: zur nächsten Mahlzeit.', why: 'Wirkung hängt stark vom Bakterienstamm ab.', src: [] },
+  { k: 'curc', n: 'Curcumin', ic: '🟡', re: /curcum|kurkuma/i, at: 'fat', dose: 'laut Packung', when: 'Zu einer Mahlzeit mit Fett', ev: 'begrenzt', late: 'Geht noch: zur nächsten Mahlzeit.', why: 'Wird ohne Fett kaum aufgenommen.', src: [] },
+  { k: 'q10', n: 'Coenzym Q10', ic: '🔋', re: /q ?10|ubichin/i, at: 'fat', dose: 'laut Packung', when: 'Zu einer Mahlzeit mit Fett', ev: 'begrenzt', late: 'Geht noch: zur nächsten Mahlzeit.', why: 'Fettlöslich. Für gesunde Sportler kaum belegt.', src: [] },
+];
+const NP_MED = { k: 'med', n: 'Medikament', ic: '🩺', at: 't:08:00', dose: 'laut Arzt', when: 'Genau wie vom Arzt oder auf der Packung angegeben', ev: '', late: 'Ob du es nachholen darfst, steht in der Packungsbeilage. Im Zweifel Apotheke fragen, nie doppelt nehmen.', why: 'Die App erinnert nur. Mineralstoffe wie Eisen, Calcium, Magnesium und Zink können manche Medikamente bremsen — Abstand in der Apotheke erfragen.', src: [] };
+const NP_OTHER = { k: 'x', n: '', ic: '💊', at: 'first', dose: 'laut Packung', when: 'Laut Packung', ev: '', late: 'Geht noch heute, wenn die Packung nichts anderes sagt.', why: 'Dazu hat die App keine eigenen Angaben.', src: [] };
+function npKB(k){ return k === 'med' ? NP_MED : NP_KB.find(x => x.k === k) || NP_OTHER; }
+function npKBFor(s){ if (s.med) return NP_MED; if (s.cat === 'pre') return npKB('pre'); return NP_KB.find(x => x.re.test(s.n)) || NP_KB.find(x => (s.items || []).length === 1 && x.re.test(s.items[0].name)) || NP_OTHER; }
+
+// ---------- Vorlagen ----------
+const NP_TPL = [
+  { k: 'cut', n: 'Fettabbau & Muskelerhalt', ic: '🔥', sub: '4 Mahlzeiten, viel Eiweiß, Kohlenhydrate ums Training', meals: 4, peri: 1, gap: 90, goal: 'cut', tags: ['lc', 'hp'],
+    tips: [['Eiweiß auf 3–6 Mahlzeiten verteilen, je etwa 0,4 g pro kg. So machen es Natural-Bodybuilder in der Diät.', 'cut'], ['0,5–1 % Körpergewicht pro Woche abnehmen, schneller kostet eher Muskeln.', 'cut'], ['Zeitpunkt und Anzahl der Mahlzeiten ändern am Fettverlust wenig. Die Routine hilft dir, dranzubleiben.', 'cut']] },
+  { k: 'bulk', n: 'Muskelaufbau', ic: '💪', sub: '5 Mahlzeiten, leichter Überschuss, Eiweiß vor dem Schlafen', meals: 5, peri: .8, gap: 90, goal: 'bulk', tags: ['bulk', 'post'], night: 1,
+    tips: [['10–20 % mehr Kalorien als Verbrauch, Ziel 0,25–0,5 % Gewicht pro Woche.', 'bulk'], ['1,6–2,2 g Eiweiß pro kg am Tag reichen.', 'bulk'], ['30–40 g Casein vor dem Schlafen, z. B. Magerquark.', 'prot']] },
+  { k: 'drei', n: 'Drei Mahlzeiten, später Start', ic: '☕', sub: 'Morgens nur Kaffee, große Mahlzeit nach dem Training', meals: 3, peri: 1, gap: 90, late: 1, tags: ['hp', 'post'],
+    tips: [['Bei drei Mahlzeiten braucht jede etwa 40–60 g Eiweiß, damit du auf dein Tagesziel kommst.', 'prot'], ['Training nach langer Nüchternphase: Etwas Kohlenhydrate davor verbessern die Leistung.', 'carb2']] },
+  { k: 'lc', n: 'Low-Carb mit Trainingsfenster', ic: '🥑', sub: 'Kohlenhydrate fast nur vor und nach dem Training', meals: 3, peri: 2.2, gap: 90, tags: ['lc'],
+    tips: [['Kohlenhydrate: höchstens 120 g an Trainingstagen und 70 g an Ruhetagen. Kalorien und Eiweiß bleiben gleich, der Rest kommt aus Fett.', null], ['Low-Carb verbrennt bei gleichen Kalorien und gleichem Eiweiß nicht mehr Fett. Es hilft vor allem, wenn es dich satter macht.', 'keto'], ['Maximalkraft bleibt meist ähnlich. Bei vielen Sätzen helfen Kohlenhydrate eher.', 'keto'], ['Gemüse, Salz und Wasser bewusst einplanen.', null]] },
+  { k: 'cali', n: 'Calisthenics & Skills', ic: '🤸', sub: 'Leicht im Bauch trainieren, starke Kraft pro Kilo', meals: 4, peri: 1.3, gap: 120, tags: ['pre', 'hp'],
+    tips: [['Bei Handstand, Lever und Muscle-Up zählt Kraft pro Kilo Körpergewicht: höchstens ein kleiner Überschuss, nie hart hungern.', null], ['2 Stunden Abstand zur großen Mahlzeit, sonst stören Überkopf- und Hängepositionen.', null], ['Eigene Studien zu Calisthenics-Ernährung gibt es kaum. Die Werte stammen aus dem Krafttraining.', 'timing']] },
+  { k: 'yoga', n: 'Yoga & Beweglichkeit', ic: '🧘', sub: 'Große Abstände, leichte pflanzenbetonte Küche', meals: 3, peri: .5, gap: 150, tags: ['light', 'veg'],
+    tips: [['Etwa 2 Stunden nach einer Mahlzeit üben, nach einem kleinen Snack reicht knapp 1 Stunde.', 'yoga'], ['Das ist Erfahrungswissen für mehr Komfort bei Drehungen und Umkehrhaltungen, keine Leistungsstudie.', null], ['Eiweiß nicht vergessen: auch hier 1,4–2,0 g pro kg, wenn du zusätzlich Kraft trainierst.', 'prot']] },
+];
+// ---------- Grundsätze ----------
+const NP_RULES = [
+  ['Tagesmenge vor Uhrzeit', 'Kalorien und Eiweiß am Tag entscheiden. Das Timing ist Feinschliff, die feste Routine hilft vor allem dabei, nichts zu vergessen.', 'stark', 'timing'],
+  ['Eiweiß alle 3–4 Stunden', '20–40 g hochwertiges Eiweiß pro Mahlzeit, das sind 0,25–0,40 g pro kg.', 'mittel', 'timing'],
+  ['Kohlenhydrate ums Training', 'Bei bis zu 10 Sätzen je Muskelgruppe ändern mehr Kohlenhydrate wenig, wenn du vorher gegessen hast. Bei längeren Einheiten und nach Nüchternphasen helfen sie.', 'mittel', 'carb'],
+  ['Fettlösliches zum Essen', 'Vitamin D, K und Omega-3 zu einer Mahlzeit mit Fett.', 'mittel', 'vitd'],
+  ['Koffein früh', 'Eine Tasse Kaffee etwa 9 Stunden vor dem Schlafen, ein starker Booster etwa 13 Stunden. Je später, desto weniger Tiefschlaf.', 'mittel', 'cafs'],
+  ['Mehr ist nicht besser', 'Die Höchstmengen für Präparate stehen bei jedem Mittel. Mehrere Produkte zählen zusammen.', 'stark', 'bfr'],
+];
+// ---------- Rezepte (eigene, 1 Portion). Nährwerte rechnet die App aus ihrer Lebensmittel-Datenbank ----------
+// [id, Name, Symbol, Mahlzeiten f/m/a/s, Stichworte, Minuten, [[Lebensmittel, Gramm, Küchenmaß]], Schritte, Tipp]
+const NP_REC_RAW = [
+  ['oats', 'Protein-Porridge mit Beeren', '🥣', 'f', 'pre bulk veg', 8, [['Haferflocken', 60], ['Milch 1,5%', 250], ['Magerquark', 200], ['Beeren gemischt', 120], ['Honig', 10, '½ EL']], 'Haferflocken in der Milch 4 Minuten köcheln.|Vom Herd nehmen, Quark unterrühren.|Beeren und Honig darauf.', 'Quark erst nach dem Kochen zugeben, sonst flockt er.'],
+  ['overn', 'Overnight Oats mit Skyr', '🫙', 'f', 'pre prep veg', 5, [['Haferflocken', 60], ['Skyr natur', 200], ['Milch 1,5%', 120], ['Chiasamen', 10, '1 EL'], ['Himbeeren', 100]], 'Alles außer den Himbeeren im Glas verrühren.|Über Nacht in den Kühlschrank stellen.|Morgens Himbeeren darauf.', 'Hält 3 Tage, gut zum Vorbereiten.'],
+  ['ruehr', 'Rührei mit Spinat und Feta', '🍳', 'f m a', 'lc veg', 10, [['Ei, roh (Hühnerei)', 174, '3 Eier'], ['Spinat', 120], ['Feta', 50], ['Olivenöl', 5, '1 TL'], ['Tomaten', 100]], 'Spinat im Öl zusammenfallen lassen.|Verquirlte Eier dazu, bei kleiner Hitze stocken lassen.|Feta darüberbröseln, mit Tomaten servieren.', ''],
+  ['omel', 'Omelett mit Lachs und Kräuterquark', '🐟', 'f a', 'lc', 12, [['Ei, roh (Hühnerei)', 174, '3 Eier'], ['Lachs, geräuchert', 80], ['Magerquark', 150], ['Gurke', 150], ['Olivenöl', 5, '1 TL']], 'Eier verquirlen und im Öl zum Omelett backen.|Quark mit Kräutern, Salz und Pfeffer verrühren.|Omelett mit Quark und Lachs füllen, Gurke dazu.', 'Räucherlachs liefert Omega-3, gut zusammen mit Vitamin D3.'],
+  ['skyrb', 'Skyr-Bowl mit Nüssen', '🫐', 'f s', 'lc veg', 4, [['Skyr natur', 300], ['Beeren gemischt', 100], ['Walnüsse', 25, '1 Handvoll'], ['Leinsamen', 10, '1 EL']], 'Skyr in die Schüssel geben.|Beeren, Nüsse und geschrotete Leinsamen darauf.', ''],
+  ['brot', 'Vollkornbrot mit Ei und Avocado', '🥑', 'f s', 'veg', 10, [['Vollkornbrot', 90, '2 Scheiben'], ['Ei, gekocht (Hühnerei)', 116, '2 Eier'], ['Avocado', 70, '½ Stück'], ['Hüttenkäse', 100], ['Tomaten', 100]], 'Eier 8 Minuten kochen.|Avocado auf das Brot streichen, salzen.|Mit Eischeiben, Tomate und Hüttenkäse belegen.', ''],
+  ['pfann', 'Bananen-Protein-Pfannkuchen', '🥞', 'f s', 'pre bulk veg', 15, [['Haferflocken', 60], ['Banane', 120, '1 Stück'], ['Ei, roh (Hühnerei)', 116, '2 Eier'], ['Magerquark', 200], ['Olivenöl', 5, '1 TL']], 'Haferflocken, Banane, Eier und die Hälfte vom Quark mixen.|Kleine Pfannkuchen im Öl backen.|Mit dem restlichen Quark servieren.', ''],
+  ['hrei', 'Hähnchen mit Reis und Brokkoli', '🍗', 'm a', 'post bulk prep', 25, [['Hähnchenbrust, roh', 220], ['Reis, roh', 90], ['Brokkoli', 250], ['Olivenöl', 10, '2 TL']], 'Reis kochen.|Hähnchen würfeln, würzen und im Öl 8 Minuten braten.|Brokkoli 5 Minuten dämpfen, alles mischen.', 'Der Klassiker im Bodybuilding. Lässt sich für 3 Tage vorkochen.'],
+  ['rind', 'Rinderhack-Reispfanne mit Paprika', '🥩', 'm a', 'post bulk prep', 25, [['Rinderhack 5% Fett', 200], ['Reis, roh', 80], ['Paprika', 150], ['Zwiebel', 80], ['Tomatensauce (Passata)', 150]], 'Reis kochen.|Hack krümelig braten, Zwiebel und Paprika dazu.|Mit Passata 5 Minuten köcheln, Reis unterheben.', 'Liefert gut verfügbares Eisen und Zink.'],
+  ['chili', 'Chili con Carne', '🌶️', 'm a', 'prep bulk', 35, [['Rinderhack 5% Fett', 180], ['Kidneybohnen, Dose', 130], ['Tomatensauce (Passata)', 250], ['Paprika', 150], ['Zwiebel', 80], ['Olivenöl', 5, '1 TL']], 'Hack im Öl scharf anbraten.|Zwiebel und Paprika zugeben, mit Chili und Kreuzkümmel würzen.|Passata und Bohnen dazu, 20 Minuten köcheln.', 'Schmeckt am nächsten Tag noch besser.'],
+  ['lachs', 'Lachs mit Kartoffeln und grünen Bohnen', '🐟', 'm a', 'post', 30, [['Lachs', 170], ['Kartoffeln, gekocht', 300], ['Grüne Bohnen', 200], ['Olivenöl', 5, '1 TL']], 'Kartoffeln kochen.|Lachs mit Zitrone bei 180 °C 12–15 Minuten im Ofen garen.|Bohnen 8 Minuten kochen, mit dem Öl schwenken.', 'Enthält viel Omega-3. Ideal als Fett-Mahlzeit für Vitamin D3.'],
+  ['lsal', 'Lachs auf Avocado-Salat', '🥗', 'm a', 'lc', 15, [['Lachs', 160], ['Avocado', 70, '½ Stück'], ['Salat (Blattsalat)', 100], ['Gurke', 150], ['Tomaten', 100], ['Olivenöl', 5, '1 TL']], 'Lachs auf der Hautseite 5 Minuten braten, kurz wenden.|Salat, Gurke und Tomate schneiden, mit Öl und Zitrone anmachen.|Lachs und Avocado darauf.', ''],
+  ['kabel', 'Kabeljau auf Zucchini-Tomaten-Gemüse', '🍽️', 'm a', 'lc light', 20, [['Kabeljau', 250], ['Zucchini', 300], ['Tomaten', 200], ['Zwiebel', 60], ['Olivenöl', 12, '1 EL'], ['Parmesan', 15]], 'Zwiebel, Zucchini und Tomaten im Öl 8 Minuten dünsten.|Fisch darauflegen, zugedeckt 8 Minuten garen.|Parmesan darüber.', 'Sehr leicht, gut vor Yoga oder spät am Abend.'],
+  ['thun', 'Thunfisch-Bohnen-Salat', '🥫', 'm s', 'prep', 8, [['Thunfisch in Wasser', 150, '1 Dose'], ['Kidneybohnen, Dose', 130, '½ Dose'], ['Paprika', 150], ['Zwiebel', 40], ['Olivenöl', 12, '1 EL']], 'Bohnen abspülen, Gemüse klein schneiden.|Alles mit Öl, Essig, Salz und Pfeffer mischen.', 'Ohne Herd, gut zum Mitnehmen.'],
+  ['pute', 'Putenschnitzel mit Ofengemüse', '🥕', 'm a', 'lc prep', 30, [['Putenschnitzel', 220], ['Paprika', 150], ['Zucchini', 200], ['Karotten', 100], ['Olivenöl', 12, '1 EL'], ['Feta', 40]], 'Gemüse schneiden, mit Öl und Kräutern 20 Minuten bei 200 °C rösten.|Schnitzel 3 Minuten je Seite braten.|Feta über das Gemüse geben.', ''],
+  ['steak', 'Rumpsteak mit Pilzen und Rucola', '🥩', 'm a', 'lc', 15, [['Rindersteak (Rumpsteak)', 220], ['Champignons', 250], ['Rucola', 60], ['Parmesan', 20], ['Olivenöl', 10, '2 TL']], 'Steak 2–3 Minuten je Seite braten und 5 Minuten ruhen lassen.|Pilze in derselben Pfanne goldbraun braten.|Mit Rucola und Parmesan anrichten.', ''],
+  ['bowl', 'Hähnchen-Süßkartoffel-Bowl', '🍠', 'm a', 'post bulk prep', 35, [['Hähnchenbrust, roh', 200], ['Süßkartoffeln, gekocht', 300], ['Spinat', 80], ['Kichererbsen, gekocht', 80], ['Hummus', 30]], 'Süßkartoffel würfeln, 25 Minuten bei 200 °C backen.|Hähnchen braten.|Mit Spinat, Kichererbsen und Hummus anrichten.', ''],
+  ['nudel', 'Nudeln mit Putenragout', '🍝', 'm a', 'post bulk', 25, [['Nudeln, roh', 100], ['Putenbrust', 200], ['Tomatensauce (Passata)', 200], ['Champignons', 150], ['Parmesan', 15], ['Olivenöl', 5, '1 TL']], 'Nudeln kochen.|Pute in Streifen mit Pilzen im Öl braten.|Passata dazu, 5 Minuten köcheln, Parmesan darüber.', 'Viele Kohlenhydrate: gut nach langen Einheiten.'],
+  ['garn', 'Garnelen-Gemüse-Pfanne', '🍤', 'm a', 'lc light', 15, [['Garnelen', 250], ['Zucchini', 250], ['Paprika', 150], ['Kokosmilch', 80], ['Olivenöl', 5, '1 TL']], 'Gemüse im Öl 5 Minuten braten.|Garnelen 3 Minuten mitbraten.|Kokosmilch, Knoblauch und Chili dazu, kurz aufkochen.', ''],
+  ['blum', 'Blumenkohl-Reis mit Hähnchen', '🥦', 'm a', 'lc', 20, [['Hähnchenbrust, roh', 220], ['Blumenkohl', 350], ['Ei, roh (Hühnerei)', 58, '1 Ei'], ['Karotten', 60], ['Olivenöl', 10, '2 TL']], 'Blumenkohl fein reiben oder hacken.|Hähnchen braten, herausnehmen.|Blumenkohl und Karotte 5 Minuten braten, Ei unterrühren, Hähnchen zurück.', 'Wie gebratener Reis, aber mit deutlich weniger Kohlenhydraten.'],
+  ['hack', 'Zucchini-Nudeln mit Hacksauce', '🍝', 'm a', 'lc', 20, [['Rinderhack 5% Fett', 200], ['Zucchini', 350], ['Tomatensauce (Passata)', 200], ['Zwiebel', 60], ['Parmesan', 20], ['Olivenöl', 5, '1 TL']], 'Hack und Zwiebel im Öl braten.|Passata dazu, 10 Minuten köcheln.|Zucchini in Streifen hobeln, 2 Minuten mitziehen lassen, Parmesan darüber.', ''],
+  ['omsal', 'Hähnchensalat mit Ei und Parmesan', '🥬', 'm a', 'lc', 15, [['Hähnchenbrust, gebraten', 160], ['Ei, gekocht (Hühnerei)', 58, '1 Ei'], ['Salat (Blattsalat)', 150], ['Tomaten', 100], ['Parmesan', 20], ['Olivenöl', 10, '2 TL']], 'Salat und Tomaten schneiden.|Mit Öl, Zitrone und Senf anmachen.|Hähnchen, Ei und Parmesan darauf.', ''],
+  ['lins', 'Linsen-Dal mit Joghurt', '🍛', 'm a', 'veg light prep', 30, [['Linsen, gekocht', 300], ['Kokosmilch', 60], ['Tomatensauce (Passata)', 150], ['Spinat', 100], ['Griechischer Joghurt 2%', 150]], 'Zwiebel, Ingwer und Curry anschwitzen.|Linsen, Passata und Kokosmilch 10 Minuten köcheln.|Spinat unterheben, mit Joghurt servieren.', 'Vitamin C aus Tomaten hilft, das pflanzliche Eisen aufzunehmen.'],
+  ['tofu', 'Tofu-Gemüse-Pfanne mit Reis', '🥢', 'm a', 'veg post', 25, [['Tofu natur', 200], ['Reis, roh', 70], ['Brokkoli', 200], ['Karotten', 100], ['Olivenöl', 10, '2 TL']], 'Reis kochen.|Tofu würfeln und knusprig braten.|Gemüse 6 Minuten mitbraten, mit Sojasauce ablöschen.', ''],
+  ['temp', 'Tempeh-Bowl mit Quinoa', '🥗', 'm a', 'veg', 20, [['Tempeh', 150], ['Quinoa, gekocht', 200], ['Rucola', 50], ['Paprika', 150], ['Hummus', 40]], 'Tempeh in Scheiben braten.|Quinoa mit Rucola und Paprika mischen.|Tempeh und Hummus darauf.', ''],
+  ['kich', 'Kichererbsen-Feta-Salat', '🫘', 'm s', 'veg prep light', 10, [['Kichererbsen, gekocht', 180], ['Feta', 70], ['Gurke', 150], ['Tomaten', 150], ['Olivenöl', 8, '2 TL']], 'Gemüse würfeln.|Mit Kichererbsen, Feta, Öl, Zitrone und Minze mischen.', ''],
+  ['quiwa', 'Reiswaffeln mit Quark und Banane', '🍌', 's f', 'pre quick veg', 3, [['Reiswaffeln', 32, '4 Stück'], ['Magerquark', 150], ['Banane', 120, '1 Stück'], ['Honig', 7, '1 TL']], 'Quark auf die Waffeln streichen.|Bananenscheiben und Honig darauf.', 'Leicht verdaulich, 60–90 Minuten vor dem Training.'],
+  ['bana', 'Banane und Whey', '🍌', 's', 'pre quick', 2, [['Banane', 120, '1 Stück'], ['Whey Protein Pulver', 25, '1 Messlöffel']], 'Whey mit Wasser schütteln, Banane dazu.', 'Für Tage, an denen keine Zeit für eine Mahlzeit vor dem Training ist.'],
+  ['dattel', 'Datteln mit Skyr', '🌴', 's', 'pre quick veg', 2, [['Datteln', 32, '4 Stück'], ['Skyr natur', 150]], 'Datteln klein schneiden und in den Skyr geben.', ''],
+  ['quarka', 'Abend-Quark mit Nüssen', '🌜', 's a', 'night lc veg', 3, [['Magerquark', 300], ['Walnüsse', 15], ['Beeren gemischt', 80]], 'Quark mit einem Schuss Wasser cremig rühren.|Beeren und Nüsse darauf.', 'Rund 38 g Eiweiß, vor allem Casein. Ersetzt den Shake vor dem Schlafen.'],
+  ['huett', 'Hüttenkäse mit Gurke und Leinsamen', '🥒', 's a', 'night lc veg light', 4, [['Hüttenkäse', 250], ['Gurke', 150], ['Leinsamen', 10, '1 EL']], 'Gurke würfeln und unter den Hüttenkäse heben.|Mit Pfeffer, Kräutern und Leinsamen würzen.', ''],
+  ['harz', 'Harzer Käse mit Paprika', '🧀', 's a', 'night lc quick veg', 3, [['Harzer Käse', 125], ['Paprika', 150], ['Vollkornbrot', 45, '1 Scheibe']], 'Käse in Scheiben auf das Brot legen.|Paprikastreifen dazu.', 'Extrem viel Eiweiß bei kaum Fett, ein alter Bodybuilding-Tipp.'],
+  ['mand', 'Apfel mit Mandeln und Quark', '🍎', 's', 'veg quick', 3, [['Apfel', 180, '1 Stück'], ['Mandeln', 20], ['Magerquark', 150]], 'Apfel schneiden.|Mit Quark, Zimt und gehackten Mandeln essen.', ''],
+  ['erdn', 'Bananen-Erdnuss-Shake', '🥤', 's f', 'bulk quick', 4, [['Milch 3,5%', 400], ['Banane', 120, '1 Stück'], ['Haferflocken', 50], ['Erdnussbutter', 25], ['Magerquark', 150]], 'Alles 60 Sekunden mixen.', 'Viele Kalorien zum Trinken: praktisch, wenn du im Aufbau nicht genug isst.'],
+  ['milch', 'Milchreis mit Skyr und Himbeeren', '🍚', 's m', 'post bulk veg', 30, [['Reis, roh', 70], ['Milch 1,5%', 300], ['Skyr natur', 200], ['Himbeeren', 125], ['Honig', 10, '½ EL']], 'Reis in der Milch bei kleiner Hitze 25 Minuten quellen lassen.|Skyr unterrühren.|Himbeeren und Honig darauf.', ''],
+  ['humm', 'Gemüse mit Hummus und Ei', '🥕', 's', 'light veg', 10, [['Hummus', 60], ['Karotten', 100], ['Gurke', 150], ['Ei, gekocht (Hühnerei)', 116, '2 Eier']], 'Eier kochen.|Gemüse in Stifte schneiden, mit Hummus dippen.', ''],
+  ['supp', 'Linsensuppe mit Putenstreifen', '🍲', 'm a', 'prep light', 30, [['Linsen, gekocht', 220], ['Putenbrust', 150], ['Karotten', 120], ['Tomatensauce (Passata)', 100], ['Olivenöl', 5, '1 TL']], 'Pute im Öl anbraten, herausnehmen.|Karotten, Linsen und Passata mit 400 ml Brühe 15 Minuten köcheln.|Pute zurück in die Suppe.', ''],
+  ['grav', 'Ofenkartoffel mit Quark und Lachs', '🥔', 'm a', 'post', 45, [['Kartoffeln, gekocht', 350], ['Magerquark', 250], ['Lachs, geräuchert', 100], ['Leinsamen', 10, '1 EL']], 'Kartoffeln 40 Minuten bei 200 °C backen oder vorgekocht erwärmen.|Quark mit Kräutern und Salz verrühren.|Mit Lachs und Leinsamen servieren.', ''],
+];
+// ================= v32.0: ERNÄHRUNGSPLAN — Logik =================
+const NP_KEY = 'cutplan_nplan_v1', NP_DONE = 'cutplan_nplan_done_v1';
+// Low-Carb-Vorlage: Kohlenhydrate begrenzen, Kalorien und Eiweiß bleiben gleich, der Rest kommt aus Fett (eigene Ziele gehen vor)
+const NP_LC = { train: 120, rest: 70 };
+goalsForDate = (g0 => function(d){ const g = g0(d); try { const p = npLoad(), c = loadGoalCfg(); if (!g || !p || p.tpl !== 'lc' || (c && c.mode && c.mode !== 'auto')) return g; const mx = npTrainDay(d) ? NP_LC.train : NP_LC.rest; if (!(g.c > mx)) return g; return Object.assign({}, g, { c: mx, f: Math.round(g.f + (g.c - mx) * 4 / 9) }); } catch(e) { return g; } })(goalsForDate);
+const npM = t => { const [h, m] = String(t || '0:0').split(':').map(Number); return h * 60 + (m || 0); };
+const npT = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const npR5 = m => Math.round(m / 15) * 15;
+function npLoad(){ try { const p = JSON.parse(localStorage.getItem(NP_KEY) || 'null'); return p && Array.isArray(p.meals) && p.meals.length && p.on !== false ? p : null; } catch(e) { return null; } }
+function npSave(p){ p.updated = Date.now(); try { localStorage.setItem(NP_KEY, JSON.stringify(p)); return true; } catch(e) { return false; } }
+function npDoneAll(){ try { return JSON.parse(localStorage.getItem(NP_DONE) || '{}') || {}; } catch(e) { return {}; } }
+// Nach Mitternacht zählt bis 4 Uhr noch der alte Tag
+function npNow(){ const d = new Date(), m = d.getHours() * 60 + d.getMinutes(), t = localDateStr(Date.now()); return m < 240 ? { d: addDays(t, -1), m: m + 1440 } : { d: t, m }; }
+function npBedM(p){ const b = npM(p.bed), w = npM(p.wake); return b <= w ? b + 1440 : b; }
+function npTrainDay(d){ try { const t = loadTiming()[d]; if (t) return t !== 'keins'; return isStrengthDay(d); } catch(e) { return false; } }
+function npGuess(){ // Startwerte aus deinen Daten
+  const med = a => { a = a.filter(x => isFinite(x)).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; }; let train = null, bed = null, wake = null;
+  try { const s = loadSessions().slice(-15).map(x => isFinite(x.start) ? x.start : x.startHour).filter(x => x > 4 && x < 23); if (s.length >= 3) train = med(s) * 60; } catch(e) {}
+  try { const S = loadSleep(), k = Object.keys(S).sort().slice(-21).map(d => S[d]).map(x => x && (x.sc || x)); bed = med(k.map(x => x && x.bed !== undefined ? (+x.bed < 12 ? +x.bed + 24 : +x.bed) * 60 : NaN)); wake = med(k.map(x => x && x.wake !== undefined ? +x.wake * 60 : NaN)); } catch(e) {}
+  let tt = 'abends'; try { tt = (loadGoalCfg() || GOAL_DEFAULTS).trainTime || tt; } catch(e) {}
+  if (train === null) train = { morgens: 480, mittags: 690, nachmittags: 960, abends: 1110 }[tt] || 1110;
+  return { wake: npT(npR5(wake || 420)), bed: npT(npR5(bed || 1380)), train: npT(npR5(train)) };
+}
+// Mahlzeiten verteilen: gleichmäßig über den Tag, Abstand zum Training, letzte große Mahlzeit etwa 2,5 h vor dem Schlafen
+function npBuildMeals(tpl, wake, bed, train){
+  const p = { wake, bed }, w = npM(wake), b = npBedM(p), t0 = npM(train), t = t0 < w ? t0 + 1440 : t0, day = tpl.night ? tpl.meals - 1 : tpl.meals;
+  const first = w + (tpl.late ? 270 : 45), last = Math.max(first + (day - 1) * 150, b - 150); let T = []; for (let i = 0; i < day; i++) T.push(first + (last - first) * (day === 1 ? 0 : i / (day - 1)));
+  const A = t - tpl.gap, B = t + 60 < b - 45 ? Math.min(t + 90, b - 45) : t + 90; T = T.map(x => x > A && x < B ? (x - A <= B - x && A >= w + 15 ? A : B) : x);
+  for (let i = 1; i < T.length; i++) if (T[i] - T[i - 1] < 120) { let n = T[i - 1] + 150; if (n > A && n < B) n = B; T[i] = n; }
+  while (T.length > 2 && T[T.length - 1] > b - 45) T.pop();
+  if (!T.some(x => x >= B && x <= B + 60) && t + 90 < b - 60) { let i = T.findIndex(x => x > B); if (i > 0 && T[i] - B < 260) { T[i] = B; const L = T.length - 1, e = Math.max(last, B + 150 * (L - i)); for (let j = i + 1; j <= L; j++) T[j] = B + (e - B) * (j - i) / (L - i); } }
+  if (tpl.night && b - 60 - T[T.length - 1] >= 75) T.push(b - 60);
+  return npName(T.map((x, i) => ({ id: 'm' + (i + 1), t: npT(npR5(x)), night: tpl.night && i === T.length - 1 && Math.abs(x - b + 60) < 1 ? 1 : 0 })), p);
+}
+function npMealM(p, m){ const x = npM(m.t), w = npM(p.wake); return x < w - 60 ? x + 1440 : x; }
+function npName(meals, p){ // Namen und Tagebuch-Bereiche aus der Uhrzeit
+  const M = meals.slice().sort((a, b) => npMealM(p, a) - npMealM(p, b)), used = {}; const free = s => !used[s];
+  M.forEach((m, i) => { const h = npMealM(p, m) / 60; let s = m.night ? 'Snack' : h < 11 && free('Frühstück') ? 'Frühstück' : h >= 11 && h < 15.5 && free('Mittagessen') ? 'Mittagessen' : 'Snack'; if (s !== 'Snack') used[s] = 1; m.slot = s; });
+  const ev = M.filter(m => !m.night && m.slot === 'Snack' && npMealM(p, m) >= 1020); if (ev.length) ev[ev.length - 1].slot = 'Abendessen';
+  M.forEach(m => { if (!m.own) m.n = m.night ? 'Vor dem Schlafen' : m.slot === 'Snack' ? (npMealM(p, m) < 720 ? 'Zweites Frühstück' : 'Zwischenmahlzeit') : m.slot; }); return M;
+}
+function npRoles(p, train){ // vor / nach dem Training
+  const r = {}; if (!train) return r; const t = npM(p.train) < npM(p.wake) ? npM(p.train) + 1440 : npM(p.train); let pre = null, post = null;
+  p.meals.forEach(m => { const x = npMealM(p, m); if (x < t && t - x <= 300) pre = m; if (x >= t && !post && x - t <= 270) post = m; }); if (pre) r[pre.id] = 'pre'; if (post) r[post.id] = 'post'; return r;
+}
+function npTargets(p, d){ // Tagesziele auf die Mahlzeiten verteilen — Summe bleibt exakt dein Tagesziel
+  const g = goalsForDate(d), train = npTrainDay(d), R = npRoles(p, train), tpl = NP_TPL.find(x => x.k === p.tpl) || NP_TPL[0], W = {};
+  p.meals.forEach(m => { const small = m.slot === 'Snack', r = R[m.id]; W[m.id] = { p: m.night ? .75 : small ? .7 : 1, c: (m.night ? .25 : small ? .6 : 1) * (r === 'pre' ? 1 + .6 * tpl.peri : r === 'post' ? 1 + tpl.peri : 1), f: (m.night ? .5 : small ? .6 : 1) * (r === 'pre' ? .45 : r === 'post' ? .7 : 1.15) }; });
+  const sum = k => p.meals.reduce((a, m) => a + W[m.id][k], 0) || 1, out = {}, left = { p: g.p, c: g.c, f: g.f };
+  p.meals.forEach((m, i) => { const o = {}; ['p', 'c', 'f'].forEach(k => { o[k] = i === p.meals.length - 1 ? Math.max(0, Math.round(left[k])) : Math.round(g[k] * W[m.id][k] / sum(k)); left[k] -= o[k]; }); o.kcal = o.p * 4 + o.c * 4 + o.f * 9; o.role = R[m.id] || ''; out[m.id] = o; });
+  return { g, train, m: out };
+}
+function npFatMeal(p){ const R = npRoles(p, true), a = p.meals.filter(m => !m.night); return a.find(m => !R[m.id] && m.slot !== 'Snack') || a.find(m => !R[m.id]) || a.find(m => R[m.id] === 'post') || a[0]; }
+// Zeitpunkt eines Mittels: { m: Minute, meal: Mahlzeit-ID, l: Beschreibung } — null = heute nicht dran
+function npWhen(p, s, train){
+  const days = s.days || 'all'; if (days === 'train' && !train || days === 'rest' && train) return null;
+  const a = s.at || 'first', meal = (m) => m && { m: npMealM(p, m), meal: m.id, l: ({ 'Frühstück': 'zum ', 'Mittagessen': 'zum ', 'Abendessen': 'zum ', 'Zwischenmahlzeit': 'zur ', 'Zweites Frühstück': '' }[m.n] || 'zu: ') + m.n.replace('Zweites Frühstück', 'zum zweiten Frühstück') }, big = p.meals.filter(m => !m.night), R = npRoles(p, true), t = npM(p.train) < npM(p.wake) ? npM(p.train) + 1440 : npM(p.train);
+  if (a.startsWith('m:')) return meal(p.meals.find(m => m.id === a.slice(2)) || big[0]);
+  if (a.startsWith('t:')) { const x = npM(a.slice(2)); return { m: x < npM(p.wake) - 60 ? x + 1440 : x, l: 'feste Uhrzeit' }; }
+  if (a.startsWith('bed:')) return { m: npBedM(p) - +a.slice(4), l: a === 'bed:0' ? 'zum Schlafengehen' : a.slice(4) + ' Min vor dem Schlafen' };
+  if (a.startsWith('tr:')) { if (!train) return meal(big[0]); const o = +a.slice(3); return { m: t + o, tr: o, l: o < 0 ? -o + ' Min vor dem Training' : o === 0 ? 'beim Training' : 'nach dem Training' }; }
+  if (a === 'fat') return meal(npFatMeal(p)); if (a === 'main') return meal(big.find(m => R[m.id] === 'post') || big[Math.floor(big.length / 2)]);
+  if (a === 'din') return meal(big[big.length - 1]); if (a === 'empty') return { m: npM(p.wake) + 5, l: 'nüchtern, 30–60 Min vor dem Essen' }; return meal(big[0]);
+}
+function npSuppDB(s){ return s.sid ? loadArr(SUPP_KEY).find(x => x.id === s.sid) || null : null; }
+function npCafOf(s){ const db = npSuppDB(s); return db && db.caf ? +db.caf : npKB(s.kb).caf || 0; }
+// Alles, was an einem Tag dran ist
+function npDay(p, d){
+  const T = npTargets(p, d), done = npDoneAll()[d] || {}, L = []; const eat = npEaten(p, d), ints = loadArr(INTAKE_KEY).filter(x => localDateStr(x.ts) === d);
+  p.meals.forEach(m => { const e = eat[m.id] || { kcal: 0, p: 0, n: 0 }; L.push({ k: m.id, type: 'meal', m: npMealM(p, m), ref: m, tg: T.m[m.id], eat: e, done: !!done[m.id] && !done[m.id].skip || e.kcal >= 60, skip: !!(done[m.id] && done[m.id].skip) }); });
+  const cnt = {}; p.supps.forEach(s => { const w = npWhen(p, s, T.train); if (!w) return; const x = done[s.id];
+    const own = new Set(Object.values(done).map(z => z && z.i).filter(Boolean)); let log = null; if (!x && s.sid) { const a = ints.filter(z => z.k === 'supp:' + s.sid && !own.has(z.ts)), i = cnt[s.sid] = (cnt[s.sid] || 0); if (a[i]) { log = a[i]; cnt[s.sid]++; } }   // direkt im Tagebuch eingetragen zählt auch
+    L.push({ k: s.id, type: 'supp', m: w.m, w, ref: s, done: !!(x && !x.skip) || !!log, ts: x && !x.skip ? x.ts : log ? log.ts : null, skip: !!(x && x.skip), ext: !!log }); });
+  L.sort((a, b) => a.m - b.m || (a.type === 'meal' ? -1 : 1)); return { T, L };
+}
+function npEaten(p, d){ // Tagebuch-Einträge der nächstliegenden Plan-Mahlzeit zuordnen
+  const day = loadNutrition()[d] || {}, out = {}; Object.keys(day).forEach(sl => { if (!Array.isArray(day[sl]) || sl === 'Importiert') return; const c = p.meals.filter(m => m.slot === sl), pool = c.length ? c : p.meals;
+    day[sl].forEach(it => { const q = (+it.amount || 0) / 100, hm = it.ts ? ntHM(it.ts) : SLOT_TIME[sl] || '12:00'; let x = npM(hm); if (x < 240) x += 1440; const m = pool.slice().sort((a, b) => Math.abs(npMealM(p, a) - x) - Math.abs(npMealM(p, b) - x))[0]; if (!m) return; const o = out[m.id] = out[m.id] || { kcal: 0, p: 0, c: 0, f: 0, n: 0 }; o.kcal += (+it.kcal || 0) * q; o.p += (+it.p || 0) * q; o.c += (+it.c || 0) * q; o.f += (+it.f || 0) * q; o.n++; }); }); return out;
+}
+// Abhaken: schreibt auch ins Einnahme-Protokoll, damit Tageswerte und Zusammenhänge stimmen
+function npCheck(d, key, skip){
+  const p = npLoad(); if (!p) return; const A = npDoneAll(), D = A[d] = A[d] || {}, s = p.supps.find(x => x.id === key), cur = D[key];
+  if (cur && !skip) { if (cur.i) saveArr(INTAKE_KEY, loadArr(INTAKE_KEY).filter(x => x.ts !== cur.i)); delete D[key]; }
+  else if (skip) { if (cur && cur.i) saveArr(INTAKE_KEY, loadArr(INTAKE_KEY).filter(x => x.ts !== cur.i)); D[key] = { ts: Date.now(), skip: 1 }; }
+  else { const o = D[key] = { ts: Date.now() };
+    if (s) { if (!npSuppDB(s)) { const kb = npKB(s.kb); if (s.kb !== 'whey' && s.kb !== 'casein') { const L = loadArr(SUPP_KEY), nm = s.n || kb.n, old = L.find(x => x.n === nm); if (old) s.sid = old.id; else { const sp = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), n: nm, brand: '', unit: 'Portion', perDay: 1, caf: kb.caf || 0, items: [], added: localDateStr(Date.now()), auto: 1 }; L.unshift(sp); if (saveArr(SUPP_KEY, L) !== false) s.sid = sp.id; } npSave(p); } }
+      if (s.sid) { const real = localDateStr(Date.now()); let ts = d === real ? Date.now() : ntTsFor(d, npT((npWhen(p, s, npTrainDay(d)) || { m: 720 }).m)); const I = loadArr(INTAKE_KEY); while (I.some(x => x.ts === ts)) ts++; I.push({ ts, k: 'supp:' + s.sid, n: +s.cnt || 1 }); saveArr(INTAKE_KEY, I); o.i = ts; o.ts = ts; } } }
+  const ks = Object.keys(A).sort(); while (ks.length > 400) delete A[ks.shift()];
+  try { localStorage.setItem(NP_DONE, JSON.stringify(A)); } catch(e) {}
+}
+// Offene Punkte: Zeit vorbei, nicht abgehakt, noch sinnvoll nachzuholen
+function npDue(grace){
+  const p = npLoad(); if (!p) return []; const N = npNow(), { L, T } = npDay(p, N.d); let trained = false; try { trained = loadSessions().some(x => x.date === N.d); } catch(e) {}
+  return L.filter(x => { if (x.done || x.skip || N.m < x.m + (grace || 0)) return false; if (x.type === 'meal') return p.popMeals !== false && N.m - x.m >= 45 && N.m - x.m <= 240;
+    if (x.w.tr !== undefined && x.w.tr < 60) return !trained && N.m - x.m <= 75; return true; }).map(x => Object.assign({ late: N.m - x.m, d: N.d }, x));
+}
+function npAgo(m){ m = Math.round(m); return m < 3 ? 'jetzt' : m < 60 ? 'seit ' + m + ' Min' : 'seit ' + (m / 60 < 10 && m % 60 >= 15 ? Math.floor(m / 60) + ' Std ' + (m % 60) + ' Min' : Math.round(m / 60) + ' Std'); }
+function npCafGap(mg){ return mg <= 0 ? 0 : mg < 60 ? 6 : mg < 150 ? 8.8 : 13.2; }   // Stunden Abstand zum Schlafen (Gardiner 2023; unter 60 mg eigene Annahme)
+function npWarn(p){
+  const W = []; try { const c = loadGoalCfg() || GOAL_DEFAULTS, t = NP_TPL.find(x => x.k === p.tpl); if (t && t.goal && c.goal && c.mode !== 'manual' && (t.goal === 'bulk') !== (c.goal === 'bulk')) W.push(['goal', t.goal === 'bulk' ? 'Dein Kalorienziel steht nicht auf Aufbau' : 'Dein Kalorienziel steht auf Aufbau', 'Der Plan verteilt die Kalorien aus deinem Ziel, er ändert sie nicht. Passe es im Tagebuch unter „Ziel & Berechnung“ an.']); } catch(e) {}
+  const S = p.supps.map(s => ({ s, kb: npKB(s.kb), w: npWhen(p, s, true) })).filter(x => x.w), b = npBedM(p), nm = x => x.s.n || x.kb.n, gap = (a, c) => Math.abs(a.w.m - c.w.m);
+  S.forEach(x => { const c = npCafOf(x.s); if (!c) return; const h = (b - x.w.m) / 60, need = npCafGap(c); if (h < need) W.push(['caf', `${nm(x)} um ${npT(x.w.m)}: nur ${fmtNum(Math.round(h * 10) / 10)} Stunden bis zum Schlafen`, `Für ${c > 150 ? 'einen starken Booster' : 'eine Tasse Kaffee'} nennt die Studienauswertung rund ${Math.round(need)} Stunden. Für spätes Training: koffeinfreier Booster oder die halbe Menge.`]); });
+  const f = k => S.find(x => x.kb.k === k); [['eisen', 'calc'], ['eisen', 'mag'], ['eisen', 'zink'], ['calc', 'mag'], ['calc', 'zink']].forEach(([a, c]) => { const x = f(a), y = f(c); if (x && y && gap(x, y) < 110) W.push(['min', `${nm(x)} und ${nm(y)} liegen zu nah beieinander`, 'In größeren Mengen bremsen sie sich bei der Aufnahme. Etwa 2 Stunden Abstand sind besser.']); });
+  const fe = f('eisen'); if (fe) W.push(['min', 'Eisen nur mit Blutwert', 'Nimm Eisen nur, wenn ein Mangel nachgewiesen ist, und halte Abstand zu Kaffee, Milch und Essen.']);
+  const pre = f('pre'), c2 = f('caf'); if (pre && c2) W.push(['caf', 'Booster und Koffein doppeln sich', 'Zusammen höchstens 400 mg Koffein am Tag, Kaffee mitgerechnet.']);
+  const t = npM(p.train) < npM(p.wake) ? npM(p.train) + 1440 : npM(p.train); p.meals.forEach(m => { const x = npMealM(p, m); if (x <= t && t - x < 45) W.push(['meal', `${m.n} liegt nur ${t - x} Minuten vor dem Training`, 'Große Mahlzeiten brauchen etwa 2 Stunden, kleine Snacks rund 1 Stunde.']); });
+  if (S.some(x => x.kb.k === 'med')) W.push(['med', 'Medikamente im Plan', 'Die Zeiten deines Arztes gehen immer vor. Frag in der Apotheke nach Wechselwirkungen mit deinen Supplements.']);
+  return W;
+}
+// ---------- Rezepte ----------
+const NP_REC = NP_REC_RAW.map(r => ({ id: r[0], n: r[1], ic: r[2], sl: r[3].split(' '), tags: r[4].split(' '), min: r[5], ing: r[6], steps: r[7].split('|'), tip: r[8] }));
+const NP_TAGS = [['lc', 'Low-Carb'], ['bulk', 'Muskelaufbau'], ['hp', 'Viel Eiweiß'], ['pre', 'Vor dem Training'], ['post', 'Nach dem Training'], ['night', 'Vor dem Schlafen'], ['light', 'Leicht'], ['veg', 'Vegetarisch'], ['prep', 'Zum Vorkochen'], ['quick', 'Ohne Kochen']];
+const npFood = n => FOOD_DB.find(f => f.n === n);
+function npRecSum(r, q){ if (!r._s) { const t = { kcal: 0, p: 0, c: 0, f: 0 }; r.ing.forEach(([n, g]) => { const f = npFood(n); if (f) ['kcal', 'p', 'c', 'f'].forEach(k => t[k] += f[k] * g / 100); }); r._s = t; if (t.p >= 45) r.tags.push('hp'); } q = q || 1; const o = {}; Object.keys(r._s).forEach(k => o[k] = Math.round(r._s[k] * q)); return o; }
+NP_REC.forEach(r => npRecSum(r));
+const npScale = (r, kcal) => { const q = kcal / r._s.kcal; return Math.round(Math.max(.5, Math.min(1.75, q)) * 20) / 20; };
+function npSuggest(p, m, tg, d){ // passend zu Mahlzeit, Trainingsnähe, Vorlage und Zielwerten
+  if (p.rec && p.rec[m.id]) { const r = NP_REC.find(x => x.id === p.rec[m.id]); if (r) return [r]; }
+  const sl = { 'Frühstück': 'f', 'Mittagessen': 'm', 'Abendessen': 'a', 'Snack': 's' }[m.slot], tpl = NP_TPL.find(x => x.k === p.tpl) || NP_TPL[0];
+  const L = NP_REC.filter(r => r.sl.includes(sl) && (!p.veg || r.tags.includes('veg')) && (!m.night || r.tags.includes('night'))).map(r => { const q = npScale(r, tg.kcal), s = npRecSum(r, q); let x = (s.p < tg.p ? 2.2 : .5) * Math.abs(s.p - tg.p) * 4 / tg.kcal + Math.abs(s.c - tg.c) * 4 / tg.kcal + Math.abs(s.f - tg.f) * 9 / tg.kcal; if (tg.role && r.tags.includes(tg.role)) x -= .12; if (tpl.tags.some(t => r.tags.includes(t))) x -= .06; if (r.tags.includes('bulk') && !r.tags.includes('post') && p.tpl !== 'bulk') x += .25; if (r.id === 'erdn' || r.id === 'bana') x += .1; if (Math.abs(s.kcal - tg.kcal) > tg.kcal * .25) x += .5; return [x, r]; }).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
+  if (!L.length) return []; const i = (Math.floor(new Date(d + 'T12:00').getTime() / 864e5) + (npUI.rot[m.id] || 0)) % Math.min(4, L.length); return L.slice(i).concat(L.slice(0, i));
+}
+function npRecLog(r, q, slot, d){ const s = loadNutrition(); s[d] = s[d] || {}; s[d][slot] = s[d][slot] || []; r.ing.forEach(([n, g]) => { const f = npFood(n); if (f) s[d][slot].push({ name: f.n, brand: '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: Math.round(g * q), por: f.por || null, rt: r.n }); }); saveNutrition(s); }
+// ---------- Kalender (.ics): ein Termin je Uhrzeit, mit Alarm ----------
+function npICS(p, o){
+  const esc = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'), pad = n => String(n).padStart(2, '0'), today = localDateStr(Date.now()), G = {}, DY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  for (let i = 1; i <= 7; i++) { const d = addDays(today, i), tr = npTrainDay(d), add = (m, wd, t) => { const k = Math.round(m), dd = k >= 1440 ? addDays(d, 1) : d; const g = G[k % 1440 + '|' + t] = G[k % 1440 + '|' + t] || { m: k % 1440, t, days: {} }; g.days[DY[new Date(dd + 'T12:00').getDay()]] = dd; };
+    const by = {}; p.supps.forEach(s => { const w = npWhen(p, s, tr); if (!w) return; const k = Math.round(w.m); (by[k] = by[k] || { s: [], me: [] }).s.push((s.n || npKB(s.kb).n) + (s.dose ? ' (' + s.dose + ')' : '')); });
+    if (o.meals) p.meals.forEach(m => { const k = npMealM(p, m); (by[k] = by[k] || { s: [], me: [] }).me.push(m.n); });
+    Object.keys(by).forEach(k => add(+k, d, by[k].s.length ? by[k].s.join(' + ') + (by[k].me.length ? ' · ' + by[k].me.join(', ') : '') : by[k].me.join(', '))); }
+  const fold = l => { const out = []; let c = '', n = 0; for (const ch of l) { const b = new TextEncoder().encode(ch).length; if (n + b > 73) { out.push(c); c = ' '; n = 1; } c += ch; n += b; } out.push(c); return out.join('\r\n'); };
+  const st = new Date().toISOString().replace(/[-:]|\.\d+/g, ''), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kaizen Health//Ernaehrungsplan//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Kaizen Plan'];
+  const E = Object.values(G).sort((a, b) => a.m - b.m); E.forEach((g, i) => { const dd = Object.values(g.days).sort()[0].replace(/-/g, ''), h = pad(Math.floor(g.m / 60)) + pad(g.m % 60) + '00', e = g.m + 5, h2 = pad(Math.floor(Math.min(1439, e) / 60)) + pad(Math.min(1439, e) % 60) + '00'; let u = 0; for (const c of g.m + g.t + Object.keys(g.days).sort().join()) u = (u * 31 + c.charCodeAt(0)) >>> 0;
+    L.push('BEGIN:VEVENT', 'UID:kaizen-' + u.toString(36) + '-' + g.m + '@kaizen-health', 'DTSTAMP:' + st, 'DTSTART:' + dd + 'T' + h, 'DTEND:' + dd + 'T' + h2, 'RRULE:FREQ=WEEKLY;BYDAY=' + Object.keys(g.days).join(','), 'SUMMARY:' + esc(g.t), 'DESCRIPTION:' + esc('Aus deinem Kaizen-Ernährungsplan. In der App abhaken.'), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(g.t), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'); });
+  L.push('END:VCALENDAR'); return { txt: L.map(fold).join('\r\n') + '\r\n', n: E.length };
+}
+// ================= v32.0: ERNÄHRUNGSPLAN — Oberfläche =================
+const npUI = { rot: {}, open: {}, ed: null, rq: '', rt: [], rs: '', hl: null };
+const npE = s => svgEsc(String(s === undefined || s === null ? '' : s));
+const NP_CK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function npRefresh(){ try { if (currentViewId === 'nplan') renderNPlan(); } catch(e) { console.error(e); } try { if (currentViewId === 'ernaehrung') renderNutToday(); } catch(e) {} try { if (currentViewId === 'nrez') renderNRez(); } catch(e) {} }
+function npMac(t, big){ const k = t.p * 4 + t.c * 4 + t.f * 9 || 1; return `<div class="np-mb" role="img" aria-label="Eiweiß ${t.p} g, Kohlenhydrate ${t.c} g, Fett ${t.f} g"><i style="width:${t.p * 400 / k}%;background:var(--protein)"></i><i style="width:${t.c * 400 / k}%;background:var(--carb)"></i><i style="width:${t.f * 900 / k}%;background:var(--fat)"></i></div><div class="np-ml"><span><i style="background:var(--protein)"></i>${big ? 'Eiweiß' : 'E'} ${t.p} g</span><span><i style="background:var(--carb)"></i>${big ? 'Kohlenhydrate' : 'K'} ${t.c} g</span><span><i style="background:var(--fat)"></i>${big ? 'Fett' : 'F'} ${t.f} g</span></div>`; }
+function npEv(e){ return e ? `<span class="np-ev e-${e}">${{ stark: 'gut belegt', mittel: 'mäßig belegt', begrenzt: 'schwach belegt' }[e]}</span>` : ''; }
+function npSrcHTML(a){ a = (a || []).filter(k => NP_SRC[k]); return a.length ? `<div class="np-src">${a.map(k => `<a href="${NP_SRC[k][1]}" target="_blank" rel="noopener">${NP_SRC[k][0]} ↗</a>`).join('')}</div>` : ''; }
+// Tagesband: Mahlzeiten, Mittel, Training, letzter Kaffee, jetzt
+function npBand(p, D, N, isToday){
+  const a = npM(p.wake) - 20, b = npBedM(p) + 20, X = m => 8 + (m - a) / (b - a) * 324, t = npM(p.train) < npM(p.wake) ? npM(p.train) + 1440 : npM(p.train), cof = npBedM(p) - 530, mx = Math.max(...D.L.filter(x => x.type === 'meal').map(x => x.tg.kcal), 1); let s = '';
+  s += `<rect x="8" y="44" width="324" height="8" rx="4" class="nb-tr"/>`; if (isToday) s += `<rect x="8" y="44" width="${Math.max(0, Math.min(324, X(N.m) - 8)).toFixed(1)}" height="8" rx="4" class="nb-pa"/>`;
+  if (D.T.train) s += `<rect x="${X(t).toFixed(1)}" y="38" width="${(X(t + 60) - X(t)).toFixed(1)}" height="20" rx="6" class="nb-wo"/><text x="${((X(t) + X(t + 60)) / 2).toFixed(1)}" y="76" text-anchor="middle" class="nb-l">Training</text>`;
+  D.L.filter(x => x.type === 'meal').forEach(x => { const r = 7 + 7 * Math.sqrt(x.tg.kcal / mx); s += `<circle cx="${X(x.m).toFixed(1)}" cy="48" r="${r.toFixed(1)}" class="nb-me${x.done ? ' dn' : ''}"/>${x.done ? `<path d="M${(X(x.m) - 4).toFixed(1)} 48l3 3 5-6" class="nb-ck"/>` : ''}`; });
+  const g = {}; D.L.filter(x => x.type === 'supp').forEach(x => { (g[Math.round(x.m / 20)] = g[Math.round(x.m / 20)] || []).push(x); }); Object.values(g).forEach(z => z.forEach((x, i) => { s += `<circle cx="${(X(x.m) + (i - (z.length - 1) / 2) * 9).toFixed(1)}" cy="22" r="3.6" class="nb-su${x.done ? ' dn' : ''}"/>`; }));
+  if (cof > a) s += `<path d="M${X(cof).toFixed(1)} 34V62" class="nb-co"/>`;
+  [[npM(p.wake), 'start'], [npBedM(p), 'end']].forEach(([m, an]) => { s += `<text x="${an === 'start' ? 8 : 332}" y="90" text-anchor="${an}" class="nb-l">${npT(m)}</text>`; });
+  if (isToday && N.m >= a && N.m <= b) s += `<path d="M${X(N.m).toFixed(1)} 30V66" class="nb-nw"/>`;
+  return `<svg viewBox="0 0 340 94" class="np-band" role="img" aria-label="Tagesband mit Mahlzeiten, Supplements und Training">${s}</svg><div class="np-leg"><span><i class="me"></i>Mahlzeit</span><span><i class="su"></i>Supplement</span>${D.T.train ? '<span><i class="wo"></i>Training</span>' : ''}<span><i class="co"></i>letzter Kaffee ${npT(cof)}</span></div>`;
+}
+function npSuppRow(x, N, isToday, d){
+  const s = x.ref, kb = npKB(s.kb), nm = s.n || kb.n, late = isToday && !x.done && !x.skip && N.m > x.m + 5, op = npUI.open[x.k], c = npCafOf(s), p = npLoad(), warn = c && (npBedM(p) - x.m) / 60 < npCafGap(c);
+  return `<div class="np-s${x.done ? ' dn' : ''}${x.skip ? ' sk' : ''}${late ? ' lt' : ''}${npUI.hl === x.k ? ' hl' : ''}" data-k="${x.k}"><button class="np-ck" data-np="ck" data-k="${x.k}" aria-pressed="${x.done}" aria-label="${npE(nm)} ${x.done ? 'zurücknehmen' : 'genommen'}">${NP_CK}</button>
+    <button class="np-sb" data-np="op" data-k="${x.k}" aria-expanded="${!!op}"><b>${kb.ic} ${npE(nm)}</b><small>${[s.dose, x.done ? 'genommen' + (x.ts ? ' ' + ntHM(x.ts) : '') : x.skip ? 'heute ausgelassen' : late ? 'offen ' + npAgo(N.m - x.m) : x.w.meal ? kb.at === 'fat' ? 'mit Fett essen' : 'zum Essen' : x.w.l].filter(Boolean).map(npE).join(' · ')}</small>${warn && !x.done ? '<em>⚠ nah am Schlafen</em>' : ''}</button><i class="np-ch">${op ? '⌃' : '⌄'}</i></div>
+    ${op ? `<div class="np-i">${npEv(kb.ev)}<p><b>Wann:</b> ${npE(kb.when)}</p><p>${npE(kb.why)}</p>${kb.max ? `<p class="np-mx">${npE(kb.max)}</p>` : ''}${late && kb.late ? `<p><b>Nachholen?</b> ${npE(kb.late)}</p>` : ''}${npSrcHTML(kb.src)}${!x.done && d === N.d ? `<button class="pb-link" data-np="sk" data-k="${x.k}">${x.skip ? '' : 'Heute auslassen'}</button>` : ''}</div>` : ''}`;
+}
+function renderNPlan(){
+  const box = document.getElementById('nplanBox'); if (!box) return; const p = npLoad(); if (!p) { box.innerHTML = npStartHTML(); return; }
+  const N = npNow(), d = npUI.day || N.d, isToday = d === N.d, D = npDay(p, d), tpl = NP_TPL.find(x => x.k === p.tpl), tot = D.L.length, ok = D.L.filter(x => x.done || x.skip).length, next = isToday ? D.L.find(x => !x.done && !x.skip && x.m >= N.m) : null, due = isToday ? D.L.filter(x => !x.done && !x.skip && N.m > x.m + 5) : [];
+  const C = 2 * Math.PI * 26, t = npM(p.train) < npM(p.wake) ? npM(p.train) + 1440 : npM(p.train), rows = [], seen = {};
+  D.L.forEach(x => { if (x.type === 'meal') rows.push({ m: x.m, meal: x, s: D.L.filter(y => y.type === 'supp' && y.w.meal === x.k).map(y => (seen[y.k] = 1, y)) }); });
+  D.L.forEach(x => { if (x.type === 'supp' && !seen[x.k]) { const r = rows.find(r => !r.meal && Math.abs(r.m - x.m) < 8); if (r) r.s.push(x); else rows.push({ m: x.m, s: [x] }); } });
+  if (D.T.train) rows.push({ m: t, tr: 1, s: [] }); rows.sort((a, b) => a.m - b.m); let nowDone = !isToday; const nowL = `<div class="np-now"><span>${npT(N.m)}</span><i></i></div>`;
+  const line = rows.map(r => { let pre = ''; if (!nowDone && r.m > N.m) { nowDone = true; pre = nowL; }
+    if (r.tr) { let lb = ''; try { const k = assignedWorkout(d, null) || dayOrder[new Date(d + 'T12:00').getDay()]; lb = (data.trainingDays[k] || {}).label || ''; } catch(e) {} return pre + `<div class="np-r"><time>${npT(r.m)}</time><div class="np-c tr"><b>🏋️ Training</b><small>${npE(lb)}</small></div></div>`; }
+    const x = r.meal; if (!x) return pre + `<div class="np-r"><time>${npT(r.m)}</time><div class="np-c sup">${r.s.map(y => npSuppRow(y, N, isToday, d)).join('')}</div></div>`;
+    const m = x.ref, sug = npSuggest(p, m, x.tg, d), rc = sug[0], q = rc ? npScale(rc, x.tg.kcal) : 1, rs = rc && npRecSum(rc, q), pc = Math.min(100, Math.round(x.eat.kcal / Math.max(1, x.tg.kcal) * 100));
+    return pre + `<div class="np-r"><time>${npT(r.m)}</time><div class="np-c${x.done ? ' dn' : ''}${npUI.hl === x.k ? ' hl' : ''}" data-k="${x.k}"><div class="np-h"><button class="np-ck" data-np="ck" data-k="${x.k}" aria-pressed="${x.done}" aria-label="${npE(m.n)} ${x.done ? 'erledigt' : 'abhaken'}">${NP_CK}</button><div><b>${npE(m.n)}</b><small>${x.tg.role === 'pre' ? 'vor dem Training' : x.tg.role === 'post' ? 'nach dem Training' : m.night ? 'Eiweiß für die Nacht' : isToday && !x.done && N.m > x.m + 45 ? 'offen ' + npAgo(N.m - x.m) : ''}</small></div><span class="np-k"><b>${x.eat.kcal ? Math.round(x.eat.kcal) + ' / ' : ''}${x.tg.kcal}</b> kcal</span></div>
+      ${x.eat.kcal ? `<div class="bar np-pb"><span style="width:${pc}%;background:${x.eat.kcal > x.tg.kcal * 1.15 ? 'var(--amber)' : 'var(--lime)'}"></span></div>` : ''}${npMac(x.tg)}
+      ${rc && !x.eat.kcal ? `<div class="np-rc"><button class="np-rb" data-np="rec" data-r="${rc.id}" data-k="${m.id}"><span>${rc.ic}</span><span><b>${npE(rc.n)}</b><small>${rc.min} Min · ${rs.kcal} kcal · ${rs.p} g Eiweiß</small></span></button>${sug.length > 1 ? `<button class="np-ro" data-np="rot" data-k="${m.id}" aria-label="Anderer Vorschlag">↻</button>` : ''}</div>` : ''}
+      ${r.s.length ? `<div class="np-ss">${r.s.map(y => npSuppRow(y, N, isToday, d)).join('')}</div>` : ''}<button class="np-log" data-np="log" data-s="${npE(m.slot)}">＋ Essen eintragen</button></div></div>`; }).join('') + (nowDone ? '' : nowL);
+  const W = npWarn(p), wk = []; for (let i = 6; i >= 0; i--) { const q = addDays(N.d, -i); let a = 0; try { const z = npDay(p, q).L.filter(x => x.type === 'supp'); a = z.length ? z.filter(x => x.done).length / z.length : 0; } catch(e) {} const start = localDateStr(p.created || Date.now()); wk.push([q, q < start && !a ? null : a]); }
+  box.innerHTML = `<div class="card accent np-hero"><div class="np-hh"><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="${ok} von ${tot} erledigt"><circle cx="32" cy="32" r="26" class="nr-b"/><circle cx="32" cy="32" r="26" class="nr-v" stroke-dasharray="${(C * ok / Math.max(1, tot)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">${ok}/${tot}</text></svg>
+      <div><div class="np-kick">${tpl ? tpl.ic + ' ' + tpl.n : 'Mein Plan'}</div><h2>${isToday ? due.length ? due.length + ' offen' : next ? 'Alles im Plan' : 'Tag geschafft' : dayLabel(d)}</h2><p>${D.T.train ? 'Trainingstag' : 'Ruhetag'} · ${D.T.g.kcal} kcal · ${D.T.g.p} g Eiweiß${next ? `<br>Als Nächstes ${npT(next.m)}: ${npE(next.type === 'meal' ? next.ref.n : next.ref.n || npKB(next.ref.kb).n)}` : ''}</p></div></div>${npBand(p, D, N, isToday)}
+      <div class="np-wk">${wk.map(([q, a]) => `<button data-np="day" data-d="${q}" class="${q === d ? 'on' : ''}" aria-label="${dayLabel(q)}"><span>${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][new Date(q + 'T12:00').getDay()]}</span><i><em style="height:${a === null ? 0 : Math.round(a * 100)}%"></em></i></button>`).join('')}</div><div class="np-wl">Supplements genommen, letzte 7 Tage</div>
+      <div class="pb-2btn"><button class="pb-btn2" data-np="edit">Plan bearbeiten</button><button class="pb-btn2" data-np="cal">🔔 Erinnerungen</button></div></div>
+    ${W.length ? `<details class="card np-w"><summary><b>⚠ ${W.length} ${W.length === 1 ? 'Hinweis' : 'Hinweise'} zu deinem Plan</b></summary>${W.map(w => `<div><b>${npE(w[1])}</b><p>${npE(w[2])}</p></div>`).join('')}</details>` : ''}
+    <div class="np-line">${line}</div>${npKnowHTML(tpl)}`;
+  if (npUI.hl) { const k = npUI.hl; setTimeout(() => { const e = box.querySelector(`[data-k="${CSS.escape(k)}"]`); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); npUI.hl = null; }, 80); }
+}
+function npKnowHTML(tpl){ return `${tpl ? `<div class="pb-sec">Deine Strategie</div><div class="card np-kn"><b>${tpl.ic} ${tpl.n}</b>${tpl.tips.map(t => `<p>${npE(t[0])}</p>${t[1] ? npSrcHTML([t[1]]) : ''}`).join('')}</div>` : ''}<div class="pb-sec">Was die Forschung sagt</div><div class="card np-kn">${NP_RULES.map(r => `<details><summary><b>${r[0]}</b>${npEv(r[2])}</summary><p>${npE(r[1])}</p>${npSrcHTML([r[3]])}</details>`).join('')}</div><p class="pb-p sm">Allgemeine Informationen für gesunde Erwachsene, keine ärztliche Beratung. Bei Krankheiten, Medikamenten oder in der Schwangerschaft vorher ärztlich abklären.</p>`; }
+function npTplCards(on){ return `<div class="np-tp">${NP_TPL.map(t => `<button data-np="tpl" data-t="${t.k}" class="${on === t.k ? 'on' : ''}" aria-pressed="${on === t.k}"><span>${t.ic}</span><b>${t.n}</b><small>${t.sub}</small><em>${t.meals} Mahlzeiten</em></button>`).join('')}</div>`; }
+function npStartHTML(){ return `<div class="card accent np-hero"><div class="np-kick">NEU</div><h2>Dein Ernährungsplan</h2><p>Lege einmal fest, wann du isst und wann du welches Supplement nimmst. Die App zeigt dir den Tag und erinnert dich beim Öffnen an alles, was noch offen ist.</p></div><div class="pb-sec">Womit willst du starten?</div>${npTplCards('')}${npKnowHTML(null)}`; }
+// ---------- Assistent / Bearbeiten ----------
+const NP_ST = ['Vorlage', 'Tagesablauf', 'Supplements'];
+function npEdOpen(step, tplK){
+  let el = document.getElementById('npSheet'); if (!el) { el = document.createElement('div'); el.id = 'npSheet'; el.className = 'pb-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.innerHTML = `<div class="pb-top"><button class="pb-back" data-np="eback"></button><span class="pb-steplbl" id="npLbl"></span><button class="pb-close" data-np="eclose" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body" id="npBody"></div><div class="pb-foot" id="npFoot"></div>`; document.body.appendChild(el); el.addEventListener('change', npEdChange); }
+  const cur = npLoad(), g = npGuess(); let p = cur ? JSON.parse(JSON.stringify(cur)) : { on: true, tpl: tplK || '', wake: g.wake, bed: g.bed, train: g.train, meals: [], supps: [], rec: {}, pop: true, popMeals: true, created: Date.now() };
+  if (!cur) { loadArr(SUPP_KEY).filter(s => !s.med && !s.auto).slice(0, 14).forEach(s => npAddSupp(p, npKBFor(s).k, s)); }
+  npUI.ed = { p, step, isNew: !cur, dirty: false }; if (tplK) npApplyTpl(tplK); el.classList.add('open'); document.body.classList.add('as-lock'); npEdRender(true);
+}
+function npApplyTpl(k){ const u = npUI.ed, t = NP_TPL.find(x => x.k === k); u.p.tpl = k; u.p.meals = npBuildMeals(t, u.p.wake, u.p.bed, u.p.train); u.p.rec = {}; npFixAnch(u.p); u.dirty = true; }
+function npFixAnch(p){ p.supps.forEach(s => { if (String(s.at).startsWith('m:') && !p.meals.some(m => 'm:' + m.id === s.at)) s.at = npKB(s.kb).at; }); }
+function npAddSupp(p, k, db){ const kb = npKB(k), s = { id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kb: kb.k, n: db ? db.n : kb.n, dose: db && db.perDay ? fmtNum(db.perDay) + ' ' + (+db.perDay > 1 ? { Kapsel: 'Kapseln', Tablette: 'Tabletten', Portion: 'Portionen' }[db.unit] || db.unit : db.unit || '') : kb.dose, at: kb.at, days: kb.days || 'all', sid: db ? db.id : null, cnt: db && db.perDay || 1 }; p.supps.push(s); return s; }
+function npEdClose(){ const el = document.getElementById('npSheet'); if (el) el.classList.remove('open'); npUI.ed = null; exUnlock(); }
+function npEdRender(top){
+  const u = npUI.ed; if (!u) return; const p = u.p, b = document.getElementById('npBody'), sc = b.scrollTop; document.getElementById('npLbl').textContent = NP_ST[u.step - 1].toUpperCase(); const bk = document.querySelector('#npSheet .pb-back'); bk.textContent = u.step > 1 ? '‹ ' + NP_ST[u.step - 2] : ''; bk.style.visibility = u.step > 1 ? '' : 'hidden';
+  const tabs = `<div class="pb-seg np-seg">${NP_ST.map((s, i) => `<button class="${u.step === i + 1 ? 'on' : ''}" data-np="step" data-i="${i + 1}" ${i && !p.meals.length ? 'disabled' : ''}>${s}</button>`).join('')}</div>`;
+  if (u.step === 1) b.innerHTML = tabs + `<h2 class="pb-h" style="margin-top:14px">Was ist dein Ziel?</h2>${u.isNew ? '' : '<p class="pb-p">Eine andere Vorlage setzt die Mahlzeiten neu. Deine Supplements bleiben.</p>'}${npTplCards(p.tpl)}<label class="np-tg"><span><b>Vegetarisch</b><small>Nur Rezeptvorschläge ohne Fleisch und Fisch</small></span><input type="checkbox" data-f="veg" ${p.veg ? 'checked' : ''}></label>`;
+  else if (u.step === 2) { const TD = localDateStr(Date.now()); let T; try { T = npTargets(p, [0, 1, 2, 3, 4, 5, 6].map(i => addDays(TD, i)).find(npTrainDay) || TD); } catch(e) { T = { m: {} }; }
+    b.innerHTML = tabs + `<h2 class="pb-h" style="margin-top:14px">Dein Tagesablauf</h2><p class="pb-p">Die Mahlzeiten passen sich an, wenn du diese drei Zeiten änderst.</p><div class="np-t3">${[['wake', '🌅', 'Aufstehen'], ['train', '🏋️', 'Training'], ['bed', '🌙', 'Schlafen']].map(([k, i, l]) => `<label><span>${i} ${l}</span><input type="time" data-f="${k}" value="${p[k]}"></label>`).join('')}</div>
+      <div class="pb-sec">Mahlzeiten<span class="pb-sec-r">an Trainingstagen</span></div><div class="card np-me">${p.meals.map(m => { const t = T.m[m.id]; return `<div><input type="time" data-f="mt" data-k="${m.id}" value="${m.t}" aria-label="Uhrzeit ${npE(m.n)}"><div><input type="text" data-f="mn" data-k="${m.id}" value="${npE(m.n)}" aria-label="Name"><small>${t ? t.kcal + ' kcal · ' + t.p + ' g Eiweiß · ' + t.c + ' g Kohlenhydrate' : ''}</small></div>${p.meals.length > 1 ? `<button class="pb-ib" data-np="mdel" data-k="${m.id}" aria-label="${npE(m.n)} entfernen">${PB_ICO.x}</button>` : ''}</div>`; }).join('')}<button class="np-log" data-np="madd" ${p.meals.length > 6 ? 'disabled' : ''}>＋ Mahlzeit</button></div>`; }
+  else { const own = loadArr(SUPP_KEY).filter(s => !s.auto && !p.supps.some(x => x.sid === s.id)), rest = NP_KB.filter(k => !p.supps.some(s => s.kb === k.k));
+    b.innerHTML = tabs + `<h2 class="pb-h" style="margin-top:14px">Was nimmst du?</h2><p class="pb-p">Die App schlägt den besten Zeitpunkt vor. Du kannst ihn ändern.</p>${p.supps.length ? `<div class="np-se">${p.supps.map(s => { const kb = npKB(s.kb), w = npWhen(p, s, s.days !== 'rest'), A = { fat: 'Zur Mahlzeit mit Fett', first: 'Zur ersten Mahlzeit', main: 'Nach dem Training / Hauptmahlzeit', din: 'Zur letzten Mahlzeit', empty: 'Nüchtern nach dem Aufstehen' }, O = []; if (A[kb.at]) O.push([kb.at, A[kb.at] + ' ★']); p.meals.forEach(m => O.push(['m:' + m.id, 'Zu: ' + m.n])); [['tr:-60', '60 Min vor dem Training'], ['tr:-45', '45 Min vor dem Training'], ['tr:-30', '30 Min vor dem Training'], ['tr:-15', '15 Min vor dem Training'], ['tr:0', 'Beim Training'], ['tr:90', 'Nach dem Training'], ['bed:60', '60 Min vor dem Schlafen'], ['bed:45', '45 Min vor dem Schlafen'], ['bed:30', '30 Min vor dem Schlafen'], ['empty', A.empty]].forEach(o => { if (!O.some(x => x[0] === o[0])) O.push([o[0], o[1] + (o[0] === kb.at ? ' ★' : '')]); }); const fx = String(s.at).startsWith('t:');
+        return `<div class="card"><div class="np-sh"><b>${kb.ic} ${npE(s.n || kb.n)}</b><span>${w ? npT(w.m) : '–'}</span><button class="pb-ib" data-np="sdel" data-k="${s.id}" aria-label="Entfernen">${PB_ICO.x}</button></div><div class="np-sf"><label><span>Zeitpunkt</span><select data-f="sa" data-k="${s.id}">${O.map(o => `<option value="${o[0]}" ${o[0] === s.at ? 'selected' : ''}>${npE(o[1])}</option>`).join('')}<option value="t" ${fx ? 'selected' : ''}>Feste Uhrzeit</option></select></label>${fx ? `<label><span>Uhrzeit</span><input type="time" data-f="st" data-k="${s.id}" value="${s.at.slice(2)}"></label>` : `<label><span>Tage</span><select data-f="sd" data-k="${s.id}">${[['all', 'Jeden Tag'], ['train', 'Trainingstage'], ['rest', 'Ruhetage']].map(o => `<option value="${o[0]}" ${o[0] === s.days ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label>`}<label class="w"><span>Menge</span><input type="text" data-f="so" data-k="${s.id}" value="${npE(s.dose || '')}" maxlength="40"></label></div><small>${npE(kb.when)}${kb.max ? ' · ' + npE(kb.max) : ''}</small></div>`; }).join('')}</div>` : ''}
+      ${own.length ? `<div class="pb-sec">Aus deiner Datenbank</div><div class="pb-chips">${own.slice(0, 30).map(s => `<button class="pb-chip sm" data-np="sadd" data-s="${npE(s.id)}">＋ ${s.med ? '🩺' : npKBFor(s).ic} ${npE(s.n)}</button>`).join('')}</div>` : ''}
+      <div class="pb-sec">Hinzufügen</div><div class="pb-chips">${rest.map(k => `<button class="pb-chip sm" data-np="sadd" data-b="${k.k}">＋ ${k.ic} ${k.n}</button>`).join('')}<button class="pb-chip sm" data-np="snew">＋ Anderes …</button></div><p class="pb-p sm">★ = Empfehlung der App. Mehr Mittel sind nicht besser: Am besten belegt sind Kreatin und Koffein, Vitamin D vor allem bei Mangel.</p>
+      <div class="pb-sec">Erinnerung beim Öffnen</div><label class="np-tg"><span><b>Supplements</b><small>Pop-up, wenn etwas überfällig ist</small></span><input type="checkbox" data-f="pop" ${p.pop !== false ? 'checked' : ''}></label><label class="np-tg"><span><b>Auch Mahlzeiten</b><small>Ab 45 Minuten nach der geplanten Zeit</small></span><input type="checkbox" data-f="popMeals" ${p.popMeals !== false ? 'checked' : ''}></label>`; }
+  document.getElementById('npFoot').innerHTML = u.step < 3 ? `${u.isNew ? '' : '<button class="pb-cta ghost" data-np="esave">Speichern</button>'}<button class="pb-cta" data-np="enext" ${p.meals.length ? '' : 'disabled'}>Weiter: ${NP_ST[u.step]}</button>` : `<button class="pb-cta" data-np="esave">Plan speichern</button>`; document.getElementById('npFoot').classList.toggle('two', u.step < 3 && !u.isNew); b.scrollTop = top ? 0 : sc;
+}
+function npEdChange(e){
+  const i = e.target, f = i.dataset.f, u = npUI.ed; if (!f || !u) return; const p = u.p, k = i.dataset.k, m = p.meals.find(x => x.id === k), s = p.supps.find(x => x.id === k); u.dirty = true;
+  if (['veg', 'pop', 'popMeals'].includes(f)) { p[f] = i.checked; return; }
+  if (['wake', 'train', 'bed'].includes(f)) { if (!i.value) return npEdRender(); p[f] = i.value; const t = NP_TPL.find(x => x.k === p.tpl); if (t) { const n = npBuildMeals(t, p.wake, p.bed, p.train); if (!u.own) p.meals = n; } npName(p.meals, p); npFixAnch(p); }
+  if (f === 'mt' && m) { if (i.value) { m.t = i.value; u.own = true; p.meals = npName(p.meals, p); } } if (f === 'mn' && m) { const v = i.value.trim(); m.own = v ? 1 : 0; if (v) m.n = v.slice(0, 40); else npName(p.meals, p); }
+  if (f === 'sa' && s) { s.at = i.value === 't' ? 't:' + npT((npWhen(p, s, true) || { m: 540 }).m) : i.value; if (s.at.startsWith('tr:') && s.days === 'all') s.days = 'train'; } if (f === 'st' && s && i.value) s.at = 't:' + i.value; if (f === 'sd' && s) s.days = i.value; if (f === 'so' && s) { s.dose = i.value.trim(); return; }
+  npEdRender();
+}
+// ---------- Rezepte ----------
+function renderNRez(){
+  const box = document.getElementById('nrezBox'); if (!box) return; const u = npUI, p = npLoad(), q = normQ(u.rq || '');
+  const L = NP_REC.filter(r => u.rt.every(t => r.tags.includes(t)) && (!u.rs || r.sl.includes(u.rs)) && (!q || normQ(r.n + ' ' + r.ing.map(x => x[0]).join(' ')).includes(q)));
+  const list = `<div class="pb-sec">${L.length} ${L.length === 1 ? 'Rezept' : 'Rezepte'}</div><div class="np-rg">${L.map(r => { const s = npRecSum(r); return `<button data-np="rec" data-r="${r.id}"><span class="np-ri">${r.ic}</span><b>${npE(r.n)}</b><small>${r.min} Min · ${s.kcal} kcal</small>${npMac(s)}</button>`; }).join('') || '<p class="pb-p">Nichts gefunden. Nimm einen Filter heraus.</p>'}</div>`;
+  if (u._rl && document.activeElement && document.activeElement.id === 'nrQ') { document.getElementById('nrList').innerHTML = list; return; } u._rl = 1;
+  box.innerHTML = `<input class="pb-search" id="nrQ" type="search" placeholder="Gericht oder Zutat suchen …" value="${npE(u.rq)}" aria-label="Rezept suchen" autocomplete="off"><div class="np-fl">${[['', 'Alle'], ['f', 'Frühstück'], ['m', 'Mittag'], ['a', 'Abend'], ['s', 'Snack']].map(([k, l]) => `<button class="pb-chip sm${u.rs === k ? ' on' : ''}" data-np="rs" data-v="${k}" aria-pressed="${u.rs === k}">${l}</button>`).join('')}</div><div class="np-fl">${NP_TAGS.map(([k, l]) => `<button class="pb-chip sm${u.rt.includes(k) ? ' on' : ''}" data-np="rt" data-v="${k}" aria-pressed="${u.rt.includes(k)}">${l}</button>`).join('')}</div><div id="nrList">${list}</div><p class="pb-p sm">Eigene Rezepte für eine Person. Nährwerte berechnet aus der Lebensmittel-Datenbank der App, Gewürze nicht eingerechnet.</p>`;
+  document.getElementById('nrQ').oninput = e => { u.rq = e.target.value; renderNRez(); };
+}
+function npRecOpen(id, mk){
+  const r = NP_REC.find(x => x.id === id); if (!r) return; const p = npLoad(), N = npNow(), d = npUI.day || N.d, m = p && p.meals.find(x => x.id === mk), tg = m && npTargets(p, d).m[m.id]; npUI.rec = { r, q: tg ? npScale(r, tg.kcal) : 1, mk: m ? m.id : null, tg, d, slot: m ? m.slot : { f: 'Frühstück', m: 'Mittagessen', a: 'Abendessen', s: 'Snack' }[r.sl[0]] };
+  let el = document.getElementById('nrSheet'); if (!el) { el = document.createElement('div'); el.id = 'nrSheet'; el.className = 'pb-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); } el.classList.add('open'); document.body.classList.add('as-lock'); npRecRender(true);
+}
+function npRecRender(top){
+  const u = npUI.rec, el = document.getElementById('nrSheet'), r = u.r, s = npRecSum(r, u.q), p = npLoad(), o = el.querySelector('.pb-body'), sc = o ? o.scrollTop : 0; const pin = p && u.mk && p.rec && p.rec[u.mk] === r.id, mm = p && u.mk && p.meals.find(x => x.id === u.mk);
+  el.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">REZEPT</span><button class="pb-close" data-np="rclose" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body"><div class="np-rh"><span>${r.ic}</span><div><h2 class="pb-h">${npE(r.n)}</h2><p class="pb-p">${r.min} Minuten · ${NP_TAGS.filter(t => r.tags.includes(t[0])).map(t => t[1]).join(' · ')}</p></div></div>
+    <div class="card np-rs"><div class="np-rk"><b>${s.kcal}</b> kcal${u.tg ? `<small>Ziel dieser Mahlzeit: ${u.tg.kcal} kcal, ${u.tg.p} g Eiweiß</small>` : ''}</div>${npMac(s, true)}<div class="np-po"><button data-np="q" data-v="-0.1" aria-label="Kleinere Portion">−</button><span><b>${fmtNum(u.q)}</b> Portion${u.q === 1 ? '' : 'en'}</span><button data-np="q" data-v="0.1" aria-label="Größere Portion">+</button></div></div>
+    <div class="pb-sec">Zutaten</div><div class="card np-in">${r.ing.map(([n, g, ms]) => { const f = npFood(n), v = Math.round(g * u.q); return `<div><span>${npE(n)}</span><b>${v} ${/milch/i.test(n) && !/reis/i.test(n) ? 'ml' : 'g'}${ms && u.q === 1 ? `<small>${npE(ms)}</small>` : ''}</b></div>`; }).join('')}</div>
+    <div class="pb-sec">Zubereitung</div><ol class="np-zu">${r.steps.map(x => `<li>${npE(x)}</li>`).join('')}</ol>${r.tip ? `<div class="np-nt">💡 ${npE(r.tip)}</div>` : ''}
+    <div class="pb-sec">Eintragen als</div><div class="pb-chips">${ADD_SLOTS.map(x => `<button class="pb-chip sm${u.slot === x ? ' on' : ''}" data-np="rslot" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <div class="pb-foot${mm ? ' two' : ''}">${mm ? `<button class="pb-cta ghost" data-np="pin">${pin ? 'Nicht mehr fest' : 'Fest einplanen'}</button>` : ''}<button class="pb-cta" data-np="rlog">Ins Tagebuch</button></div>`; if (!top) el.querySelector('.pb-body').scrollTop = sc;
+}
+function npRecClose(){ const el = document.getElementById('nrSheet'); if (el) { el.classList.remove('open'); el.innerHTML = ''; } npUI.rec = null; exUnlock(); }
+// ---------- Pop-up beim Öffnen ----------
+const NP_SNZ = 'kz_np_snooze';
+function npPopMaybe(){
+  try { const p = npLoad(); if (!p || p.pop === false || !kzMod('food')) return; if (document.hidden) return;
+    if (document.querySelector('.pb-ov.open, .as-overlay.open, .sheet.open, #ckSheet.open, #addSheet.open, #scanSheet.open, #momSheet.open, #npPop.open, .kz-onb.open, #kzOnb.open, #pinLock.open')) return; try { if (kzOnbNeeded() || kzInstallNeeded()) return; } catch(e) {}
+    try { const r = restTodayList(localDateStr(Date.now())); if (r.length && Date.now() - r[r.length - 1].tsDone < 10 * 60e3) return; } catch(e) {}
+    const due = npDue(5); if (!due.some(x => x.type === 'supp') && !due.length) return; let z = {}; try { z = JSON.parse(localStorage.getItem(NP_SNZ) || '{}'); } catch(e) {} if (z.until > Date.now() && due.every(x => (z.keys || []).includes(x.d + x.k))) return; npPop(due); } catch(e) { console.warn('Plan-Erinnerung', e); }
+}
+function npPop(due){
+  let el = document.getElementById('npPop'); if (!el) { el = document.createElement('div'); el.id = 'npPop'; el.className = 'np-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'npPopT'); document.body.appendChild(el); }
+  const bz = document.getElementById('blitzCard'); if (bz) bz.classList.remove('open'); const S = due.filter(x => x.type === 'supp'), M = due.filter(x => x.type === 'meal'), h = new Date().getHours(); npUI.pop = due;
+  const row = x => { const s = x.ref, kb = x.type === 'supp' ? npKB(s.kb) : null, nm = x.type === 'supp' ? s.n || kb.n : s.n; return `<div class="np-pr" data-k="${x.k}"><button class="np-pt" data-np="goto" data-k="${x.k}"><span>${kb ? kb.ic : '🍽️'}</span><span><b>${npE(nm)}</b><small>${npT(x.m)} Uhr${kb ? x.w.meal ? ' · ' + npE(x.w.l) : ' · ' + npE(x.w.l) : ''} · ${npAgo(x.late)}</small>${kb && kb.late ? `<em>${npE(kb.late)}</em>` : ''}</span></button><button class="np-ck" data-np="pck" data-k="${x.k}" aria-label="${npE(nm)} ${kb ? 'genommen' : 'gegessen'}">${NP_CK}</button></div>`; };
+  el.innerHTML = `<div class="np-px"><div class="np-ph"><div><small>${h < 11 ? 'Guten Morgen' : h < 18 ? 'Dein Plan heute' : 'Guten Abend'}</small><h2 id="npPopT">${S.length ? 'Noch nicht genommen' : 'Noch nicht gegessen'}</h2></div><button class="pb-close" data-np="later" aria-label="Schließen und später erinnern">${PB_ICO.x}</button></div><div class="np-pl">${S.map(row).join('')}${M.length ? `${S.length ? '<div class="np-pm">Mahlzeiten</div>' : ''}${M.map(row).join('')}` : ''}</div><div class="np-pf"><button class="pb-cta" data-np="goto" data-k="${(S[0] || M[0]).k}">Zum Ernährungsplan</button><button class="pb-link" data-np="later">In 1 Stunde erinnern</button></div></div>`;
+  el.classList.add('open'); document.body.classList.add('as-lock'); setTimeout(() => { const b = el.querySelector('.np-pf .pb-cta'); if (b) b.focus({ preventScroll: true }); }, 60);
+}
+function npPopClose(snooze){ const el = document.getElementById('npPop'); if (el) el.classList.remove('open'); if (snooze) try { localStorage.setItem(NP_SNZ, JSON.stringify({ until: Date.now() + 36e5, keys: (npUI.pop || []).map(x => x.d + x.k) })); } catch(e) {} exUnlock(); }
+// ---------- Erinnerungen bei geschlossener App: Kalender ----------
+function npCalOpen(){
+  let el = document.getElementById('ncSheet'); if (!el) { el = document.createElement('div'); el.id = 'ncSheet'; el.className = 'pb-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); } const p = npLoad(), o = npUI.cal = npUI.cal || { meals: false }, n = npICS(p, o).n, ios = /iPhone|iPad/.test(navigator.userAgent);
+  el.innerHTML = `<div class="pb-top"><span></span><span class="pb-steplbl">ERINNERUNGEN</span><button class="pb-close" data-np="cclose" aria-label="Schließen">${PB_ICO.x}</button></div><div class="pb-body"><h2 class="pb-h">Erinnern, auch wenn die App zu ist</h2><p class="np-lp">Die App legt deine Zeiten als wiederkehrende Termine mit Alarm in deinen Kalender. Der Kalender meldet sich dann auch bei gesperrtem iPhone.</p>
+    <label class="np-tg"><span><b>Auch Mahlzeiten</b><small>Sonst nur Supplements</small></span><input type="checkbox" id="ncM" ${o.meals ? 'checked' : ''}></label>
+    ${n ? `<button class="pb-cta" data-np="ics" style="margin-top:14px">${n} ${n === 1 ? 'Termin' : 'Termine'} ${ios ? 'an den Kalender geben' : 'als Kalenderdatei laden'}</button>` : '<div class="np-nt">Dein Plan enthält noch keine Supplements. Füge welche hinzu oder schalte die Mahlzeiten ein.</div>'}
+    <div class="pb-sec">Am Mac (am zuverlässigsten)</div><ol class="np-zu"><li>Diese Seite in der App auf dem Mac öffnen und die Datei laden.</li><li>Datei doppelklicken. Im Kalender als Ziel „Neuer Kalender“ wählen, am besten in iCloud.</li><li>Über iCloud erscheinen die Termine auch auf dem iPhone.</li></ol>
+    <div class="pb-sec">Direkt am iPhone</div><p class="np-lp">Tippe auf den Knopf und wähle im Teilen-Menü den Kalender. Fehlt er dort, schick dir die Datei per Mail und öffne den Anhang in der Mail-App.</p>
+    <div class="np-nt"><b>Plan geändert?</b> Der Kalender ändert sich nicht von selbst. Lösche den alten Kalender und lade die Datei neu. Deshalb lohnt sich ein eigener Kalender nur für die App.</div><div class="np-nt"><b>Datenschutz:</b> In den Terminen stehen die Namen deiner Mittel. Auf dem Sperrbildschirm können andere sie lesen. Abschalten: iPhone-Einstellungen → Mitteilungen → Kalender → Vorschauen.</div></div>`;
+  el.querySelector('#ncM').onchange = e => { o.meals = e.target.checked; npCalOpen(); }; el.classList.add('open'); document.body.classList.add('as-lock');
+}
+async function npICSGo(){
+  const { txt } = npICS(npLoad(), npUI.cal || {}), name = 'Kaizen-Plan.ics', ios = /iPhone|iPad/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent);
+  if (ios && navigator.canShare) { try { const f = new File([txt], name, { type: 'text/calendar' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch(e) { if (e && e.name === 'AbortError') return; } }
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' })); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); pbToast('Kalenderdatei geladen');
+}
+function npGo(view, key){ npUI.day = null; npUI.hl = key || null; try { switchTab('food'); } catch(e) {} showView(view); }
+document.addEventListener('click', ev => {
+  const b = ev.target.closest && ev.target.closest('[data-np]'); if (!b || b.disabled) return; const a = b.dataset.np, k = b.dataset.k, v = b.dataset.v, N = npNow(), d = npUI.day || N.d, u = npUI.ed;
+  if (a === 'ck') { const p = npLoad(), x = p && npDay(p, d).L.find(z => z.k === k); if (x && x.ext) return pbToast('Im Tagebuch eingetragen. Dort kannst du es löschen.'); if (x && x.type === 'meal' && x.eat.kcal >= 60) return pbToast('Erledigt, weil im Tagebuch eingetragen'); npCheck(d, k); return npRefresh(); }
+  if (a === 'op') { npUI.open[k] = !npUI.open[k]; return npRefresh(); } if (a === 'sk') { npCheck(d, k, true); npUI.open[k] = false; return npRefresh(); } if (a === 'rot') { npUI.rot[k] = (npUI.rot[k] || 0) + 1; return npRefresh(); }
+  if (a === 'day') { npUI.day = b.dataset.d === N.d ? null : b.dataset.d; return npRefresh(); } if (a === 'log') { if (d !== currentNutDate) { try { selectDay(d); } catch(e) { currentNutDate = d; } } return openAddSheet(b.dataset.s); }
+  if (a === 'edit') return npEdOpen(2); if (a === 'cal') return npCalOpen(); if (a === 'cclose') { document.getElementById('ncSheet').classList.remove('open'); return exUnlock(); } if (a === 'ics') return npICSGo(); if (a === 'plan') return npGo('nplan');
+  if (a === 'tpl') { if (!u) return npEdOpen(2, b.dataset.t); if (!u.isNew && u.own !== false && u.p.tpl !== b.dataset.t && !confirm('Mahlzeiten nach der neuen Vorlage setzen?')) return; u.own = false; npApplyTpl(b.dataset.t); return npEdRender(); }
+  if (a === 'eclose') { if (u && u.dirty && !u.isNew && !confirm('Änderungen verwerfen?')) return; return npEdClose(); } if (a === 'eback') { u.step = Math.max(1, u.step - 1); return npEdRender(true); } if (a === 'step') { u.step = +b.dataset.i; return npEdRender(true); } if (a === 'enext') { u.step++; return npEdRender(true); }
+  if (a === 'esave') { u.p.on = true; if (!npSave(u.p)) return pbToast('Speichern fehlgeschlagen'); const nw = u.isNew; npEdClose(); pbToast(nw ? 'Plan gespeichert. Die App erinnert dich ab jetzt beim Öffnen.' : 'Plan gespeichert'); return npGo('nplan'); }
+  if (a === 'madd') { const M = u.p.meals, l = npMealM(u.p, M[M.length - 1]), g = M.slice(1).map((m, i) => [npMealM(u.p, m) - npMealM(u.p, M[i]), (npMealM(u.p, m) + npMealM(u.p, M[i])) / 2]).sort((x, y) => y[0] - x[0])[0]; M.push({ id: 'm' + Date.now().toString(36), t: npT(npR5(g && g[0] > 200 ? g[1] : l + 150)) }); u.p.meals = npName(M, u.p); u.own = u.dirty = true; return npEdRender(); }
+  if (a === 'mdel') { u.p.meals = npName(u.p.meals.filter(m => m.id !== k), u.p); npFixAnch(u.p); u.own = u.dirty = true; return npEdRender(); }
+  if (a === 'sadd') { const db = b.dataset.s && loadArr(SUPP_KEY).find(x => x.id === b.dataset.s), kb = b.dataset.b; npAddSupp(u.p, db ? npKBFor(db).k : kb, db || loadArr(SUPP_KEY).find(x => !x.med && npKBFor(x).k === kb && !u.p.supps.some(s => s.sid === x.id))); u.dirty = true; return npEdRender(); }
+  if (a === 'snew') { const n = prompt('Name des Mittels:'); if (n && n.trim()) { const kb = NP_KB.find(x => x.re.test(n)), s = npAddSupp(u.p, kb ? kb.k : 'x'); s.n = n.trim().slice(0, 50); u.dirty = true; npEdRender(); } return; }
+  if (a === 'sdel') { u.p.supps = u.p.supps.filter(s => s.id !== k); u.dirty = true; return npEdRender(); }
+  if (a === 'rs') { npUI.rs = v; return renderNRez(); } if (a === 'rt') { npUI.rt = npUI.rt.includes(v) ? npUI.rt.filter(x => x !== v) : npUI.rt.concat(v); return renderNRez(); } if (a === 'rec') return npRecOpen(b.dataset.r, k); if (a === 'rclose') return npRecClose();
+  const R = npUI.rec; if (a === 'q') { R.q = Math.round(Math.max(.5, Math.min(3, R.q + +v)) * 20) / 20; return npRecRender(); } if (a === 'rslot') { R.slot = v; return npRecRender(); }
+  if (a === 'pin') { const p = npLoad(); p.rec = p.rec || {}; if (p.rec[R.mk] === R.r.id) delete p.rec[R.mk]; else p.rec[R.mk] = R.r.id; npSave(p); npRecRender(); return npRefresh(); } if (a === 'rlog') { npRecLog(R.r, R.q, R.slot, R.d); npRecClose(); pbToast('Eingetragen: ' + R.r.n); return npRefresh(); }
+  if (a === 'later') return npPopClose(true); if (a === 'goto') { npPopClose(true); return npGo('nplan', k); }
+  if (a === 'pck') { const x = (npUI.pop || []).find(z => z.k === k); if (!x) return; npCheck(x.d, k); const row = b.closest('.np-pr'); row.classList.add('dn'); b.disabled = true; npUI.pop = npUI.pop.filter(z => z.k !== k); npRefresh(); if (!npUI.pop.length) setTimeout(() => npPopClose(false), 450); return; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('#npPop.open')) npPopClose(true); });
+window.addEventListener('load', () => setTimeout(npPopMaybe, 1400)); document.addEventListener('visibilitychange', () => { if (!document.hidden) { setTimeout(npPopMaybe, 700); if (currentViewId === 'nplan') setTimeout(npRefresh, 300); } });
+setInterval(() => { if (document.hidden) return; npPopMaybe(); if (currentViewId === 'nplan' && !document.querySelector('.pb-ov.open, .np-pop.open')) npRefresh(); }, 60000);
+
+// Kurzinfo zum Plan (Tagebuch und Übersicht)
+function npMiniTxt(){ const p = npLoad(); if (!p) return null; const N = npNow(), L = npDay(p, N.d).L, o = L.filter(x => x.type === 'supp' && !x.done && !x.skip && N.m > x.m + 5 && !(x.w.tr < 60 && N.m - x.m > 75)), n = L.find(x => !x.done && !x.skip && x.m >= N.m), nm = x => x.type === 'meal' ? x.ref.n : x.ref.n || npKB(x.ref.kb).n;
+  return { t: o.length ? 'Noch offen: ' + o.slice(0, 2).map(nm).join(', ') + (o.length > 2 ? ' und ' + (o.length - 2) + ' mehr' : '') : n ? 'Als Nächstes: ' + nm(n) : 'Plan für heute geschafft', s: n ? (o.length ? 'Als Nächstes ' + nm(n) + ' um ' : 'um ') + npT(n.m) + ' Uhr' : 'Bis morgen', o: o.length }; }
+function npMiniHTML(){ let m = null; try { m = npMiniTxt(); } catch(e) { console.error(e); } return `<button class="np-mini" data-np="plan"><span>${m ? m.o ? '⏰' : '✅' : '🗓️'}</span><span><b>${m ? npE(m.t) : 'Ernährungsplan anlegen'}</b><small>${m ? npE(m.s) : 'Feste Zeiten für Mahlzeiten und Supplements, mit Erinnerung'}</small></span><em>›</em></button>`; }
+try { if (typeof currentViewId !== 'undefined' && ['nplan', 'nrez', 'ernaehrung'].includes(currentViewId)) npRefresh(); } catch(e) {}
 </script>
 </body>
 </html>
