@@ -2835,6 +2835,20 @@
 .nb-ti input[type=time], .np-t3 input[type=time]{ font-variant-numeric:tabular-nums; }
 #npSheet input[type=time]::-webkit-calendar-picker-indicator, #npAsk input[type=time]::-webkit-calendar-picker-indicator{ display:none; }
 #npSheet .nb-ti input{ text-align:center; }
+
+/* v34 Tagebuch in Blöcken */
+.nt-hero{ margin-bottom:12px; } .nt-hero .nb-wt .pb-chip{ min-height:34px; padding:4px 12px; white-space:nowrap; } .nb-t small{ overflow-wrap:anywhere; }
+.nt-mh{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; } .nt-mh b{ font-size:15.5px; } .nt-mh small{ display:block; font-size:12.5px; color:var(--ink-dim); font-weight:500; } .nt-mh small i{ font-style:normal; color:var(--amber); font-weight:700; } .nt-mh .np-k{ text-align:right; white-space:nowrap; } .nb-meal .np-pb{ margin:8px 0 4px; }
+.nb-b .food-row{ padding:9px 0; } .nb-b .food-row .food-info{ min-width:0; } .nt-g{ font-size:12px; color:var(--ink-dim); } button.food-del{ border:0; background:none; min-width:34px; min-height:40px; cursor:pointer; } .nb-b .food-amt{ width:62px !important; flex-basis:62px !important; font-size:16px !important; }
+.nt-pl{ margin-top:8px; } .nt-pt{ font-size:13px; font-weight:700; color:var(--ink-dim); margin-bottom:2px; } .nt-pl .np-s i{ font-style:normal; font-weight:700; font-size:14px; } .nt-pl .np-s{ min-height:44px; } .nt-pl .np-sb{ cursor:default; padding:4px 0; }
+.nt-a{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; } .nt-a button, .nt-a .meal-copy{ flex:1 1 auto; width:auto; margin:0; min-height:42px; padding:8px 12px; border-radius:12px; border:1px solid var(--line); background:none; color:var(--ink); font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap; } .nt-a button:first-child{ border-color:color-mix(in srgb, var(--lime) 60%, var(--line)); color:var(--lime); } .nt-f{ padding-top:12px; margin-top:0; }
+.nt-n{ display:block; width:100%; text-align:left; border:0; background:none; color:var(--ink); padding:0; cursor:pointer; font-family:inherit; } .np-s .np-sb em{ display:block; font-style:normal; font-size:12.5px; line-height:1.4; color:var(--amber); margin-top:3px; } button.np-ch{ border:0; background:none; color:var(--ink-dim); min-width:34px; min-height:40px; cursor:pointer; } .nt-xi{ width:32px; text-align:center; font-size:19px; } .nt-go{ padding:10px 0; font-size:13px; color:var(--ink-dim); }
+.nt-w{ margin:2px 0 12px; padding:12px; border-radius:14px; background:color-mix(in srgb, var(--lime) 10%, transparent); border-top:0 !important; } .nt-w > b{ font-size:14px; } .nt-w p{ margin:8px 0 0; font-size:12.5px; line-height:1.45; color:var(--ink-dim); } .nt-o{ display:flex; gap:8px; margin-top:8px; } .nt-o button, .nt-o label{ position:relative; flex:1; min-width:0; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:12px; border:1px solid var(--line); background:var(--card-solid, var(--bg)); color:var(--ink); font-size:13.5px; font-weight:700; cursor:pointer; font-family:inherit; } .nt-o small{ font-size:12px; font-weight:500; color:var(--ink-dim); } .nt-o input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px; cursor:pointer; }
+.nb-sum .ok{ color:var(--up); } .nt-e{ padding:18px; text-align:center; font-size:14px; color:var(--ink-dim); } .nt-ps{ width:100%; display:flex; align-items:center; gap:12px; text-align:left; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); padding:11px 0; cursor:pointer; font-family:inherit; } .nt-ps span:first-child{ font-size:20px; } .nt-ps span:nth-child(2){ flex:1; min-width:0; } .nt-ps b{ display:block; font-size:14.5px; } .nt-ps small{ font-size:12.5px; color:var(--ink-dim); } .nt-ps em{ display:block; font-style:normal; font-size:12.5px; color:var(--amber); } .nt-ps i{ font-style:normal; color:var(--ink-dim); } .nt-pw{ padding:11px 0; font-size:14.5px; font-weight:600; }
+.sp-t{ display:flex; align-items:center; gap:12px; } .sp-t input{ min-height:44px; padding:6px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg2); color:var(--ink); font-size:17px; font-weight:700; font-family:inherit; } .sp-h{ font-size:13.5px; line-height:1.45; margin:8px 0 12px; color:var(--ink-dim); } .sp-h.w{ color:var(--amber); } .sp-h.ok{ color:var(--up); } .meal-block .np-s{ border-top:1px solid var(--line); } .as-slots{ overflow-x:auto; } .as-slot{ flex:0 0 auto; white-space:nowrap; } .as-tabs{ overflow-x:auto; } .as-tab{ white-space:nowrap; }
+@media (min-width:900px){ .nt-a button{ flex:0 1 auto; } }
+#nutMeals .np-s.dn b{ text-decoration:none; } .meal-empty:has(+ .np-s){ display:none; } .nt-a .meal-copy{ text-align:center; border-style:dashed; } .nt-x .np-sb{ cursor:default; }
+#nutMeals > .nb-list{ margin-bottom:12px; }
 </style>
 </head>
 <body>
@@ -4338,7 +4352,7 @@ const KZ_ADV_MENU = ['qlab'];
 // ================= TEST-EDITION (v29.0) =================
 // Dieselbe App läuft unter kaizen-test.github.io als schlanke Test-Edition: Training als Basis, alles Weitere freischaltbar.
 // Unter jeder anderen Adresse (Stevens Vollversion) ändert sich nichts.
-const KZ_VERSION = '33.0';
+const KZ_VERSION = '34.0';
 var __kzRev = 0;
 try { const _si = Storage.prototype.setItem, _ri = Storage.prototype.removeItem, bump = k => { if (!/^cutplan_insights|^cutplan_settings_v1$/.test(String(k))) __kzRev++; };
   Storage.prototype.setItem = function(k, v){ bump(k); return _si.call(this, k, v); }; Storage.prototype.removeItem = function(k){ bump(k); return _ri.call(this, k); }; } catch(e) {}
@@ -11458,7 +11472,7 @@ function renderAsSlots(){
   document.getElementById('asTitle').textContent = AS.slot + ' hinzufügen';
 }
 function renderAsTabs(){
-  const tabs = [['recent','Zuletzt'],['often','Häufig'],['fav','★ Favoriten'],['own','Eigene']];
+  const tabs = [['recent','Zuletzt'],['often','Häufig'],['supp','Supplements'],['fav','★ Favoriten'],['own','Eigene']];
   const el = document.getElementById('asTabs');
   el.style.display = AS.q.length >= 2 || AS.detail ? 'none' : 'flex';
   el.innerHTML = tabs.map(([k, l]) => `<button class="as-tab${k === AS.tab ? ' on' : ''}" data-t="${k}">${l}</button>`).join('');
@@ -11481,6 +11495,8 @@ function renderAsList(){
     empty = 'Erscheint, sobald du Lebensmittel mehrfach eingetragen hast.';
   } else if (AS.tab === 'fav') {
     items = loadFavs(); empty = 'Noch keine Favoriten — in der Detailansicht ★ antippen.';
+  } else if (AS.tab === 'supp') {
+    const q = npLoad(), inP = s => q && q.supps.some(x => x.sid === s.id) ? 0 : 1; items = loadArr(SUPP_KEY).slice().sort((a, b) => inP(a) - inP(b)).map(s => ({ n: s.n, brand: s.brand, src: 'supp', supp: s })); empty = 'Noch keine Supplements angelegt. Mit „Neu anlegen“ unter „Eigene“ geht es los.';
   } else {
     const cf = loadCustomFoods();
     items = [...cf.filter(f => !f.origin || f.origin === 'photo'), ...loadArr(SUPP_KEY).map(s => ({ n: s.n, brand: s.brand, src: 'supp', supp: s })), ...cf.filter(f => f.origin && f.origin !== 'photo').sort((a, b) => (a.brand || '').localeCompare(b.brand || '') || a.n.localeCompare(b.n))].map(f => f.src === 'supp' ? f : Object.assign({ src: 'own' }, f));
@@ -11511,7 +11527,7 @@ function renderAsList(){
   listEl.querySelectorAll('.as-add').forEach(b => b.onclick = (ev) => {
     ev.stopPropagation();
     const f = AS.rendered[+b.dataset.i];
-    if (f.src === 'supp') { logSupp(f.supp, 1); b.textContent = '✓'; setTimeout(() => { b.textContent = '+'; }, 1200); return; }
+    if (f.src === 'supp') { logSupp(f.supp, npQty(f.supp)); b.textContent = '✓'; setTimeout(() => { b.textContent = '+'; }, 1200); return; }
     addFoodToDiary(f, defaultGrams(f), AS.slot);
     b.textContent = '✓'; b.classList.add('done');
     setTimeout(() => { b.textContent = '+'; b.classList.remove('done'); }, 1400);
@@ -11599,7 +11615,7 @@ function renderFoodDetail(){
     </div>
     <div class="as-amt-lbl" id="asAmtLbl">${d.mode >= 0 ? '× ' + svgEsc(d.pors[d.mode][0]) + ' = ' + fmtNum(g) + ' ' + u : u}</div>
     ${hint ? `<div class="as-hint">${svgEsc(hint)}</div>` : ''}
-    <button class="as-go" id="asGo">Zu ${svgEsc(AS.slot)} hinzufügen</button>
+    <button class="as-go" id="asGo">Zu „${svgEsc(asLbl())}“ hinzufügen</button>
     <div class="as-per100">pro 100 ${u}: ${f.kcal} kcal · E ${f.p} · K ${f.c} · F ${f.f}</div>`;
 
   const upd = () => {
@@ -11677,7 +11693,7 @@ function addFoodToDiary(f, grams, slot){
   addRecent({ n: f.n, kcal: f.kcal, p: f.p, c: f.c, f: f.f, por: f.por || null });
   AS.lastAdd = { d, slot, idx: s[d][slot].length - 1 };
   const t = document.getElementById('asToast');
-  t.innerHTML = `✓ ${svgEsc(f.n.length > 28 ? f.n.slice(0, 27) + '…' : f.n)} · ${fmtNum(grams)} ${unitOf(f)} → ${slot} <button id="asUndo">Rückgängig</button>`;
+  t.innerHTML = `✓ ${svgEsc(f.n.length > 28 ? f.n.slice(0, 27) + '…' : f.n)} · ${fmtNum(grams)} ${unitOf(f)} → ${svgEsc(asLbl())} <button id="asUndo">Rückgängig</button>`;
   t.classList.add('show');
   clearTimeout(AS.toastT); AS.toastT = setTimeout(() => t.classList.remove('show'), 3500);
   document.getElementById('asUndo').onclick = () => {
@@ -11778,7 +11794,7 @@ function renderDescReview(){
       <label class="ds-amt${x.amt === 'geschätzt' ? ' est' : ''}"><input type="number" inputmode="decimal" min="0" value="${x.g}" data-g="${i}"><span>${x.unit}</span></label>
       <button class="ds-x" data-x="${i}" aria-label="${x.on ? 'entfernen' : 'wieder aufnehmen'}">${x.on ? '✕' : '↺'}</button></div>`).join('')}</div>
     <div class="ds-tot"><div><span>kcal</span><b>${Math.round(tot('kcal'))}</b></div><div><span>Eiweiß</span><b>${Math.round(tot('p'))} g</b></div><div><span>Kohlenh.</span><b>${Math.round(tot('c'))} g</b></div><div><span>Fett</span><b>${Math.round(tot('f'))} g</b></div></div>
-    <button class="ck-go" id="dsAdd" ${on.length ? '' : 'disabled'}>${on.length} ${on.length === 1 ? 'Eintrag' : 'Einträge'} zu ${AS.slot} hinzufügen</button>
+    <button class="ck-go" id="dsAdd" ${on.length ? '' : 'disabled'}>${on.length} ${on.length === 1 ? 'Eintrag' : 'Einträge'} zu „${svgEsc(asLbl())}“ hinzufügen</button>
   </div>`;
   document.getElementById('dsEdit').onclick = () => { DESC.items = null; renderDescribe(); };
   el.querySelectorAll('[data-g]').forEach(inp => inp.onchange = () => { const v = parseFloat(String(inp.value).replace(',', '.')); if (v >= 0) { it[+inp.dataset.g].g = Math.round(v); it[+inp.dataset.g].amt = 'genannt'; } setTimeout(renderDescReview, 0); });
@@ -11789,7 +11805,7 @@ function renderDescReview(){
     const kc = Math.round(sel.reduce((s, x) => s + (x.food.kcal || 0) * x.g / 100, 0));
     DESC.items = null; DESC.text = ''; AS.desc = false;
     closeAddSheet();
-    pbToast(`✓ ${sel.length} ${sel.length === 1 ? 'Eintrag' : 'Einträge'} · ${kc} kcal → ${AS.slot}`);
+    pbToast(`✓ ${sel.length} ${sel.length === 1 ? 'Eintrag' : 'Einträge'} · ${kc} kcal → ${asLbl()}`);
   };
 }
 
@@ -11848,7 +11864,7 @@ function rtAdd(m, slot, factor){
   factor = factor || 1;
   const s = loadNutrition(), d = currentNutDate; s[d] = s[d] || {}; s[d][slot] = s[d][slot] || [];
   const start = s[d][slot].length;
-  (m.items || []).forEach(it => s[d][slot].push(Object.assign({}, it, { amount: Math.round((it.amount || 0) * factor * 10) / 10, rt: m.name, ts: undefined })));
+  (m.items || []).forEach(it => s[d][slot].push(Object.assign({}, it, { amount: Math.round((it.amount || 0) * factor * 10) / 10, rt: m.name, ts: undefined, b: undefined })));
   saveNutrition(s);
   const all = loadMyMeals(), i = all.findIndex(x => x.name === m.name); if (i >= 0) { all[i].uses = (all[i].uses || 0) + 1; all[i].last = Date.now(); saveMyMeals(all); }
   return { d, slot, start, n: (m.items || []).length };
@@ -14008,7 +14024,7 @@ function lastMealBefore(slot, date){
 function copyMeal(slot){
   const lm = lastMealBefore(slot, currentNutDate); if (!lm) return;
   const s = loadNutrition(); s[currentNutDate] = s[currentNutDate] || {};
-  s[currentNutDate][slot] = (s[currentNutDate][slot] || []).concat(lm.items.map(it => Object.assign({}, it)));
+  s[currentNutDate][slot] = (s[currentNutDate][slot] || []).concat(lm.items.map(it => { const o = Object.assign({}, it); delete o.ts; delete o.b; return o; }));
   saveNutrition(s); renderNutToday();
 }
 
@@ -18347,7 +18363,7 @@ function suppTotals(d){
   const tot = {}, taken = {};
   log.forEach(x => { const s = S.find(y => 'supp:' + y.id === x.k); if (!s) return; const n = x.n || 1; taken[s.n] = (taken[s.n] || 0) + n;
     s.items.forEach(it => { const k = it.name + '|' + it.unit; tot[k] = (tot[k] || 0) + it.amount * n; });
-    if (s.caf) tot['Koffein|mg'] = (tot['Koffein|mg'] || 0) + s.caf * n; });
+    if (s.caf && !s.items.some(it => /koffein|caffein/i.test(it.name))) tot['Koffein|mg'] = (tot['Koffein|mg'] || 0) + s.caf * n; });
   return { tot, taken };
 }
 function suppDayHTML(d){
@@ -18355,9 +18371,8 @@ function suppDayHTML(d){
   const rows = Object.keys(tot).map(k => { const [n, u] = k.split('|'), a = Math.round(tot[k] * 100) / 100, ul = UL.find(x => x[0].test(n));
     let warn = ''; if (ul) { const v = toUnit(a, u, ul[3]); if (v !== null && v > ul[2]) warn = `über der Obergrenze von ${ul[2]} ${ul[3]}`; }
     return `<div class="sd-row"><span>${n}</span><b>${fmtNum(a)} ${u}</b>${warn ? `<em>${warn}</em>` : ''}</div>`; }).join('');
-  return `<div class="card"><div class="card-title">Supplements & Medikamente ${d === localDateStr(Date.now()) ? 'heute' : dayLabel(d)}</div>
-    <div class="ci-hint" style="margin-top:0">${names.map(n => `${taken[n]}× ${n}`).join(' · ')}</div>${rows}
-    <div class="ci-hint">Obergrenzen nach EFSA für Nahrungsergänzung. Bei Medikamenten oder Vorerkrankungen ärztlich abklären.</div></div>`;
+  const wn = (rows.match(/<em>/g) || []).length;
+  return `<details class="card np-w" style="margin-top:12px"${wn ? ' open' : ''}><summary><b>${wn ? '⚠ ' : ''}Vitamine und Wirkstoffe, Summe des Tages</b></summary>${rows || '<p class="ci-hint">Keine Inhaltsstoffe hinterlegt.</p>'}<div class="ci-hint">Obergrenzen nach EFSA für Nahrungsergänzung. Bei Medikamenten oder Vorerkrankungen ärztlich abklären.</div></details>`;
 }
 
 // ================= ERKENNTNISSE: lernen, bestätigen, widerlegen =================
@@ -18746,19 +18761,20 @@ function logSupp(s, n){
   try { renderNutToday(); } catch(e) {}
   return ok;
 }
-function showSuppDetail(s){
-  AS.detail = { supp: true };
+function showSuppDetail(s, n0){
+  AS.detail = { supp: true, s, n: n0 || npQty(s) }; let hm = npSuppHM(s, currentNutDate);
   const listEl = document.getElementById('asList'); listEl.style.display = 'none';
   document.getElementById('asStatus').textContent = '';
-  const el = document.getElementById('asDetail'); let n = 1;
+  const el = document.getElementById('asDetail'); let n = AS.detail.n; const hint = () => { const h = npSuppHint(s, currentNutDate, hm), e = document.getElementById('spH'); e.className = 'sp-h' + (h ? h.w ? ' w' : h.ok ? ' ok' : '' : ''); e.textContent = h ? (h.w ? '⚠ ' : h.ok ? '✓ ' : '') + h.t : ''; };
   const draw = () => { el.innerHTML = `<button class="mm-back" id="spBack">‹ Zurück</button>
     <div class="as-dn">${s.med ? '🩺' : '💊'} ${svgEsc(s.n)}</div><div class="as-s" style="margin-bottom:12px">${svgEsc(s.brand || '')}${s.brand ? ' · ' : ''}${s.med ? 'Medikament' : 'Supplement · empfohlen ' + fmtNum(s.perDay || 1) + ' ' + svgEsc(s.unit) + ' pro Tag'}</div>
     <div class="sc-sec">Wie viele?</div><div class="mo-tags">${[1, 2, 3, 4].map(k => `<button class="${n === k ? 'on' : ''}" data-n="${k}">${k} ${svgEsc(k > 1 ? ({ Kapsel: 'Kapseln', Tablette: 'Tabletten', Portion: 'Portionen' }[s.unit] || s.unit) : s.unit)}</button>`).join('')}</div>
+    <div class="sc-sec">Wann genommen?</div><div class="sp-t"><input type="time" id="spT" value="${hm}" aria-label="Uhrzeit der Einnahme"><span class="ci-hint" style="margin:0">${svgEsc(asLbl())}</span></div><div id="spH"></div>
     <div class="sc-sec">Das nimmst du damit auf</div>${s.items.map(x => `<div class="sd-row"><span>${svgEsc(x.name)}</span><b>${fmtNum(Math.round(x.amount * n * 100) / 100)} ${svgEsc(x.unit)}</b></div>`).join('') || '<div class="ci-hint">Keine Inhaltsstoffe hinterlegt.</div>'}
     <button class="ck-go" id="spTake">Einnehmen</button><div id="spMsg"></div>`;
-    el.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { n = +b.dataset.n; draw(); });
+    el.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { n = AS.detail.n = +b.dataset.n; draw(); }); hint(); document.getElementById('spT').oninput = e => { if (e.target.value) { hm = e.target.value; hint(); } };
     document.getElementById('spBack').onclick = () => { AS.detail = null; renderAsList(); };
-    document.getElementById('spTake').onclick = () => { if (logSupp(s, n)) { document.getElementById('spMsg').innerHTML = `<div class="quick-msg c-up">✓ ${n}× ${svgEsc(s.n)} eingetragen — siehst du im Tagebuch unter „Supplements".</div>`; setTimeout(() => { if (AS.detail && AS.detail.supp) { AS.detail = null; renderAsList(); } }, 1400); }
+    document.getElementById('spTake').onclick = () => { if (logSupp(s, n, hm)) { document.getElementById('spMsg').innerHTML = `<div class="quick-msg c-up">✓ ${n}× ${svgEsc(s.n)} um ${hm} Uhr eingetragen.</div>`; setTimeout(() => { if (AS.detail && AS.detail.supp) { AS.detail = null; renderAsList(); } }, 1400); }
       else document.getElementById('spMsg').innerHTML = saveFailHTML(); };
   };
   draw();
@@ -19282,7 +19298,7 @@ function nutPrune(d){ let n = 0; Object.keys(d || {}).forEach(k => { const day =
 // v30.5: Uhrzeit je Eintrag (ts) — neue Einträge von heute bekommen den Zeitpunkt des Eintragens, alles andere null
 function nutStamp(d){ const today = localDateStr(Date.now()), now = Date.now();
   Object.keys(d || {}).forEach(day => { const o = d[day]; if (!o || typeof o !== 'object') return;
-    Object.values(o).forEach(arr => { if (Array.isArray(arr)) arr.forEach(it => { if (it && typeof it === 'object' && it.ts === undefined) it.ts = day === today ? now : null; }); }); }); }
+    Object.keys(o).forEach(sl => { if (Array.isArray(o[sl])) o[sl].forEach(it => { if (it && typeof it === 'object' && it.ts === undefined) { it.ts = day === today ? now : null; try { npStampNew(day, sl, it); } catch(e) {} } }); }); }); }
 // v30.7: Uhrzeit je Eintrag anzeigen und ändern (auch nachträglich)
 function ntHM(ts){ const t = new Date(ts); return String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); }
 function ntTsFor(day, hm){ const [h, m] = hm.split(':').map(Number); const base = h < 4 ? addDays(day, 1) : day;   // nach Mitternacht = noch derselbe Ess-Tag
@@ -19415,7 +19431,8 @@ function renderMyMeals(){
     const pk = prev.toISOString().split('T')[0];
     const s = loadNutrition();
     if (!s[pk]) { alert('Für ' + pk + ' sind keine Einträge vorhanden.'); return; }
-    s[currentNutDate] = JSON.parse(JSON.stringify(s[pk]));
+    const cp = JSON.parse(JSON.stringify(s[pk])), td = s[currentNutDate] = s[currentNutDate] || {};   // Heutiges bleibt stehen, Uhrzeiten gelten für den neuen Tag
+    Object.keys(cp).forEach(sl => { if (!Array.isArray(cp[sl])) return; cp[sl].forEach(it => { if (it.ts) it.ts = ntTsFor(currentNutDate, ntHM(it.ts)); }); td[sl] = (td[sl] || []).concat(cp[sl]); });
     saveNutrition(s); renderNutToday();
   };
 
@@ -19686,7 +19703,7 @@ function renderNutToday(){
   document.getElementById('ndNext').onclick = () => { if (currentNutDate < realT) go(addDays(currentNutDate, 1)); };
   const ndt = document.getElementById('ndToday'); if (ndt) ndt.onclick = () => go(realT);
 
-  { let nm = document.getElementById('npMini'); if (!nm) { nm = document.createElement('div'); nm.id = 'npMini'; dn.parentNode.insertBefore(nm, dn); } nm.innerHTML = currentNutDate === realT ? npMiniHTML() : ''; }
+  { let nm = document.getElementById('npMini'); if (!nm) { nm = document.createElement('div'); nm.id = 'npMini'; dn.parentNode.insertBefore(nm, dn.nextSibling); } const np = npLoad(); nm.innerHTML = np ? npHeroHTML(np, currentNutDate) : currentNutDate === realT ? npMiniHTML() : ''; }
   const goals = goalsForDate(currentNutDate);
   const tot = dayTotals(currentNutDate);
   document.getElementById('nutDayTitle').textContent = goals.label || 'Heute';
@@ -19713,7 +19730,8 @@ function renderNutToday(){
   const store = loadNutrition();
   const day = store[currentNutDate] || {};
   const mealsEl = document.getElementById('nutMeals');
-  mealsEl.innerHTML = MEAL_SLOTS.map(slot => {
+  const npP = npLoad(); let npH = null; if (npP) try { npH = npTgbHTML(npP, currentNutDate); } catch(e) { console.error(e); }
+  mealsEl.innerHTML = npH !== null ? npH : MEAL_SLOTS.map(slot => {
     const items = day[slot] || [];
     let sk=0; items.forEach(i => sk += i.kcal * i.amount/100);
     const rows = items.length ? items.map((it, idx) => {
@@ -19736,7 +19754,7 @@ function renderNutToday(){
         <span class="meal-block-kcal">${Math.round(sk)}${(() => { try { const mt = mealTargets(currentNutDate).slots[slot]; return mt ? ' / ' + mt.kcal : ''; } catch(e) { return ''; } })()} kcal</span>
         ${slot !== 'Importiert' ? `<button class="meal-add" data-slot="${slot}" aria-label="${slot} hinzufügen">+</button>` : ''}
       </div>
-      ${rows}
+      ${rows}${slot !== 'Importiert' ? npSlotSupps(currentNutDate, slot) : ''}
       ${lm ? `<button class="meal-copy" data-slot="${slot}">↻ Wie am ${fmtDate(lm.date)} · ${lm.items.length} ${lm.items.length === 1 ? 'Eintrag' : 'Einträge'}, ${Math.round(lm.items.reduce((s, i) => s + i.kcal * i.amount / 100, 0))} kcal</button>` : ''}
     </div>`;
   }).join('');
@@ -19761,12 +19779,13 @@ function renderNutToday(){
     inp.onclick = ev => ev.stopPropagation();
     inp.onchange = () => { if (!inp.value) return; const s = loadNutrition(), arr = (s[currentNutDate] || {})[inp.dataset.slot]; if (!arr) return;
       const ts = ntTsFor(currentNutDate, inp.value), i = parseInt(inp.dataset.idx, 10);
-      (i < 0 ? arr : [arr[i]]).forEach(it => { if (it) it.ts = ts; }); saveNutrition(s); renderNutToday();
+      (i < 0 ? arr : [arr[i]]).forEach(it => { if (it) { it.ts = ts; npReblk(it, currentNutDate); } }); saveNutrition(s); renderNutToday();
       try { nutToast('🕐 Uhrzeit ' + inp.value + ' gespeichert'); } catch(e) {} };
   });
   mealsEl.querySelectorAll('.meal-add').forEach(b => b.onclick = () => openAddSheet(b.dataset.slot));
   try { renderMealPlan(); } catch(e) {}
-  mealsEl.querySelectorAll('.meal-copy').forEach(b => b.onclick = () => copyMeal(b.dataset.slot));
+  mealsEl.querySelectorAll('.meal-copy').forEach(b => b.onclick = () => { npUI.addB = b.dataset.b ? { id: b.dataset.b, d: currentNutDate, t: Date.now() } : null; copyMeal(b.dataset.slot); npUI.addB = null; });
+  if (NP_READY && npUI.hl) { const k = npUI.hl; npUI.hl = null; setTimeout(() => { const e = mealsEl.querySelector(`.np-s[data-k="${CSS.escape(k)}"], .nb-meal[data-k="${CSS.escape(k)}"]`); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 120); }
 
   // Zuletzt gegessen: ein Tipp öffnet die Detailansicht mit deiner letzten Menge
   const rr = document.getElementById('addRecentsRow');
@@ -19776,7 +19795,7 @@ function renderNutToday(){
       : '<div class="ar-empty">Erscheint, sobald du etwas eingetragen hast.</div>';
     rr.querySelectorAll('.ar-chip').forEach(c => c.onclick = () => openAddSheet(slotByTime(), rec[+c.dataset.i]));
   }
-  try { renderNowCard(); } catch(e) { console.warn('Jetzt passend', e); }
+  if (npP) { const z = document.getElementById('nutNow'); if (z) z.innerHTML = ''; } else try { renderNowCard(); } catch(e) { console.warn('Jetzt passend', e); }
   initAddSheet();
 
   renderWater();
@@ -21486,23 +21505,23 @@ function npCafOf(s){ const db = npSuppDB(s); return db && db.caf ? +db.caf : npK
 function npDay(p, d){
   const T = npTargets(p, d), done = npDoneAll()[d] || {}, L = []; const eat = npEaten(p, d), ints = loadArr(INTAKE_KEY).filter(x => localDateStr(x.ts) === d);
   p.meals.forEach(m => { const e = eat[m.id] || { kcal: 0, p: 0, n: 0 }; L.push({ k: m.id, type: 'meal', m: npMealM(p, m), ref: m, tg: T.m[m.id], eat: e, done: !!done[m.id] && !done[m.id].skip || e.kcal >= 60, skip: !!(done[m.id] && done[m.id].skip) }); });
-  const cnt = {}; npSuppTimes(p, T.train).forEach(({ k, s, w }) => { const x = done[k];
-    const own = new Set(Object.values(done).map(z => z && z.i).filter(Boolean)); let log = null; if (!x && s.sid) { const a = ints.filter(z => z.k === 'supp:' + s.sid && !own.has(z.ts)), i = cnt[s.sid] = (cnt[s.sid] || 0); if (a[i]) { log = a[i]; cnt[s.sid]++; } }   // direkt im Tagebuch eingetragen zählt auch
-    L.push({ k, type: 'supp', m: w.m, w, ref: s, done: !!(x && !x.skip) || !!log, ts: x && !x.skip ? x.ts : log ? log.ts : null, skip: !!(x && x.skip), ext: !!log }); });
+  const own = new Set(Object.values(done).map(z => z && z.i).filter(Boolean)), open = [];
+  npSuppTimes(p, T.train).forEach(({ k, s, w }) => { const x = done[k], o = { k, type: 'supp', m: w.m, w, ref: s, done: !!(x && !x.skip), ts: x && !x.skip ? x.ts : null, i: x && !x.skip ? x.i || null : null, skip: !!(x && x.skip), ext: false }; L.push(o); if (!x && s.sid) open.push(o); });
+  // direkt im Tagebuch eingetragen zählt auch: jede Einnahme zur zeitlich nächsten offenen Dosis
+  const pr = []; ints.forEach(z => { if (own.has(z.ts)) return; const x = npM(ntHM(z.ts)); open.forEach(o => { if (z.k === 'supp:' + o.ref.sid) pr.push([Math.abs(o.m - (x < 240 ? x + 1440 : x)), o, z]); }); }); const got = new Set(); pr.sort((a, b) => a[0] - b[0]).forEach(([, o, z]) => { if (o.done || got.has(z.ts)) return; got.add(z.ts); o.done = o.ext = true; o.ts = o.i = z.ts; });
   L.sort((a, b) => a.m - b.m || (a.type === 'meal' ? -1 : 1)); return { T, L };
 }
-function npEaten(p, d){ // Tagebuch-Einträge der nächstliegenden Plan-Mahlzeit zuordnen
-  const day = loadNutrition()[d] || {}, out = {}; Object.keys(day).forEach(sl => { if (!Array.isArray(day[sl]) || sl === 'Importiert') return; const c = p.meals.filter(m => m.slot === sl), pool = c.length ? c : p.meals;
-    day[sl].forEach(it => { const q = (+it.amount || 0) / 100, hm = it.ts ? ntHM(it.ts) : SLOT_TIME[sl] || '12:00'; let x = npM(hm); if (x < 240) x += 1440; const m = pool.slice().sort((a, b) => Math.abs(npMealM(p, a) - x) - Math.abs(npMealM(p, b) - x))[0]; if (!m) return; const o = out[m.id] = out[m.id] || { kcal: 0, p: 0, c: 0, f: 0, n: 0 }; o.kcal += (+it.kcal || 0) * q; o.p += (+it.p || 0) * q; o.c += (+it.c || 0) * q; o.f += (+it.f || 0) * q; o.n++; }); }); return out;
+function npEaten(p, d){ // Tagebuch-Einträge ihrer Plan-Mahlzeit zuordnen
+  const day = loadNutrition()[d] || {}, out = {}, V = npVis(p, npTrainDay(d)); Object.keys(day).forEach(sl => { if (!Array.isArray(day[sl]) || sl === 'Importiert') return; day[sl].forEach(it => { const q = (+it.amount || 0) / 100, m = npItemPos(p, V, sl, it).m; if (!m) return; const o = out[m.id] = out[m.id] || { kcal: 0, p: 0, c: 0, f: 0, n: 0 }; ['kcal', 'p', 'c', 'f'].forEach(k => { o[k] += (+it[k] || 0) * q; }); o.n++; }); }); return out;
 }
 // Abhaken: schreibt auch ins Einnahme-Protokoll, damit Tageswerte und Zusammenhänge stimmen
-function npCheck(d, key, skip){
+function npCheck(d, key, skip, at){
   const p = npLoad(); if (!p) return; const A = npDoneAll(), D = A[d] = A[d] || {}, s = p.supps.find(x => x.id === key.split('~')[0]), cur = D[key];
   if (cur && !skip) { if (cur.i) saveArr(INTAKE_KEY, loadArr(INTAKE_KEY).filter(x => x.ts !== cur.i)); delete D[key]; }
   else if (skip) { if (cur && cur.i) saveArr(INTAKE_KEY, loadArr(INTAKE_KEY).filter(x => x.ts !== cur.i)); D[key] = { ts: Date.now(), skip: 1 }; }
-  else { const o = D[key] = { ts: Date.now() };
+  else { const o = D[key] = { ts: at || Date.now() };
     if (s) { if (!npSuppDB(s)) { const kb = npKB(s.kb); if (s.kb !== 'whey' && s.kb !== 'casein') { const L = loadArr(SUPP_KEY), nm = s.n || kb.n, old = L.find(x => x.n === nm); if (old) s.sid = old.id; else { const sp = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), n: nm, brand: '', unit: 'Portion', perDay: 1, caf: kb.caf || 0, items: [], added: localDateStr(Date.now()), auto: 1 }; L.unshift(sp); if (saveArr(SUPP_KEY, L) !== false) s.sid = sp.id; } npSave(p); } }
-      if (s.sid) { const real = localDateStr(Date.now()); let ts = d === real ? Date.now() : ntTsFor(d, npT((npPlace(p, key, npTrainDay(d)) || { m: 720 }).m)); const I = loadArr(INTAKE_KEY); while (I.some(x => x.ts === ts)) ts++; I.push({ ts, k: 'supp:' + s.sid, n: +s.cnt || 1 }); saveArr(INTAKE_KEY, I); o.i = ts; o.ts = ts; } } }
+      if (s.sid) { const real = localDateStr(Date.now()); let ts = at || (d === real ? Date.now() : ntTsFor(d, npT((npPlace(p, key, npTrainDay(d)) || { m: 720 }).m))); const I = loadArr(INTAKE_KEY); while (I.some(x => x.ts === ts)) ts++; I.push({ ts, k: 'supp:' + s.sid, n: +s.cnt || 1 }); saveArr(INTAKE_KEY, I); o.i = ts; o.ts = ts; } } }
   const ks = Object.keys(A).sort(); while (ks.length > 400) delete A[ks.shift()];
   try { localStorage.setItem(NP_DONE, JSON.stringify(A)); } catch(e) {}
 }
@@ -21539,7 +21558,7 @@ function npSuggest(p, m, tg, d){ // passend zu Mahlzeit, Trainingsnähe, Vorlage
   const L = NP_REC.filter(r => r.sl.includes(sl) && (!p.veg || r.tags.includes('veg')) && (!m.night || r.tags.includes('night'))).map(r => { const q = npScale(r, tg.kcal), s = npRecSum(r, q); let x = (s.p < tg.p ? 2.2 : .5) * Math.abs(s.p - tg.p) * 4 / tg.kcal + Math.abs(s.c - tg.c) * 4 / tg.kcal + Math.abs(s.f - tg.f) * 9 / tg.kcal; if (tg.role && r.tags.includes(tg.role)) x -= .12; if (tpl.tags.some(t => r.tags.includes(t))) x -= .06; if (r.tags.includes('bulk') && !r.tags.includes('post') && p.tpl !== 'bulk') x += .25; if (r.id === 'erdn' || r.id === 'bana') x += .1; if (Math.abs(s.kcal - tg.kcal) > tg.kcal * .25) x += .5; return [x, r]; }).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
   if (!L.length) return []; const i = (Math.floor(new Date(d + 'T12:00').getTime() / 864e5) + (npUI.rot[m.id] || 0)) % Math.min(4, L.length); return L.slice(i).concat(L.slice(0, i));
 }
-function npRecLog(r, q, slot, d){ const s = loadNutrition(); s[d] = s[d] || {}; s[d][slot] = s[d][slot] || []; r.ing.forEach(([n, g]) => { const f = npFood(n); if (f) s[d][slot].push({ name: f.n, brand: '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: Math.round(g * q), por: f.por || null, rt: r.n }); }); saveNutrition(s); }
+function npRecLog(r, q, slot, d, blk){ const s = loadNutrition(); s[d] = s[d] || {}; s[d][slot] = s[d][slot] || []; r.ing.forEach(([n, g]) => { const f = npFood(n); if (f) s[d][slot].push(Object.assign({ name: f.n, brand: '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: Math.round(g * q), por: f.por || null, rt: r.n }, blk ? { b: blk } : {})); }); saveNutrition(s); }
 // ---------- Kalender (.ics): ein Termin je Uhrzeit, mit Alarm ----------
 function npICS(p, o){
   const esc = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'), pad = n => String(n).padStart(2, '0'), today = localDateStr(Date.now()), G = {}, DY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
@@ -21700,7 +21719,7 @@ const NP_SW = { Eiweiß: ['Hähnchenbrust, roh', 'Putenschnitzel', 'Rinderhack 5
 function npSwapList(n, g, veg){ const k = Object.keys(NP_SW).find(x => NP_SW[x].includes(n)), f = npFood(n); if (!k || !f) return { k: null, L: [] }; const by = k === 'Eiweiß' || k === 'Milchprodukte' ? 'p' : k === 'Gemüse' ? null : 'kcal', meat = /hähnchen|pute|rind|lachs|kabeljau|thunfisch|garnelen|forelle/i; return { k, by, L: NP_SW[k].filter(x => x !== n && npFood(x) && !(veg && meat.test(x))).map(x => { const z = npFood(x), q = by ? g * f[by] / Math.max(.1, z[by]) : g, gr = Math.max(5, q < 40 ? Math.round(q) : npG5(q)); return { n: x, g: gr, kcal: Math.round(z.kcal * gr / 100), p: Math.round(z.p * gr / 100) }; }).filter(x => x.g <= 800) }; }
 function npFoodSum(F){ const t = { kcal: 0, p: 0, c: 0, f: 0 }; (F || []).forEach(x => { const f = npFood(x.n) || x.f; if (f) ['kcal', 'p', 'c', 'f'].forEach(k => t[k] += (+f[k] || 0) * x.g / 100); }); Object.keys(t).forEach(k => t[k] = Math.round(t[k])); return t; }
 function npFix(p, m, r, q){ m.foods = r.ing.map(([n, g]) => { const v = g * q; return { n, g: v < 40 ? Math.max(1, Math.round(v)) : npG5(v) }; }); m.rn = r.n; m.ri = r.id; if (p.rec) delete p.rec[m.id]; }
-function npFoodsLog(m, d){ const s = loadNutrition(); s[d] = s[d] || {}; const sl = s[d][m.slot] = s[d][m.slot] || []; m.foods.forEach(x => { const f = npFood(x.n) || x.f; if (f) sl.push({ name: x.n, brand: '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: x.g, por: f.por || null, rt: m.rn || undefined }); }); saveNutrition(s); }
+function npFoodsLog(m, d, blk, only){ const s = loadNutrition(); s[d] = s[d] || {}; const sl = s[d][m.slot] = s[d][m.slot] || []; m.foods.forEach((x, i) => { if (only && !only.includes(i)) return; const f = npFood(x.n) || x.f; if (f) sl.push(Object.assign({ name: x.n, brand: '', kcal: f.kcal, p: f.p, c: f.c, f: f.f, amount: x.g, por: f.por || null, rt: m.rn || undefined }, blk ? { b: blk } : {})); }); saveNutrition(s); }
 // ================= v32.0: ERNÄHRUNGSPLAN — Oberfläche =================
 const npUI = { rot: {}, open: {}, bop: {}, ed: null, ask: null, rq: '', rt: [], rs: '', hl: null };
 const npE = s => svgEsc(String(s === undefined || s === null ? '' : s));
@@ -21712,41 +21731,23 @@ function npSrcHTML(a){ a = (a || []).filter(k => NP_SRC[k]); return a.length ? `
 // ---------- Tagesband: Blöcke in echter Länge ----------
 const npHM = m => m >= 60 ? Math.floor(m / 60) + ' Std' + (m % 60 ? ' ' + (m % 60) + ' Min' : '') : m + ' Min';
 function npStrip(V, N, isToday, S){ const a = V[0].f, e = V[V.length - 1].t; return `<div class="nb-strip" role="list">${V.map((v, i) => { const now = isToday && N.m >= v.f && N.m < v.t; return `<button role="listitem" data-np="jump" data-k="${v.b.id}" class="bk-${v.b.k}${now ? ' now' : ''}${S[i].done ? ' dn' : ''}" style="flex:${Math.max(40, v.t - v.f)} 1 0" aria-label="${npE(v.n)}, ${npT(v.f)} bis ${npT(v.t)} Uhr${now ? ', jetzt' : ''}"><span>${v.ic}</span></button>`; }).join('')}${isToday && N.m >= a && N.m <= e ? '' : ''}</div><div class="nb-sl"><span>${npT(a)}</span><span>${npT(e)}</span></div>`; }
-function npSuppRow(x, N, isToday, d){
-  const s = x.ref, kb = npKB(s.kb), nm = s.n || kb.n, late = isToday && !x.done && !x.skip && N.m > x.m + 5, op = npUI.open[x.k], c = npCafOf(s) * (s.cnt || 1), p = npLoad(), warn = c && (npBedM(p) - x.m) / 60 < npCafGap(c);
-  return `<div class="np-s${x.done ? ' dn' : ''}${x.skip ? ' sk' : ''}${late ? ' lt' : ''}${npUI.hl === x.k ? ' hl' : ''}" data-k="${x.k}"><button class="np-ck" data-np="ck" data-k="${x.k}" aria-pressed="${x.done}" aria-label="${npE(nm)} ${x.done ? 'zurücknehmen' : 'genommen'}">${NP_CK}</button>
-    <button class="np-sb" data-np="op" data-k="${x.k}" aria-expanded="${!!op}"><b>${kb.ic} ${npE(nm)}</b><small>${[s.dose, x.done ? 'genommen' + (x.ts ? ' ' + ntHM(x.ts) : '') : x.skip ? 'heute ausgelassen' : late ? 'offen ' + npAgo(N.m - x.m) : npT(x.m) + ' Uhr'].filter(Boolean).map(npE).join(' · ')}</small>${warn && !x.done ? '<em>⚠ Koffein nah am Schlafen</em>' : ''}</button><i class="np-ch">${op ? '⌃' : '⌄'}</i></div>
-    ${op ? `<div class="np-i">${npEv(kb.ev)}<p><b>Wann:</b> ${npE(kb.when)}</p><p>${npE(kb.why)}</p>${kb.max ? `<p class="np-mx">${npE(kb.max)}</p>` : ''}${late && kb.late ? `<p><b>Nachholen?</b> ${npE(kb.late)}</p>` : ''}${npSrcHTML(kb.src)}<div class="nb-lk"><button class="pb-link" data-np="sedit" data-k="${s.id}">Menge und Block ändern</button>${!x.done && !x.skip && d === N.d ? `<button class="pb-link" data-np="sk" data-k="${x.k}">Heute auslassen</button>` : ''}</div></div>` : ''}`;
-}
-function npMealHTML(p, x, N, isToday, d){
-  const m = x.ref, e = x.eat, fix = m.foods && m.foods.length, sum = fix && npFoodSum(m.foods), sug = fix ? [] : npSuggest(p, m, x.tg, d), rc = sug[0], rs = rc && npRecSum(rc, npScale(rc, x.tg.kcal)), pc = Math.min(100, Math.round(e.kcal / Math.max(1, x.tg.kcal) * 100));
-  return `<div class="nb-meal${x.done ? ' dn' : ''}${npUI.hl === x.k ? ' hl' : ''}" data-k="${x.k}"><div class="np-h"><button class="np-ck" data-np="ck" data-k="${x.k}" aria-pressed="${x.done}" aria-label="${npE(m.n)} ${x.done ? 'erledigt' : 'abhaken'}">${NP_CK}</button><div><b>${npE(m.n)}</b><small>${npT(x.m)} Uhr${isToday && !x.done && N.m > x.m + 45 ? ' · offen ' + npAgo(N.m - x.m) : ''}</small></div><span class="np-k"><b>${e.kcal ? Math.round(e.kcal) + ' / ' : ''}${x.tg.kcal}</b> kcal</span></div>
-    ${e.kcal ? `<div class="bar np-pb"><span style="width:${pc}%;background:${e.kcal > x.tg.kcal * 1.15 ? 'var(--amber)' : 'var(--lime)'}"></span></div>` : ''}${npMac(x.tg)}
-    ${fix && !e.kcal ? `<div class="nb-fl">${m.rn ? `<b>${npE(m.rn)}</b>` : ''}${m.foods.map(f => `<span>${npE(f.n)}<i>${f.g} g</i></span>`).join('')}<small>Zusammen ${sum.kcal} kcal · ${sum.p} g Eiweiß</small><button class="np-log on" data-np="flog" data-k="${m.id}">✓ Gegessen, ins Tagebuch</button></div>` : ''}
-    ${rc && !e.kcal ? `<div class="np-rc"><button class="np-rb" data-np="rec" data-r="${rc.id}" data-k="${m.id}"><span>${rc.ic}</span><span><b>${npE(rc.n)}</b><small>${rc.min} Min · ${rs.kcal} kcal · ${rs.p} g Eiweiß</small></span></button>${sug.length > 1 ? `<button class="np-ro" data-np="rot" data-k="${m.id}" aria-label="Anderer Vorschlag">↻</button>` : ''}</div>` : ''}
-    <button class="np-log" data-np="log" data-s="${npE(m.slot)}">＋ Essen eintragen</button></div>`;
-}
+// Plan-Ansicht: zeigt die Vorlage für Trainings- und Ruhetage. Abgehakt wird im Tagebuch.
 function renderNPlan(){
   const box = document.getElementById('nplanBox'); if (!box) return; const p = npLoad(); if (!p) { box.innerHTML = npStartHTML(); return; }
-  const N = npNow(), d = npUI.day || N.d, isToday = d === N.d, past = d < N.d, D = npDay(p, d), tr = D.T.train, V = npVis(p, tr), W = npWater(p, tr), wl = loadWater()[d] || 0, DN = npDoneAll()[d] || {}, tpl = NP_TPL.find(x => x.k === p.tpl), tot = D.L.length, ok = D.L.filter(x => x.done || x.skip).length, C = 2 * Math.PI * 26;
-  const S = V.map(v => { const L = D.L.filter(x => x.type === 'meal' ? v.b.items.includes(x.k) : x.w.b === v.b).sort((a, b) => v.b.items.indexOf(a.k) - v.b.items.indexOf(b.k)); return { v, L, done: L.length > 0 && L.every(x => x.done || x.skip), now: isToday && N.m >= v.f && N.m < v.t, over: isToday && N.m >= v.t, due: isToday ? L.filter(x => !x.done && !x.skip && N.m > x.m + 5).length : 0 }; });
-  const cur = S.find(s => s.now), nxt = S.find(s => isToday && s.v.f > N.m), due = S.reduce((a, s) => a + s.due, 0), all = p.supps.length ? [] : null;
-  const card = s => { const v = s.v, b = v.b, k = b.id, op = npUI.bop[k] !== undefined ? npUI.bop[k] : isToday ? s.now : false, wa = W.o[k], wd = !!DN['w:' + k];
-    const sum = [...s.L.map(x => x.type === 'meal' ? '🍽️ ' + x.ref.n + ' ' + x.tg.kcal + ' kcal' : npKB(x.ref.kb).ic + ' ' + (x.ref.n || npKB(x.ref.kb).n)), wa ? '💧 ' + wa + ' ml' : ''].filter(Boolean); let wl2 = ''; if (b.k === 'train') { try { const q = assignedWorkout(d, null) || dayOrder[new Date(d + 'T12:00').getDay()]; wl2 = (data.trainingDays[q] || {}).label || ''; } catch(e) {} }
-    return `<section class="nb-c bk-${b.k}${s.now ? ' now' : ''}${s.over && s.done ? ' past' : ''}" id="nbk-${k}"><button class="nb-h" data-np="bop" data-k="${k}" aria-expanded="${!!op}"><span class="nb-ic">${v.ic}</span><span class="nb-t"><b>${npE(v.n)}${s.now ? '<em>jetzt</em>' : ''}</b><small>${npT(v.f)} bis ${npT(v.t)} Uhr${s.now ? ' · noch ' + npHM(v.t - N.m) : ''}</small></span><span class="nb-st">${s.done ? '<i class="ok">✓</i>' : s.due ? `<i class="du">${s.due} offen</i>` : s.L.length ? `<i>${s.L.filter(x => x.done || x.skip).length}/${s.L.length}</i>` : ''}</span><i class="np-ch">${op ? '⌃' : '⌄'}</i></button>
-      ${op ? `<div class="nb-b">${wl2 ? `<div class="nb-tr">${npE(wl2)}</div>` : ''}${s.L.map(x => x.type === 'meal' ? npMealHTML(p, x, N, isToday, d) : npSuppRow(x, N, isToday, d)).join('')}${wa ? `<div class="np-s nb-w${wd ? ' dn' : ''}"><button class="np-ck" data-np="wa" data-k="${k}" data-v="${wa}" aria-pressed="${wd}" aria-label="${wa} Milliliter getrunken">${NP_CK}</button><div class="np-sb"><b>💧 ${fmtNum(wa / 1000)} L trinken</b><small>${b.k === 'train' ? 'über das Training verteilt' : 'bis ' + npT(v.t) + ' Uhr'}</small></div></div>` : ''}${NP_BT[b.k] && NP_BT[b.k][4] ? `<p class="nb-tip">${NP_BT[b.k][4]}</p>` : ''}</div>` : `<div class="nb-sum">${sum.map(x => `<span>${npE(x)}</span>`).join('')}</div>`}</section>`; };
-  const WN = npWarn(p), G = npGaps(p), wk = []; for (let i = 6; i >= 0; i--) { const q = addDays(N.d, -i); let a = 0; try { const z = npDay(p, q).L.filter(x => x.type === 'supp'); a = z.length ? z.filter(x => x.done).length / z.length : 0; } catch(e) {} wk.push([q, q < localDateStr(p.created || Date.now()) && !a ? null : a]); }
-  const find = t => { for (let i = 0; i < 14; i++) { const q = addDays(N.d, i); if (npTrainDay(q) === t) return q; } return null; }, dT = find(true), dR = find(false);
-  box.innerHTML = `<div class="card accent np-hero"><div class="np-hh"><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="${ok} von ${tot} erledigt"><circle cx="32" cy="32" r="26" class="nr-b"/><circle cx="32" cy="32" r="26" class="nr-v" stroke-dasharray="${(C * ok / Math.max(1, tot)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">${ok}/${tot}</text></svg>
-      <div><div class="np-kick">${isToday ? cur ? 'Du bist im Block' : 'Heute' : past ? dayLabel(d) : 'Vorschau ' + fmtDate(d)}</div><h2>${isToday ? cur ? cur.v.ic + ' ' + npE(cur.v.n) : nxt ? 'Gleich: ' + npE(nxt.v.n) : 'Tag geschafft' : tr ? 'Trainingstag' : 'Ruhetag'}</h2><p>${cur ? 'bis ' + npT(cur.v.t) + ' Uhr' + (nxt ? ', danach ' + npE(nxt.v.n) : '') + (due ? ' · <b class="du">' + due + ' offen</b>' : '') : ''}${cur ? '<br>' : ''}${tr ? 'Trainingstag' : 'Ruhetag'} · ${D.T.g.kcal} kcal · ${D.T.g.p} g Eiweiß</p></div></div>${npStrip(V, N, isToday, S)}
-      <div class="nb-wt"><span>💧 ${fmtNum(Math.round(wl / 100) / 10)} von ${fmtNum(Math.round(W.sum / 100) / 10)} L</span><div class="bar"><span style="width:${Math.min(100, wl / Math.max(1, W.sum) * 100)}%;background:var(--protein)"></span></div></div>
+  const N = npNow(), find = t => { for (let i = 0; i < 14; i++) { const q = addDays(N.d, i); if (npTrainDay(q) === t) return q; } return null; }, dT = find(true), dR = find(false), tr = npUI.pt === undefined || !(npUI.pt ? dT : dR) ? npTrainDay(N.d) : npUI.pt, d = (tr ? dT : dR) || N.d;
+  const D = npDay(p, d), V = npVis(p, tr), W = npWater(p, tr), tpl = NP_TPL.find(x => x.k === p.tpl), G = npGaps(p), WN = npWarn(p), O = v => v.b.items.map(k => D.L.find(x => x.k === k)).filter(Boolean);
+  const meal = x => { const m = x.ref, fix = m.foods && m.foods.length, sum = fix && npFoodSum(m.foods), sug = fix ? [] : npSuggest(p, m, x.tg, d), rc = sug[0], rs = rc && npRecSum(rc, npScale(rc, x.tg.kcal)); return `<div class="nb-meal"><div class="nt-mh"><div><b>${npE(m.n)}</b><small>${npT(x.m)} Uhr</small></div><span class="np-k"><b>${x.tg.kcal}</b> kcal</span></div>${npMac(x.tg)}
+    ${fix ? `<div class="nb-fl">${m.rn ? `<b>${npE(m.rn)}</b>` : ''}${m.foods.map(f => `<span>${npE(f.n)}<i>${f.g} g</i></span>`).join('')}<small>Zusammen ${sum.kcal} kcal · ${sum.p} g Eiweiß</small></div>` : rc ? `<div class="np-rc"><button class="np-rb" data-np="rec" data-r="${rc.id}" data-k="${m.id}"><span>${rc.ic}</span><span><b>${npE(rc.n)}</b><small>Vorschlag · ${rs.kcal} kcal · ${rs.p} g Eiweiß</small></span></button>${sug.length > 1 ? `<button class="np-ro" data-np="rot" data-k="${m.id}" aria-label="Anderer Vorschlag">↻</button>` : ''}</div>` : ''}<button class="np-log" data-np="emeal" data-k="${m.id}">${fix ? 'Lebensmittel ändern' : 'Fest einplanen'}</button></div>`; };
+  const supp = x => { const s = x.ref, kb = npKB(s.kb), c = npCafOf(s) * (s.cnt || 1), warn = c && (npBedM(p) - x.m) / 60 < npCafGap(c); return `<button class="nt-ps" data-np="sedit" data-k="${s.id}"><span>${kb.ic}</span><span><b>${npE(s.n || kb.n)}</b><small>${[npT(x.m) + ' Uhr', s.dose].filter(Boolean).map(npE).join(' · ')}</small>${warn ? '<em>⚠ Koffein nah am Schlafen</em>' : ''}</span><i>›</i></button>`; };
+  const card = v => { const b = v.b, k = b.id, op = npUI.bop['p' + k], L = O(v), wa = W.o[k]; return `<section class="nb-c bk-${b.k}" id="nbp-${k}"><button class="nb-h" data-np="bop" data-k="${k}" aria-expanded="${!!op}"><span class="nb-ic">${v.ic}</span><span class="nb-t"><b>${npE(v.n)}</b><small>${npT(v.f)} bis ${npT(v.t)} Uhr</small></span><i class="np-ch">${op ? '⌃' : '⌄'}</i></button>${op ? `<div class="nb-b">${L.map(x => x.type === 'meal' ? meal(x) : supp(x)).join('')}${wa ? `<div class="nt-pw">💧 ${fmtNum(wa / 1000)} L trinken</div>` : ''}${NP_BT[b.k] && NP_BT[b.k][4] ? `<p class="nb-tip">${NP_BT[b.k][4]}</p>` : ''}</div>` : `<div class="nb-sum">${L.map(x => x.type === 'meal' ? '🍽️ ' + x.ref.n + ' ' + x.tg.kcal + ' kcal' : npKB(x.ref.kb).ic + ' ' + (x.ref.n || npKB(x.ref.kb).n)).concat(wa ? '💧 ' + wa + ' ml' : []).map(x => `<span>${npE(x)}</span>`).join('')}</div>`}</section>`; };
+  const wk = []; for (let i = 6; i >= 0; i--) { const q = addDays(N.d, -i); let a = 0; try { const z = npDay(p, q).L.filter(x => x.type === 'supp'); a = z.length ? z.filter(x => x.done).length / z.length : 0; } catch(e) {} wk.push([q, q < localDateStr(p.created || Date.now()) && !a ? null : a]); }
+  box.innerHTML = `<div class="card accent np-hero"><div class="np-kick">${tpl ? npE(tpl.n) : 'Dein Plan'}</div><h2>${tr ? 'Trainingstag' : 'Ruhetag'}</h2><p>${D.T.g.kcal} kcal · ${D.T.g.p} g Eiweiß · ${p.meals.length} Mahlzeiten · ${fmtNum(Math.round(W.sum / 100) / 10)} L trinken</p>${npStrip(V, N, false, V.map(() => ({})))}
       <div class="pb-2btn"><button class="pb-btn2" data-np="edit">Blöcke bearbeiten</button><button class="pb-btn2" data-np="addsupp">＋ Supplement</button></div><div class="pb-2btn"><button class="pb-btn2" data-np="cal">🔔 Erinnerungen</button><button class="pb-btn2" data-np="edit" data-v="1">Ziel und Zeiten</button></div></div>
-    <div class="np-fl nb-dy"><button class="pb-chip sm${isToday ? ' on' : ''}" data-np="day" data-d="${N.d}">Heute</button>${dT && dT !== N.d ? `<button class="pb-chip sm${d === dT ? ' on' : ''}" data-np="day" data-d="${dT}">Nächster Trainingstag</button>` : ''}${dR && dR !== N.d ? `<button class="pb-chip sm${d === dR ? ' on' : ''}" data-np="day" data-d="${dR}">Nächster Ruhetag</button>` : ''}</div>
+    <div class="np-fl nb-dy">${[[true, 'Trainingstag', dT], [false, 'Ruhetag', dR]].filter(x => x[2]).map(x => `<button class="pb-chip sm${tr === x[0] ? ' on' : ''}" data-np="pt" data-v="${x[0] ? 1 : 0}">${x[1]}${x[2] === N.d ? ' (heute)' : ''}</button>`).join('')}<button class="pb-chip sm" data-np="plan">Im Tagebuch abhaken ›</button></div>
     ${WN.length ? `<details class="card np-w"><summary><b>⚠ ${WN.length} ${WN.length === 1 ? 'Hinweis' : 'Hinweise'} zu deinem Plan</b></summary>${WN.map(w => `<div><b>${npE(w[1])}</b><p>${npE(w[2])}</p></div>`).join('')}</details>` : ''}
-    <div class="nb-list">${S.map(card).join('')}</div>
+    <div class="nb-list">${V.map(card).join('')}</div>
     ${G.length ? `<div class="pb-sec">Das fehlt noch in deinem Plan</div><div class="nb-gaps">${G.slice(0, 4).map(npGapHTML).join('')}</div>` : ''}
-    <div class="pb-sec">Letzte 7 Tage</div><div class="card"><div class="np-wk">${wk.map(([q, a]) => `<button data-np="day" data-d="${q}" class="${q === d ? 'on' : ''}" aria-label="${dayLabel(q)}"><span>${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][new Date(q + 'T12:00').getDay()]}</span><i><em style="height:${a === null ? 0 : Math.round(a * 100)}%"></em></i></button>`).join('')}</div><div class="np-wl" style="margin-bottom:0">Anteil genommener Supplements</div></div>${npKnowHTML(tpl)}`;
-  if (npUI.hl) { const k = npUI.hl; setTimeout(() => { const e = box.querySelector(`.np-s[data-k="${CSS.escape(k)}"], .nb-meal[data-k="${CSS.escape(k)}"]`); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); npUI.hl = null; }, 80); }
+    <div class="pb-sec">Letzte 7 Tage</div><div class="card"><div class="np-wk">${wk.map(([q, a]) => `<button data-np="dday" data-d="${q}" aria-label="${dayLabel(q)} im Tagebuch öffnen"><span>${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][new Date(q + 'T12:00').getDay()]}</span><i><em style="height:${a === null ? 0 : Math.round(a * 100)}%"></em></i></button>`).join('')}</div><div class="np-wl" style="margin-bottom:0">Anteil genommener Supplements</div></div>${npKnowHTML(tpl)}`;
 }
 function npGapHTML(g){ const kb = npKB(g.k), l = NP_GL[g.l]; return `<div class="nb-g"><button data-np="ask" data-b="${g.k}"><span>${kb.ic}</span><span><b>${npE(kb.n)}</b><em class="${l[1]}">${l[0]}</em><small>${npE(g.w)}</small></span><i>＋</i></button><button class="nb-gx" data-np="hide" data-b="${g.k}" aria-label="${npE(kb.n)} nicht mehr vorschlagen">${PB_ICO.x}</button></div>`; }
 function npKnowHTML(tpl){ return `${tpl ? `<div class="pb-sec">Deine Strategie</div><div class="card np-kn"><details><summary><b>${tpl.ic} ${tpl.n}</b></summary>${tpl.tips.map(t => `<p>${npE(t[0])}</p>${t[1] ? npSrcHTML([t[1]]) : ''}`).join('')}</details></div>` : ''}<div class="pb-sec">Was die Forschung sagt</div><div class="card np-kn">${NP_RULES.map(r => `<details><summary><b>${r[0]}</b>${npEv(r[2])}</summary><p>${npE(r[1])}</p>${npSrcHTML([r[3]])}</details>`).join('')}<details><summary><b>Trinken</b>${npEv('mittel')}</summary><p>Rund 25 ml je kg Körpergewicht am Tag, dazu 0,4–0,8 Liter pro Stunde Training.</p>${npSrcHTML(['h2o'])}</details></div><p class="pb-p sm">Allgemeine Informationen für gesunde Erwachsene, keine ärztliche Beratung. Bei Krankheiten, Medikamenten oder in der Schwangerschaft vorher ärztlich abklären.</p>`; }
@@ -21885,7 +21886,7 @@ function renderNRez(){
   document.getElementById('nrQ').oninput = e => { u.rq = e.target.value; renderNRez(); };
 }
 function npRecOpen(id, mk){
-  const r = NP_REC.find(x => x.id === id); if (!r) return; const p = npLoad(), N = npNow(), d = npUI.day || N.d, m = p && p.meals.find(x => x.id === mk), tg = m && npTargets(p, d).m[m.id]; npUI.rec = { r, q: tg ? npScale(r, tg.kcal) : 1, mk: m ? m.id : null, tg, d, slot: m ? m.slot : { f: 'Frühstück', m: 'Mittagessen', a: 'Abendessen', s: 'Snack' }[r.sl[0]] };
+  const r = NP_REC.find(x => x.id === id); if (!r) return; const p = npLoad(), N = npNow(), d = currentViewId === 'ernaehrung' ? currentNutDate : N.d, m = p && p.meals.find(x => x.id === mk), tg = m && npTargets(p, d).m[m.id]; npUI.rec = { r, q: tg ? npScale(r, tg.kcal) : 1, mk: m ? m.id : null, tg, d, slot: m ? m.slot : { f: 'Frühstück', m: 'Mittagessen', a: 'Abendessen', s: 'Snack' }[r.sl[0]] }; if (p) { const V = npVis(p, npTrainDay(d)), v = m ? V.find(z => z.b.items.includes(m.id)) : d === N.d ? npInV(V, N.m) : npSlotV(p, V, npUI.rec.slot); npUI.rec.blk = (v || V[0]).b.id; npUI.rec.slot = m ? m.slot : npBlkSlot(p, (v || V[0]).b); }
   let el = document.getElementById('nrSheet'); if (!el) { el = document.createElement('div'); el.id = 'nrSheet'; el.className = 'pb-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); } el.classList.add('open'); document.body.classList.add('as-lock'); npRecRender(true);
 }
 function npRecRender(top){
@@ -21894,7 +21895,7 @@ function npRecRender(top){
     <div class="card np-rs"><div class="np-rk"><b>${s.kcal}</b> kcal${u.tg ? `<small>Ziel dieser Mahlzeit: ${u.tg.kcal} kcal, ${u.tg.p} g Eiweiß</small>` : ''}</div>${npMac(s, true)}<div class="np-po"><button data-np="q" data-v="-0.1" aria-label="Kleinere Portion">−</button><span><b>${fmtNum(u.q)}</b> Portion${u.q === 1 ? '' : 'en'}</span><button data-np="q" data-v="0.1" aria-label="Größere Portion">+</button></div></div>
     <div class="pb-sec">Zutaten</div><div class="card np-in">${r.ing.map(([n, g, ms]) => { const f = npFood(n), v = Math.round(g * u.q); return `<div><span>${npE(n)}</span><b>${v} ${/milch/i.test(n) && !/reis/i.test(n) ? 'ml' : 'g'}${ms && u.q === 1 ? `<small>${npE(ms)}</small>` : ''}</b></div>`; }).join('')}</div>
     <div class="pb-sec">Zubereitung</div><ol class="np-zu">${r.steps.map(x => `<li>${npE(x)}</li>`).join('')}</ol>${r.tip ? `<div class="np-nt">💡 ${npE(r.tip)}</div>` : ''}
-    <div class="pb-sec">Eintragen als</div><div class="pb-chips">${ADD_SLOTS.map(x => `<button class="pb-chip sm${u.slot === x ? ' on' : ''}" data-np="rslot" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <div class="pb-sec">${p ? 'Eintragen im Block' : 'Eintragen als'}</div><div class="pb-chips">${p && u.blk ? npVis(p, npTrainDay(u.d)).map(v => `<button class="pb-chip sm${u.blk === v.b.id ? ' on' : ''}" data-np="rblk" data-k="${v.b.id}">${v.ic} ${npE(v.n)}</button>`).join('') : ADD_SLOTS.map(x => `<button class="pb-chip sm${u.slot === x ? ' on' : ''}" data-np="rslot" data-v="${x}">${x}</button>`).join('')}</div></div>
     <div class="pb-foot${mm ? ' two' : ''}">${mm ? `<button class="pb-cta ghost" data-np="pin">${pin ? 'Nicht mehr fest' : 'Fest einplanen'}</button>` : ''}<button class="pb-cta" data-np="rlog">Ins Tagebuch</button></div>`; if (!top) el.querySelector('.pb-body').scrollTop = sc;
 }
 function npRecClose(){ const el = document.getElementById('nrSheet'); if (el) { el.classList.remove('open'); el.innerHTML = ''; } npUI.rec = null; exUnlock(); }
@@ -21910,7 +21911,7 @@ function npPop(due){
   let el = document.getElementById('npPop'); if (!el) { el = document.createElement('div'); el.id = 'npPop'; el.className = 'np-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'npPopT'); document.body.appendChild(el); }
   const bz = document.getElementById('blitzCard'); if (bz) bz.classList.remove('open'); const S = due.filter(x => x.type === 'supp'), M = due.filter(x => x.type === 'meal'), h = new Date().getHours(); npUI.pop = due;
   const row = x => { const s = x.ref, kb = x.type === 'supp' ? npKB(s.kb) : null, nm = x.type === 'supp' ? s.n || kb.n : s.n; return `<div class="np-pr" data-k="${x.k}"><button class="np-pt" data-np="goto" data-k="${x.k}"><span>${kb ? kb.ic : '🍽️'}</span><span><b>${npE(nm)}</b><small>${kb ? npE(x.w.v.n) + ', ' : ''}${npT(x.m)} Uhr · ${npAgo(x.late)}${kb && s.dose ? ' · ' + npE(s.dose) : ''}</small>${kb && kb.late ? `<em>${npE(kb.late)}</em>` : ''}</span></button><button class="np-ck" data-np="pck" data-k="${x.k}" aria-label="${npE(nm)} ${kb ? 'genommen' : 'gegessen'}">${NP_CK}</button></div>`; };
-  el.innerHTML = `<div class="np-px"><div class="np-ph"><div><small>${h < 11 ? 'Guten Morgen' : h < 18 ? 'Dein Plan heute' : 'Guten Abend'}</small><h2 id="npPopT">${S.length ? 'Noch nicht genommen' : 'Noch nicht gegessen'}</h2></div><button class="pb-close" data-np="later" aria-label="Schließen und später erinnern">${PB_ICO.x}</button></div><div class="np-pl">${S.map(row).join('')}${M.length ? `${S.length ? '<div class="np-pm">Mahlzeiten</div>' : ''}${M.map(row).join('')}` : ''}</div><div class="np-pf"><button class="pb-cta" data-np="goto" data-k="${(S[0] || M[0]).k}">Zum Ernährungsplan</button><button class="pb-link" data-np="later">In 1 Stunde erinnern</button></div></div>`;
+  el.innerHTML = `<div class="np-px"><div class="np-ph"><div><small>${h < 11 ? 'Guten Morgen' : h < 18 ? 'Dein Plan heute' : 'Guten Abend'}</small><h2 id="npPopT">${S.length ? 'Noch nicht genommen' : 'Noch nicht gegessen'}</h2></div><button class="pb-close" data-np="later" aria-label="Schließen und später erinnern">${PB_ICO.x}</button></div><div class="np-pl">${S.map(row).join('')}${M.length ? `${S.length ? '<div class="np-pm">Mahlzeiten</div>' : ''}${M.map(row).join('')}` : ''}</div><div class="np-pf"><button class="pb-cta" data-np="goto" data-k="${(S[0] || M[0]).k}">Zum Tagebuch</button><button class="pb-link" data-np="later">In 1 Stunde erinnern</button></div></div>`;
   el.classList.add('open'); document.body.classList.add('as-lock'); setTimeout(() => { const b = el.querySelector('.np-pf .pb-cta'); if (b) b.focus({ preventScroll: true }); }, 60);
 }
 function npPopClose(snooze){ const el = document.getElementById('npPop'); if (el) el.classList.remove('open'); if (snooze) try { localStorage.setItem(NP_SNZ, JSON.stringify({ until: Date.now() + 36e5, keys: (npUI.pop || []).map(x => x.d + x.k) })); } catch(e) {} exUnlock(); }
@@ -21930,30 +21931,138 @@ async function npICSGo(){
   if (ios && navigator.canShare) { try { const f = new File([txt], name, { type: 'text/calendar' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch(e) { if (e && e.name === 'AbortError') return; } }
   const a = document.createElement('a'), url = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' })); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); pbToast('Kalenderdatei geladen');
 }
-function npGo(view, key){ npUI.day = null; npUI.hl = key || null; try { switchTab('food'); } catch(e) {} showView(view); }
+function npGo(view, key){ npUI.hl = key || null; if (view === 'ernaehrung') { const t = npNow().d; if (currentNutDate !== t) { try { selectDay(t); } catch(e) { currentNutDate = t; } } } try { switchTab('food'); } catch(e) {} showView(view); }
 document.addEventListener('click', ev => {
-  const b = ev.target.closest && ev.target.closest('[data-np]'); if (!b || b.disabled) return; const a = b.dataset.np, k = b.dataset.k, v = b.dataset.v, N = npNow(), d = npUI.day || N.d, u = npUI.ed;
-  if (a === 'ck') { const p = npLoad(), x = p && npDay(p, d).L.find(z => z.k === k); if (x && x.ext) return pbToast('Im Tagebuch eingetragen. Dort kannst du es löschen.'); if (x && x.type === 'meal' && x.eat.kcal >= 60) return pbToast('Erledigt, weil im Tagebuch eingetragen'); npCheck(d, k); return npRefresh(); }
+  const b = ev.target.closest && ev.target.closest('[data-np]'); if (!b || b.disabled) return; const a = b.dataset.np, k = b.dataset.k, v = b.dataset.v, N = npNow(), dia = currentViewId === 'ernaehrung', d = dia ? currentNutDate : N.d, u = npUI.ed;
+  if (a === 'ck') { npTake(d, k); return npRefresh(); } if (a === 'tk') return npTook(b.closest('#npPop') ? N.d : d, k, v); if (a === 'unsk') { npCheck(d, k); return npRefresh(); } if (a === 'xdel') { saveArr(INTAKE_KEY, loadArr(INTAKE_KEY).filter(x => x.ts !== +v)); return npRefresh(); }
+  if (a === 'pt') { npUI.pt = v === '1'; return npRefresh(); } if (a === 'dday') { npGo('ernaehrung'); try { selectDay(b.dataset.d); } catch(e) { currentNutDate = b.dataset.d; } return renderNutToday(); } if (a === 'emeal') { npEdOpen(4); npUI.ed.bo[k] = 1; npEdRender(); const e = document.querySelector(`#npBody .nb-row[data-k="${k}"]`); if (e) e.scrollIntoView({ block: 'start' }); return; }
+  if (a === 'w250') { const w = loadWater(); w[d] = (w[d] || 0) + 250; saveWater(w); return npRefresh(); } if (a === 'add') return openAddSheet(null, null, b.dataset.b); if (a === 'adds') { openAddSheet(null, null, b.dataset.b); AS.tab = 'supp'; renderAsTabs(); return renderAsList(); }
+  if (a === 'pf' || a === 'flog' || a === 'rlogq') { const p = npLoad(); let m = p.meals.find(x => x.id === k); if (!m) return; if (a === 'rlogq') { const r = NP_REC.find(x => x.id === b.dataset.r), x = npDay(p, d).L.find(z => z.k === k); m = Object.assign({}, m); npFix({}, m, r, npScale(r, x.tg.kcal)); } const B = b.dataset.b, V = npVis(p, npTrainDay(d)), s = a === 'flog' ? npTgb(p, d).S.flatMap(z => z.M).find(z => z.k === k) : null, have = s ? s.items.map(z => z.it.name) : []; npFoodsLog(m, d, B, a === 'pf' ? [+b.dataset.i] : a === 'flog' ? m.foods.map((f, i) => have.includes(f.n) ? -1 : i).filter(i => i >= 0) : null); pbToast('Eingetragen: ' + (a === 'pf' ? m.foods[+b.dataset.i].n : m.rn || m.n)); return npRefresh(); }
   if (a === 'op') { npUI.open[k] = !npUI.open[k]; return npRefresh(); } if (a === 'sk') { npCheck(d, k, true); npUI.open[k] = false; return npRefresh(); } if (a === 'rot') { npUI.rot[k] = (npUI.rot[k] || 0) + 1; return npRefresh(); }
-  if (a === 'day') { npUI.day = b.dataset.d === N.d ? null : b.dataset.d; return npRefresh(); } if (a === 'log') { if (d !== currentNutDate) { try { selectDay(d); } catch(e) { currentNutDate = d; } } return openAddSheet(b.dataset.s); }
   if (npEdClick(a, b, k, v)) return;
-  if (a === 'bop') { const c = b.getAttribute('aria-expanded') === 'true'; npUI.bop[k] = !c; return npRefresh(); } if (a === 'jump') { npUI.bop[k] = true; npRefresh(); const e = document.getElementById('nbk-' + k); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
-  if (a === 'wa') { npWaterTick(d, k, +v); return npRefresh(); } if (a === 'flog') { const p = npLoad(), m = p.meals.find(x => x.id === k); if (m && m.foods) { npFoodsLog(m, d); pbToast('Eingetragen: ' + m.n); } return npRefresh(); } if (a === 'addsupp') return npEdOpen(3);
-  if (a === 'edit') return npEdOpen(v ? +v : 4); if (a === 'cal') return npCalOpen(); if (a === 'cclose') { document.getElementById('ncSheet').classList.remove('open'); return exUnlock(); } if (a === 'ics') return npICSGo(); if (a === 'plan') return npGo('nplan');
+  if (a === 'bop') { npUI.bop[(dia ? d : 'p') + k] = b.getAttribute('aria-expanded') !== 'true'; return npRefresh(); } if (a === 'jump') { npUI.bop[(dia ? d : 'p') + k] = true; npRefresh(); const e = document.getElementById((dia ? 'nbk-' : 'nbp-') + k); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  if (a === 'wa') { npWaterTick(d, k, +v); return npRefresh(); } if (a === 'addsupp') return npEdOpen(3);
+  if (a === 'edit') return npEdOpen(v ? +v : 4); if (a === 'cal') return npCalOpen(); if (a === 'cclose') { document.getElementById('ncSheet').classList.remove('open'); return exUnlock(); } if (a === 'ics') return npICSGo(); if (a === 'plan') return npGo(npLoad() ? 'ernaehrung' : 'nplan');
   if (a === 'todb') { try { closeScan(); } catch(e) {} if (!npLoad()) return npGo('nplan'); npGo('nplan'); return npAsk({ db: b.dataset.s }); }
   if (a === 'tpl') { if (!u) return npEdOpen(2, b.dataset.t); if (u.p.tpl === b.dataset.t) return; if (!u.isNew && u.p.own && !confirm('Blöcke nach der neuen Vorlage bauen? Deine Anpassungen gehen verloren.')) return; npApplyTpl(b.dataset.t); return npEdRender(); }
   if (a === 'eclose') { if (u && u.dirty && !u.isNew && !confirm('Änderungen verwerfen?')) return; return npEdClose(); } if (a === 'eback') { u.step = Math.max(1, u.step - 1); return npEdRender(true); } if (a === 'step') { u.step = +b.dataset.i; return npEdRender(true); } if (a === 'enext') { u.step++; return npEdRender(true); }
   if (a === 'esave') { u.p.on = true; npSync(u.p); if (!npSave(u.p)) return pbToast('Speichern fehlgeschlagen'); const nw = u.isNew; npEdClose(); npUI.bop = {}; pbToast(nw ? 'Plan gespeichert. Die App erinnert dich ab jetzt beim Öffnen.' : 'Plan gespeichert'); return npGo('nplan'); }
   if (a === 'snew') { const n = prompt('Name des Mittels:', u && u.q || ''); if (n && n.trim()) { const q = { n: n.trim().slice(0, 50) }; npAsk({ kb: npKBFor(q).k, name: q.n }); } return; }
   if (a === 'rs') { npUI.rs = v; return renderNRez(); } if (a === 'rt') { npUI.rt = npUI.rt.includes(v) ? npUI.rt.filter(x => x !== v) : npUI.rt.concat(v); return renderNRez(); } if (a === 'rec') return npRecOpen(b.dataset.r, k); if (a === 'rclose') return npRecClose();
-  const R = npUI.rec; if (a === 'q') { R.q = Math.round(Math.max(.5, Math.min(3, R.q + +v)) * 20) / 20; return npRecRender(); } if (a === 'rslot') { R.slot = v; return npRecRender(); }
-  if (a === 'pin') { const p = npLoad(); p.rec = p.rec || {}; const m0 = p.meals.find(x => x.id === R.mk); if (m0 && m0.ri === R.r.id) { delete m0.foods; delete m0.rn; delete m0.ri; } else if (m0) npFix(p, m0, R.r, R.q); npSave(p); npRecRender(); return npRefresh(); } if (a === 'rlog') { npRecLog(R.r, R.q, R.slot, R.d); npRecClose(); pbToast('Eingetragen: ' + R.r.n); return npRefresh(); }
-  if (a === 'later') return npPopClose(true); if (a === 'goto') { npPopClose(true); const P = npLoad(), t = P && npPlace(P, k, npTrainDay(npNow().d)), B = t ? t.b : P && npBlockOf(P, k); if (B) npUI.bop[B.id] = true; return npGo('nplan', k); }
-  if (a === 'pck') { const x = (npUI.pop || []).find(z => z.k === k); if (!x) return; npCheck(x.d, k); const row = b.closest('.np-pr'); row.classList.add('dn'); b.disabled = true; npUI.pop = npUI.pop.filter(z => z.k !== k); npRefresh(); if (!npUI.pop.length) setTimeout(() => npPopClose(false), 450); return; }
+  const R = npUI.rec; if (a === 'q') { R.q = Math.round(Math.max(.5, Math.min(3, R.q + +v)) * 20) / 20; return npRecRender(); } if (a === 'rblk') { const p = npLoad(), bb = p.blocks.find(x => x.id === k); R.blk = k; R.slot = npBlkSlot(p, bb); return npRecRender(); } if (a === 'rslot') { R.slot = v; return npRecRender(); }
+  if (a === 'pin') { const p = npLoad(); p.rec = p.rec || {}; const m0 = p.meals.find(x => x.id === R.mk); if (m0 && m0.ri === R.r.id) { delete m0.foods; delete m0.rn; delete m0.ri; } else if (m0) npFix(p, m0, R.r, R.q); npSave(p); npRecRender(); return npRefresh(); } if (a === 'rlog') { npRecLog(R.r, R.q, R.slot, R.d, R.blk); npRecClose(); pbToast('Eingetragen: ' + R.r.n); return npRefresh(); }
+  if (a === 'later') return npPopClose(true); if (a === 'goto') { npPopClose(true); const P = npLoad(), t = P && npPlace(P, k, npTrainDay(npNow().d)), B = t ? t.b : P && npBlockOf(P, k); if (B) npUI.bop[npNow().d + B.id] = true; return npGo('ernaehrung', k); }
+  if (a === 'pck') { const x = (npUI.pop || []).find(z => z.k === k); if (!x) return; const row = b.closest('.np-pr'); if (x.type === 'supp' && x.late > 45) { const w = row.nextElementSibling; if (w && w.classList.contains('nt-w')) return w.remove(); return row.insertAdjacentHTML('afterend', npWhenHTML(x, x.d)); } if (x.type === 'supp') npTakeAt(x.d, k, 'now'); else npCheck(x.d, k); npPopDone(k); return npRefresh(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('#npPop.open')) npPopClose(true); });
-NP_READY = true; setTimeout(() => { if (npLoad()) npRefresh(); }, 60); window.addEventListener('load', () => setTimeout(npPopMaybe, 1400)); document.addEventListener('visibilitychange', () => { if (!document.hidden) { setTimeout(npPopMaybe, 700); if (currentViewId === 'nplan') setTimeout(npRefresh, 300); } });
-setInterval(() => { if (document.hidden) return; npPopMaybe(); if (currentViewId === 'nplan' && !document.querySelector('.pb-ov.open, .np-pop.open')) npRefresh(); }, 60000);
+window.addEventListener('load', () => setTimeout(npPopMaybe, 1400)); document.addEventListener('visibilitychange', () => { if (!document.hidden) { setTimeout(npPopMaybe, 700); if (currentViewId === 'nplan') setTimeout(npRefresh, 300); } });
+setInterval(() => { if (document.hidden) return; npPopMaybe(); const f = document.activeElement, p = npLoad(); if (currentViewId === 'ernaehrung' && p && currentNutDate === npNow().d && !npUI.tk && !(f && /INPUT|TEXTAREA/.test(f.tagName)) && !document.querySelector('.pb-ov.open, .np-pop.open, .as-overlay.open, .sheet.open')) { const v = npInV(npVis(p, npTrainDay(currentNutDate)), npNow().m).b.id; if (v !== npUI._cur) renderNutToday(); else { const h = document.getElementById('npMini'); if (h) h.innerHTML = npHeroHTML(p, currentNutDate); } } }, 60000);
+// ================= v34.0: TAGEBUCH IN DENSELBEN BLÖCKEN WIE DER PLAN =================
+const npHMm = t => { const x = npM(t); return x < 240 ? x + 1440 : x; };
+// Nach Mitternacht Genommenes zählt noch zum alten Tag
+function npTs(d, hm){ return ntTsFor(d, npM(hm) < 240 ? '23:59' : hm); }
+function npTsFree(ts, skip){ const I = loadArr(INTAKE_KEY); while (I.some(x => x.ts === ts && x.ts !== skip)) ts++; return ts; }
+function npInV(V, m){ return V.find(v => m >= v.f && m < v.t) || (m < V[0].f ? V[0] : V[V.length - 1]); }
+function npBlkMeals(p, b){ return b.items.map(k => p.meals.find(m => m.id === k)).filter(Boolean); }
+function npBlkSlot(p, b){ const m = npBlkMeals(p, b)[0]; return m ? m.slot : 'Snack'; }
+function npSlotV(p, V, sl, m){ const c = p.meals.filter(x => x.slot === sl), x = m === undefined ? npHMm(SLOT_TIME[sl] || '12:00') : m, t = c.sort((a, b) => Math.abs(npMealM(p, a) - x) - Math.abs(npMealM(p, b) - x))[0]; return t && V.find(v => v.b.items.includes(t.id)) || npInV(V, x); }
+// Wo gehört ein Tagebuch-Eintrag hin? Gewählter Block zuerst, sonst Mahlzeit, sonst Uhrzeit
+function npItemPos(p, V, sl, it){
+  const has = !!it.ts, x = npHMm(has ? ntHM(it.ts) : SLOT_TIME[sl] || '12:00'), near = a => a.slice().sort((m, n) => Math.abs(npMealM(p, m) - x) - Math.abs(npMealM(p, n) - x))[0] || null, v0 = it.b && V.find(v => v.b.id === it.b);
+  if (v0) return { v: v0, m: near(npBlkMeals(p, v0.b)) };
+  const m = near(p.meals.filter(z => z.slot === sl)), v = m && V.find(z => z.b.items.includes(m.id)); if (v && !(sl === 'Snack' && has && Math.abs(npMealM(p, m) - x) > 90)) return { v, m };
+  const w = npInV(V, x); return { v: w, m: near(npBlkMeals(p, w.b)) };
+}
+// Neuer Eintrag: Block merken und eine passende Uhrzeit setzen
+function npStampNew(d, sl, it){
+  if (!NP_READY || sl === 'Importiert') return; const p = npLoad(); if (!p) return; const N = npNow(), V = npVis(p, npTrainDay(d)), today = d === N.d, A = npUI.addB, cur = today ? npInV(V, N.m) : null;
+  let v = it.b && V.find(z => z.b.id === it.b); if (!v && A && A.d === d && Date.now() - A.t < 3e5) { const z = V.find(y => y.b.id === A.id); if (z && npBlkSlot(p, z.b) === sl) v = z; } if (!v && cur && npBlkSlot(p, cur.b) === sl) v = cur; if (!v) v = npSlotV(p, V, sl, today ? N.m : undefined);
+  it.b = v.b.id; if (!(today && N.m >= v.f - 15 && N.m < v.t + 60)) { const m = npBlkMeals(p, v.b)[0]; it.ts = npTs(d, npT(m ? npMealM(p, m) : v.f)); }
+}
+function npReblk(it, d){ const p = npLoad(); if (!p || !it || !it.ts) return; const V = npVis(p, npTrainDay(d)), x = npHMm(ntHM(it.ts)), v = it.b && V.find(z => z.b.id === it.b); if (v && x >= v.f - 90 && x < v.t + 90) return; it.b = npInV(V, x).b.id; }
+// ---------- Supplements: wann genommen, wann geplant ----------
+function npAdvice(p, s, kb, m, x){
+  const c = npCafOf(s) * (+s.cnt || 1), h = (npBedM(p) - m) / 60; if (c && h < npCafGap(c)) return `Nur ${fmtNum(Math.max(0, Math.round(h * 2) / 2))} Std bis zum Schlafen. Das Koffein kann deinen Schlaf stören.`;
+  if (kb.at === 'spread' || /jederzeit/i.test(kb.late || '')) return 'Die Uhrzeit ist hier nicht entscheidend.'; if (String(kb.at).startsWith('tr:') && x) return m > x.m ? 'Der Nutzen fürs Training ist dann kleiner.' : 'Zum Training lässt die Wirkung dann schon nach.'; return kb.when ? 'Besser: ' + kb.when.charAt(0).toLowerCase() + kb.when.slice(1) + '.' : '';
+}
+const npPlanTxt = x => `${x.w.v.n}, ${npT(x.m)} Uhr`;
+function npOff(x, m, v){ return Math.abs(m - x.m) > 60 && v.b !== x.w.b; }
+function npTakeAt(d, key, how){
+  const p = npLoad(), x = p && npDay(p, d).L.find(z => z.k === key); if (!x) return; const N = npNow(), ts = how === 'now' ? (npHMm(ntHM(Date.now())) >= 1440 ? npTs(d, '23:59') : Date.now()) : npTs(d, how === 'plan' ? npT(x.m) : how); npCheck(d, key, false, ts); npUI.tk = null;
+  const m = npHMm(ntHM(ts)), v = npInV(npVis(p, npTrainDay(d)), m); pbToast(npOff(x, m, v) ? `Eingetragen: ${ntHM(ts)}. Geplant war ${npPlanTxt(x)}.` : `Genommen um ${ntHM(ts)}`);
+}
+function npTake(d, key){ // im Zeitfenster sofort eintragen, sonst nach der Uhrzeit fragen
+  const p = npLoad(), x = p && npDay(p, d).L.find(z => z.k === key); if (!x) return; const N = npNow();
+  if (x.done) { if (x.ext) saveArr(INTAKE_KEY, loadArr(INTAKE_KEY).filter(z => z.ts !== x.i)); else npCheck(d, key); return; }
+  if (d !== N.d) { npUI.tk = npUI.tk === key ? null : key; return; } if (Math.abs(N.m - x.m) <= 45 || N.m >= x.w.v.f && N.m < x.w.v.t) return npTakeAt(d, key, 'now'); npUI.tk = npUI.tk === key ? null : key;
+}
+function npWhenHTML(x, d){ const N = npNow(), td = d === N.d, kb = npKB(x.ref.kb), early = td && N.m < x.m, adv = td ? npAdvice(npLoad(), x.ref, kb, N.m, x) : '', tip = td && !early && adv.startsWith('Besser') ? kb.late || adv : adv;
+  return `<div class="nt-w"><b>Wann genommen?</b><div class="nt-o">${td ? `<button data-np="tk" data-k="${x.k}" data-v="now">Jetzt<small>${ntHM(Date.now())} Uhr</small></button>` : ''}${early ? '' : `<button data-np="tk" data-k="${x.k}" data-v="plan">Wie geplant<small>${npT(x.m)} Uhr</small></button>`}<label>Andere Zeit<small>wählen</small><input type="time" class="nt-tk" data-k="${x.k}" data-d="${d}" value="${npT(td ? N.m : x.m)}" aria-label="Andere Uhrzeit"></label></div>${tip ? `<p>${npE(early ? 'Geplant ist ' + npPlanTxt(x) + '. ' : '')}${npE(tip)}</p>` : ''}</div>`; }
+function npIntakeTime(d, ts, hm, key){ const n = npTsFree(npTs(d, hm), ts), I = loadArr(INTAKE_KEY), z = I.find(x => x.ts === ts && String(x.k).startsWith('supp:')); if (z) { z.ts = n; saveArr(INTAKE_KEY, I); }
+  const A = npDoneAll(), D = A[d] || {}; Object.keys(D).forEach(k => { const o = D[k]; if (o && (o.i === ts || k === key && !o.i && o.ts === ts)) { if (o.i) o.i = n; o.ts = n; } }); try { localStorage.setItem(NP_DONE, JSON.stringify(A)); } catch(e) {} }
+const npTChip = (ts, d, key) => `<label class="ft-chip">🕐 ${ntHM(ts)}<input type="time" class="nt-in" data-ts="${ts}" data-d="${d}" data-k="${key || ''}" value="${ntHM(ts)}" aria-label="Uhrzeit der Einnahme ändern"></label>`;
+// Uhrzeit-Räder erst beim Schließen übernehmen, sonst springt der Auswahl-Dialog am iPhone zu
+document.addEventListener('input', e => { const c = e.target.classList; if (c && (c.contains('nt-tk') || c.contains('nt-in'))) e.target.dataset.ch = 1; });
+document.addEventListener('blur', e => { const i = e.target; if (!i.classList || !i.value || !i.dataset.ch) return; const { k, d, ts } = i.dataset, v = i.value; if (i.classList.contains('nt-tk')) setTimeout(() => npTook(d, k, v), 0); else if (i.classList.contains('nt-in')) setTimeout(() => { npIntakeTime(d, +ts, v, k); npRefresh(); pbToast('Uhrzeit ' + v + ' gespeichert'); }, 0); }, true);
+function npTook(d, k, how){ npTakeAt(d, k, how); npPopDone(k); npRefresh(); }
+function npPopDone(k){ const P = document.getElementById('npPop'); if (!P || !P.classList.contains('open')) return; const row = P.querySelector(`.np-pr[data-k="${CSS.escape(k)}"]`); if (!row) return; const w = row.nextElementSibling; if (w && w.classList.contains('nt-w')) w.remove(); row.classList.add('dn'); const b = row.querySelector('.np-ck'); if (b) b.disabled = true; npUI.pop = (npUI.pop || []).filter(z => z.k !== k); if (!npUI.pop.length) setTimeout(() => npPopClose(false), 450); }
+// ---------- Tag zusammenstellen ----------
+function npTgb(p, d){
+  const N = npNow(), today = d === N.d, past = d < N.d, D = npDay(p, d), V = npVis(p, D.T.train), planned = d >= localDateStr(p.created || Date.now()), day = loadNutrition()[d] || {};
+  const S = V.map(v => ({ v, M: npBlkMeals(p, v.b).map(m => Object.assign({ items: [] }, D.L.find(x => x.k === m.id))), F: [], P: [], G: [], X: [], now: today && N.m >= v.f && N.m < v.t, over: past || today && N.m >= v.t })), of = v => S.find(s => s.v.b === v.b);
+  Object.keys(day).forEach(sl => { if (sl === 'Importiert' || !Array.isArray(day[sl])) return; day[sl].forEach((it, i) => { const q = npItemPos(p, V, sl, it), s = of(q.v), m = q.m && s.M.find(x => x.k === q.m.id); (m ? m.items : s.F).push({ sl, i, it }); }); });
+  const used = new Set(); D.L.filter(x => x.type === 'supp').forEach(x => { if (x.i) used.add(x.i); const home = of(x.w.v); if (!x.done) { if (planned) home.P.push(x); return; } const am = x.ts ? npHMm(ntHM(x.ts)) : x.m, av = npInV(V, am); if (npOff(x, am, av)) { x.off = true; of(av).P.push(x); home.G.push(Object.assign({ av }, x)); } else home.P.push(x); });
+  const DB = loadArr(SUPP_KEY); loadArr(INTAKE_KEY).forEach(z => { if (localDateStr(z.ts) !== d || !String(z.k).startsWith('supp:') || used.has(z.ts)) return; const s = DB.find(y => 'supp:' + y.id === z.k); if (s) of(npInV(V, npHMm(ntHM(z.ts)))).X.push({ z, s }); });
+  const kc = a => a.reduce((t, x) => t + x.it.kcal * x.it.amount / 100, 0);
+  S.forEach(s => { s.P.sort((a, b) => s.v.b.items.indexOf(a.k) - s.v.b.items.indexOf(b.k)); s.kcal = kc(s.F) + s.M.reduce((a, m) => a + kc(m.items), 0); s.goal = planned ? s.M.reduce((a, m) => a + m.tg.kcal, 0) : 0; const T = (planned ? s.M.map(m => m.items.length > 0 || m.done) : []).concat(s.P.filter(x => !x.off).map(x => x.done || x.skip), s.G.map(() => true)); s.n = T.length; s.ok = T.filter(Boolean).length; s.due = today ? s.M.filter(m => !m.items.length && !m.done && N.m > m.m + 30).length + s.P.filter(x => !x.done && !x.skip && N.m > x.m + 5).length : 0; });
+  return { N, today, past, planned, D, V, S, tr: D.T.train };
+}
+function npFoodRow(x){ const it = x.it, m = it.amount / 100; return `<div class="food-row"><div class="food-info"><div class="food-name">${npE(it.name)}${it.brand ? ` <span class="food-brand">${npE(it.brand)}</span>` : ''}</div><div class="food-macros">${ntTimeChip(it.ts, x.sl, x.i)}${Math.round(it.kcal * m)} kcal · P${Math.round(it.p * m)} C${Math.round(it.c * m)} F${Math.round(it.f * m)}</div></div><input type="number" inputmode="decimal" class="food-amt fa" data-slot="${x.sl}" data-idx="${x.i}" value="${it.amount}" aria-label="Menge ${npE(it.name)}"><span class="nt-g">g</span><button class="food-del fd" data-slot="${x.sl}" data-idx="${x.i}" aria-label="${npE(it.name)} löschen">✕</button></div>`; }
+function npSuppLine(p, x, d, T){
+  const s = x.ref, kb = npKB(s.kb), nm = s.n || kb.n, late = T.today && !x.done && !x.skip && T.N.m > x.m + 5, op = npUI.open[x.k], tk = npUI.tk === x.k && !x.done, am = x.ts ? npHMm(ntHM(x.ts)) : x.m;
+  return `<div class="np-s${x.done ? ' dn' : ''}${x.skip ? ' sk' : ''}${late ? ' lt' : ''}${npUI.hl === x.k ? ' hl' : ''}" data-k="${x.k}"><button class="np-ck" data-np="ck" data-k="${x.k}" aria-pressed="${x.done}" aria-label="${npE(nm)} ${x.done ? 'zurücknehmen' : 'genommen'}">${NP_CK}</button><div class="np-sb"><button class="nt-n" data-np="op" data-k="${x.k}" aria-expanded="${!!op}"><b>${kb.ic} ${npE(nm)}</b></button><small>${x.done && x.ts ? npTChip(x.ts, d, x.k) : ''}${[s.dose, x.done ? '' : x.skip ? 'ausgelassen' : late ? 'offen ' + npAgo(T.N.m - x.m) : npT(x.m) + ' Uhr'].filter(Boolean).map(npE).join(' · ')}</small>${x.off ? `<em>Geplant: ${npE(npPlanTxt(x))}. ${npE(npAdvice(p, s, kb, am, x))}</em>` : ''}</div><button class="np-ch" data-np="op" data-k="${x.k}" tabindex="-1" aria-hidden="true">${op ? '⌃' : '⌄'}</button></div>
+    ${tk ? npWhenHTML(x, d) : ''}${op ? `<div class="np-i">${npEv(kb.ev)}<p><b>Wann:</b> ${npE(kb.when)}</p><p>${npE(kb.why)}</p>${kb.max ? `<p class="np-mx">${npE(kb.max)}</p>` : ''}${npSrcHTML(kb.src)}<div class="nb-lk"><button class="pb-link" data-np="sedit" data-k="${s.id}">Im Plan ändern</button>${!x.done && !x.skip ? `<button class="pb-link" data-np="sk" data-k="${x.k}">Auslassen</button>` : x.skip ? `<button class="pb-link" data-np="unsk" data-k="${x.k}">Doch nehmen</button>` : ''}</div></div>` : ''}`; }
+function npExtraLine(x, d, plan){ return `<div class="np-s dn nt-x"><span class="nt-xi">💊</span><div class="np-sb"><b>${npE(x.s.n)}</b><small>${npTChip(x.z.ts, d)}${npE([(x.z.n || 1) + ' ' + ((x.z.n || 1) > 1 ? NP_PL[x.s.unit] || x.s.unit : x.s.unit || 'Portion'), plan ? 'zusätzlich zum Plan' : ''].filter(Boolean).join(' · '))}</small></div><button class="food-del" data-np="xdel" data-v="${x.z.ts}" aria-label="${npE(x.s.n)} löschen">✕</button></div>`; }
+function npTgbMeal(p, x, d, T, s){
+  const m = x.ref, B = s.v.b.id, got = x.items.length, names = x.items.map(z => z.it.name), fix = m.foods && m.foods.length, rest = fix ? m.foods.map((f, i) => ({ f, i })).filter(z => !names.includes(z.f.n)) : [], e = x.items.reduce((a, z) => { const q = z.it.amount / 100; a.kcal += z.it.kcal * q; a.p += z.it.p * q; return a; }, { kcal: 0, p: 0 }), lm = !got && T.planned ? lastMealBefore(m.slot, d) : null, sug = got || fix || !T.planned ? [] : npSuggest(p, m, x.tg, d), rc = sug[0], rs = rc && npRecSum(rc, npScale(rc, x.tg.kcal));
+  if (!T.planned && !got) return '';
+  return `<div class="nb-meal${npUI.hl === x.k ? ' hl' : ''}" data-k="${x.k}"><div class="nt-mh"><div><b>${npE(m.n)}</b><small>${T.planned ? 'geplant ' + npT(x.m) + ' Uhr' : ''}${!got && x.done ? ' · ohne Eintrag abgehakt' : !got && T.today && T.N.m > x.m + 30 ? ' · <i>offen ' + npAgo(T.N.m - x.m) + '</i>' : ''}</small></div><span class="np-k"><b>${Math.round(e.kcal)}</b>${T.planned ? ' / ' + x.tg.kcal : ''} kcal<small>${Math.round(e.p)}${T.planned ? ' / ' + x.tg.p : ''} g Eiweiß</small></span></div>
+    ${T.planned ? `<div class="bar np-pb"><span style="width:${Math.min(100, Math.round(e.kcal / Math.max(1, x.tg.kcal) * 100))}%;background:${e.kcal > x.tg.kcal * 1.15 ? 'var(--amber)' : 'var(--lime)'}"></span></div>` : ''}
+    ${x.items.map(npFoodRow).join('')}
+    ${rest.length && T.planned ? `<div class="nt-pl"><div class="nt-pt">${got ? 'Noch geplant' : 'Geplant' + (m.rn ? ': ' + npE(m.rn) : '')}</div>${rest.map(z => `<div class="np-s"><button class="np-ck" data-np="pf" data-k="${m.id}" data-i="${z.i}" data-b="${B}" aria-label="${npE(z.f.n)} gegessen">${NP_CK}</button><div class="np-sb"><b>${npE(z.f.n)}</b></div><i>${z.f.g} g</i></div>`).join('')}${rest.length > 1 ? `<button class="np-log on" data-np="flog" data-k="${m.id}" data-b="${B}">✓ ${got ? 'Rest' : 'Alles'} gegessen</button>` : ''}</div>` : ''}
+    ${rc ? `<div class="np-rc"><button class="np-rb" data-np="rec" data-r="${rc.id}" data-k="${m.id}"><span>${rc.ic}</span><span><b>${npE(rc.n)}</b><small>Vorschlag · ${rs.kcal} kcal · ${rs.p} g Eiweiß</small></span></button>${sug.length > 1 ? `<button class="np-ro" data-np="rot" data-k="${m.id}" aria-label="Anderer Vorschlag">↻</button>` : ''}</div>` : ''}
+    <div class="nt-a">${rc ? `<button data-np="rlogq" data-r="${rc.id}" data-k="${m.id}" data-b="${B}">✓ So gegessen</button>` : ''}<button data-np="add" data-b="${B}">＋ Essen</button>${lm ? `<button class="meal-copy" data-slot="${m.slot}" data-b="${B}">↻ Wie am ${fmtDate(lm.date)}</button>` : ''}</div></div>`; }
+function npTgbHTML(p, d){
+  const T = npTgb(p, d), W = npWater(p, T.tr), DN = npDoneAll()[d] || {}; npUI._cur = (T.S.find(s => s.now) || { v: { b: {} } }).v.b.id;
+  const card = s => { const v = s.v, b = v.b, k = b.id, has = s.kcal || s.F.length || s.X.length || s.P.some(x => x.done) || s.M.some(m => m.items.length); if (!T.planned && !has) return ''; const op = npUI.bop[d + k] !== undefined ? npUI.bop[d + k] : s.now, wa = W.o[k], wd = !!DN['w:' + k];
+    const fn = s.M.flatMap(m => m.items).concat(s.F).map(x => x.it.name.split(',')[0]), sum = []; s.M.forEach(m => { if (!m.items.length && T.planned) sum.push((m.done ? '✓ ' : '🍽️ ') + m.ref.n + ' ' + m.tg.kcal + ' kcal'); }); if (fn.length) sum.unshift('✓ ' + fn.slice(0, 3).join(', ') + (fn.length > 3 ? ' +' + (fn.length - 3) : '')); s.P.forEach(x => sum.push((x.done ? '✓ ' + ntHM(x.ts || 0) : npKB(x.ref.kb).ic) + ' ' + (x.ref.n || npKB(x.ref.kb).n) + (x.off ? ' ⚠' : x.skip ? ' (ausgelassen)' : ''))); s.X.forEach(x => sum.push('✓ ' + ntHM(x.z.ts) + ' ' + x.s.n)); if (wa && T.planned) sum.push((wd ? '✓ ' : '💧 ') + wa + ' ml');
+    let wt = ''; if (b.k === 'train') { try { const q = assignedWorkout(d, null) || dayOrder[new Date(d + 'T12:00').getDay()]; wt = (data.trainingDays[q] || {}).label || ''; } catch(e) {} }
+    return `<section class="nb-c bk-${b.k}${s.now ? ' now' : ''}${s.over && s.n && s.ok === s.n && T.today && !op ? ' past' : ''}" id="nbk-${k}"><button class="nb-h" data-np="bop" data-k="${k}" aria-expanded="${!!op}"><span class="nb-ic">${v.ic}</span><span class="nb-t"><b>${npE(v.n)}${s.now ? '<em>jetzt</em>' : ''}</b><small>${npT(v.f)} bis ${npT(v.t)} Uhr${s.goal || s.kcal ? ' · ' + Math.round(s.kcal) + (s.goal ? ' / ' + s.goal : '') + ' kcal' : ''}</small></span><span class="nb-st">${s.n && s.ok === s.n ? '<i class="ok">✓</i>' : s.due ? `<i class="du">${s.due} offen</i>` : s.n ? `<i>${s.ok}/${s.n}</i>` : ''}</span><i class="np-ch">${op ? '⌃' : '⌄'}</i></button>
+      ${op ? `<div class="nb-b">${wt ? `<div class="nb-tr">${npE(wt)}</div>` : ''}${s.M.map(x => npTgbMeal(p, x, d, T, s)).join('')}${s.F.length ? `<div class="nb-meal">${s.F.map(npFoodRow).join('')}</div>` : ''}${s.P.map(x => npSuppLine(p, x, d, T)).join('')}${s.G.map(x => `<div class="nt-go">✓ ${npE(x.ref.n || npKB(x.ref.kb).n)}: um ${ntHM(x.ts)} Uhr im Block ${npE(x.av.n)} genommen</div>`).join('')}${s.X.map(x => npExtraLine(x, d, true)).join('')}${wa && T.planned ? `<div class="np-s nb-w${wd ? ' dn' : ''}"><button class="np-ck" data-np="wa" data-k="${k}" data-v="${wa}" aria-pressed="${wd}" aria-label="${wa} Milliliter getrunken">${NP_CK}</button><div class="np-sb"><b>💧 ${fmtNum(wa / 1000)} L trinken</b><small>${b.k === 'train' ? 'über das Training verteilt' : 'bis ' + npT(v.t) + ' Uhr'}</small></div></div>` : ''}<div class="nt-a nt-f">${s.M.length && T.planned ? '' : `<button data-np="add" data-b="${k}">＋ Essen</button>`}<button data-np="adds" data-b="${k}">＋ Supplement</button></div></div>` : sum.length ? `<div class="nb-sum">${sum.map(x => `<span class="${x[0] === '✓' ? 'ok' : ''}">${npE(x)}</span>`).join('')}</div>` : ''}</section>`; };
+  const imp = ((loadNutrition()[d] || {}).Importiert || []).map((it, i) => ({ sl: 'Importiert', i, it })), L = T.S.map(card).join('');
+  return `<div class="nb-list">${L || '<div class="nb-c nt-e">An diesem Tag ist nichts eingetragen.<div class="nt-a"><button data-np="add" data-b="">＋ Essen</button></div></div>'}</div>${imp.length ? `<div class="meal-block" style="margin-top:10px"><div class="meal-block-head"><span class="meal-block-name">Importiert</span></div>${imp.map(npFoodRow).join('').replace(/<label class="ft-chip[\s\S]*?<\/label>/g, '')}</div>` : ''}`;
+}
+function npHeroHTML(p, d){
+  const T = npTgb(p, d), N = T.N, W = npWater(p, T.tr), wl = loadWater()[d] || 0, cur = T.S.find(s => s.now), nx = T.today && T.S.find(s => s.v.f > N.m), due = T.S.reduce((a, s) => a + s.due, 0), n = T.S.reduce((a, s) => a + s.n, 0), ok = T.S.reduce((a, s) => a + s.ok, 0), C = 2 * Math.PI * 26; if (!T.planned) return '';
+  return `<div class="card np-hero nt-hero"><div class="np-hh"><svg viewBox="0 0 64 64" width="58" height="58" role="img" aria-label="${ok} von ${n} erledigt"><circle cx="32" cy="32" r="26" class="nr-b"/><circle cx="32" cy="32" r="26" class="nr-v" stroke-dasharray="${(C * ok / Math.max(1, n)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">${ok}/${n}</text></svg><div><div class="np-kick">${T.today ? cur ? 'Du bist im Block' : 'Heute' : 'Plan für diesen Tag'}</div><h2>${T.today ? cur ? cur.v.ic + ' ' + npE(cur.v.n) : nx ? 'Gleich: ' + npE(nx.v.n) : 'Tag geschafft' : T.tr ? 'Trainingstag' : 'Ruhetag'}</h2><p>${cur ? 'bis ' + npT(cur.v.t) + ' Uhr' + (nx ? ', danach ' + npE(nx.v.n) : '') : ''}${due ? (cur ? ' · ' : '') + '<b class="du">' + due + ' offen</b>' : ''}</p></div></div>${npStrip(T.V, N, T.today, T.S.map(s => ({ done: s.n > 0 && s.ok === s.n })))}
+    <div class="nb-wt"><span>💧 ${fmtNum(Math.round(wl / 100) / 10)} von ${fmtNum(Math.round(W.sum / 100) / 10)} L</span><div class="bar"><span style="width:${Math.min(100, wl / Math.max(1, W.sum) * 100)}%;background:var(--protein)"></span></div><button class="pb-chip sm" data-np="w250">＋250 ml</button></div></div>`; }
+// Ohne Plan: Supplements stehen bei der Mahlzeit, zu deren Uhrzeit sie genommen wurden
+function npSlotSupps(d, slot){ if (!NP_READY) return ''; const DB = loadArr(SUPP_KEY), of = m => m < 630 ? 'Frühstück' : m < 900 ? 'Mittagessen' : m < 1050 ? 'Snack' : 'Abendessen'; return loadArr(INTAKE_KEY).filter(z => localDateStr(z.ts) === d && String(z.k).startsWith('supp:') && of(npHMm(ntHM(z.ts))) === slot).map(z => { const s = DB.find(y => 'supp:' + y.id === z.k); return s ? npExtraLine({ z, s }, d, false) : ''; }).join(''); }
+// ---------- Hinzufügen-Fenster: Blöcke statt Mahlzeiten ----------
+const npAsP = () => { try { const p = npLoad(); return p ? { p, V: npVis(p, npTrainDay(currentNutDate)) } : null; } catch(e) { return null; } };
+function asLbl(){ const q = AS.blk && npAsP(), v = q && q.V.find(z => z.b.id === AS.blk); return v ? v.n : AS.slot; }
+function npAddB(){ npUI.addB = AS.blk ? { id: AS.blk, d: currentNutDate, t: Date.now() } : null; }
+openAddSheet = (g => function(slot, food, blk){ const q = npAsP(); AS.blk = null; if (q) { const N = npNow(), now = currentNutDate === N.d; const v = blk && q.V.find(z => z.b.id === blk) || (now && (!slot || slot === slotByTime()) ? npInV(q.V, N.m) : npSlotV(q.p, q.V, slot || 'Mittagessen', now ? N.m : undefined)); AS.blk = v.b.id; slot = npBlkSlot(q.p, v.b); } npAddB(); return g(slot, food); })(openAddSheet);
+renderAsSlots = (g => function(){ const q = AS.blk && npAsP(), el = document.getElementById('asSlots'); if (!q) return g(); el.innerHTML = q.V.map(v => `<button class="as-slot${v.b.id === AS.blk ? ' on' : ''}" data-b="${v.b.id}">${v.ic} ${npE(v.n)}</button>`).join(''); document.getElementById('asTitle').textContent = 'Zu „' + asLbl() + '“ hinzufügen';
+  el.querySelectorAll('.as-slot').forEach(b => b.onclick = () => { AS.blk = b.dataset.b; AS.slot = npBlkSlot(q.p, q.V.find(v => v.b.id === AS.blk).b); npAddB(); renderAsSlots(); if (AS.detail) renderFoodDetail(); }); const on = el.querySelector('.on'); if (on) el.scrollLeft = Math.max(0, on.offsetLeft - 40); })(renderAsSlots);
+renderFoodDetail = (g => function(){ return AS.detail && AS.detail.supp ? showSuppDetail(AS.detail.s, AS.detail.n) : g(); })(renderFoodDetail);
+// Vorgeschlagene Uhrzeit: jetzt, wenn der gewählte Block läuft, sonst die geplante Zeit in diesem Block
+function npSuppHM(s, d){ const N = npNow(), q = AS.blk && npAsP(), now = ntHM(Date.now()); if (!q) return d === localDateStr(Date.now()) ? now : SLOT_TIME[AS.slot] || '12:00'; const v = q.V.find(z => z.b.id === AS.blk) || q.V[0]; if (d === N.d && N.m >= v.f - 15 && N.m < v.t + 60) return now; const x = npDay(q.p, d).L.find(z => z.type === 'supp' && z.ref.sid === s.id && !z.done && z.w.b === v.b), m = npBlkMeals(q.p, v.b)[0]; return npT(x ? x.m : m ? npMealM(q.p, m) : v.f); }
+function npSuppHint(s, d, hm){ const p = npLoad(); if (!p) return null; const m = npHMm(hm), L = npDay(p, d).L.filter(x => x.type === 'supp' && x.ref.sid === s.id), o = L.filter(x => !x.done).sort((a, b) => Math.abs(a.m - m) - Math.abs(b.m - m))[0]; if (!L.length) { const c = (+s.caf || 0), h = (npBedM(p) - m) / 60; return c && h < npCafGap(c) ? { w: 1, t: npAdvice(p, { kb: 'caf', sid: s.id }, npKB('caf'), m) } : { t: 'Steht nicht in deinem Plan.' }; } if (!o) return { w: 1, t: `Heute schon genommen${L[0].ts ? ' um ' + ntHM(L[0].ts) + ' Uhr' : ''}. Das wäre zusätzlich.` }; const v = npInV(npVis(p, npTrainDay(d)), m), a = npAdvice(p, o.ref, npKB(o.ref.kb), m, o); if (npOff(o, m, v)) return { w: 1, t: `Anders geplant: ${npPlanTxt(o)}. ${a}` }; return /stören/.test(a) ? { w: 1, t: a } : { ok: 1, t: 'Passt zu deinem Plan.' }; }
+logSupp = function(s, n, hm){ const d = (typeof currentNutDate !== 'undefined' && currentNutDate) || localDateStr(Date.now()); hm = hm || npSuppHM(s, d); const H = npSuppHint(s, d, hm), now = d === localDateStr(Date.now()) && hm === ntHM(Date.now()), a = loadArr(INTAKE_KEY); a.push({ ts: npTsFree(now ? Date.now() : npTs(d, hm)), k: 'supp:' + s.id, n }); const ok = saveArr(INTAKE_KEY, a); try { renderNutToday(); } catch(e) {} if (ok) pbToast(`${s.n} um ${hm} eingetragen.${H && H.w ? ' ' + H.t : ''}`); return ok; };
+function npQty(s){ const p = npLoad(), x = p && p.supps.find(z => z.sid === s.id); return x && +x.cnt > 0 ? +x.cnt : 1; }
+// Erst hier sind alle Module geladen
+NP_READY = true; setTimeout(npRefresh, 60);
 
 // Kurzinfo zum Plan (Tagebuch und Übersicht)
 function npMiniTxt(){ const p = npLoad(); if (!p) return null; const N = npNow(), L = npDay(p, N.d).L, o = L.filter(x => x.type === 'supp' && !x.done && !x.skip && N.m > x.m + 5 && !(x.w.tr < 60 && N.m - x.m > 75)), n = L.find(x => !x.done && !x.skip && x.m >= N.m), nm = x => x.type === 'meal' ? x.ref.n : x.ref.n || npKB(x.ref.kb).n;
